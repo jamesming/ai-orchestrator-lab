@@ -5,7 +5,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "hello": "tsx src/hello.ts",
-    "typecheck": "tsc -p ."
+    "typecheck": "tsc -p .",
+    "graph": "tsx src/first-graph.ts"
   },
   "keywords": [],
   "author": "",

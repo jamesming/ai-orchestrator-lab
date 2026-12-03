@@ -11,8 +11,10 @@ Requires Node 20+, [uv](https://docs.astral.sh/uv/), and Ollama running locally.
 ```bash
 npm install
 npm run hello                  # TypeScript
+npm run graph                  # Day 2 graph (TypeScript)
 
 cd python && uv run hello.py   # Python
+cd python && uv run first_graph.py   # Day 2 graph (Python)
 ```
 
 Use a different model with `OLLAMA_MODEL=<name>`.
@@ -20,7 +22,7 @@ Use a different model with `OLLAMA_MODEL=<name>`.
 ## Progress
 
 - [x] Day 1: project setup, LangGraph + MCP SDKs installed, first model call (TS + Python)
-- [ ] Day 2: first graph (2 nodes, 1 edge)
+- [x] Day 2: first graph (2 nodes, 1 edge)
 - [ ] Day 3: conditional routing and retry loop
 - [ ] Day 4: checkpointing and `interrupt()` human approval
 - [ ] Day 5: first MCP server
