@@ -6,7 +6,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "hello": "tsx src/hello.ts",
     "typecheck": "tsc -p .",
-    "graph": "tsx src/first-graph.ts"
+    "graph": "tsx src/first-graph.ts",
+    "retry": "tsx src/retry-graph.ts"
   },
   "keywords": [],
   "author": "",
