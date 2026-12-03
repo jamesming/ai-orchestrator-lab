@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "time-ts": {
+      "command": "npx",
+      "args": ["tsx", "src/time-server.ts"]
+    },
+    "time-py": {
+      "command": "uv",
+      "args": ["run", "--directory", "python", "time_server.py"]
+    }
+  }
+}

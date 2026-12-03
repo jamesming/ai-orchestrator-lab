@@ -23,11 +23,17 @@ cd python && uv run approval_graph.py   # Day 4 human approval (Python)
 
 Use a different model with `OLLAMA_MODEL=<name>`.
 
+### MCP server (Day 5)
+
+`src/time-server.ts` and `python/time_server.py` each offer one tool, `get_time`.
+`.mcp.json` registers both with Claude Code: open Claude Code in this folder,
+approve the `time-ts` and `time-py` servers, and ask "What time is it in Tokyo?"
+
 ## Progress
 
 - [x] Day 1: project setup, LangGraph + MCP SDKs installed, first model call (TS + Python)
 - [x] Day 2: first graph (2 nodes, 1 edge)
 - [x] Day 3: conditional routing and retry loop
 - [x] Day 4: checkpointing and `interrupt()` human approval
-- [ ] Day 5: first MCP server
+- [x] Day 5: first MCP server
 - [ ] Day 6: LangGraph agent calling an MCP tool
