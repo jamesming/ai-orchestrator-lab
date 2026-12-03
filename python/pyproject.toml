@@ -1,0 +1,11 @@
+[project]
+name = "ai-orchestrator-lab-py"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain-ollama>=1.2.0",
+    "langgraph>=1.2.25",
+    "mcp>=2.3.0",
+]
