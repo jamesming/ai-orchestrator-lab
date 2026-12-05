@@ -1,0 +1,305 @@
+{
+  "$comment": "Larkmoor Pictures seed (fictitious studio, titles, licensees, licensors, music publishers). Rates and rules are illustrative.",
+  "studio": {
+    "name": "Larkmoor Pictures",
+    "city": "Burbank, CA"
+  },
+  "titles": {
+    "T-101": {
+      "name": "The Copper Lanterns",
+      "year": 2014,
+      "tier": "A"
+    },
+    "T-102": {
+      "name": "Saltmarsh Run",
+      "year": 2011,
+      "tier": "B"
+    },
+    "T-103": {
+      "name": "Night Ferry to Ostend",
+      "year": 2009,
+      "tier": "B"
+    },
+    "T-104": {
+      "name": "Harbor of Glass",
+      "year": 2016,
+      "tier": "A"
+    },
+    "T-105": {
+      "name": "Wintergreen Avenue",
+      "year": 2006,
+      "tier": "C"
+    },
+    "T-106": {
+      "name": "The Last Cartographer",
+      "year": 2018,
+      "tier": "A"
+    },
+    "T-107": {
+      "name": "Paper Kites",
+      "year": 2003,
+      "tier": "C"
+    },
+    "T-108": {
+      "name": "Ironbridge",
+      "year": 2012,
+      "tier": "B"
+    },
+    "T-109": {
+      "name": "Small Hours",
+      "year": 2008,
+      "tier": "C"
+    },
+    "T-110": {
+      "name": "Gullwing",
+      "year": 2019,
+      "tier": "A"
+    },
+    "T-111": {
+      "name": "Mossback County",
+      "year": 2005,
+      "tier": "C"
+    },
+    "T-112": {
+      "name": "The Orchard Thieves",
+      "year": 2015,
+      "tier": "B"
+    }
+  },
+  "avails": {
+    "T-101": {
+      "chain": "OWN",
+      "expiry": null,
+      "exceptions": [],
+      "restrictions": [],
+      "outLicenses": [
+        {
+          "id": "OUT-2019-004",
+          "licensee": "Marlowe Plus Ltd",
+          "territory": "UK",
+          "media": [
+            "SVOD"
+          ],
+          "exclusive": true,
+          "start": "2019-01-01",
+          "end": "2023-12-31",
+          "holdbackMedia": []
+        }
+      ]
+    },
+    "T-102": {
+      "chain": "ACQUIRED",
+      "licensor": "Fenwick Films Ltd",
+      "expiry": "2034-12-31",
+      "exceptions": [
+        {
+          "territory": "UK",
+          "media": [
+            "SVOD",
+            "AVOD"
+          ],
+          "expiry": "2028-06-30"
+        }
+      ],
+      "restrictions": [],
+      "outLicenses": []
+    },
+    "T-103": {
+      "chain": "ACQUIRED",
+      "licensor": "Ostrava Pictures",
+      "expiry": "2033-12-31",
+      "exceptions": [],
+      "restrictions": [],
+      "outLicenses": []
+    },
+    "T-104": {
+      "chain": "OWN",
+      "expiry": null,
+      "exceptions": [],
+      "restrictions": [
+        {
+          "type": "MUSIC",
+          "cue": "Lantern Song",
+          "excludedTerritories": [
+            "FR"
+          ],
+          "source": "SYNC-0877"
+        }
+      ],
+      "outLicenses": []
+    },
+    "T-105": {
+      "chain": "ACQUIRED",
+      "licensor": "Bellweather Releasing",
+      "expiry": "2031-06-30",
+      "exceptions": [],
+      "restrictions": [],
+      "outLicenses": []
+    },
+    "T-106": {
+      "chain": "OWN",
+      "expiry": null,
+      "exceptions": [],
+      "restrictions": [],
+      "outLicenses": []
+    },
+    "T-107": {
+      "chain": "ACQUIRED",
+      "licensor": "Tamsin Hale Productions",
+      "expiry": "2030-12-31",
+      "exceptions": [],
+      "restrictions": [],
+      "outLicenses": []
+    },
+    "T-108": {
+      "chain": "OWN",
+      "expiry": null,
+      "exceptions": [],
+      "restrictions": [],
+      "outLicenses": [
+        {
+          "id": "OUT-2025-017",
+          "licensee": "Kranichfeld TV GmbH",
+          "territory": "DE",
+          "media": [
+            "PAY_TV"
+          ],
+          "exclusive": true,
+          "start": "2025-10-01",
+          "end": "2027-09-30",
+          "holdbackMedia": [
+            "SVOD",
+            "AVOD"
+          ]
+        }
+      ]
+    },
+    "T-109": {
+      "chain": "ACQUIRED",
+      "licensor": "Quarry Lane Films",
+      "expiry": "2032-12-31",
+      "exceptions": [],
+      "restrictions": [],
+      "outLicenses": []
+    },
+    "T-110": {
+      "chain": "OWN",
+      "expiry": null,
+      "exceptions": [],
+      "restrictions": [],
+      "outLicenses": []
+    },
+    "T-111": {
+      "chain": "ACQUIRED",
+      "licensor": "Bellweather Releasing",
+      "expiry": "2030-06-30",
+      "exceptions": [],
+      "restrictions": [],
+      "outLicenses": []
+    },
+    "T-112": {
+      "chain": "OWN",
+      "expiry": null,
+      "exceptions": [],
+      "restrictions": [],
+      "outLicenses": [],
+      "lastReconciledWithClm": "2025-06-30"
+    }
+  },
+  "licensees": {
+    "LIC-NHP": {
+      "name": "Nordhavn Play AS",
+      "territory": "NORDICS",
+      "verifiedDomains": [
+        "nordhavnplay.example"
+      ],
+      "mla": "MLA-NHP-2024",
+      "creditLimit": 500000.0,
+      "contactOnFile": "+47-5555-0161"
+    },
+    "LIC-VFS": {
+      "name": "Velvetfen Streaming Ltd",
+      "territory": "UK",
+      "verifiedDomains": [
+        "velvetfen.example"
+      ],
+      "mla": "MLA-VFS-2023",
+      "creditLimit": 900000.0,
+      "contactOnFile": "+44-20-5550-0188"
+    },
+    "LIC-BWS": {
+      "name": "Brightwick Stream GmbH",
+      "territory": "DE",
+      "verifiedDomains": [
+        "brightwick.example"
+      ],
+      "mla": "MLA-BWS-2025",
+      "creditLimit": 1500000.0,
+      "contactOnFile": "+49-30-5550-0123"
+    },
+    "LIC-CBT": {
+      "name": "Cobaltine TV SAS",
+      "territory": "FR",
+      "verifiedDomains": [
+        "cobaltine.example"
+      ],
+      "mla": "MLA-CBT-2024",
+      "creditLimit": 400000.0,
+      "contactOnFile": "+33-1-5550-0147"
+    },
+    "LIC-SWS": {
+      "name": "Sablewood Streaming Inc.",
+      "territory": "US",
+      "verifiedDomains": [
+        "sablewood.example"
+      ],
+      "mla": "MLA-SWS-2022",
+      "creditLimit": 2000000.0,
+      "contactOnFile": "+1-310-555-0175"
+    }
+  },
+  "rateCard": {
+    "media": "SVOD",
+    "annualFeeByTier": {
+      "A": 120000.0,
+      "B": 40000.0,
+      "C": 12000.0
+    },
+    "territoryFactor": {
+      "US": 1.0,
+      "UK": 0.35,
+      "DE": 0.3,
+      "FR": 0.25,
+      "NORDICS": 0.15
+    },
+    "exclusivityFactor": 1.5,
+    "formula": "rateCardFee(title) = round(annual[tier] x territoryFactor x (exclusive ? 1.5 : 1) x months / 12, cents); fee = round(rateCardFee x (100 - discountPct) / 100, cents)"
+  },
+  "licensingRules": {
+    "window": "each title's window ends at min(requested end, rights-in expiry for that territory and media); months counted whole",
+    "carveOut": "a title is CARVED_OUT if any EXECUTED restriction (avails DB OR contract-index metadata) excludes the territory",
+    "conflict": "a title is CONFLICT if an EXECUTED out-license in the territory overlaps the window and covers the media (directly or by holdback)",
+    "staleAvails": "a restriction found in the contract index but missing from the avails DB raises AVAILS_RECORD_STALE (human review)",
+    "retrieval": "rights.search_contracts filters status = EXECUTED and titleId; inbound attachments are never indexed"
+  },
+  "delegationPolicy": {
+    "id": "DP-LMP-2026",
+    "signedBy": "EVP Worldwide Distribution + SVP Business & Legal Affairs",
+    "policy": "WD-LIC-04",
+    "autoLaneRequires": {
+      "totalFeeMax": 750000.0,
+      "nonExclusiveOnly": true,
+      "discountPctMax": 10.0,
+      "standardPaperOnly": true,
+      "allTitlesClear": true,
+      "availsRecordCurrent": true,
+      "feeWithinLicenseeCreditLimit": true,
+      "injectionSignals": 0,
+      "validatorPassed": true
+    },
+    "approverRoles": {
+      "standard": "VP Distribution",
+      "dualControl": "VP Distribution + Business & Legal Affairs (exclusivity, avails conflict, stale avails record, or fee > $2,000,000)"
+    }
+  }
+}

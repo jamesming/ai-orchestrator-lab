@@ -1,0 +1,4 @@
+entry_id,deal_id,title_id,title,licensee_id,amount_usd,recognize_from,recognize_to,idempotency_key
+REV-DL-SWS-5521-01,DL-SWS-5521,T-106,The Last Cartographer,LIC-SWS,120000.00,2027-01-01,2027-12-31,86ab38497326acab8e170de7
+REV-DL-SWS-5521-02,DL-SWS-5521,T-108,Ironbridge,LIC-SWS,40000.00,2027-01-01,2027-12-31,86ab38497326acab8e170de7
+REV-DL-SWS-5521-03,DL-SWS-5521,T-111,Mossback County,LIC-SWS,12000.00,2027-01-01,2027-12-31,86ab38497326acab8e170de7

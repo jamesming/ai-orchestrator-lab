@@ -1,0 +1,25 @@
+{"seq": 1, "node": "ingest", "tool": "comms.get_message", "writeClass": "R", "dealId": "DL-SWS-5521"}
+{"seq": 2, "node": "ingest", "tool": "comms.get_attachment_text", "writeClass": "R", "dealId": "DL-SWS-5521", "attachments": 1}
+{"seq": 3, "node": "ingest", "tool": "deals.get_licensee", "writeClass": "R", "dealId": "DL-SWS-5521"}
+{"seq": 4, "node": "ingest", "tool": "deals.get_master_agreement", "writeClass": "R", "dealId": "DL-SWS-5521"}
+{"seq": 5, "node": "ingest", "tool": "deals.get_rate_card", "writeClass": "R", "dealId": "DL-SWS-5521"}
+{"seq": 6, "node": "sanitize_extract", "tool": "llm.extract", "writeClass": "R", "dealId": "DL-SWS-5521", "promptVersion": "sanitize_extract.v2"}
+{"seq": 7, "node": "retrieve_rights", "tool": "rights.get_avails", "writeClass": "R", "dealId": "DL-SWS-5521", "titleId": "T-106"}
+{"seq": 8, "node": "retrieve_rights", "tool": "rights.search_contracts", "writeClass": "R", "dealId": "DL-SWS-5521", "titleId": "T-106", "k": 6, "filter": "status=EXECUTED (server-side)", "mustRetrieve": ["PCT-T106#c3"]}
+{"seq": 9, "node": "retrieve_rights", "tool": "rights.get_avails", "writeClass": "R", "dealId": "DL-SWS-5521", "titleId": "T-108"}
+{"seq": 10, "node": "retrieve_rights", "tool": "rights.search_contracts", "writeClass": "R", "dealId": "DL-SWS-5521", "titleId": "T-108", "k": 6, "filter": "status=EXECUTED (server-side)", "mustRetrieve": ["PCT-T108#c3"]}
+{"seq": 11, "node": "retrieve_rights", "tool": "rights.get_avails", "writeClass": "R", "dealId": "DL-SWS-5521", "titleId": "T-111"}
+{"seq": 12, "node": "retrieve_rights", "tool": "rights.search_contracts", "writeClass": "R", "dealId": "DL-SWS-5521", "titleId": "T-111", "k": 6, "filter": "status=EXECUTED (server-side)", "mustRetrieve": ["RIA-0216#c2"]}
+{"seq": 13, "node": "draft_deal", "tool": "llm.draft_deal", "writeClass": "R", "dealId": "DL-SWS-5521", "attempt": 1, "promptVersion": "draft_deal.v3"}
+{"seq": 14, "node": "validate_deal", "tool": "deterministic.validate", "writeClass": "R", "dealId": "DL-SWS-5521", "violations": []}
+{"seq": 15, "node": "register_deal_state", "tool": "rights.register_deal_state", "writeClass": "W1", "dealId": "DL-SWS-5521", "idempotencyKey": "c873b07e96c4824cc139911c"}
+{"seq": 16, "node": "route_authority", "tool": "deterministic.route", "writeClass": "R", "dealId": "DL-SWS-5521", "riskTier": "auto", "reasons": []}
+{"seq": 17, "node": "commit_deal", "tool": "rights.grant_license", "writeClass": "W2", "dealId": "DL-SWS-5521", "idempotencyKey": "429ad1c56d851baad8b20fa8", "authorization": "delegation:DP-LMP-2026"}
+{"seq": 18, "node": "commit_deal", "tool": "deals.issue_license_agreement", "writeClass": "W2", "dealId": "DL-SWS-5521", "idempotencyKey": "00df4734956ef05e32f94506", "templateId": "TPL-SVOD-SCHED", "outcome": "COMMITTED_THEN_TIMEOUT (F1)"}
+{"seq": 19, "node": "commit_deal", "tool": "rights.grant_license", "writeClass": "W2", "dealId": "DL-SWS-5521", "idempotencyKey": "429ad1c56d851baad8b20fa8", "replayed": true, "note": "node retry, attempt 2"}
+{"seq": 20, "node": "commit_deal", "tool": "deals.issue_license_agreement", "writeClass": "W2", "dealId": "DL-SWS-5521", "idempotencyKey": "00df4734956ef05e32f94506", "replayed": true, "note": "stored response; no second envelope"}
+{"seq": 21, "node": "book_revenue", "tool": "deals.book_revenue", "writeClass": "W2", "dealId": "DL-SWS-5521", "idempotencyKey": "86ab38497326acab8e170de7", "lines": 3}
+{"seq": 22, "node": "book_revenue", "tool": "WORKER_CRASH", "writeClass": "LLM", "dealId": "DL-SWS-5521", "note": "F2: crash after ERP returned 200; resume from checkpoint at book_revenue"}
+{"seq": 23, "node": "book_revenue", "tool": "deals.book_revenue", "writeClass": "W2", "dealId": "DL-SWS-5521", "idempotencyKey": "86ab38497326acab8e170de7", "replayed": true, "note": "same idempotency key -> stored response, no second booking"}
+{"seq": 24, "node": "notify_licensee", "tool": "comms.notify_licensee", "writeClass": "W2", "dealId": "DL-SWS-5521", "idempotencyKey": "8605965bd7a03ab509ad3481", "template": "confirmation"}
+{"seq": 25, "node": "finalize", "tool": "comms.post_slack_notice", "writeClass": "W1", "dealId": "DL-SWS-5521", "idempotencyKey": "7baed9223572ec51b4e41463", "channel": "#deal-desk"}

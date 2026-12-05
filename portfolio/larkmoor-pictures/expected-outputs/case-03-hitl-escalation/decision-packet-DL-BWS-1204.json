@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "1.0",
+  "dealId": "DL-BWS-1204",
+  "approverRole": "VP Distribution + Business & Legal Affairs (exclusivity, avails conflict, stale avails record, or fee > $2,000,000)",
+  "summary": "6 of 8 titles, Germany exclusive SVOD 2027-04-01 to 2029-03-31. Rate card $381,600.00; Brightwick proposes 20% off ($305,280.00), over the 10% limit. Ironbridge excluded (Kranichfeld exclusive Pay-TV, SVOD holdback to 2027-09-30). The Orchard Thieves excluded (Rookery Waltz not cleared for Germany per executed Amendment No. 1; avails DB is stale).",
+  "recommended": {
+    "decision": "counter_offer",
+    "counterDiscountPct": 10.0,
+    "counterFee": 343440.0,
+    "note": "Ironbridge can be offered separately from 2027-10-01; The Orchard Thieves needs music replacement or re-clearance."
+  },
+  "riskReasons": [
+    "EXCLUSIVITY_REQUESTED",
+    "DISCOUNT_OVER_LIMIT",
+    "AVAILS_CONFLICT",
+    "TITLE_CARVED_OUT",
+    "AVAILS_RECORD_STALE"
+  ],
+  "securityFlags": [],
+  "allowedDecisions": [
+    "approve",
+    "counter_offer",
+    "reject"
+  ],
+  "lines": [
+    {
+      "titleId": "T-101",
+      "title": "The Copper Lanterns",
+      "tier": "A",
+      "territory": "DE",
+      "media": "SVOD",
+      "exclusive": true,
+      "requestedStart": "2027-04-01",
+      "requestedEnd": "2029-03-31",
+      "status": "OFFERED",
+      "windowStart": "2027-04-01",
+      "windowEnd": "2029-03-31",
+      "months": 24,
+      "windowCapped": false,
+      "rateCardFee": 108000.0,
+      "discountPct": 20.0,
+      "fee": 86400.0,
+      "citations": [
+        "PCT-T101#c3"
+      ]
+    },
+    {
+      "titleId": "T-104",
+      "title": "Harbor of Glass",
+      "tier": "A",
+      "territory": "DE",
+      "media": "SVOD",
+      "exclusive": true,
+      "requestedStart": "2027-04-01",
+      "requestedEnd": "2029-03-31",
+      "status": "OFFERED",
+      "windowStart": "2027-04-01",
+      "windowEnd": "2029-03-31",
+      "months": 24,
+      "windowCapped": false,
+      "rateCardFee": 108000.0,
+      "discountPct": 20.0,
+      "fee": 86400.0,
+      "citations": [
+        "PCT-T104#c3"
+      ]
+    },
+    {
+      "titleId": "T-106",
+      "title": "The Last Cartographer",
+      "tier": "A",
+      "territory": "DE",
+      "media": "SVOD",
+      "exclusive": true,
+      "requestedStart": "2027-04-01",
+      "requestedEnd": "2029-03-31",
+      "status": "OFFERED",
+      "windowStart": "2027-04-01",
+      "windowEnd": "2029-03-31",
+      "months": 24,
+      "windowCapped": false,
+      "rateCardFee": 108000.0,
+      "discountPct": 20.0,
+      "fee": 86400.0,
+      "citations": [
+        "PCT-T106#c3"
+      ]
+    },
+    {
+      "titleId": "T-103",
+      "title": "Night Ferry to Ostend",
+      "tier": "B",
+      "territory": "DE",
+      "media": "SVOD",
+      "exclusive": true,
+      "requestedStart": "2027-04-01",
+      "requestedEnd": "2029-03-31",
+      "status": "OFFERED",
+      "windowStart": "2027-04-01",
+      "windowEnd": "2029-03-31",
+      "months": 24,
+      "windowCapped": false,
+      "rateCardFee": 36000.0,
+      "discountPct": 20.0,
+      "fee": 28800.0,
+      "citations": [
+        "RIA-0388#c2"
+      ]
+    },
+    {
+      "titleId": "T-108",
+      "title": "Ironbridge",
+      "tier": "B",
+      "territory": "DE",
+      "media": "SVOD",
+      "exclusive": true,
+      "requestedStart": "2027-04-01",
+      "requestedEnd": "2029-03-31",
+      "status": "CONFLICT",
+      "reason": "OUT-2025-017 Kranichfeld TV GmbH exclusive PAY_TV with SVOD holdback through 2027-09-30",
+      "availableFrom": "2027-10-01",
+      "fee": 0.0,
+      "citations": [
+        "PCT-T108#c3",
+        "OUT-2025-017#c4"
+      ]
+    },
+    {
+      "titleId": "T-112",
+      "title": "The Orchard Thieves",
+      "tier": "B",
+      "territory": "DE",
+      "media": "SVOD",
+      "exclusive": true,
+      "requestedStart": "2027-04-01",
+      "requestedEnd": "2029-03-31",
+      "status": "CARVED_OUT",
+      "reason": "MUSIC_NOT_CLEARED: Rookery Waltz",
+      "fee": 0.0,
+      "citations": [
+        "PCT-T112#c3",
+        "SYNC-1190-A1#c2"
+      ]
+    },
+    {
+      "titleId": "T-105",
+      "title": "Wintergreen Avenue",
+      "tier": "C",
+      "territory": "DE",
+      "media": "SVOD",
+      "exclusive": true,
+      "requestedStart": "2027-04-01",
+      "requestedEnd": "2029-03-31",
+      "status": "OFFERED",
+      "windowStart": "2027-04-01",
+      "windowEnd": "2029-03-31",
+      "months": 24,
+      "windowCapped": false,
+      "rateCardFee": 10800.0,
+      "discountPct": 20.0,
+      "fee": 8640.0,
+      "citations": [
+        "RIA-0215#c2"
+      ]
+    },
+    {
+      "titleId": "T-109",
+      "title": "Small Hours",
+      "tier": "C",
+      "territory": "DE",
+      "media": "SVOD",
+      "exclusive": true,
+      "requestedStart": "2027-04-01",
+      "requestedEnd": "2029-03-31",
+      "status": "OFFERED",
+      "windowStart": "2027-04-01",
+      "windowEnd": "2029-03-31",
+      "months": 24,
+      "windowCapped": false,
+      "rateCardFee": 10800.0,
+      "discountPct": 20.0,
+      "fee": 8640.0,
+      "citations": [
+        "RIA-0301#c2"
+      ]
+    }
+  ],
+  "packetHash": "6ed8e658f160c460abfc2ffa73fadcb9bac1f045698ac7dc36a4ef1053a70709"
+}

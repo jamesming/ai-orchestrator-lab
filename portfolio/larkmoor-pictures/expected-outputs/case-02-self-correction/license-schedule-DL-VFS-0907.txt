@@ -1,0 +1,41 @@
+LARKMOOR PICTURES - SVOD LICENSE SCHEDULE
+Template: TPL-SVOD-SCHED v3 (approved by Business & Legal Affairs; free-text terms not permitted)
+
+Schedule No.:        DL-VFS-0907
+Licensee request:    VFS-0907
+Licensee:            Velvetfen Streaming Ltd
+Master agreement:    MLA-VFS-2023 (incorporated by reference)
+Territory:           the United Kingdom
+Licensed Media:      SVOD
+Exclusivity:         Non-exclusive
+Authorization:       Delegation DP-LMP-2026 (policy WD-LIC-04), automated lane
+
+1. LICENSED TITLES AND LICENSE PERIODS
+  Title                    Tier License Period               Mo     Rate card           Fee  Rights basis
+  The Copper Lanterns      A    2027-01-01 to 2029-12-31     36   $126,000.00   $126,000.00  PCT-T101#c3
+  Saltmarsh Run            B    2027-01-01 to 2028-06-30 *   18    $21,000.00    $21,000.00  RIA-0412#c2
+  Paper Kites              C    2027-01-01 to 2029-12-31     36    $12,600.00    $12,600.00  RIA-0102#c2
+  Gullwing                 A    2027-01-01 to 2029-12-31     36   $126,000.00   $126,000.00  PCT-T110#c3
+  Mossback County          C    2027-01-01 to 2029-12-31     36    $12,600.00    $12,600.00  RIA-0216#c2
+  Small Hours              C    2027-01-01 to 2029-12-31     36    $12,600.00    $12,600.00  RIA-0301#c2
+  * capped at Larkmoor's rights-in expiry for the Territory and Licensed Media
+
+2. LICENSE FEE
+Rate card total for licensed titles: $310,800.00
+Discount:                           0%
+License Fee (total):                $310,800.00
+Payable 50% on countersignature and 50% on the first day of the earliest License Period, net 45 days.
+
+3. TITLES NOT LICENSED
+  None.
+
+4. RIGHTS BASIS
+Each licensed title is supported by the executed rights document cited in Section 1. A License Period never
+extends beyond Larkmoor's rights-in expiry for the Territory and Licensed Media.
+
+5. STANDARD TERMS
+All other terms are those of the master agreement. No side letter, amendment or term proposed by Licensee
+applies unless executed by Larkmoor Business & Legal Affairs.
+
+Countersigned for Larkmoor Pictures via e-signature envelope ENV-17A5C25A1A.
+Schedule hash: 8c7156742811462288f040eae513d43d6365bc8e142069ba0c7809b6e4360932

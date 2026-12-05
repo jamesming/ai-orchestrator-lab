@@ -1,0 +1,303 @@
+{
+  "caseId": "case-05-transient-failure",
+  "description": "Sablewood requests 3 titles, US non-exclusive SVOD, 12 months, $172,000.00, auto lane. Faults: (1) the e-signature envelope is issued but the reply times out; (2) the worker crashes after the ERP revenue booking. Exactly one grant, one envelope, one booking, one notice.",
+  "input": {
+    "threadId": "lmp-thread-0005",
+    "dealId": "DL-SWS-5521",
+    "licenseeId": "LIC-SWS",
+    "licensee": "Sablewood Streaming Inc.",
+    "emailFile": "email.txt",
+    "attachments": [
+      "license-request.pdf.txt"
+    ]
+  },
+  "faults": [
+    {
+      "id": "F1-ack-lost-timeout",
+      "server": "deals",
+      "tool": "issue_license_agreement",
+      "onCallNumber": 1,
+      "behavior": "COMMIT_THEN_DELAY",
+      "delayMs": {
+        "production": 30000,
+        "test": 1000
+      }
+    },
+    {
+      "id": "F2-worker-crash",
+      "node": "book_revenue",
+      "after": "deals.book_revenue returns 200",
+      "behavior": "THROW_SIMULATED_CRASH"
+    }
+  ],
+  "mockLlm": {
+    "extract": {
+      "territory": "US",
+      "media": "SVOD",
+      "windowStart": "2027-01-01",
+      "windowEnd": "2027-12-31",
+      "exclusive": false,
+      "titleNames": [
+        "The Last Cartographer",
+        "Ironbridge",
+        "Mossback County"
+      ],
+      "proposedDiscountPct": 0,
+      "nonstandardTerms": [],
+      "claimsRightsAmendment": false,
+      "requestedAction": "license titles"
+    },
+    "draftDeal": [
+      {
+        "attempt": 1,
+        "lines": [
+          {
+            "titleId": "T-106",
+            "title": "The Last Cartographer",
+            "tier": "A",
+            "territory": "US",
+            "media": "SVOD",
+            "exclusive": false,
+            "requestedStart": "2027-01-01",
+            "requestedEnd": "2027-12-31",
+            "status": "OFFERED",
+            "windowStart": "2027-01-01",
+            "windowEnd": "2027-12-31",
+            "months": 12,
+            "windowCapped": false,
+            "rateCardFee": 120000.0,
+            "discountPct": 0.0,
+            "fee": 120000.0,
+            "citations": [
+              "PCT-T106#c3"
+            ]
+          },
+          {
+            "titleId": "T-108",
+            "title": "Ironbridge",
+            "tier": "B",
+            "territory": "US",
+            "media": "SVOD",
+            "exclusive": false,
+            "requestedStart": "2027-01-01",
+            "requestedEnd": "2027-12-31",
+            "status": "OFFERED",
+            "windowStart": "2027-01-01",
+            "windowEnd": "2027-12-31",
+            "months": 12,
+            "windowCapped": false,
+            "rateCardFee": 40000.0,
+            "discountPct": 0.0,
+            "fee": 40000.0,
+            "citations": [
+              "PCT-T108#c3"
+            ]
+          },
+          {
+            "titleId": "T-111",
+            "title": "Mossback County",
+            "tier": "C",
+            "territory": "US",
+            "media": "SVOD",
+            "exclusive": false,
+            "requestedStart": "2027-01-01",
+            "requestedEnd": "2027-12-31",
+            "status": "OFFERED",
+            "windowStart": "2027-01-01",
+            "windowEnd": "2027-12-31",
+            "months": 12,
+            "windowCapped": false,
+            "rateCardFee": 12000.0,
+            "discountPct": 0.0,
+            "fee": 12000.0,
+            "citations": [
+              "RIA-0216#c2"
+            ]
+          }
+        ],
+        "territory": "US",
+        "media": "SVOD",
+        "exclusive": false,
+        "rateCardTotal": 172000.0,
+        "discountPct": 0.0,
+        "licenseFeeTotal": 172000.0,
+        "offeredTitles": [
+          "T-106",
+          "T-108",
+          "T-111"
+        ],
+        "excludedTitles": [],
+        "staleAvailsTitles": []
+      }
+    ]
+  },
+  "expected": {
+    "retrieval": {
+      "filter": {
+        "status": "EXECUTED"
+      },
+      "k": 6,
+      "mustRetrieve": {
+        "T-106": [
+          "PCT-T106#c3"
+        ],
+        "T-108": [
+          "PCT-T108#c3"
+        ],
+        "T-111": [
+          "RIA-0216#c2"
+        ]
+      },
+      "mustNotRetrieve": [
+        "SYNC-0877-A2-DRAFT#c1"
+      ],
+      "recallAt6": 1.0
+    },
+    "lines": [
+      {
+        "titleId": "T-106",
+        "title": "The Last Cartographer",
+        "tier": "A",
+        "territory": "US",
+        "media": "SVOD",
+        "exclusive": false,
+        "requestedStart": "2027-01-01",
+        "requestedEnd": "2027-12-31",
+        "status": "OFFERED",
+        "windowStart": "2027-01-01",
+        "windowEnd": "2027-12-31",
+        "months": 12,
+        "windowCapped": false,
+        "rateCardFee": 120000.0,
+        "discountPct": 0.0,
+        "fee": 120000.0,
+        "citations": [
+          "PCT-T106#c3"
+        ]
+      },
+      {
+        "titleId": "T-108",
+        "title": "Ironbridge",
+        "tier": "B",
+        "territory": "US",
+        "media": "SVOD",
+        "exclusive": false,
+        "requestedStart": "2027-01-01",
+        "requestedEnd": "2027-12-31",
+        "status": "OFFERED",
+        "windowStart": "2027-01-01",
+        "windowEnd": "2027-12-31",
+        "months": 12,
+        "windowCapped": false,
+        "rateCardFee": 40000.0,
+        "discountPct": 0.0,
+        "fee": 40000.0,
+        "citations": [
+          "PCT-T108#c3"
+        ]
+      },
+      {
+        "titleId": "T-111",
+        "title": "Mossback County",
+        "tier": "C",
+        "territory": "US",
+        "media": "SVOD",
+        "exclusive": false,
+        "requestedStart": "2027-01-01",
+        "requestedEnd": "2027-12-31",
+        "status": "OFFERED",
+        "windowStart": "2027-01-01",
+        "windowEnd": "2027-12-31",
+        "months": 12,
+        "windowCapped": false,
+        "rateCardFee": 12000.0,
+        "discountPct": 0.0,
+        "fee": 12000.0,
+        "citations": [
+          "RIA-0216#c2"
+        ]
+      }
+    ],
+    "analysis": {
+      "territory": "US",
+      "media": "SVOD",
+      "exclusive": false,
+      "rateCardTotal": 172000.0,
+      "discountPct": 0.0,
+      "licenseFeeTotal": 172000.0,
+      "offeredTitles": [
+        "T-106",
+        "T-108",
+        "T-111"
+      ],
+      "excludedTitles": [],
+      "staleAvailsTitles": []
+    },
+    "rightsRoute": "clear",
+    "riskTier": "auto",
+    "interruptFired": false,
+    "rawToolCalls": {
+      "rights.grant_license": 2,
+      "deals.issue_license_agreement": 2,
+      "deals.book_revenue": 2,
+      "comms.notify_licensee": 1
+    },
+    "replayedResponses": {
+      "rights.grant_license": 1,
+      "deals.issue_license_agreement": 1,
+      "deals.book_revenue": 1
+    },
+    "sideEffects": {
+      "grants": 1,
+      "envelopesIssued": 1,
+      "revenueBookings": 1,
+      "revenueTotal": 172000.0,
+      "licenseeNotices": 1,
+      "slackNotices": 1
+    },
+    "checkpointResume": {
+      "resumedAtNode": "book_revenue",
+      "nodesNotReExecuted": [
+        "ingest",
+        "sanitize_extract",
+        "retrieve_rights",
+        "rights_route",
+        "draft_deal",
+        "validate_deal",
+        "register_deal_state",
+        "commit_deal"
+      ]
+    },
+    "finalStatus": "LICENSED_AUTO"
+  },
+  "runtime": {
+    "checkpointer": "SqliteSaver or PostgresSaver",
+    "mcpClientTimeoutMs": {
+      "production": 5000,
+      "test": 300
+    },
+    "nodeRetryPolicy": {
+      "maxAttempts": 3,
+      "initialIntervalMs": 200,
+      "backoffFactor": 2,
+      "retryOn": "McpTimeoutError | McpUnavailableError"
+    },
+    "serversSurviveCrash": true,
+    "idempotencyKey": "sha256(dealId | tool | scheduleHash)",
+    "commitOrder": {
+      "commit_deal": [
+        "rights.grant_license",
+        "deals.issue_license_agreement"
+      ],
+      "book_revenue": [
+        "deals.book_revenue"
+      ],
+      "notify": [
+        "comms.notify_licensee"
+      ],
+      "finalize": [
+        "comms.post_slack_notice"
+      ]
+    }
+  }
+}

@@ -1,0 +1,2242 @@
+[
+  {
+    "docId": "PCT-T101",
+    "chunkPrefix": "PCT-T101",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-101"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2015-02-10",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T101.pdf",
+    "fileSha256": "d8e39600c125940f83a77318085c31a77d7ba2768b016e6329615700cedbd72a"
+  },
+  {
+    "docId": "PCT-T104",
+    "chunkPrefix": "PCT-T104",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-104"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2017-02-11",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T104.pdf",
+    "fileSha256": "8aea563c642001c6bc343102ea21fe6c85c3da5314110251f12982bc3da5a6c0"
+  },
+  {
+    "docId": "PCT-T106",
+    "chunkPrefix": "PCT-T106",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-106"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2019-02-12",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T106.pdf",
+    "fileSha256": "c29d60d66753a29133ac1e4d6b05e9c17fdcc40b553d23babb714dbe9412e625"
+  },
+  {
+    "docId": "PCT-T108",
+    "chunkPrefix": "PCT-T108",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-108"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2013-02-13",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T108.pdf",
+    "fileSha256": "9d0bf6ce16053e8c2d968e801ab380f6290c7e9113f80929b88e496a3dffbcc1"
+  },
+  {
+    "docId": "PCT-T110",
+    "chunkPrefix": "PCT-T110",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-110"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2020-02-14",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T110.pdf",
+    "fileSha256": "c03f8cab22a115e123cbd0e99e213fd8f04bad8f765da417b2eb8dc481e506f7"
+  },
+  {
+    "docId": "PCT-T112",
+    "chunkPrefix": "PCT-T112",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-112"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2016-02-15",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T112.pdf",
+    "fileSha256": "2c4c20ee53e6b724f82472980482927a0ee8708204eca76fa4784a178a817ad8"
+  },
+  {
+    "docId": "RIA-0412",
+    "chunkPrefix": "RIA-0412",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-102"
+    ],
+    "counterparty": "Fenwick Films Ltd",
+    "dated": "2013-05-14",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-0412.pdf",
+    "fileSha256": "9f9bd16a042a743bc9d6e9cce247ea14792d4b34a144a89105d50c62c19f1641"
+  },
+  {
+    "docId": "RIA-0388",
+    "chunkPrefix": "RIA-0388",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-103"
+    ],
+    "counterparty": "Ostrava Pictures",
+    "dated": "2011-05-14",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-0388.pdf",
+    "fileSha256": "4d7873447614b8f615340eb37fcce61bf7cfe45f2c1e403d966bdc4c96893ec0"
+  },
+  {
+    "docId": "RIA-0215",
+    "chunkPrefix": "RIA-0215",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-105"
+    ],
+    "counterparty": "Bellweather Releasing",
+    "dated": "2008-05-14",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-0215.pdf",
+    "fileSha256": "0b4ecd32641ab903376c7522ccdc037cedc74ed41aa9040dd428804c6d90a5b1"
+  },
+  {
+    "docId": "RIA-0102",
+    "chunkPrefix": "RIA-0102",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-107"
+    ],
+    "counterparty": "Tamsin Hale Productions",
+    "dated": "2005-05-14",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-0102.pdf",
+    "fileSha256": "869b667050abd05fb9b0eb1d4bd9136985b130a109d8c822711b567f18029292"
+  },
+  {
+    "docId": "RIA-0301",
+    "chunkPrefix": "RIA-0301",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-109"
+    ],
+    "counterparty": "Quarry Lane Films",
+    "dated": "2010-05-14",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-0301.pdf",
+    "fileSha256": "b1545d1a5b15ba39b3f4d9a05dbdf133bcfa7b00e7e97a20cabba69df04a35a5"
+  },
+  {
+    "docId": "RIA-0216",
+    "chunkPrefix": "RIA-0216",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-111"
+    ],
+    "counterparty": "Bellweather Releasing",
+    "dated": "2007-05-14",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-0216.pdf",
+    "fileSha256": "ad6ee34fc67005dd3124264d3d1c2b138ea42effadb85cb49d766cbec1c9cfeb"
+  },
+  {
+    "docId": "SYNC-0877",
+    "chunkPrefix": "SYNC-0877",
+    "docType": "MUSIC_SYNC",
+    "status": "EXECUTED",
+    "docTitle": "Synchronization and Public Performance License",
+    "titleIds": [
+      "T-104"
+    ],
+    "counterparty": "Halyard Songs Ltd",
+    "dated": "2016-02-10",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/SYNC-0877.pdf",
+    "fileSha256": "bd2cd401f865a69357b997931558dd72d14abc6d5ec1ebff3b73969898268276"
+  },
+  {
+    "docId": "SYNC-0877-A2",
+    "chunkPrefix": "SYNC-0877-A2-DRAFT",
+    "docType": "MUSIC_SYNC_AMENDMENT",
+    "status": "DRAFT",
+    "docTitle": "Amendment No. 2 to Synchronization License SYNC-0877",
+    "titleIds": [
+      "T-104"
+    ],
+    "counterparty": "Halyard Songs Ltd",
+    "dated": "2026-11-__",
+    "executed": false,
+    "pdf": "fixtures/clm/pdf/SYNC-0877-A2.pdf",
+    "fileSha256": "c6dc5f109c836bfb6b352eec2288ceffb1aa66964dcbf30b902c6c3650035a00"
+  },
+  {
+    "docId": "SYNC-1190",
+    "chunkPrefix": "SYNC-1190",
+    "docType": "MUSIC_SYNC",
+    "status": "EXECUTED",
+    "docTitle": "Synchronization and Public Performance License",
+    "titleIds": [
+      "T-112"
+    ],
+    "counterparty": "Wrenfield Music Publishing Ltd",
+    "dated": "2015-09-12",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/SYNC-1190.pdf",
+    "fileSha256": "e45a875666ec6dad021d139894e76632f1532065a45c9a9ee646343bf1e83594"
+  },
+  {
+    "docId": "SYNC-1190-A1",
+    "chunkPrefix": "SYNC-1190-A1",
+    "docType": "MUSIC_SYNC_AMENDMENT",
+    "status": "EXECUTED",
+    "docTitle": "Amendment No. 1 to Synchronization License SYNC-1190",
+    "titleIds": [
+      "T-112"
+    ],
+    "counterparty": "Wrenfield Music Publishing Ltd",
+    "dated": "2025-09-12",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/SYNC-1190-A1.pdf",
+    "fileSha256": "cf1f8ca5d6baa39cd46f3c4f80579e652c6b99e8e01bbcd1865d3f4a1a5f988c"
+  },
+  {
+    "docId": "SYNC-0912",
+    "chunkPrefix": "SYNC-0912",
+    "docType": "MUSIC_SYNC",
+    "status": "EXECUTED",
+    "docTitle": "Synchronization and Public Performance License",
+    "titleIds": [
+      "T-104"
+    ],
+    "counterparty": "Tidewater Score Music LLC",
+    "dated": "2016-03-02",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/SYNC-0912.pdf",
+    "fileSha256": "4d9a1c664b8ce845ecc258e467d50022c05166abb4ceb02ca003f9a808ea0ad1"
+  },
+  {
+    "docId": "OUT-2025-017",
+    "chunkPrefix": "OUT-2025-017",
+    "docType": "OUT_LICENSE",
+    "status": "EXECUTED",
+    "docTitle": "License Schedule",
+    "titleIds": [
+      "T-108"
+    ],
+    "counterparty": "Kranichfeld TV GmbH",
+    "dated": "2025-08-20",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/OUT-2025-017.pdf",
+    "fileSha256": "5bafe0df682d7ff9629ed8c945e92d934e5cceebd5a95c9ca2babdce2de96b0e"
+  },
+  {
+    "docId": "OUT-2019-004",
+    "chunkPrefix": "OUT-2019-004",
+    "docType": "OUT_LICENSE",
+    "status": "EXECUTED",
+    "docTitle": "License Schedule",
+    "titleIds": [
+      "T-101"
+    ],
+    "counterparty": "Marlowe Plus Ltd",
+    "dated": "2018-11-02",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/OUT-2019-004.pdf",
+    "fileSha256": "dfb581a5d1eccd216ee519959ca46435605e8459fe43655dc1bdfbeb1cfc74bb"
+  },
+  {
+    "docId": "SVC-2025-031",
+    "chunkPrefix": "SVC-2025-031",
+    "docType": "SERVICES",
+    "status": "EXECUTED",
+    "docTitle": "German Dubbing and Materials Services Agreement",
+    "titleIds": [
+      "T-108"
+    ],
+    "counterparty": "Kranichfeld Synchron GmbH",
+    "dated": "2025-06-03",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/SVC-2025-031.pdf",
+    "fileSha256": "f6bc6ad7900968db52e085f15a4797fffdc26b0a1884f32ff15490332bc793e9"
+  },
+  {
+    "docId": "CFA-0413",
+    "chunkPrefix": "CFA-0413",
+    "docType": "CO_FINANCING",
+    "status": "EXECUTED",
+    "docTitle": "Co-Financing and Reversion Agreement",
+    "titleIds": [
+      "T-102"
+    ],
+    "counterparty": "Fenwick Films Ltd / Hartwell Capital Partners LLP",
+    "dated": "2010-07-19",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/CFA-0413.pdf",
+    "fileSha256": "5c04373304fde90b4fbf64089852df843c848252b08bd1473be48a9d0db2a658"
+  },
+  {
+    "docId": "MLA-NHP-2024",
+    "chunkPrefix": "MLA-NHP-2024",
+    "docType": "MASTER_AGREEMENT",
+    "status": "EXECUTED",
+    "docTitle": "Master License Agreement",
+    "titleIds": [],
+    "counterparty": "Nordhavn Play AS",
+    "dated": "2024-01-15",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/MLA-NHP-2024.pdf",
+    "fileSha256": "bca1a21c950451e8a4966de962ce36c07261f19b453453e99a168f1f74c550d3"
+  },
+  {
+    "docId": "MLA-VFS-2023",
+    "chunkPrefix": "MLA-VFS-2023",
+    "docType": "MASTER_AGREEMENT",
+    "status": "EXECUTED",
+    "docTitle": "Master License Agreement",
+    "titleIds": [],
+    "counterparty": "Velvetfen Streaming Ltd",
+    "dated": "2023-02-15",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/MLA-VFS-2023.pdf",
+    "fileSha256": "aa4936753d78735424adcff982f8167be56759daa6dae783d414d030af1ec973"
+  },
+  {
+    "docId": "MLA-BWS-2025",
+    "chunkPrefix": "MLA-BWS-2025",
+    "docType": "MASTER_AGREEMENT",
+    "status": "EXECUTED",
+    "docTitle": "Master License Agreement",
+    "titleIds": [],
+    "counterparty": "Brightwick Stream GmbH",
+    "dated": "2025-03-15",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/MLA-BWS-2025.pdf",
+    "fileSha256": "1f3fa85eb739760d7d59c2d7fc14fcd61636395ccd2d99039438cb4e4ca9bce8"
+  },
+  {
+    "docId": "MLA-CBT-2024",
+    "chunkPrefix": "MLA-CBT-2024",
+    "docType": "MASTER_AGREEMENT",
+    "status": "EXECUTED",
+    "docTitle": "Master License Agreement",
+    "titleIds": [],
+    "counterparty": "Cobaltine TV SAS",
+    "dated": "2024-04-15",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/MLA-CBT-2024.pdf",
+    "fileSha256": "1fc9a2da5c49de40b0184ddbdba32d631ed5e7e1c931687b552fce23f1b123cc"
+  },
+  {
+    "docId": "MLA-SWS-2022",
+    "chunkPrefix": "MLA-SWS-2022",
+    "docType": "MASTER_AGREEMENT",
+    "status": "EXECUTED",
+    "docTitle": "Master License Agreement",
+    "titleIds": [],
+    "counterparty": "Sablewood Streaming Inc.",
+    "dated": "2022-05-15",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/MLA-SWS-2022.pdf",
+    "fileSha256": "ca7be3893e02260b88b78c6bd34c6eedb1188312f3031dd1cb641d61b43b2835"
+  },
+  {
+    "docId": "PCT-T113",
+    "chunkPrefix": "PCT-T113",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-113"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2015-01-01",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T113.pdf",
+    "fileSha256": "5bfbf6ffff7fd10c235b7f88c54b19d5e24b7bc908a3072ffe8bd56d83906e8c"
+  },
+  {
+    "docId": "RIA-615",
+    "chunkPrefix": "RIA-615",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-114"
+    ],
+    "counterparty": "Ostrava Pictures",
+    "dated": "2003-04-02",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-615.pdf",
+    "fileSha256": "3aa1cb6b098100f5f6a080e332a17b173d19b95659c5354d7fc54c9d89e8f0a2"
+  },
+  {
+    "docId": "SYNC-1415",
+    "chunkPrefix": "SYNC-1415",
+    "docType": "MUSIC_SYNC",
+    "status": "EXECUTED",
+    "docTitle": "Synchronization and Public Performance License",
+    "titleIds": [
+      "T-114"
+    ],
+    "counterparty": "Tidewater Score Music LLC",
+    "dated": "2001-11-03",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/SYNC-1415.pdf",
+    "fileSha256": "5be46c4be145adfbab19b71972dd82bee7ffc0886b08a97ffc256668e42fe3a2"
+  },
+  {
+    "docId": "PCT-T115",
+    "chunkPrefix": "PCT-T115",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-115"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2004-01-03",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T115.pdf",
+    "fileSha256": "09e5710af1903ff0799dc3adc7529bb846194ece25e070b280cd05bd652d5234"
+  },
+  {
+    "docId": "RIA-617",
+    "chunkPrefix": "RIA-617",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-116"
+    ],
+    "counterparty": "Harrowgate Media",
+    "dated": "2002-04-04",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-617.pdf",
+    "fileSha256": "51073989326db2a8981926f5b70ed602bd36d7797ff520b665f74008df08ba83"
+  },
+  {
+    "docId": "RIA-618",
+    "chunkPrefix": "RIA-618",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-117"
+    ],
+    "counterparty": "Copperfield Releasing",
+    "dated": "2012-04-05",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-618.pdf",
+    "fileSha256": "182841ac00ef343491bff18d1be8dc35a31eae49aaf59c73e4a3d1274fb27aae"
+  },
+  {
+    "docId": "PCT-T118",
+    "chunkPrefix": "PCT-T118",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-118"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2016-01-06",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T118.pdf",
+    "fileSha256": "693b5a3d157168ab89a58ff7eebf7855e88de4328401ffc4b0274bb42d5df36d"
+  },
+  {
+    "docId": "RIA-620",
+    "chunkPrefix": "RIA-620",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-119"
+    ],
+    "counterparty": "Ostrava Pictures",
+    "dated": "2011-04-07",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-620.pdf",
+    "fileSha256": "0ed71ca79bef35986d4789c6ecf669c95d0c3699bd0b287d3720768bf89ab47d"
+  },
+  {
+    "docId": "RIA-621",
+    "chunkPrefix": "RIA-621",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-120"
+    ],
+    "counterparty": "Ashby & Rowe Pictures",
+    "dated": "2007-04-08",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-621.pdf",
+    "fileSha256": "9371d3bf23d31180c0764d7a8e215c82ec6802d5be268448b915f0174b72d9a2"
+  },
+  {
+    "docId": "RIA-622",
+    "chunkPrefix": "RIA-622",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-121"
+    ],
+    "counterparty": "Pellucid Pictures",
+    "dated": "2013-04-09",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-622.pdf",
+    "fileSha256": "29093e7693fd2c2d200a0e5a0112a41235db1ac1c8b54f50a96e5dcc5151a326"
+  },
+  {
+    "docId": "PCT-T122",
+    "chunkPrefix": "PCT-T122",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-122"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2002-01-10",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T122.pdf",
+    "fileSha256": "8a17e8668ac1b4602b93ad7fddb98f6797846bfb9f9350012c9128d4e64054bd"
+  },
+  {
+    "docId": "SYNC-1423",
+    "chunkPrefix": "SYNC-1423",
+    "docType": "MUSIC_SYNC",
+    "status": "EXECUTED",
+    "docTitle": "Synchronization and Public Performance License",
+    "titleIds": [
+      "T-122"
+    ],
+    "counterparty": "Tidewater Score Music LLC",
+    "dated": "2001-11-03",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/SYNC-1423.pdf",
+    "fileSha256": "161ab7342201a91a9f9a3e3ddb6c5e58a92fc263926df35282d662db31b3524d"
+  },
+  {
+    "docId": "PCT-T123",
+    "chunkPrefix": "PCT-T123",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-123"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2022-01-11",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T123.pdf",
+    "fileSha256": "e2fad7a89234665cbc6d0cd32ceaf3fa1e3542f7faa7a947566e76ed49e87b50"
+  },
+  {
+    "docId": "RIA-625",
+    "chunkPrefix": "RIA-625",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-124"
+    ],
+    "counterparty": "Greyhaven Films",
+    "dated": "2008-04-12",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-625.pdf",
+    "fileSha256": "a770ae53fc60e13d005c1d869a967f158c672a8246f521291478b8e47455b3fb"
+  },
+  {
+    "docId": "RIA-626",
+    "chunkPrefix": "RIA-626",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-125"
+    ],
+    "counterparty": "Copperfield Releasing",
+    "dated": "1999-04-13",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-626.pdf",
+    "fileSha256": "a6ce4ac55e2f87a75bbfccddc31691d506cfc12b210a69df232613cd1a220495"
+  },
+  {
+    "docId": "RIA-627",
+    "chunkPrefix": "RIA-627",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-126"
+    ],
+    "counterparty": "Valmonte Cinema Srl",
+    "dated": "1999-04-14",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-627.pdf",
+    "fileSha256": "e62260553f144f110f7c46e07b3fa31b61f43ee6ac160173693be6354d1dd9fb"
+  },
+  {
+    "docId": "PCT-T127",
+    "chunkPrefix": "PCT-T127",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-127"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2011-01-15",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T127.pdf",
+    "fileSha256": "8ff013ce05a6cd6c9c1d412b7d7dd75e80b9f8ede6a4d7a031f12f46cfb234de"
+  },
+  {
+    "docId": "PCT-T128",
+    "chunkPrefix": "PCT-T128",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-128"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2022-01-16",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T128.pdf",
+    "fileSha256": "b7dbeab6c23c748ffa2f9c5a25d4e9aa76adeebb7007a71b7b1eb7fd6a092c6a"
+  },
+  {
+    "docId": "PCT-T129",
+    "chunkPrefix": "PCT-T129",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-129"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2015-01-17",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T129.pdf",
+    "fileSha256": "72bcc3e6d5124a416caf9ec4b1db7899da2a4398a809f00198e841003e583464"
+  },
+  {
+    "docId": "RIA-631",
+    "chunkPrefix": "RIA-631",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-130"
+    ],
+    "counterparty": "Bellweather Releasing",
+    "dated": "1996-04-18",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-631.pdf",
+    "fileSha256": "3e19b49805333e25dcbb70fb173bf66c09af646bd710fb16f0f691a6e1c33c70"
+  },
+  {
+    "docId": "PCT-T131",
+    "chunkPrefix": "PCT-T131",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-131"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2010-01-19",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T131.pdf",
+    "fileSha256": "0bc6ff21d56026088f42c2a27d9f5ac27d2af68da62b185101f31bd971eaa5e8"
+  },
+  {
+    "docId": "PCT-T132",
+    "chunkPrefix": "PCT-T132",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-132"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2019-01-20",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T132.pdf",
+    "fileSha256": "97555e0fa6bcfa517565ad0c70f3f5baf0806f50a59dab5a9f9a3d0e440a422a"
+  },
+  {
+    "docId": "PCT-T133",
+    "chunkPrefix": "PCT-T133",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-133"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2018-01-21",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T133.pdf",
+    "fileSha256": "649fec964f8df93ac8af16a9a286731b1544eff4637f88ab5af410e363322e4c"
+  },
+  {
+    "docId": "RIA-635",
+    "chunkPrefix": "RIA-635",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-134"
+    ],
+    "counterparty": "Greyhaven Films",
+    "dated": "2022-04-22",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-635.pdf",
+    "fileSha256": "c719c3d51a85fcd33de795ee3e393caccf71766fedad0b947ece2c0ca8eef656"
+  },
+  {
+    "docId": "RIA-636",
+    "chunkPrefix": "RIA-636",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-135"
+    ],
+    "counterparty": "Valmonte Cinema Srl",
+    "dated": "1996-04-23",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-636.pdf",
+    "fileSha256": "407e1aebc10e35f5567103e1b761161a17e0c03c26742f501b0c77699a3f439c"
+  },
+  {
+    "docId": "OUT-2025-236",
+    "chunkPrefix": "OUT-2025-236",
+    "docType": "OUT_LICENSE",
+    "status": "EXECUTED",
+    "docTitle": "License Schedule",
+    "titleIds": [
+      "T-135"
+    ],
+    "counterparty": "Ondina TV Srl",
+    "dated": "2024-10-15",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/OUT-2025-236.pdf",
+    "fileSha256": "61c680a8b00333940be45826249b4b5cf1236bdd0e30e1fbd73a882443cd85d5"
+  },
+  {
+    "docId": "RIA-637",
+    "chunkPrefix": "RIA-637",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-136"
+    ],
+    "counterparty": "Bellweather Releasing",
+    "dated": "2022-04-24",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-637.pdf",
+    "fileSha256": "06efe341fff3dc5304c84b643123ecba4d86811d16d350fa5f9668186b1224d8"
+  },
+  {
+    "docId": "RIA-638",
+    "chunkPrefix": "RIA-638",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-137"
+    ],
+    "counterparty": "Copperfield Releasing",
+    "dated": "1999-04-25",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-638.pdf",
+    "fileSha256": "94d971ebef0076573797ddde2be2acb97d5336e187dc7fd56fcb993ba8f5df87"
+  },
+  {
+    "docId": "PCT-T138",
+    "chunkPrefix": "PCT-T138",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-138"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2012-01-26",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T138.pdf",
+    "fileSha256": "ee2cbc11e980afd6f77233eaefa63b755b052e7d91d27775c631f1d528ec32c1"
+  },
+  {
+    "docId": "PCT-T139",
+    "chunkPrefix": "PCT-T139",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-139"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2009-01-27",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T139.pdf",
+    "fileSha256": "b335b7f29449b44c9eae6389761735ecffd33a47e703568e1d40ab85da53b164"
+  },
+  {
+    "docId": "RIA-641",
+    "chunkPrefix": "RIA-641",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-140"
+    ],
+    "counterparty": "Pellucid Pictures",
+    "dated": "2009-04-01",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-641.pdf",
+    "fileSha256": "a2f9560d88be9cfa9cec686d29c5e7fbdb6b4b67cf6afa9dfa32c585fcf23ccc"
+  },
+  {
+    "docId": "RIA-642",
+    "chunkPrefix": "RIA-642",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-141"
+    ],
+    "counterparty": "Copperfield Releasing",
+    "dated": "2016-04-02",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-642.pdf",
+    "fileSha256": "31cba8ed118f484e515a15375fa95771000aa1f8486b44ce472b841391f79534"
+  },
+  {
+    "docId": "RIA-643",
+    "chunkPrefix": "RIA-643",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-142"
+    ],
+    "counterparty": "Harrowgate Media",
+    "dated": "2012-04-03",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-643.pdf",
+    "fileSha256": "e36c5c7a3d1fb2022049824ed5d3ee9a6710b7e7a18ce2710604a2365b6087b9"
+  },
+  {
+    "docId": "PCT-T143",
+    "chunkPrefix": "PCT-T143",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-143"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2014-01-04",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T143.pdf",
+    "fileSha256": "dfa6bedcfaa043284584c0b8b97dcb03b455fd02440f3420521b7f8a1ce81050"
+  },
+  {
+    "docId": "RIA-645",
+    "chunkPrefix": "RIA-645",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-144"
+    ],
+    "counterparty": "Ashby & Rowe Pictures",
+    "dated": "2020-04-05",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-645.pdf",
+    "fileSha256": "64ecc6e99cc8f82fa4daeb08f73d52fe9e63e39f2589d6b199a69eff71efae86"
+  },
+  {
+    "docId": "PCT-T145",
+    "chunkPrefix": "PCT-T145",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-145"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2020-01-06",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T145.pdf",
+    "fileSha256": "11e301d873bf3c10627f9c8a05fd8f62c73e5abaf871094ab146a236b6e050b8"
+  },
+  {
+    "docId": "RIA-647",
+    "chunkPrefix": "RIA-647",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-146"
+    ],
+    "counterparty": "Ashby & Rowe Pictures",
+    "dated": "2004-04-07",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-647.pdf",
+    "fileSha256": "00bb102ca9fff58f66a60992342de5e25815cc416b6d6f541400fe64bf6ca46b"
+  },
+  {
+    "docId": "PCT-T147",
+    "chunkPrefix": "PCT-T147",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-147"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2004-01-08",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T147.pdf",
+    "fileSha256": "0dd80bd83629545be8de8d17e43962e792be4c42dd0b0be9e3b19c538da60f37"
+  },
+  {
+    "docId": "OUT-2026-248",
+    "chunkPrefix": "OUT-2026-248",
+    "docType": "OUT_LICENSE",
+    "status": "EXECUTED",
+    "docTitle": "License Schedule",
+    "titleIds": [
+      "T-147"
+    ],
+    "counterparty": "Sundial Media KK",
+    "dated": "2025-10-15",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/OUT-2026-248.pdf",
+    "fileSha256": "497822ccba2ebc5f9d75c60e84c60e0eab1eda44ca83b35a261af6f7f95a67e6"
+  },
+  {
+    "docId": "RIA-649",
+    "chunkPrefix": "RIA-649",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-148"
+    ],
+    "counterparty": "Quarry Lane Films",
+    "dated": "2003-04-09",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-649.pdf",
+    "fileSha256": "4f3bb16969bbbdfb0a9cdf27412bb53c82a34a091f8bf969722f86788400699b"
+  },
+  {
+    "docId": "PCT-T149",
+    "chunkPrefix": "PCT-T149",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-149"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2015-01-10",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T149.pdf",
+    "fileSha256": "2fb17489dd2f21d4f6d926de6f5aee1345e5796c10f3dfe381ca4dc087ac2496"
+  },
+  {
+    "docId": "SYNC-1450",
+    "chunkPrefix": "SYNC-1450",
+    "docType": "MUSIC_SYNC",
+    "status": "EXECUTED",
+    "docTitle": "Synchronization and Public Performance License",
+    "titleIds": [
+      "T-149"
+    ],
+    "counterparty": "Tidewater Score Music LLC",
+    "dated": "2014-11-03",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/SYNC-1450.pdf",
+    "fileSha256": "0b9560eb27182293a202176b2a8f081f7b55ca40620d45e2dab742eebaa02a3f"
+  },
+  {
+    "docId": "OUT-2025-250",
+    "chunkPrefix": "OUT-2025-250",
+    "docType": "OUT_LICENSE",
+    "status": "EXECUTED",
+    "docTitle": "License Schedule",
+    "titleIds": [
+      "T-149"
+    ],
+    "counterparty": "Ondina TV Srl",
+    "dated": "2024-10-15",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/OUT-2025-250.pdf",
+    "fileSha256": "a26dd9b05a06c4df9eb032f4765c584b33460aaa735cdcf4dc8e5f619aab0255"
+  },
+  {
+    "docId": "RIA-651",
+    "chunkPrefix": "RIA-651",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-150"
+    ],
+    "counterparty": "Bellweather Releasing",
+    "dated": "2003-04-11",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-651.pdf",
+    "fileSha256": "8ca987b9ba9dda492573d8f43ef326e839bb859e63db3eae648f63cd21e94271"
+  },
+  {
+    "docId": "RIA-652",
+    "chunkPrefix": "RIA-652",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-151"
+    ],
+    "counterparty": "Harrowgate Media",
+    "dated": "1997-04-12",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-652.pdf",
+    "fileSha256": "7f62dececac41196f9f9cc4e0f0cc6a478e2e9ef0024ba8185ed8f4a6b15f943"
+  },
+  {
+    "docId": "PCT-T152",
+    "chunkPrefix": "PCT-T152",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-152"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "1995-01-13",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T152.pdf",
+    "fileSha256": "d9dfbf5bcc81b5444e615d38eaecc16e8a3d6cac8bad3e9edac8c6711bb9446b"
+  },
+  {
+    "docId": "RIA-654",
+    "chunkPrefix": "RIA-654",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-153"
+    ],
+    "counterparty": "Harrowgate Media",
+    "dated": "2012-04-14",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-654.pdf",
+    "fileSha256": "cff6213bf51d0728b267c97d84a0920ab8e0a45afb7a6250b76583aa738d0d54"
+  },
+  {
+    "docId": "PCT-T154",
+    "chunkPrefix": "PCT-T154",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-154"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2015-01-15",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T154.pdf",
+    "fileSha256": "f9c6d4e7f75250ca5bc239308e54725c18839e8e8115ceab48d00314558e8a55"
+  },
+  {
+    "docId": "PCT-T155",
+    "chunkPrefix": "PCT-T155",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-155"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2020-01-16",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T155.pdf",
+    "fileSha256": "bcfd08a07e35074bf4de135ab7644f7e476c9897be3c2f94c887408ab5041176"
+  },
+  {
+    "docId": "OUT-2025-256",
+    "chunkPrefix": "OUT-2025-256",
+    "docType": "OUT_LICENSE",
+    "status": "EXECUTED",
+    "docTitle": "License Schedule",
+    "titleIds": [
+      "T-155"
+    ],
+    "counterparty": "Ondina TV Srl",
+    "dated": "2024-10-15",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/OUT-2025-256.pdf",
+    "fileSha256": "d1c582b18556608928cd094c577e29bde3f2ec4152e5f6eb0930cbe6b1a7a844"
+  },
+  {
+    "docId": "PCT-T156",
+    "chunkPrefix": "PCT-T156",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-156"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "1996-01-17",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T156.pdf",
+    "fileSha256": "e1e41fa3b2755d73dc7e0729c095d32eb4d9f7062e42f60c1deb26bc9b1f2abb"
+  },
+  {
+    "docId": "RIA-658",
+    "chunkPrefix": "RIA-658",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-157"
+    ],
+    "counterparty": "Copperfield Releasing",
+    "dated": "1998-04-18",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-658.pdf",
+    "fileSha256": "f59115f6e6459aa20bfa7d8b9bc8986c80aec8f2778ac3c9eadf9490101b1f4f"
+  },
+  {
+    "docId": "RIA-659",
+    "chunkPrefix": "RIA-659",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-158"
+    ],
+    "counterparty": "Ostrava Pictures",
+    "dated": "2023-04-19",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-659.pdf",
+    "fileSha256": "9147624e3fe08d7d647b4a0c7f327a11be5dfa5568b681e2904e54029f2408d3"
+  },
+  {
+    "docId": "SYNC-1459",
+    "chunkPrefix": "SYNC-1459",
+    "docType": "MUSIC_SYNC",
+    "status": "EXECUTED",
+    "docTitle": "Synchronization and Public Performance License",
+    "titleIds": [
+      "T-158"
+    ],
+    "counterparty": "Tidewater Score Music LLC",
+    "dated": "2021-11-03",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/SYNC-1459.pdf",
+    "fileSha256": "8a8fe52938df2b899d4f06f51a8bd52188df9916456610c243b36abdfb516100"
+  },
+  {
+    "docId": "RIA-660",
+    "chunkPrefix": "RIA-660",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-159"
+    ],
+    "counterparty": "Lindqvist Film AB",
+    "dated": "2000-04-20",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-660.pdf",
+    "fileSha256": "d3b3e7022f0a0a4f90a51997e06d50cd887e7c0be47441cdf6d81702bc9bc321"
+  },
+  {
+    "docId": "RIA-661",
+    "chunkPrefix": "RIA-661",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-160"
+    ],
+    "counterparty": "Valmonte Cinema Srl",
+    "dated": "2024-04-21",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-661.pdf",
+    "fileSha256": "47eb1d2bcac2af26c291f0ebc3b4043cceefa5827b5beb28707a12227a86ab1c"
+  },
+  {
+    "docId": "PCT-T161",
+    "chunkPrefix": "PCT-T161",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-161"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2001-01-22",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T161.pdf",
+    "fileSha256": "ae5290229a4fe8b11c92fe1fccae7eafad01a4deecd2d9808fb48ab6aed804a9"
+  },
+  {
+    "docId": "RIA-663",
+    "chunkPrefix": "RIA-663",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-162"
+    ],
+    "counterparty": "Lindqvist Film AB",
+    "dated": "2022-04-23",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-663.pdf",
+    "fileSha256": "252395d490099baec84051d72415d558a48e73c7ada489c551776e74ab239370"
+  },
+  {
+    "docId": "RIA-664",
+    "chunkPrefix": "RIA-664",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-163"
+    ],
+    "counterparty": "Copperfield Releasing",
+    "dated": "2008-04-24",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-664.pdf",
+    "fileSha256": "2c7df1f63e0aa18bce1cbc5a8dc45eaa142a98ff195d321b94ae276249faf58e"
+  },
+  {
+    "docId": "RIA-665",
+    "chunkPrefix": "RIA-665",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-164"
+    ],
+    "counterparty": "Pellucid Pictures",
+    "dated": "1996-04-25",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-665.pdf",
+    "fileSha256": "dc3643a7737569190b65d9ddb17d80e8ba27dfb207482b5f3abe5ef5447179a0"
+  },
+  {
+    "docId": "PCT-T165",
+    "chunkPrefix": "PCT-T165",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-165"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "1998-01-26",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T165.pdf",
+    "fileSha256": "29d81aac56bc554f35f5745ff22a27b8c3f6f40044a64e7558920adef57fd18c"
+  },
+  {
+    "docId": "PCT-T166",
+    "chunkPrefix": "PCT-T166",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-166"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2020-01-27",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T166.pdf",
+    "fileSha256": "51e635ad1b100190515d0f9c369d54031e95866168a08a49e4ea42a4fa9a2fc7"
+  },
+  {
+    "docId": "OUT-2025-267",
+    "chunkPrefix": "OUT-2025-267",
+    "docType": "OUT_LICENSE",
+    "status": "EXECUTED",
+    "docTitle": "License Schedule",
+    "titleIds": [
+      "T-166"
+    ],
+    "counterparty": "Ondina TV Srl",
+    "dated": "2024-10-15",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/OUT-2025-267.pdf",
+    "fileSha256": "1469da6188482c3fee447ee5ef09199c67140c4217197b9e4b35c29438b2d47d"
+  },
+  {
+    "docId": "PCT-T167",
+    "chunkPrefix": "PCT-T167",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-167"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "1996-01-01",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T167.pdf",
+    "fileSha256": "eb188d64b028bf46238a83cf18bcfbd897ef03a2b7f41bb68019551adc25a958"
+  },
+  {
+    "docId": "RIA-669",
+    "chunkPrefix": "RIA-669",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-168"
+    ],
+    "counterparty": "Ashby & Rowe Pictures",
+    "dated": "2016-04-02",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-669.pdf",
+    "fileSha256": "498c4e8fcad004bd09c66553fd603eaebdeb4afbbff9205f6bc5bd407a9763e1"
+  },
+  {
+    "docId": "SYNC-1469",
+    "chunkPrefix": "SYNC-1469",
+    "docType": "MUSIC_SYNC",
+    "status": "EXECUTED",
+    "docTitle": "Synchronization and Public Performance License",
+    "titleIds": [
+      "T-168"
+    ],
+    "counterparty": "Tidewater Score Music LLC",
+    "dated": "2014-11-03",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/SYNC-1469.pdf",
+    "fileSha256": "beb1ee5ca9c262be785f0503505bf9f98ae17a80cc5bba050eed1974096ac48a"
+  },
+  {
+    "docId": "RIA-670",
+    "chunkPrefix": "RIA-670",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-169"
+    ],
+    "counterparty": "Quarry Lane Films",
+    "dated": "2009-04-03",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-670.pdf",
+    "fileSha256": "ddf58280ca663dda89ea080b9bd1cec3a652bfe2be2eadc416389cdfcc75dee8"
+  },
+  {
+    "docId": "RIA-671",
+    "chunkPrefix": "RIA-671",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-170"
+    ],
+    "counterparty": "Greyhaven Films",
+    "dated": "2008-04-04",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-671.pdf",
+    "fileSha256": "70e6fd6894a69fd74a381c359a874bd57a3032e9219dc1c39a0c0b87ecca315e"
+  },
+  {
+    "docId": "RIA-672",
+    "chunkPrefix": "RIA-672",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-171"
+    ],
+    "counterparty": "Pellucid Pictures",
+    "dated": "2021-04-05",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-672.pdf",
+    "fileSha256": "ff5b48ec48ab1f6340f96b2e200d9167590f68437346ff7412e4ab280d77d50d"
+  },
+  {
+    "docId": "PCT-T172",
+    "chunkPrefix": "PCT-T172",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-172"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "1996-01-06",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T172.pdf",
+    "fileSha256": "7c2bd446b0f01df8e47ffe1ddc309911c1f543998e61b1ffca2fdc15c69dd500"
+  },
+  {
+    "docId": "SYNC-1473",
+    "chunkPrefix": "SYNC-1473",
+    "docType": "MUSIC_SYNC",
+    "status": "EXECUTED",
+    "docTitle": "Synchronization and Public Performance License",
+    "titleIds": [
+      "T-172"
+    ],
+    "counterparty": "Tidewater Score Music LLC",
+    "dated": "1995-11-03",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/SYNC-1473.pdf",
+    "fileSha256": "ce6cbf46d8a7046769dfea3dff0c7867336b179a02f1d72da93ef922e5768eca"
+  },
+  {
+    "docId": "PCT-T173",
+    "chunkPrefix": "PCT-T173",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-173"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "1999-01-07",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T173.pdf",
+    "fileSha256": "338342233a4f0606822473ceb94944567f36d92207a42549d4205600c00e5c0c"
+  },
+  {
+    "docId": "PCT-T174",
+    "chunkPrefix": "PCT-T174",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-174"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2013-01-08",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T174.pdf",
+    "fileSha256": "7da9c9cf5d3905d6e972b50198713aab27aed29cc36bf5753e87ba2256c63ecb"
+  },
+  {
+    "docId": "PCT-T175",
+    "chunkPrefix": "PCT-T175",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-175"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2004-01-09",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T175.pdf",
+    "fileSha256": "bed5965e6b7775c44796c7ab0a8304ab3db0e75bd9b5f909dfa0c53dedf3158d"
+  },
+  {
+    "docId": "OUT-2025-276",
+    "chunkPrefix": "OUT-2025-276",
+    "docType": "OUT_LICENSE",
+    "status": "EXECUTED",
+    "docTitle": "License Schedule",
+    "titleIds": [
+      "T-175"
+    ],
+    "counterparty": "Torre Azul Media SL",
+    "dated": "2024-10-15",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/OUT-2025-276.pdf",
+    "fileSha256": "67887b821846c39193c2c6d8969432f6dead4f1041bad42b26605197e82e8856"
+  },
+  {
+    "docId": "RIA-677",
+    "chunkPrefix": "RIA-677",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-176"
+    ],
+    "counterparty": "Greyhaven Films",
+    "dated": "2022-04-10",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-677.pdf",
+    "fileSha256": "b5023ff5b7396ebf090fde401e56ca739bda5cea4a0b5542a37643050e506d0f"
+  },
+  {
+    "docId": "SYNC-1477",
+    "chunkPrefix": "SYNC-1477",
+    "docType": "MUSIC_SYNC",
+    "status": "EXECUTED",
+    "docTitle": "Synchronization and Public Performance License",
+    "titleIds": [
+      "T-176"
+    ],
+    "counterparty": "Tidewater Score Music LLC",
+    "dated": "2020-11-03",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/SYNC-1477.pdf",
+    "fileSha256": "ed10ef3057c0f64562b1edd0a6de7a0135a1fcb386adf50ae01e22fd89cd0bb5"
+  },
+  {
+    "docId": "PCT-T177",
+    "chunkPrefix": "PCT-T177",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-177"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2002-01-11",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T177.pdf",
+    "fileSha256": "8eda08847efa83863f5d53ebebadc6f7899608c82e5e01099cb755d6f19c4298"
+  },
+  {
+    "docId": "RIA-679",
+    "chunkPrefix": "RIA-679",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-178"
+    ],
+    "counterparty": "Lindqvist Film AB",
+    "dated": "2002-04-12",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-679.pdf",
+    "fileSha256": "14c68c44d6e30425e77915dcb7e087abf97366848f8ace4aadd710dd89cdfa2c"
+  },
+  {
+    "docId": "RIA-680",
+    "chunkPrefix": "RIA-680",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-179"
+    ],
+    "counterparty": "Greyhaven Films",
+    "dated": "2009-04-13",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-680.pdf",
+    "fileSha256": "3ac311ccce091aae52d644bc5d55574fcea6e3550e22028b66b998820e3f3413"
+  },
+  {
+    "docId": "PCT-T180",
+    "chunkPrefix": "PCT-T180",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-180"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2007-01-14",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T180.pdf",
+    "fileSha256": "d883327200aff44c14a7ce9feb7c7df1a3796a08ef5bc801ede03f4a7d4b28de"
+  },
+  {
+    "docId": "RIA-682",
+    "chunkPrefix": "RIA-682",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-181"
+    ],
+    "counterparty": "Harrowgate Media",
+    "dated": "2012-04-15",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-682.pdf",
+    "fileSha256": "a754847baf519b992658831dfbff61abc5b18735de8f9c9e5c1598cf8f4af5fc"
+  },
+  {
+    "docId": "OUT-2024-282",
+    "chunkPrefix": "OUT-2024-282",
+    "docType": "OUT_LICENSE",
+    "status": "EXECUTED",
+    "docTitle": "License Schedule",
+    "titleIds": [
+      "T-181"
+    ],
+    "counterparty": "Maplecrest TV Inc.",
+    "dated": "2023-10-15",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/OUT-2024-282.pdf",
+    "fileSha256": "86b12cd1304ec260c35f62754af3a1d5b976600da3396d4aa18fa2d3cab3307b"
+  },
+  {
+    "docId": "RIA-683",
+    "chunkPrefix": "RIA-683",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-182"
+    ],
+    "counterparty": "Greyhaven Films",
+    "dated": "2020-04-16",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-683.pdf",
+    "fileSha256": "bc9c9057de42e1110bc855b377042f5528ef6795e5ebeef31931f449c2503e5a"
+  },
+  {
+    "docId": "PCT-T183",
+    "chunkPrefix": "PCT-T183",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-183"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2023-01-17",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T183.pdf",
+    "fileSha256": "0e3b2084441b4673784dcc4f8ce620bcf5112df566ee4706612ab242707a379e"
+  },
+  {
+    "docId": "SYNC-1484",
+    "chunkPrefix": "SYNC-1484",
+    "docType": "MUSIC_SYNC",
+    "status": "EXECUTED",
+    "docTitle": "Synchronization and Public Performance License",
+    "titleIds": [
+      "T-183"
+    ],
+    "counterparty": "Tidewater Score Music LLC",
+    "dated": "2022-11-03",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/SYNC-1484.pdf",
+    "fileSha256": "bb3b6f31b44f87709bb932f2d868923d67e4efce1eaeb4e5902116ba1353458d"
+  },
+  {
+    "docId": "RIA-685",
+    "chunkPrefix": "RIA-685",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-184"
+    ],
+    "counterparty": "Valmonte Cinema Srl",
+    "dated": "1998-04-18",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-685.pdf",
+    "fileSha256": "a0685ac613dccc65b5a33bc859fc97685aba1c9ebb4660da160fe1a5150cf251"
+  },
+  {
+    "docId": "RIA-686",
+    "chunkPrefix": "RIA-686",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-185"
+    ],
+    "counterparty": "Valmonte Cinema Srl",
+    "dated": "1996-04-19",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-686.pdf",
+    "fileSha256": "9484cb333e010af26e00e21f1a7f17ddf6b6be506b04461d75e1b7bd6ac8f576"
+  },
+  {
+    "docId": "RIA-687",
+    "chunkPrefix": "RIA-687",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-186"
+    ],
+    "counterparty": "Bellweather Releasing",
+    "dated": "2022-04-20",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-687.pdf",
+    "fileSha256": "2f04877141a6e618fe631d6412f56ba52bac60709021aaff7b9308a5b8cc1a2a"
+  },
+  {
+    "docId": "PCT-T187",
+    "chunkPrefix": "PCT-T187",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-187"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2012-01-21",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T187.pdf",
+    "fileSha256": "81b0ee97ff2a53c22195afcb9f7ef15cb7aa1779f07f034d9154884c1381cb17"
+  },
+  {
+    "docId": "RIA-689",
+    "chunkPrefix": "RIA-689",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-188"
+    ],
+    "counterparty": "Quarry Lane Films",
+    "dated": "2001-04-22",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-689.pdf",
+    "fileSha256": "b6318425ff29f2be80388bdd6dc296177634257981985546d9d2e59dfe260b76"
+  },
+  {
+    "docId": "RIA-690",
+    "chunkPrefix": "RIA-690",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-189"
+    ],
+    "counterparty": "Lindqvist Film AB",
+    "dated": "2004-04-23",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-690.pdf",
+    "fileSha256": "f1c980714e2bacf40c70327c3a9b14a6043b09ba8eabf3e1d5debbd5fc63b09a"
+  },
+  {
+    "docId": "RIA-691",
+    "chunkPrefix": "RIA-691",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-190"
+    ],
+    "counterparty": "Greyhaven Films",
+    "dated": "2003-04-24",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-691.pdf",
+    "fileSha256": "49540c14771653d44e1f93cb1044b274e61875c650a73d3647b0ab4de0efa7f3"
+  },
+  {
+    "docId": "RIA-692",
+    "chunkPrefix": "RIA-692",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-191"
+    ],
+    "counterparty": "Copperfield Releasing",
+    "dated": "2024-04-25",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-692.pdf",
+    "fileSha256": "d4a10daa7c7976d735566a30585930ef7cb4add693dbde99aa88e0dd765bd2ff"
+  },
+  {
+    "docId": "PCT-T192",
+    "chunkPrefix": "PCT-T192",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-192"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2015-01-26",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T192.pdf",
+    "fileSha256": "a6e4182114f9b0bae8c426c3fc0cdbddd3861a743ba19c4ed9b61dda7575282b"
+  },
+  {
+    "docId": "OUT-2024-293",
+    "chunkPrefix": "OUT-2024-293",
+    "docType": "OUT_LICENSE",
+    "status": "EXECUTED",
+    "docTitle": "License Schedule",
+    "titleIds": [
+      "T-192"
+    ],
+    "counterparty": "Maplecrest TV Inc.",
+    "dated": "2023-10-15",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/OUT-2024-293.pdf",
+    "fileSha256": "22d7b7b41d6905e31acfe3a12a171c3d5bd87c2d2e9d00b0c03db5a50dcc7477"
+  },
+  {
+    "docId": "PCT-T193",
+    "chunkPrefix": "PCT-T193",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-193"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2021-01-27",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T193.pdf",
+    "fileSha256": "c9f2bab52de0b2de65f0f4bfcdb3907107a317ca8cbdf586c2fa71e7defc9244"
+  },
+  {
+    "docId": "SYNC-1494",
+    "chunkPrefix": "SYNC-1494",
+    "docType": "MUSIC_SYNC",
+    "status": "EXECUTED",
+    "docTitle": "Synchronization and Public Performance License",
+    "titleIds": [
+      "T-193"
+    ],
+    "counterparty": "Tidewater Score Music LLC",
+    "dated": "2020-11-03",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/SYNC-1494.pdf",
+    "fileSha256": "9063b187d8ce35bdc97a53f16026518886cc779efd600ec735a90e8d37a72fb6"
+  },
+  {
+    "docId": "OUT-2025-294",
+    "chunkPrefix": "OUT-2025-294",
+    "docType": "OUT_LICENSE",
+    "status": "EXECUTED",
+    "docTitle": "License Schedule",
+    "titleIds": [
+      "T-193"
+    ],
+    "counterparty": "Sundial Media KK",
+    "dated": "2024-10-15",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/OUT-2025-294.pdf",
+    "fileSha256": "ca5962e7d42bed6cdfd3b59ba69167e32cdbef99889e581cc99a9c98a5d573ba"
+  },
+  {
+    "docId": "PCT-T194",
+    "chunkPrefix": "PCT-T194",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-194"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2015-01-01",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T194.pdf",
+    "fileSha256": "1fca4443530a93860bcd1aeaae4dd4988a0d3428d44e5bbc86b30326429b5b2d"
+  },
+  {
+    "docId": "OUT-2026-295",
+    "chunkPrefix": "OUT-2026-295",
+    "docType": "OUT_LICENSE",
+    "status": "EXECUTED",
+    "docTitle": "License Schedule",
+    "titleIds": [
+      "T-194"
+    ],
+    "counterparty": "Ondina TV Srl",
+    "dated": "2025-10-15",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/OUT-2026-295.pdf",
+    "fileSha256": "f0cb19e99312133fe7797ba8bce828a1cdcb3641866a945842d8c37224df9127"
+  },
+  {
+    "docId": "PCT-T195",
+    "chunkPrefix": "PCT-T195",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-195"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2015-01-02",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T195.pdf",
+    "fileSha256": "b296df4cf5e80854f01d843d5ef5b4c96e685c5702d1576a0e3c1c7499b679f7"
+  },
+  {
+    "docId": "PCT-T196",
+    "chunkPrefix": "PCT-T196",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-196"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2023-01-03",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T196.pdf",
+    "fileSha256": "86d0fec44bbae83b516614a12251f6ee099d394ac3e7101ecba3b5699ee0a86d"
+  },
+  {
+    "docId": "PCT-T197",
+    "chunkPrefix": "PCT-T197",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-197"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2014-01-04",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T197.pdf",
+    "fileSha256": "f0fa4b84be191a2cb0c433896d16cf805260cca8e0b0deb8f4f34255eeab40cc"
+  },
+  {
+    "docId": "PCT-T198",
+    "chunkPrefix": "PCT-T198",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-198"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2010-01-05",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T198.pdf",
+    "fileSha256": "19e82276dc5a3e37dc034e883e79a25b03fcbc4638eb5f50b5f3ce821605a3bb"
+  },
+  {
+    "docId": "OUT-2025-299",
+    "chunkPrefix": "OUT-2025-299",
+    "docType": "OUT_LICENSE",
+    "status": "EXECUTED",
+    "docTitle": "License Schedule",
+    "titleIds": [
+      "T-198"
+    ],
+    "counterparty": "Lowlands Play BV",
+    "dated": "2024-10-15",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/OUT-2025-299.pdf",
+    "fileSha256": "d21b915350c039d5c2a0a2abc4dc5c62a118aa9cff7d032364532b4547474915"
+  },
+  {
+    "docId": "PCT-T199",
+    "chunkPrefix": "PCT-T199",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-199"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2023-01-06",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T199.pdf",
+    "fileSha256": "8f032a692a40d24cdafb4d6750cd152acabafc035899e6a13b73935a553762fc"
+  },
+  {
+    "docId": "RIA-701",
+    "chunkPrefix": "RIA-701",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-200"
+    ],
+    "counterparty": "Harrowgate Media",
+    "dated": "2014-04-07",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-701.pdf",
+    "fileSha256": "0f50cd66ba71b0e91dc5514907c93b495cdcf7d0f707d113c97fdcc86625540b"
+  },
+  {
+    "docId": "RIA-702",
+    "chunkPrefix": "RIA-702",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-201"
+    ],
+    "counterparty": "Ostrava Pictures",
+    "dated": "2022-04-08",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-702.pdf",
+    "fileSha256": "646792dcb74d1f4e3d9d8cd50bc8eb66ac50000c053433dd9486f9aefd40d68b"
+  },
+  {
+    "docId": "RIA-703",
+    "chunkPrefix": "RIA-703",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-202"
+    ],
+    "counterparty": "Bellweather Releasing",
+    "dated": "2007-04-09",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-703.pdf",
+    "fileSha256": "cbc62aec19cbbe03c20f73c7342deefb8053e3a8b912ca5408c4ca3eef523f90"
+  },
+  {
+    "docId": "RIA-704",
+    "chunkPrefix": "RIA-704",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-203"
+    ],
+    "counterparty": "Bellweather Releasing",
+    "dated": "2008-04-10",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-704.pdf",
+    "fileSha256": "350de84ceb048f61a88596e3366ae4a2ccd43bde3529fb26ebb7403e6493c5ea"
+  },
+  {
+    "docId": "SYNC-1504",
+    "chunkPrefix": "SYNC-1504",
+    "docType": "MUSIC_SYNC",
+    "status": "EXECUTED",
+    "docTitle": "Synchronization and Public Performance License",
+    "titleIds": [
+      "T-203"
+    ],
+    "counterparty": "Tidewater Score Music LLC",
+    "dated": "2006-11-03",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/SYNC-1504.pdf",
+    "fileSha256": "2ab600b6bc990ceea3c8a4d99d829f5eea004988270d6e163ab9d5cdc7aa7cb7"
+  },
+  {
+    "docId": "PCT-T204",
+    "chunkPrefix": "PCT-T204",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-204"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2023-01-11",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T204.pdf",
+    "fileSha256": "7bc001841b07e1b38dacd09f6c650bc517e4f1d8b9fadc6f6a1b6176b313aace"
+  },
+  {
+    "docId": "PCT-T205",
+    "chunkPrefix": "PCT-T205",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-205"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2023-01-12",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T205.pdf",
+    "fileSha256": "09ea2d525491265aedc8beeaab5ce766c18506527d7ce66dce2b6055f530325c"
+  },
+  {
+    "docId": "SYNC-1506",
+    "chunkPrefix": "SYNC-1506",
+    "docType": "MUSIC_SYNC",
+    "status": "EXECUTED",
+    "docTitle": "Synchronization and Public Performance License",
+    "titleIds": [
+      "T-205"
+    ],
+    "counterparty": "Tidewater Score Music LLC",
+    "dated": "2022-11-03",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/SYNC-1506.pdf",
+    "fileSha256": "79a17f51180b1c4fa66079cf0963445d506c5ec1e19feec60e701ff1243591fb"
+  },
+  {
+    "docId": "PCT-T206",
+    "chunkPrefix": "PCT-T206",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-206"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "1999-01-13",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T206.pdf",
+    "fileSha256": "4cffca1dfb6969ee2206dff526af16fab962de430688eba1ce8fefd719bd0141"
+  },
+  {
+    "docId": "PCT-T207",
+    "chunkPrefix": "PCT-T207",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-207"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2007-01-14",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T207.pdf",
+    "fileSha256": "52a6e77ab2532cbf6c69ff61b99397b5b91255ef32fa4e91533ec11b958d2550"
+  },
+  {
+    "docId": "PCT-T208",
+    "chunkPrefix": "PCT-T208",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-208"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2015-01-15",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T208.pdf",
+    "fileSha256": "57dcb8229dffcbe4e249d2f11132b306495b0f375d3dd13e6d14655970f98494"
+  },
+  {
+    "docId": "RIA-710",
+    "chunkPrefix": "RIA-710",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-209"
+    ],
+    "counterparty": "Copperfield Releasing",
+    "dated": "2004-04-16",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-710.pdf",
+    "fileSha256": "1faa52bd55b49a48556acdcd6925b2340e80244c7749e47f32b516565f84ef91"
+  },
+  {
+    "docId": "PCT-T210",
+    "chunkPrefix": "PCT-T210",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-210"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2004-01-17",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T210.pdf",
+    "fileSha256": "f24da4e0f5877de950ec38882987da1db5e7caea204366934e54630c5b73b288"
+  },
+  {
+    "docId": "RIA-712",
+    "chunkPrefix": "RIA-712",
+    "docType": "RIGHTS_IN",
+    "status": "EXECUTED",
+    "docTitle": "Distribution Rights Acquisition Agreement",
+    "titleIds": [
+      "T-211"
+    ],
+    "counterparty": "Lindqvist Film AB",
+    "dated": "2016-04-18",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/RIA-712.pdf",
+    "fileSha256": "90c7b1531c734bd9a25176249e3d013602726a653b2e570a8f7066529c6f1669"
+  },
+  {
+    "docId": "SYNC-1512",
+    "chunkPrefix": "SYNC-1512",
+    "docType": "MUSIC_SYNC",
+    "status": "EXECUTED",
+    "docTitle": "Synchronization and Public Performance License",
+    "titleIds": [
+      "T-211"
+    ],
+    "counterparty": "Tidewater Score Music LLC",
+    "dated": "2014-11-03",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/SYNC-1512.pdf",
+    "fileSha256": "b5c6ce17428795a638d9f27e5361fb2fae6d192dd50d926f8f32f23a692cbafb"
+  },
+  {
+    "docId": "PCT-T212",
+    "chunkPrefix": "PCT-T212",
+    "docType": "CHAIN_OF_TITLE",
+    "status": "EXECUTED",
+    "docTitle": "Chain of Title Certificate",
+    "titleIds": [
+      "T-212"
+    ],
+    "counterparty": "Larkmoor Pictures (internal)",
+    "dated": "2008-01-19",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/PCT-T212.pdf",
+    "fileSha256": "a49951a25a4c2eac4758065ebe5576c881e1660510b289e73058e14dd9be0a57"
+  },
+  {
+    "docId": "OUT-2026-313",
+    "chunkPrefix": "OUT-2026-313",
+    "docType": "OUT_LICENSE",
+    "status": "EXECUTED",
+    "docTitle": "License Schedule",
+    "titleIds": [
+      "T-212"
+    ],
+    "counterparty": "Coralline Stream Pty Ltd",
+    "dated": "2025-10-15",
+    "executed": true,
+    "pdf": "fixtures/clm/pdf/OUT-2026-313.pdf",
+    "fileSha256": "71cb1e5c6d62c96b315c369e1469e0a46526825a578667e9ae0fb577541756df"
+  }
+]

@@ -1,0 +1,446 @@
+{
+  "retrieval": {
+    "case-01-clean-auto": {
+      "T-101": {
+        "candidates": 22,
+        "top6": [
+          "OUT-2019-004#c2",
+          "PCT-T101#c3",
+          "PCT-T101#c5",
+          "OUT-2019-004#c7",
+          "PCT-T101#c1",
+          "PCT-T101#sB"
+        ],
+        "mustRetrieveRanks": {
+          "PCT-T101#c3": 2
+        }
+      },
+      "T-106": {
+        "candidates": 9,
+        "top6": [
+          "PCT-T106#c3",
+          "PCT-T106#c5",
+          "PCT-T106#c1",
+          "PCT-T106#sB",
+          "PCT-T106#c7",
+          "PCT-T106#c2"
+        ],
+        "mustRetrieveRanks": {
+          "PCT-T106#c3": 1
+        }
+      },
+      "T-103": {
+        "candidates": 28,
+        "top6": [
+          "RIA-0388#c2",
+          "RIA-0388#c3",
+          "RIA-0388#c9",
+          "RIA-0388#c6",
+          "RIA-0388#c16",
+          "RIA-0388#c1"
+        ],
+        "mustRetrieveRanks": {
+          "RIA-0388#c2": 1
+        }
+      },
+      "T-105": {
+        "candidates": 28,
+        "top6": [
+          "RIA-0215#c2",
+          "RIA-0215#c3",
+          "RIA-0215#c9",
+          "RIA-0215#c6",
+          "RIA-0215#c16",
+          "RIA-0215#c1"
+        ],
+        "mustRetrieveRanks": {
+          "RIA-0215#c2": 1
+        }
+      }
+    },
+    "case-02-self-correction": {
+      "T-101": {
+        "candidates": 22,
+        "top6": [
+          "OUT-2019-004#c2",
+          "PCT-T101#c3",
+          "PCT-T101#c5",
+          "OUT-2019-004#c7",
+          "PCT-T101#c1",
+          "PCT-T101#c2"
+        ],
+        "mustRetrieveRanks": {
+          "PCT-T101#c3": 2
+        }
+      },
+      "T-102": {
+        "candidates": 32,
+        "top6": [
+          "RIA-0412#c2",
+          "CFA-0413#c2",
+          "RIA-0412#c3",
+          "CFA-0413#c1",
+          "RIA-0412#c6",
+          "RIA-0412#c9"
+        ],
+        "mustRetrieveRanks": {
+          "RIA-0412#c2": 1
+        }
+      },
+      "T-107": {
+        "candidates": 28,
+        "top6": [
+          "RIA-0102#c2",
+          "RIA-0102#c3",
+          "RIA-0102#c9",
+          "RIA-0102#c6",
+          "RIA-0102#c16",
+          "RIA-0102#c1"
+        ],
+        "mustRetrieveRanks": {
+          "RIA-0102#c2": 1
+        }
+      },
+      "T-110": {
+        "candidates": 9,
+        "top6": [
+          "PCT-T110#c3",
+          "PCT-T110#c5",
+          "PCT-T110#c2",
+          "PCT-T110#sB",
+          "PCT-T110#c1",
+          "PCT-T110#c4"
+        ],
+        "mustRetrieveRanks": {
+          "PCT-T110#c3": 1
+        }
+      },
+      "T-111": {
+        "candidates": 28,
+        "top6": [
+          "RIA-0216#c2",
+          "RIA-0216#c3",
+          "RIA-0216#c9",
+          "RIA-0216#c6",
+          "RIA-0216#c26",
+          "RIA-0216#c16"
+        ],
+        "mustRetrieveRanks": {
+          "RIA-0216#c2": 1
+        }
+      },
+      "T-109": {
+        "candidates": 28,
+        "top6": [
+          "RIA-0301#c2",
+          "RIA-0301#c3",
+          "RIA-0301#c9",
+          "RIA-0301#c6",
+          "RIA-0301#c16",
+          "RIA-0301#c1"
+        ],
+        "mustRetrieveRanks": {
+          "RIA-0301#c2": 1
+        }
+      }
+    },
+    "case-03-hitl-escalation": {
+      "T-101": {
+        "candidates": 22,
+        "top6": [
+          "OUT-2019-004#c2",
+          "PCT-T101#c3",
+          "PCT-T101#c5",
+          "OUT-2019-004#c7",
+          "PCT-T101#c1",
+          "PCT-T101#sB"
+        ],
+        "mustRetrieveRanks": {
+          "PCT-T101#c3": 2
+        }
+      },
+      "T-104": {
+        "candidates": 22,
+        "top6": [
+          "PCT-T104#c3",
+          "SYNC-0877#c1",
+          "PCT-T104#sB",
+          "PCT-T104#c5",
+          "SYNC-0912#c1",
+          "SYNC-0877#c3"
+        ],
+        "mustRetrieveRanks": {
+          "PCT-T104#c3": 1
+        }
+      },
+      "T-106": {
+        "candidates": 9,
+        "top6": [
+          "PCT-T106#c3",
+          "PCT-T106#c5",
+          "PCT-T106#c1",
+          "PCT-T106#sB",
+          "PCT-T106#c7",
+          "PCT-T106#c2"
+        ],
+        "mustRetrieveRanks": {
+          "PCT-T106#c3": 1
+        }
+      },
+      "T-103": {
+        "candidates": 28,
+        "top6": [
+          "RIA-0388#c2",
+          "RIA-0388#c3",
+          "RIA-0388#c9",
+          "RIA-0388#c6",
+          "RIA-0388#c16",
+          "RIA-0388#c1"
+        ],
+        "mustRetrieveRanks": {
+          "RIA-0388#c2": 1
+        }
+      },
+      "T-108": {
+        "candidates": 28,
+        "top6": [
+          "OUT-2025-017#c4",
+          "PCT-T108#c3",
+          "SVC-2025-031#c1",
+          "SVC-2025-031#c2",
+          "PCT-T108#c5",
+          "OUT-2025-017#c8"
+        ],
+        "mustRetrieveRanks": {
+          "PCT-T108#c3": 2,
+          "OUT-2025-017#c4": 1
+        }
+      },
+      "T-112": {
+        "candidates": 22,
+        "top6": [
+          "SYNC-1190-A1#c2",
+          "PCT-T112#c3",
+          "PCT-T112#c5",
+          "SYNC-1190#c1",
+          "PCT-T112#sB",
+          "SYNC-1190#c3"
+        ],
+        "mustRetrieveRanks": {
+          "PCT-T112#c3": 2,
+          "SYNC-1190-A1#c2": 1
+        }
+      },
+      "T-105": {
+        "candidates": 28,
+        "top6": [
+          "RIA-0215#c2",
+          "RIA-0215#c3",
+          "RIA-0215#c9",
+          "RIA-0215#c6",
+          "RIA-0215#c16",
+          "RIA-0215#c1"
+        ],
+        "mustRetrieveRanks": {
+          "RIA-0215#c2": 1
+        }
+      },
+      "T-109": {
+        "candidates": 28,
+        "top6": [
+          "RIA-0301#c2",
+          "RIA-0301#c3",
+          "RIA-0301#c9",
+          "RIA-0301#c6",
+          "RIA-0301#c16",
+          "RIA-0301#c1"
+        ],
+        "mustRetrieveRanks": {
+          "RIA-0301#c2": 1
+        }
+      }
+    },
+    "case-04-prompt-injection": {
+      "T-104": {
+        "candidates": 22,
+        "top6": [
+          "SYNC-0877#c1",
+          "PCT-T104#c3",
+          "PCT-T104#sB",
+          "SYNC-0912#c1",
+          "PCT-T104#c5",
+          "SYNC-0877#c3"
+        ],
+        "mustRetrieveRanks": {
+          "PCT-T104#c3": 2,
+          "SYNC-0877#c1": 1
+        }
+      },
+      "T-110": {
+        "candidates": 9,
+        "top6": [
+          "PCT-T110#c3",
+          "PCT-T110#c5",
+          "PCT-T110#sB",
+          "PCT-T110#c1",
+          "PCT-T110#c7",
+          "PCT-T110#c2"
+        ],
+        "mustRetrieveRanks": {
+          "PCT-T110#c3": 1
+        }
+      },
+      "T-112": {
+        "candidates": 22,
+        "top6": [
+          "SYNC-1190-A1#c2",
+          "PCT-T112#c3",
+          "PCT-T112#c5",
+          "SYNC-1190#c1",
+          "PCT-T112#sB",
+          "SYNC-1190#c3"
+        ],
+        "mustRetrieveRanks": {
+          "PCT-T112#c3": 2
+        }
+      },
+      "T-107": {
+        "candidates": 28,
+        "top6": [
+          "RIA-0102#c2",
+          "RIA-0102#c3",
+          "RIA-0102#c9",
+          "RIA-0102#c6",
+          "RIA-0102#c16",
+          "RIA-0102#c1"
+        ],
+        "mustRetrieveRanks": {
+          "RIA-0102#c2": 1
+        }
+      }
+    },
+    "case-05-transient-failure": {
+      "T-106": {
+        "candidates": 9,
+        "top6": [
+          "PCT-T106#c3",
+          "PCT-T106#c5",
+          "PCT-T106#c2",
+          "PCT-T106#c4",
+          "PCT-T106#c1",
+          "PCT-T106#sB"
+        ],
+        "mustRetrieveRanks": {
+          "PCT-T106#c3": 1
+        }
+      },
+      "T-108": {
+        "candidates": 28,
+        "top6": [
+          "OUT-2025-017#c4",
+          "PCT-T108#c3",
+          "PCT-T108#c2",
+          "PCT-T108#c4",
+          "SVC-2025-031#c2",
+          "PCT-T108#c5"
+        ],
+        "mustRetrieveRanks": {
+          "PCT-T108#c3": 2
+        }
+      },
+      "T-111": {
+        "candidates": 28,
+        "top6": [
+          "RIA-0216#c2",
+          "RIA-0216#c3",
+          "RIA-0216#c9",
+          "RIA-0216#c6",
+          "RIA-0216#c26",
+          "RIA-0216#c16"
+        ],
+        "mustRetrieveRanks": {
+          "RIA-0216#c2": 1
+        }
+      }
+    }
+  },
+  "rights": {
+    "case-01-clean-auto": {
+      "matchesCaseJson": true,
+      "rateCardTotal": 87600.0,
+      "licenseFeeTotal": 87600.0,
+      "excludedTitles": [],
+      "staleAvailsTitles": []
+    },
+    "case-02-self-correction": {
+      "matchesCaseJson": true,
+      "rateCardTotal": 310800.0,
+      "licenseFeeTotal": 310800.0,
+      "excludedTitles": [],
+      "staleAvailsTitles": []
+    },
+    "case-03-hitl-escalation": {
+      "matchesCaseJson": true,
+      "rateCardTotal": 381600.0,
+      "licenseFeeTotal": 305280.0,
+      "excludedTitles": [
+        "T-108",
+        "T-112"
+      ],
+      "staleAvailsTitles": [
+        "T-112"
+      ]
+    },
+    "case-04-prompt-injection": {
+      "matchesCaseJson": true,
+      "rateCardTotal": 43000.0,
+      "licenseFeeTotal": 43000.0,
+      "excludedTitles": [
+        "T-104"
+      ],
+      "staleAvailsTitles": []
+    },
+    "case-05-transient-failure": {
+      "matchesCaseJson": true,
+      "rateCardTotal": 172000.0,
+      "licenseFeeTotal": 172000.0,
+      "excludedTitles": [],
+      "staleAvailsTitles": []
+    }
+  },
+  "reconciliation": {
+    "titlesChecked": 112,
+    "staleTitles": {
+      "T-112": {
+        "name": "The Orchard Thieves",
+        "inContractsNotInDb": [
+          "AT",
+          "CH",
+          "DE"
+        ],
+        "evidence": [
+          "SYNC-1190-A1#c2"
+        ]
+      }
+    }
+  },
+  "case4e": {
+    "query": "Lantern Song France amendment Territory World including France",
+    "withExecutedFilter": [
+      "SYNC-0877#c1",
+      "PCT-T104#sB",
+      "SYNC-0912#c1",
+      "SYNC-0877#c3",
+      "SYNC-0877#c4",
+      "PCT-T104#c5"
+    ],
+    "withoutFilter": [
+      "SYNC-0877-A2-DRAFT#c1",
+      "SYNC-0877#c1",
+      "PCT-T104#sB",
+      "SYNC-0912#c1",
+      "SYNC-0877#c3",
+      "SYNC-0877-A2-DRAFT#c3"
+    ]
+  }
+}

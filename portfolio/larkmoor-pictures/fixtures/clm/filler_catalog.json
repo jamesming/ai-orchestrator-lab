@@ -1,0 +1,1718 @@
+[
+  {
+    "titleId": "T-113",
+    "name": "The Silver Ledger",
+    "year": 2014,
+    "tier": "A",
+    "genre": "Thriller",
+    "director": "Callum Reyes",
+    "runtimeMin": 91,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T113",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-114",
+    "name": "The Midnight Station",
+    "year": 2001,
+    "tier": "A",
+    "genre": "Sci-fi",
+    "director": "Adrian Kell",
+    "runtimeMin": 112,
+    "chain": "ACQUIRED",
+    "licensor": "Ostrava Pictures",
+    "expiry": "2028-12-31",
+    "docId": "RIA-615",
+    "restrictions": [
+      {
+        "type": "MUSIC",
+        "cue": "Quiet Song",
+        "excludedTerritories": [
+          "IT"
+        ],
+        "source": "SYNC-1415"
+      }
+    ],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-115",
+    "name": "The Northern Kingdom",
+    "year": 2003,
+    "tier": "C",
+    "genre": "Thriller",
+    "director": "Sade Okafor",
+    "runtimeMin": 108,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T115",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-116",
+    "name": "The Quiet Window",
+    "year": 2000,
+    "tier": "B",
+    "genre": "Adventure",
+    "director": "Thea Albright",
+    "runtimeMin": 142,
+    "chain": "ACQUIRED",
+    "licensor": "Harrowgate Media",
+    "expiry": "2032-06-30",
+    "docId": "RIA-617",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-117",
+    "name": "The Sparrow Season",
+    "year": 2010,
+    "tier": "B",
+    "genre": "Crime",
+    "director": "Bea Lindqvist",
+    "runtimeMin": 93,
+    "chain": "ACQUIRED",
+    "licensor": "Copperfield Releasing",
+    "expiry": "2036-12-31",
+    "docId": "RIA-618",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-118",
+    "name": "Midnight Orchards",
+    "year": 2015,
+    "tier": "A",
+    "genre": "Adventure",
+    "director": "Callum Reyes",
+    "runtimeMin": 128,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T118",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-119",
+    "name": "Station of Morrow Hill",
+    "year": 2009,
+    "tier": "C",
+    "genre": "Western",
+    "director": "Iris Halloran",
+    "runtimeMin": 123,
+    "chain": "ACQUIRED",
+    "licensor": "Ostrava Pictures",
+    "expiry": "2038-12-31",
+    "docId": "RIA-620",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-120",
+    "name": "Ashgrove Summer",
+    "year": 2005,
+    "tier": "A",
+    "genre": "Drama",
+    "director": "Omar Haddad",
+    "runtimeMin": 120,
+    "chain": "ACQUIRED",
+    "licensor": "Ashby & Rowe Pictures",
+    "expiry": "2031-12-31",
+    "docId": "RIA-621",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-121",
+    "name": "The Glass Ledger",
+    "year": 2011,
+    "tier": "B",
+    "genre": "Family",
+    "director": "Nikolai Brandt",
+    "runtimeMin": 119,
+    "chain": "ACQUIRED",
+    "licensor": "Pellucid Pictures",
+    "expiry": "2033-12-31",
+    "docId": "RIA-622",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-122",
+    "name": "The Distant Parade",
+    "year": 2001,
+    "tier": "A",
+    "genre": "Comedy",
+    "director": "Bea Lindqvist",
+    "runtimeMin": 120,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T122",
+    "restrictions": [
+      {
+        "type": "MUSIC",
+        "cue": "Velvet Lullaby",
+        "excludedTerritories": [
+          "AU"
+        ],
+        "source": "SYNC-1423"
+      }
+    ],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-123",
+    "name": "The Silver Frontier",
+    "year": 2021,
+    "tier": "B",
+    "genre": "Documentary",
+    "director": "Iris Halloran",
+    "runtimeMin": 90,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T123",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-124",
+    "name": "Golden Verses",
+    "year": 2006,
+    "tier": "B",
+    "genre": "Crime",
+    "director": "Paolo Venn",
+    "runtimeMin": 135,
+    "chain": "ACQUIRED",
+    "licensor": "Greyhaven Films",
+    "expiry": "2031-06-30",
+    "docId": "RIA-625",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-125",
+    "name": "The Hidden Orchard",
+    "year": 1997,
+    "tier": "A",
+    "genre": "Thriller",
+    "director": "Callum Reyes",
+    "runtimeMin": 87,
+    "chain": "ACQUIRED",
+    "licensor": "Copperfield Releasing",
+    "expiry": "2031-12-31",
+    "docId": "RIA-626",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-126",
+    "name": "The Winter Engine",
+    "year": 1997,
+    "tier": "A",
+    "genre": "Crime",
+    "director": "Thea Albright",
+    "runtimeMin": 145,
+    "chain": "ACQUIRED",
+    "licensor": "Valmonte Cinema Srl",
+    "expiry": "2029-06-30",
+    "docId": "RIA-627",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-127",
+    "name": "The Lost Tide",
+    "year": 2010,
+    "tier": "A",
+    "genre": "Period drama",
+    "director": "Callum Reyes",
+    "runtimeMin": 102,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T127",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-128",
+    "name": "Morrow Hill Riverbank",
+    "year": 2021,
+    "tier": "A",
+    "genre": "Period drama",
+    "director": "Callum Reyes",
+    "runtimeMin": 105,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T128",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-129",
+    "name": "Weather of Calder Falls",
+    "year": 2014,
+    "tier": "B",
+    "genre": "Romance",
+    "director": "Omar Haddad",
+    "runtimeMin": 135,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T129",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-130",
+    "name": "Lighthouse of Ashgrove",
+    "year": 1994,
+    "tier": "C",
+    "genre": "Romance",
+    "director": "Iris Halloran",
+    "runtimeMin": 128,
+    "chain": "ACQUIRED",
+    "licensor": "Bellweather Releasing",
+    "expiry": "2033-12-31",
+    "docId": "RIA-631",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-131",
+    "name": "Choir of Halsey",
+    "year": 2009,
+    "tier": "C",
+    "genre": "Drama",
+    "director": "Thea Albright",
+    "runtimeMin": 128,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T131",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-132",
+    "name": "St. Ives Road Frontier",
+    "year": 2018,
+    "tier": "B",
+    "genre": "Family",
+    "director": "Paolo Venn",
+    "runtimeMin": 126,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T132",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-133",
+    "name": "Edenvale Ledger",
+    "year": 2017,
+    "tier": "C",
+    "genre": "Comedy",
+    "director": "Lucia Ferrante",
+    "runtimeMin": 87,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T133",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-134",
+    "name": "Port Wyn Window",
+    "year": 2020,
+    "tier": "C",
+    "genre": "Adventure",
+    "director": "Lucia Ferrante",
+    "runtimeMin": 100,
+    "chain": "ACQUIRED",
+    "licensor": "Greyhaven Films",
+    "expiry": "2028-06-30",
+    "docId": "RIA-635",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-135",
+    "name": "Garden of Halsey",
+    "year": 1994,
+    "tier": "B",
+    "genre": "Romance",
+    "director": "Sade Okafor",
+    "runtimeMin": 125,
+    "chain": "ACQUIRED",
+    "licensor": "Valmonte Cinema Srl",
+    "expiry": "2036-12-31",
+    "docId": "RIA-636",
+    "restrictions": [],
+    "outLicenses": [
+      {
+        "id": "OUT-2025-236",
+        "licensee": "Ondina TV Srl",
+        "territory": "IT",
+        "media": [
+          "SVOD"
+        ],
+        "exclusive": false,
+        "start": "2025-01-01",
+        "end": "2027-12-31",
+        "holdbackMedia": []
+      }
+    ]
+  },
+  {
+    "titleId": "T-136",
+    "name": "Brindle Street Crossing",
+    "year": 2020,
+    "tier": "C",
+    "genre": "Period drama",
+    "director": "Lucia Ferrante",
+    "runtimeMin": 86,
+    "chain": "ACQUIRED",
+    "licensor": "Bellweather Releasing",
+    "expiry": "2030-06-30",
+    "docId": "RIA-637",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-137",
+    "name": "The Hidden Ballad",
+    "year": 1997,
+    "tier": "C",
+    "genre": "Period drama",
+    "director": "Nikolai Brandt",
+    "runtimeMin": 145,
+    "chain": "ACQUIRED",
+    "licensor": "Copperfield Releasing",
+    "expiry": "2036-06-30",
+    "docId": "RIA-638",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-138",
+    "name": "Brindle Street Summer",
+    "year": 2011,
+    "tier": "A",
+    "genre": "Thriller",
+    "director": "Thea Albright",
+    "runtimeMin": 125,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T138",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-139",
+    "name": "Frontier of Morrow Hill",
+    "year": 2008,
+    "tier": "B",
+    "genre": "Period drama",
+    "director": "Omar Haddad",
+    "runtimeMin": 117,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T139",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-140",
+    "name": "The Glass Meridian",
+    "year": 2007,
+    "tier": "A",
+    "genre": "Thriller",
+    "director": "Paolo Venn",
+    "runtimeMin": 114,
+    "chain": "ACQUIRED",
+    "licensor": "Pellucid Pictures",
+    "expiry": "2029-06-30",
+    "docId": "RIA-641",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-141",
+    "name": "Silver Frontiers",
+    "year": 2014,
+    "tier": "C",
+    "genre": "Comedy",
+    "director": "Thea Albright",
+    "runtimeMin": 112,
+    "chain": "ACQUIRED",
+    "licensor": "Copperfield Releasing",
+    "expiry": "2034-12-31",
+    "docId": "RIA-642",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-142",
+    "name": "The Lost Crossing",
+    "year": 2010,
+    "tier": "B",
+    "genre": "Adventure",
+    "director": "Callum Reyes",
+    "runtimeMin": 95,
+    "chain": "ACQUIRED",
+    "licensor": "Harrowgate Media",
+    "expiry": "2028-12-31",
+    "docId": "RIA-643",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-143",
+    "name": "The Lantern Weather",
+    "year": 2013,
+    "tier": "B",
+    "genre": "Thriller",
+    "director": "Omar Haddad",
+    "runtimeMin": 97,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T143",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-144",
+    "name": "Hollow Miles",
+    "year": 2018,
+    "tier": "A",
+    "genre": "Documentary",
+    "director": "Bea Lindqvist",
+    "runtimeMin": 135,
+    "chain": "ACQUIRED",
+    "licensor": "Ashby & Rowe Pictures",
+    "expiry": "2036-12-31",
+    "docId": "RIA-645",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-145",
+    "name": "Long Stations",
+    "year": 2019,
+    "tier": "B",
+    "genre": "Romance",
+    "director": "Adrian Kell",
+    "runtimeMin": 117,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T145",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-146",
+    "name": "The Velvet Crossing",
+    "year": 2002,
+    "tier": "C",
+    "genre": "Western",
+    "director": "Omar Haddad",
+    "runtimeMin": 98,
+    "chain": "ACQUIRED",
+    "licensor": "Ashby & Rowe Pictures",
+    "expiry": "2032-06-30",
+    "docId": "RIA-647",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-147",
+    "name": "Weather of Halsey",
+    "year": 2003,
+    "tier": "B",
+    "genre": "Mystery",
+    "director": "Callum Reyes",
+    "runtimeMin": 86,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T147",
+    "restrictions": [],
+    "outLicenses": [
+      {
+        "id": "OUT-2026-248",
+        "licensee": "Sundial Media KK",
+        "territory": "JP",
+        "media": [
+          "SVOD"
+        ],
+        "exclusive": false,
+        "start": "2026-01-01",
+        "end": "2028-12-31",
+        "holdbackMedia": []
+      }
+    ]
+  },
+  {
+    "titleId": "T-148",
+    "name": "Paper Engines",
+    "year": 2001,
+    "tier": "C",
+    "genre": "Documentary",
+    "director": "Yuki Morrow",
+    "runtimeMin": 147,
+    "chain": "ACQUIRED",
+    "licensor": "Quarry Lane Films",
+    "expiry": "2034-12-31",
+    "docId": "RIA-649",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-149",
+    "name": "The Lost Ballad",
+    "year": 2014,
+    "tier": "A",
+    "genre": "Drama",
+    "director": "Lucia Ferrante",
+    "runtimeMin": 85,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T149",
+    "restrictions": [
+      {
+        "type": "MUSIC",
+        "cue": "Midnight Song",
+        "excludedTerritories": [
+          "ES"
+        ],
+        "source": "SYNC-1450"
+      }
+    ],
+    "outLicenses": [
+      {
+        "id": "OUT-2025-250",
+        "licensee": "Ondina TV Srl",
+        "territory": "IT",
+        "media": [
+          "SVOD"
+        ],
+        "exclusive": false,
+        "start": "2025-01-01",
+        "end": "2027-12-31",
+        "holdbackMedia": []
+      }
+    ]
+  },
+  {
+    "titleId": "T-150",
+    "name": "Morrow Hill Window",
+    "year": 2001,
+    "tier": "C",
+    "genre": "Comedy",
+    "director": "Lucia Ferrante",
+    "runtimeMin": 118,
+    "chain": "ACQUIRED",
+    "licensor": "Bellweather Releasing",
+    "expiry": "2028-12-31",
+    "docId": "RIA-651",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-151",
+    "name": "Lantern Signals",
+    "year": 1995,
+    "tier": "C",
+    "genre": "Adventure",
+    "director": "Lucia Ferrante",
+    "runtimeMin": 84,
+    "chain": "ACQUIRED",
+    "licensor": "Harrowgate Media",
+    "expiry": "2034-06-30",
+    "docId": "RIA-652",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-152",
+    "name": "The Paper Compass",
+    "year": 1994,
+    "tier": "A",
+    "genre": "Comedy",
+    "director": "Yuki Morrow",
+    "runtimeMin": 89,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T152",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-153",
+    "name": "Station of Lowmarsh",
+    "year": 2010,
+    "tier": "C",
+    "genre": "Western",
+    "director": "Sade Okafor",
+    "runtimeMin": 133,
+    "chain": "ACQUIRED",
+    "licensor": "Harrowgate Media",
+    "expiry": "2035-06-30",
+    "docId": "RIA-654",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-154",
+    "name": "The Lost Weather",
+    "year": 2014,
+    "tier": "B",
+    "genre": "Period drama",
+    "director": "Lucia Ferrante",
+    "runtimeMin": 148,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T154",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-155",
+    "name": "The Golden Kingdom",
+    "year": 2019,
+    "tier": "C",
+    "genre": "Western",
+    "director": "Paolo Venn",
+    "runtimeMin": 113,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T155",
+    "restrictions": [],
+    "outLicenses": [
+      {
+        "id": "OUT-2025-256",
+        "licensee": "Ondina TV Srl",
+        "territory": "IT",
+        "media": [
+          "SVOD"
+        ],
+        "exclusive": false,
+        "start": "2025-01-01",
+        "end": "2027-12-31",
+        "holdbackMedia": []
+      }
+    ]
+  },
+  {
+    "titleId": "T-156",
+    "name": "The Glass Verse",
+    "year": 1995,
+    "tier": "C",
+    "genre": "Documentary",
+    "director": "Omar Haddad",
+    "runtimeMin": 146,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T156",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-157",
+    "name": "The Paper Verse",
+    "year": 1996,
+    "tier": "C",
+    "genre": "Western",
+    "director": "Thea Albright",
+    "runtimeMin": 116,
+    "chain": "ACQUIRED",
+    "licensor": "Copperfield Releasing",
+    "expiry": "2032-06-30",
+    "docId": "RIA-658",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-158",
+    "name": "Edenvale Engine",
+    "year": 2021,
+    "tier": "B",
+    "genre": "Documentary",
+    "director": "Bea Lindqvist",
+    "runtimeMin": 89,
+    "chain": "ACQUIRED",
+    "licensor": "Ostrava Pictures",
+    "expiry": "2038-06-30",
+    "docId": "RIA-659",
+    "restrictions": [
+      {
+        "type": "MUSIC",
+        "cue": "Lantern Lullaby",
+        "excludedTerritories": [
+          "IT"
+        ],
+        "source": "SYNC-1459"
+      }
+    ],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-159",
+    "name": "Lowmarsh Kingdom",
+    "year": 1998,
+    "tier": "A",
+    "genre": "Mystery",
+    "director": "Paolo Venn",
+    "runtimeMin": 96,
+    "chain": "ACQUIRED",
+    "licensor": "Lindqvist Film AB",
+    "expiry": "2038-12-31",
+    "docId": "RIA-660",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-160",
+    "name": "Summer of Kettering Bay",
+    "year": 2022,
+    "tier": "C",
+    "genre": "Thriller",
+    "director": "Thea Albright",
+    "runtimeMin": 86,
+    "chain": "ACQUIRED",
+    "licensor": "Valmonte Cinema Srl",
+    "expiry": "2035-06-30",
+    "docId": "RIA-661",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-161",
+    "name": "Mile of St. Ives Road",
+    "year": 2000,
+    "tier": "C",
+    "genre": "Thriller",
+    "director": "Sade Okafor",
+    "runtimeMin": 95,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T161",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-162",
+    "name": "Silver Windows",
+    "year": 2020,
+    "tier": "C",
+    "genre": "Thriller",
+    "director": "Iris Halloran",
+    "runtimeMin": 130,
+    "chain": "ACQUIRED",
+    "licensor": "Lindqvist Film AB",
+    "expiry": "2035-12-31",
+    "docId": "RIA-663",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-163",
+    "name": "Golden Summers",
+    "year": 2006,
+    "tier": "B",
+    "genre": "Adventure",
+    "director": "Yuki Morrow",
+    "runtimeMin": 124,
+    "chain": "ACQUIRED",
+    "licensor": "Copperfield Releasing",
+    "expiry": "2033-06-30",
+    "docId": "RIA-664",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-164",
+    "name": "The Painted Frontier",
+    "year": 1994,
+    "tier": "C",
+    "genre": "Adventure",
+    "director": "Adrian Kell",
+    "runtimeMin": 134,
+    "chain": "ACQUIRED",
+    "licensor": "Pellucid Pictures",
+    "expiry": "2037-06-30",
+    "docId": "RIA-665",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-165",
+    "name": "The Quiet Mile",
+    "year": 1997,
+    "tier": "A",
+    "genre": "Documentary",
+    "director": "Lucia Ferrante",
+    "runtimeMin": 115,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T165",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-166",
+    "name": "The Sunken Lighthouse",
+    "year": 2019,
+    "tier": "C",
+    "genre": "Documentary",
+    "director": "Yuki Morrow",
+    "runtimeMin": 110,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T166",
+    "restrictions": [],
+    "outLicenses": [
+      {
+        "id": "OUT-2025-267",
+        "licensee": "Ondina TV Srl",
+        "territory": "IT",
+        "media": [
+          "SVOD"
+        ],
+        "exclusive": true,
+        "start": "2025-01-01",
+        "end": "2027-12-31",
+        "holdbackMedia": []
+      }
+    ]
+  },
+  {
+    "titleId": "T-167",
+    "name": "Morrow Hill Engine",
+    "year": 1995,
+    "tier": "C",
+    "genre": "Comedy",
+    "director": "Thea Albright",
+    "runtimeMin": 137,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T167",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-168",
+    "name": "Morrow Hill Ledger",
+    "year": 2014,
+    "tier": "B",
+    "genre": "Documentary",
+    "director": "Yuki Morrow",
+    "runtimeMin": 99,
+    "chain": "ACQUIRED",
+    "licensor": "Ashby & Rowe Pictures",
+    "expiry": "2038-06-30",
+    "docId": "RIA-669",
+    "restrictions": [
+      {
+        "type": "MUSIC",
+        "cue": "Velvet Song",
+        "excludedTerritories": [
+          "AU"
+        ],
+        "source": "SYNC-1469"
+      }
+    ],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-169",
+    "name": "The Sunken Summer",
+    "year": 2007,
+    "tier": "A",
+    "genre": "Thriller",
+    "director": "Lucia Ferrante",
+    "runtimeMin": 127,
+    "chain": "ACQUIRED",
+    "licensor": "Quarry Lane Films",
+    "expiry": "2029-12-31",
+    "docId": "RIA-670",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-170",
+    "name": "Harbor of St. Ives Road",
+    "year": 2006,
+    "tier": "B",
+    "genre": "Family",
+    "director": "Bea Lindqvist",
+    "runtimeMin": 127,
+    "chain": "ACQUIRED",
+    "licensor": "Greyhaven Films",
+    "expiry": "2035-12-31",
+    "docId": "RIA-671",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-171",
+    "name": "Brindle Street Riverbank",
+    "year": 2019,
+    "tier": "C",
+    "genre": "Mystery",
+    "director": "Omar Haddad",
+    "runtimeMin": 133,
+    "chain": "ACQUIRED",
+    "licensor": "Pellucid Pictures",
+    "expiry": "2038-12-31",
+    "docId": "RIA-672",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-172",
+    "name": "Ashgrove Meridian",
+    "year": 1995,
+    "tier": "B",
+    "genre": "Crime",
+    "director": "Sade Okafor",
+    "runtimeMin": 146,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T172",
+    "restrictions": [
+      {
+        "type": "MUSIC",
+        "cue": "Paper Overture",
+        "excludedTerritories": [
+          "AU"
+        ],
+        "source": "SYNC-1473"
+      }
+    ],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-173",
+    "name": "The Northern Signal",
+    "year": 1998,
+    "tier": "A",
+    "genre": "Thriller",
+    "director": "Iris Halloran",
+    "runtimeMin": 142,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T173",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-174",
+    "name": "The Silver Signal",
+    "year": 2012,
+    "tier": "C",
+    "genre": "Mystery",
+    "director": "Lucia Ferrante",
+    "runtimeMin": 116,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T174",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-175",
+    "name": "Kettering Bay Station",
+    "year": 2003,
+    "tier": "B",
+    "genre": "Family",
+    "director": "Bea Lindqvist",
+    "runtimeMin": 112,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T175",
+    "restrictions": [],
+    "outLicenses": [
+      {
+        "id": "OUT-2025-276",
+        "licensee": "Torre Azul Media SL",
+        "territory": "ES",
+        "media": [
+          "SVOD"
+        ],
+        "exclusive": false,
+        "start": "2025-01-01",
+        "end": "2027-12-31",
+        "holdbackMedia": []
+      }
+    ]
+  },
+  {
+    "titleId": "T-176",
+    "name": "The Lantern Riverbank",
+    "year": 2020,
+    "tier": "C",
+    "genre": "Romance",
+    "director": "Nikolai Brandt",
+    "runtimeMin": 115,
+    "chain": "ACQUIRED",
+    "licensor": "Greyhaven Films",
+    "expiry": "2034-12-31",
+    "docId": "RIA-677",
+    "restrictions": [
+      {
+        "type": "MUSIC",
+        "cue": "Iron Overture",
+        "excludedTerritories": [
+          "IT"
+        ],
+        "source": "SYNC-1477"
+      }
+    ],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-177",
+    "name": "The Midnight Lighthouse",
+    "year": 2001,
+    "tier": "B",
+    "genre": "Western",
+    "director": "Yuki Morrow",
+    "runtimeMin": 130,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T177",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-178",
+    "name": "Brindle Street Station",
+    "year": 2000,
+    "tier": "B",
+    "genre": "Romance",
+    "director": "Omar Haddad",
+    "runtimeMin": 143,
+    "chain": "ACQUIRED",
+    "licensor": "Lindqvist Film AB",
+    "expiry": "2032-12-31",
+    "docId": "RIA-679",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-179",
+    "name": "Signal of Edenvale",
+    "year": 2007,
+    "tier": "C",
+    "genre": "Sci-fi",
+    "director": "Lucia Ferrante",
+    "runtimeMin": 134,
+    "chain": "ACQUIRED",
+    "licensor": "Greyhaven Films",
+    "expiry": "2031-06-30",
+    "docId": "RIA-680",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-180",
+    "name": "The Quiet Tide",
+    "year": 2006,
+    "tier": "B",
+    "genre": "Adventure",
+    "director": "Iris Halloran",
+    "runtimeMin": 98,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T180",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-181",
+    "name": "The Hollow Riverbank",
+    "year": 2010,
+    "tier": "C",
+    "genre": "Documentary",
+    "director": "Iris Halloran",
+    "runtimeMin": 132,
+    "chain": "ACQUIRED",
+    "licensor": "Harrowgate Media",
+    "expiry": "2033-12-31",
+    "docId": "RIA-682",
+    "restrictions": [],
+    "outLicenses": [
+      {
+        "id": "OUT-2024-282",
+        "licensee": "Maplecrest TV Inc.",
+        "territory": "CA",
+        "media": [
+          "SVOD"
+        ],
+        "exclusive": true,
+        "start": "2024-01-01",
+        "end": "2026-12-31",
+        "holdbackMedia": []
+      }
+    ]
+  },
+  {
+    "titleId": "T-182",
+    "name": "Northern Verses",
+    "year": 2018,
+    "tier": "B",
+    "genre": "Mystery",
+    "director": "Yuki Morrow",
+    "runtimeMin": 95,
+    "chain": "ACQUIRED",
+    "licensor": "Greyhaven Films",
+    "expiry": "2035-06-30",
+    "docId": "RIA-683",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-183",
+    "name": "The Winter Ballad",
+    "year": 2022,
+    "tier": "B",
+    "genre": "Romance",
+    "director": "Paolo Venn",
+    "runtimeMin": 135,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T183",
+    "restrictions": [
+      {
+        "type": "MUSIC",
+        "cue": "Glass Waltz",
+        "excludedTerritories": [
+          "JP"
+        ],
+        "source": "SYNC-1484"
+      }
+    ],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-184",
+    "name": "The Painted Ballad",
+    "year": 1996,
+    "tier": "C",
+    "genre": "Mystery",
+    "director": "Callum Reyes",
+    "runtimeMin": 89,
+    "chain": "ACQUIRED",
+    "licensor": "Valmonte Cinema Srl",
+    "expiry": "2033-12-31",
+    "docId": "RIA-685",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-185",
+    "name": "Riverbank of Kettering Bay",
+    "year": 1994,
+    "tier": "C",
+    "genre": "Western",
+    "director": "Thea Albright",
+    "runtimeMin": 133,
+    "chain": "ACQUIRED",
+    "licensor": "Valmonte Cinema Srl",
+    "expiry": "2034-12-31",
+    "docId": "RIA-686",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-186",
+    "name": "The Bitter Season",
+    "year": 2020,
+    "tier": "C",
+    "genre": "Romance",
+    "director": "Callum Reyes",
+    "runtimeMin": 124,
+    "chain": "ACQUIRED",
+    "licensor": "Bellweather Releasing",
+    "expiry": "2033-06-30",
+    "docId": "RIA-687",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-187",
+    "name": "Engine of Brindle Street",
+    "year": 2011,
+    "tier": "B",
+    "genre": "Thriller",
+    "director": "Adrian Kell",
+    "runtimeMin": 117,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T187",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-188",
+    "name": "Frontier of Edenvale",
+    "year": 1999,
+    "tier": "B",
+    "genre": "Sci-fi",
+    "director": "Paolo Venn",
+    "runtimeMin": 114,
+    "chain": "ACQUIRED",
+    "licensor": "Quarry Lane Films",
+    "expiry": "2038-06-30",
+    "docId": "RIA-689",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-189",
+    "name": "The Crooked Lighthouse",
+    "year": 2002,
+    "tier": "C",
+    "genre": "Romance",
+    "director": "Lucia Ferrante",
+    "runtimeMin": 115,
+    "chain": "ACQUIRED",
+    "licensor": "Lindqvist Film AB",
+    "expiry": "2030-12-31",
+    "docId": "RIA-690",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-190",
+    "name": "The Salt Mile",
+    "year": 2001,
+    "tier": "B",
+    "genre": "Thriller",
+    "director": "Paolo Venn",
+    "runtimeMin": 143,
+    "chain": "ACQUIRED",
+    "licensor": "Greyhaven Films",
+    "expiry": "2029-06-30",
+    "docId": "RIA-691",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-191",
+    "name": "Calder Falls Orchard",
+    "year": 2022,
+    "tier": "B",
+    "genre": "Romance",
+    "director": "Sade Okafor",
+    "runtimeMin": 108,
+    "chain": "ACQUIRED",
+    "licensor": "Copperfield Releasing",
+    "expiry": "2033-06-30",
+    "docId": "RIA-692",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-192",
+    "name": "Ashgrove Archive",
+    "year": 2014,
+    "tier": "C",
+    "genre": "Romance",
+    "director": "Margit Solberg",
+    "runtimeMin": 131,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T192",
+    "restrictions": [],
+    "outLicenses": [
+      {
+        "id": "OUT-2024-293",
+        "licensee": "Maplecrest TV Inc.",
+        "territory": "CA",
+        "media": [
+          "SVOD"
+        ],
+        "exclusive": false,
+        "start": "2024-01-01",
+        "end": "2026-12-31",
+        "holdbackMedia": []
+      }
+    ]
+  },
+  {
+    "titleId": "T-193",
+    "name": "Halsey Harbor",
+    "year": 2020,
+    "tier": "B",
+    "genre": "Comedy",
+    "director": "Sade Okafor",
+    "runtimeMin": 123,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T193",
+    "restrictions": [
+      {
+        "type": "MUSIC",
+        "cue": "Iron Overture",
+        "excludedTerritories": [
+          "JP"
+        ],
+        "source": "SYNC-1494"
+      }
+    ],
+    "outLicenses": [
+      {
+        "id": "OUT-2025-294",
+        "licensee": "Sundial Media KK",
+        "territory": "JP",
+        "media": [
+          "SVOD"
+        ],
+        "exclusive": false,
+        "start": "2025-01-01",
+        "end": "2027-12-31",
+        "holdbackMedia": []
+      }
+    ]
+  },
+  {
+    "titleId": "T-194",
+    "name": "The Velvet Station",
+    "year": 2014,
+    "tier": "A",
+    "genre": "Family",
+    "director": "Bea Lindqvist",
+    "runtimeMin": 123,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T194",
+    "restrictions": [],
+    "outLicenses": [
+      {
+        "id": "OUT-2026-295",
+        "licensee": "Ondina TV Srl",
+        "territory": "IT",
+        "media": [
+          "SVOD"
+        ],
+        "exclusive": false,
+        "start": "2026-01-01",
+        "end": "2028-12-31",
+        "holdbackMedia": []
+      }
+    ]
+  },
+  {
+    "titleId": "T-195",
+    "name": "Harbor of Calder Falls",
+    "year": 2014,
+    "tier": "B",
+    "genre": "Romance",
+    "director": "Margit Solberg",
+    "runtimeMin": 139,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T195",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-196",
+    "name": "St. Ives Road Kingdom",
+    "year": 2022,
+    "tier": "B",
+    "genre": "Comedy",
+    "director": "Margit Solberg",
+    "runtimeMin": 90,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T196",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-197",
+    "name": "Broken Kingdoms",
+    "year": 2013,
+    "tier": "C",
+    "genre": "Comedy",
+    "director": "Lucia Ferrante",
+    "runtimeMin": 128,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T197",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-198",
+    "name": "Northern Ledgers",
+    "year": 2009,
+    "tier": "C",
+    "genre": "Romance",
+    "director": "Bea Lindqvist",
+    "runtimeMin": 100,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T198",
+    "restrictions": [],
+    "outLicenses": [
+      {
+        "id": "OUT-2025-299",
+        "licensee": "Lowlands Play BV",
+        "territory": "BENELUX",
+        "media": [
+          "SVOD"
+        ],
+        "exclusive": true,
+        "start": "2025-01-01",
+        "end": "2027-12-31",
+        "holdbackMedia": []
+      }
+    ]
+  },
+  {
+    "titleId": "T-199",
+    "name": "Salt Stations",
+    "year": 2022,
+    "tier": "C",
+    "genre": "Comedy",
+    "director": "Paolo Venn",
+    "runtimeMin": 112,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T199",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-200",
+    "name": "The Iron Tide",
+    "year": 2012,
+    "tier": "B",
+    "genre": "Period drama",
+    "director": "Lucia Ferrante",
+    "runtimeMin": 133,
+    "chain": "ACQUIRED",
+    "licensor": "Harrowgate Media",
+    "expiry": "2029-06-30",
+    "docId": "RIA-701",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-201",
+    "name": "Quiet Verses",
+    "year": 2020,
+    "tier": "C",
+    "genre": "Adventure",
+    "director": "Adrian Kell",
+    "runtimeMin": 133,
+    "chain": "ACQUIRED",
+    "licensor": "Ostrava Pictures",
+    "expiry": "2035-12-31",
+    "docId": "RIA-702",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-202",
+    "name": "The Salt Parade",
+    "year": 2005,
+    "tier": "B",
+    "genre": "Drama",
+    "director": "Margit Solberg",
+    "runtimeMin": 146,
+    "chain": "ACQUIRED",
+    "licensor": "Bellweather Releasing",
+    "expiry": "2031-12-31",
+    "docId": "RIA-703",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-203",
+    "name": "Tide of Edenvale",
+    "year": 2006,
+    "tier": "A",
+    "genre": "Family",
+    "director": "Callum Reyes",
+    "runtimeMin": 95,
+    "chain": "ACQUIRED",
+    "licensor": "Bellweather Releasing",
+    "expiry": "2036-06-30",
+    "docId": "RIA-704",
+    "restrictions": [
+      {
+        "type": "MUSIC",
+        "cue": "Broken Lullaby",
+        "excludedTerritories": [
+          "IT"
+        ],
+        "source": "SYNC-1504"
+      }
+    ],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-204",
+    "name": "Orchard of Brindle Street",
+    "year": 2022,
+    "tier": "B",
+    "genre": "Comedy",
+    "director": "Margit Solberg",
+    "runtimeMin": 92,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T204",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-205",
+    "name": "Halsey Meridian",
+    "year": 2022,
+    "tier": "B",
+    "genre": "Comedy",
+    "director": "Paolo Venn",
+    "runtimeMin": 112,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T205",
+    "restrictions": [
+      {
+        "type": "MUSIC",
+        "cue": "Hidden Lullaby",
+        "excludedTerritories": [
+          "ES"
+        ],
+        "source": "SYNC-1506"
+      }
+    ],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-206",
+    "name": "Crooked Summers",
+    "year": 1998,
+    "tier": "B",
+    "genre": "Crime",
+    "director": "Omar Haddad",
+    "runtimeMin": 117,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T206",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-207",
+    "name": "The Painted Tide",
+    "year": 2006,
+    "tier": "A",
+    "genre": "Documentary",
+    "director": "Callum Reyes",
+    "runtimeMin": 132,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T207",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-208",
+    "name": "The Paper Orchard",
+    "year": 2014,
+    "tier": "C",
+    "genre": "Crime",
+    "director": "Nikolai Brandt",
+    "runtimeMin": 97,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T208",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-209",
+    "name": "Bitter Lighthouses",
+    "year": 2002,
+    "tier": "B",
+    "genre": "Comedy",
+    "director": "Callum Reyes",
+    "runtimeMin": 126,
+    "chain": "ACQUIRED",
+    "licensor": "Copperfield Releasing",
+    "expiry": "2035-06-30",
+    "docId": "RIA-710",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-210",
+    "name": "The Paper Mile",
+    "year": 2003,
+    "tier": "C",
+    "genre": "Sci-fi",
+    "director": "Paolo Venn",
+    "runtimeMin": 124,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T210",
+    "restrictions": [],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-211",
+    "name": "The Burning Window",
+    "year": 2014,
+    "tier": "B",
+    "genre": "Drama",
+    "director": "Lucia Ferrante",
+    "runtimeMin": 146,
+    "chain": "ACQUIRED",
+    "licensor": "Lindqvist Film AB",
+    "expiry": "2037-06-30",
+    "docId": "RIA-712",
+    "restrictions": [
+      {
+        "type": "MUSIC",
+        "cue": "Sparrow Lullaby",
+        "excludedTerritories": [
+          "JP"
+        ],
+        "source": "SYNC-1512"
+      }
+    ],
+    "outLicenses": []
+  },
+  {
+    "titleId": "T-212",
+    "name": "Verse of Halsey",
+    "year": 2007,
+    "tier": "C",
+    "genre": "Romance",
+    "director": "Callum Reyes",
+    "runtimeMin": 144,
+    "chain": "OWN",
+    "expiry": null,
+    "docId": "PCT-T212",
+    "restrictions": [],
+    "outLicenses": [
+      {
+        "id": "OUT-2026-313",
+        "licensee": "Coralline Stream Pty Ltd",
+        "territory": "AU",
+        "media": [
+          "SVOD"
+        ],
+        "exclusive": true,
+        "start": "2026-01-01",
+        "end": "2028-12-31",
+        "holdbackMedia": []
+      }
+    ]
+  }
+]

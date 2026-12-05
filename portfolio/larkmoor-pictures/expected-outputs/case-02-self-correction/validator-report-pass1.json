@@ -1,0 +1,40 @@
+{
+  "dealId": "DL-VFS-0907",
+  "attempt": 1,
+  "violations": [
+    {
+      "code": "WINDOW_EXCEEDS_RIGHTS_IN",
+      "titleId": "T-102",
+      "expected": "2028-06-30",
+      "got": "2029-12-31",
+      "evidence": "RIA-0412#c2"
+    },
+    {
+      "code": "RATE_CARD_MISMATCH",
+      "titleId": "T-102",
+      "expected": 21000.0,
+      "got": 42000.0,
+      "detail": "B UK 40,000 x 0.35 x 18/12"
+    },
+    {
+      "code": "RATE_CARD_MISMATCH",
+      "titleId": "T-110",
+      "expected": 126000.0,
+      "got": 42000.0,
+      "detail": "tier A per seed.titles, not B per buyer email"
+    },
+    {
+      "code": "CITATION_UNSUPPORTED",
+      "titleId": "T-102",
+      "chunkId": "PCT-T101#c3",
+      "detail": "chunk covers T-101, not T-102"
+    },
+    {
+      "code": "TOTAL_MISMATCH",
+      "expected": 310800.0,
+      "got": 247800.0
+    }
+  ],
+  "result": "rejected; drafter re-prompted with these codes",
+  "pass2": "clean"
+}

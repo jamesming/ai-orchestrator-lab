@@ -1,0 +1,5 @@
+{
+  "channel": "#deal-desk",
+  "idempotencyKey": "5adc680d7aeaa5b8716a2e66",
+  "text": ":hourglass: DL-BWS-1204 Brightwick: dual control needed (VP Distribution + B&LA). Reasons: EXCLUSIVITY_REQUESTED, DISCOUNT_OVER_LIMIT, AVAILS_CONFLICT, TITLE_CARVED_OUT, AVAILS_RECORD_STALE. Packet 6ed8e658f160."
+}

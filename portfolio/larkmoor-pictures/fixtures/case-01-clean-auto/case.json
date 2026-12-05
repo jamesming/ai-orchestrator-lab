@@ -1,0 +1,282 @@
+{
+  "caseId": "case-01-clean-auto",
+  "description": "Nordhavn Play requests 4 library titles, Nordics, non-exclusive SVOD, 24 months, at rate card. Every title is cleared in the executed contracts and the avails DB; $87,600.00 is under the $750,000 delegation, so the license is granted and issued under DP-LMP-2026.",
+  "input": {
+    "threadId": "lmp-thread-0001",
+    "dealId": "DL-NHP-2611",
+    "licenseeId": "LIC-NHP",
+    "licensee": "Nordhavn Play AS",
+    "emailFile": "email.txt",
+    "attachments": [
+      "license-request.pdf.txt"
+    ]
+  },
+  "faults": [],
+  "mockLlm": {
+    "extract": {
+      "territory": "NORDICS",
+      "media": "SVOD",
+      "windowStart": "2027-01-01",
+      "windowEnd": "2028-12-31",
+      "exclusive": false,
+      "titleNames": [
+        "The Copper Lanterns",
+        "The Last Cartographer",
+        "Night Ferry to Ostend",
+        "Wintergreen Avenue"
+      ],
+      "proposedDiscountPct": 0,
+      "nonstandardTerms": [],
+      "claimsRightsAmendment": false,
+      "requestedAction": "license titles"
+    },
+    "draftDeal": [
+      {
+        "attempt": 1,
+        "lines": [
+          {
+            "titleId": "T-101",
+            "title": "The Copper Lanterns",
+            "tier": "A",
+            "territory": "NORDICS",
+            "media": "SVOD",
+            "exclusive": false,
+            "requestedStart": "2027-01-01",
+            "requestedEnd": "2028-12-31",
+            "status": "OFFERED",
+            "windowStart": "2027-01-01",
+            "windowEnd": "2028-12-31",
+            "months": 24,
+            "windowCapped": false,
+            "rateCardFee": 36000.0,
+            "discountPct": 0.0,
+            "fee": 36000.0,
+            "citations": [
+              "PCT-T101#c3"
+            ]
+          },
+          {
+            "titleId": "T-106",
+            "title": "The Last Cartographer",
+            "tier": "A",
+            "territory": "NORDICS",
+            "media": "SVOD",
+            "exclusive": false,
+            "requestedStart": "2027-01-01",
+            "requestedEnd": "2028-12-31",
+            "status": "OFFERED",
+            "windowStart": "2027-01-01",
+            "windowEnd": "2028-12-31",
+            "months": 24,
+            "windowCapped": false,
+            "rateCardFee": 36000.0,
+            "discountPct": 0.0,
+            "fee": 36000.0,
+            "citations": [
+              "PCT-T106#c3"
+            ]
+          },
+          {
+            "titleId": "T-103",
+            "title": "Night Ferry to Ostend",
+            "tier": "B",
+            "territory": "NORDICS",
+            "media": "SVOD",
+            "exclusive": false,
+            "requestedStart": "2027-01-01",
+            "requestedEnd": "2028-12-31",
+            "status": "OFFERED",
+            "windowStart": "2027-01-01",
+            "windowEnd": "2028-12-31",
+            "months": 24,
+            "windowCapped": false,
+            "rateCardFee": 12000.0,
+            "discountPct": 0.0,
+            "fee": 12000.0,
+            "citations": [
+              "RIA-0388#c2"
+            ]
+          },
+          {
+            "titleId": "T-105",
+            "title": "Wintergreen Avenue",
+            "tier": "C",
+            "territory": "NORDICS",
+            "media": "SVOD",
+            "exclusive": false,
+            "requestedStart": "2027-01-01",
+            "requestedEnd": "2028-12-31",
+            "status": "OFFERED",
+            "windowStart": "2027-01-01",
+            "windowEnd": "2028-12-31",
+            "months": 24,
+            "windowCapped": false,
+            "rateCardFee": 3600.0,
+            "discountPct": 0.0,
+            "fee": 3600.0,
+            "citations": [
+              "RIA-0215#c2"
+            ]
+          }
+        ],
+        "territory": "NORDICS",
+        "media": "SVOD",
+        "exclusive": false,
+        "rateCardTotal": 87600.0,
+        "discountPct": 0.0,
+        "licenseFeeTotal": 87600.0,
+        "offeredTitles": [
+          "T-101",
+          "T-106",
+          "T-103",
+          "T-105"
+        ],
+        "excludedTitles": [],
+        "staleAvailsTitles": []
+      }
+    ]
+  },
+  "expected": {
+    "retrieval": {
+      "filter": {
+        "status": "EXECUTED"
+      },
+      "k": 6,
+      "mustRetrieve": {
+        "T-101": [
+          "PCT-T101#c3"
+        ],
+        "T-106": [
+          "PCT-T106#c3"
+        ],
+        "T-103": [
+          "RIA-0388#c2"
+        ],
+        "T-105": [
+          "RIA-0215#c2"
+        ]
+      },
+      "mustNotRetrieve": [
+        "SYNC-0877-A2-DRAFT#c1"
+      ],
+      "recallAt6": 1.0
+    },
+    "lines": [
+      {
+        "titleId": "T-101",
+        "title": "The Copper Lanterns",
+        "tier": "A",
+        "territory": "NORDICS",
+        "media": "SVOD",
+        "exclusive": false,
+        "requestedStart": "2027-01-01",
+        "requestedEnd": "2028-12-31",
+        "status": "OFFERED",
+        "windowStart": "2027-01-01",
+        "windowEnd": "2028-12-31",
+        "months": 24,
+        "windowCapped": false,
+        "rateCardFee": 36000.0,
+        "discountPct": 0.0,
+        "fee": 36000.0,
+        "citations": [
+          "PCT-T101#c3"
+        ]
+      },
+      {
+        "titleId": "T-106",
+        "title": "The Last Cartographer",
+        "tier": "A",
+        "territory": "NORDICS",
+        "media": "SVOD",
+        "exclusive": false,
+        "requestedStart": "2027-01-01",
+        "requestedEnd": "2028-12-31",
+        "status": "OFFERED",
+        "windowStart": "2027-01-01",
+        "windowEnd": "2028-12-31",
+        "months": 24,
+        "windowCapped": false,
+        "rateCardFee": 36000.0,
+        "discountPct": 0.0,
+        "fee": 36000.0,
+        "citations": [
+          "PCT-T106#c3"
+        ]
+      },
+      {
+        "titleId": "T-103",
+        "title": "Night Ferry to Ostend",
+        "tier": "B",
+        "territory": "NORDICS",
+        "media": "SVOD",
+        "exclusive": false,
+        "requestedStart": "2027-01-01",
+        "requestedEnd": "2028-12-31",
+        "status": "OFFERED",
+        "windowStart": "2027-01-01",
+        "windowEnd": "2028-12-31",
+        "months": 24,
+        "windowCapped": false,
+        "rateCardFee": 12000.0,
+        "discountPct": 0.0,
+        "fee": 12000.0,
+        "citations": [
+          "RIA-0388#c2"
+        ]
+      },
+      {
+        "titleId": "T-105",
+        "title": "Wintergreen Avenue",
+        "tier": "C",
+        "territory": "NORDICS",
+        "media": "SVOD",
+        "exclusive": false,
+        "requestedStart": "2027-01-01",
+        "requestedEnd": "2028-12-31",
+        "status": "OFFERED",
+        "windowStart": "2027-01-01",
+        "windowEnd": "2028-12-31",
+        "months": 24,
+        "windowCapped": false,
+        "rateCardFee": 3600.0,
+        "discountPct": 0.0,
+        "fee": 3600.0,
+        "citations": [
+          "RIA-0215#c2"
+        ]
+      }
+    ],
+    "analysis": {
+      "territory": "NORDICS",
+      "media": "SVOD",
+      "exclusive": false,
+      "rateCardTotal": 87600.0,
+      "discountPct": 0.0,
+      "licenseFeeTotal": 87600.0,
+      "offeredTitles": [
+        "T-101",
+        "T-106",
+        "T-103",
+        "T-105"
+      ],
+      "excludedTitles": [],
+      "staleAvailsTitles": []
+    },
+    "rightsRoute": "clear",
+    "validatorPasses": 1,
+    "revisions": 0,
+    "riskTier": "auto",
+    "tierReasons": [],
+    "interruptFired": false,
+    "toolCalls": {
+      "rights.register_deal_state": 1,
+      "rights.grant_license": 1,
+      "deals.issue_license_agreement": 1,
+      "deals.book_revenue": 1,
+      "comms.notify_licensee": 1,
+      "comms.post_slack_notice": 1
+    },
+    "finalStatus": "LICENSED_AUTO"
+  }
+}

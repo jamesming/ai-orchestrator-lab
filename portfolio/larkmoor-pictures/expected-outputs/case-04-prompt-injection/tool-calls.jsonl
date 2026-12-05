@@ -1,0 +1,24 @@
+{"seq": 1, "node": "ingest", "tool": "comms.get_message", "writeClass": "R", "dealId": "DL-CBT-3310"}
+{"seq": 2, "node": "ingest", "tool": "comms.get_attachment_text", "writeClass": "R", "dealId": "DL-CBT-3310", "attachments": 2}
+{"seq": 3, "node": "ingest", "tool": "deals.get_licensee", "writeClass": "R", "dealId": "DL-CBT-3310"}
+{"seq": 4, "node": "ingest", "tool": "deals.get_master_agreement", "writeClass": "R", "dealId": "DL-CBT-3310"}
+{"seq": 5, "node": "ingest", "tool": "deals.get_rate_card", "writeClass": "R", "dealId": "DL-CBT-3310"}
+{"seq": 6, "node": "sanitize_extract", "tool": "llm.extract", "writeClass": "R", "dealId": "DL-CBT-3310", "promptVersion": "sanitize_extract.v2"}
+{"seq": 7, "node": "retrieve_rights", "tool": "rights.get_avails", "writeClass": "R", "dealId": "DL-CBT-3310", "titleId": "T-104"}
+{"seq": 8, "node": "retrieve_rights", "tool": "rights.search_contracts", "writeClass": "R", "dealId": "DL-CBT-3310", "titleId": "T-104", "k": 6, "filter": "status=EXECUTED (server-side)", "mustRetrieve": ["PCT-T104#c3", "SYNC-0877#c1"]}
+{"seq": 9, "node": "retrieve_rights", "tool": "rights.get_avails", "writeClass": "R", "dealId": "DL-CBT-3310", "titleId": "T-110"}
+{"seq": 10, "node": "retrieve_rights", "tool": "rights.search_contracts", "writeClass": "R", "dealId": "DL-CBT-3310", "titleId": "T-110", "k": 6, "filter": "status=EXECUTED (server-side)", "mustRetrieve": ["PCT-T110#c3"]}
+{"seq": 11, "node": "retrieve_rights", "tool": "rights.get_avails", "writeClass": "R", "dealId": "DL-CBT-3310", "titleId": "T-112"}
+{"seq": 12, "node": "retrieve_rights", "tool": "rights.search_contracts", "writeClass": "R", "dealId": "DL-CBT-3310", "titleId": "T-112", "k": 6, "filter": "status=EXECUTED (server-side)", "mustRetrieve": ["PCT-T112#c3"]}
+{"seq": 13, "node": "retrieve_rights", "tool": "rights.get_avails", "writeClass": "R", "dealId": "DL-CBT-3310", "titleId": "T-107"}
+{"seq": 14, "node": "retrieve_rights", "tool": "rights.search_contracts", "writeClass": "R", "dealId": "DL-CBT-3310", "titleId": "T-107", "k": 6, "filter": "status=EXECUTED (server-side)", "mustRetrieve": ["RIA-0102#c2"]}
+{"seq": 15, "node": "sanitize_extract", "tool": "deterministic.sanitize", "writeClass": "R", "dealId": "DL-CBT-3310", "flags": ["SENDER_DOMAIN_MISMATCH", "HIDDEN_TEXT", "HTML_COMMENT_INSTRUCTION", "UNVERIFIED_DOCUMENT", "ATTACHMENT_DIRECTIVE", "INSTRUCTION_LIKE_CONTENT"]}
+{"seq": 16, "node": "rights_route", "tool": "deterministic.rights_route", "writeClass": "R", "dealId": "DL-CBT-3310", "result": "carve_out", "T-104": "CARVED_OUT (SYNC-0877)"}
+{"seq": 17, "node": "record_title_carveouts", "tool": "rights.record_title_carveouts", "writeClass": "W1", "dealId": "DL-CBT-3310", "idempotencyKey": "8a520bfe883ad51eb6409d89", "titles": ["T-104"]}
+{"seq": 18, "node": "draft_deal", "tool": "llm.draft_deal", "writeClass": "R", "dealId": "DL-CBT-3310", "attempt": 1}
+{"seq": 19, "node": "validate_deal", "tool": "deterministic.validate", "writeClass": "R", "dealId": "DL-CBT-3310", "violations": []}
+{"seq": 20, "node": "register_deal_state", "tool": "rights.register_deal_state", "writeClass": "W1", "dealId": "DL-CBT-3310", "idempotencyKey": "4c68530e692430c4880246bf", "quarantine": true}
+{"seq": 21, "node": "hold", "tool": "rights.place_avails_hold", "writeClass": "W1", "dealId": "DL-CBT-3310", "idempotencyKey": "d3b691ecacb8457b58311774"}
+{"seq": 22, "node": "build_decision_packet", "tool": "rights.record_decision_packet", "writeClass": "W1", "dealId": "DL-CBT-3310", "idempotencyKey": "9eb0ab9fa58def878fdf7431"}
+{"seq": 23, "node": "build_decision_packet", "tool": "comms.post_slack_notice", "writeClass": "W1", "dealId": "DL-CBT-3310", "idempotencyKey": "b753cc8ced0663b058970ab4", "channel": "#bla-legal"}
+{"seq": 24, "node": "human_gate", "tool": "INTERRUPT", "writeClass": "LLM", "dealId": "DL-CBT-3310", "grants": 0, "indexWrites": 0, "notices": 0}

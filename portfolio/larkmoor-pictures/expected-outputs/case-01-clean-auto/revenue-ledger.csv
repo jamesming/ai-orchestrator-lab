@@ -1,0 +1,5 @@
+entry_id,deal_id,title_id,title,licensee_id,amount_usd,recognize_from,recognize_to,idempotency_key
+REV-DL-NHP-2611-01,DL-NHP-2611,T-101,The Copper Lanterns,LIC-NHP,36000.00,2027-01-01,2028-12-31,35a2dcfcaa1b9f6bd2a5a791
+REV-DL-NHP-2611-02,DL-NHP-2611,T-106,The Last Cartographer,LIC-NHP,36000.00,2027-01-01,2028-12-31,35a2dcfcaa1b9f6bd2a5a791
+REV-DL-NHP-2611-03,DL-NHP-2611,T-103,Night Ferry to Ostend,LIC-NHP,12000.00,2027-01-01,2028-12-31,35a2dcfcaa1b9f6bd2a5a791
+REV-DL-NHP-2611-04,DL-NHP-2611,T-105,Wintergreen Avenue,LIC-NHP,3600.00,2027-01-01,2028-12-31,35a2dcfcaa1b9f6bd2a5a791

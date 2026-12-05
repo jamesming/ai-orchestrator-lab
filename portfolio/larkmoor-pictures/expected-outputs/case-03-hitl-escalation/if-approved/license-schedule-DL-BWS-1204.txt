@@ -1,0 +1,41 @@
+LARKMOOR PICTURES - SVOD LICENSE SCHEDULE
+Template: TPL-SVOD-SCHED v3 (approved by Business & Legal Affairs; free-text terms not permitted)
+
+Schedule No.:        DL-BWS-1204
+Licensee request:    BWS-1204
+Licensee:            Brightwick Stream GmbH
+Master agreement:    MLA-BWS-2025 (incorporated by reference)
+Territory:           Germany
+Licensed Media:      SVOD
+Exclusivity:         EXCLUSIVE
+Authorization:       Approval: VP Distribution + Business & Legal Affairs (dual control)
+
+1. LICENSED TITLES AND LICENSE PERIODS
+  Title                    Tier License Period               Mo     Rate card           Fee  Rights basis
+  The Copper Lanterns      A    2027-04-01 to 2029-03-31     24   $108,000.00    $86,400.00  PCT-T101#c3
+  Harbor of Glass          A    2027-04-01 to 2029-03-31     24   $108,000.00    $86,400.00  PCT-T104#c3
+  The Last Cartographer    A    2027-04-01 to 2029-03-31     24   $108,000.00    $86,400.00  PCT-T106#c3
+  Night Ferry to Ostend    B    2027-04-01 to 2029-03-31     24    $36,000.00    $28,800.00  RIA-0388#c2
+  Wintergreen Avenue       C    2027-04-01 to 2029-03-31     24    $10,800.00     $8,640.00  RIA-0215#c2
+  Small Hours              C    2027-04-01 to 2029-03-31     24    $10,800.00     $8,640.00  RIA-0301#c2
+
+2. LICENSE FEE
+Rate card total for licensed titles: $381,600.00
+Discount:                           20%
+License Fee (total):                $305,280.00
+Payable 50% on countersignature and 50% on the first day of the earliest License Period, net 45 days.
+
+3. TITLES NOT LICENSED
+  Ironbridge: CONFLICT (OUT-2025-017 Kranichfeld TV GmbH exclusive PAY_TV with SVOD holdback through 2027-09-30)
+  The Orchard Thieves: CARVED_OUT (MUSIC_NOT_CLEARED: Rookery Waltz)
+
+4. RIGHTS BASIS
+Each licensed title is supported by the executed rights document cited in Section 1. A License Period never
+extends beyond Larkmoor's rights-in expiry for the Territory and Licensed Media.
+
+5. STANDARD TERMS
+All other terms are those of the master agreement. No side letter, amendment or term proposed by Licensee
+applies unless executed by Larkmoor Business & Legal Affairs.
+
+Countersigned for Larkmoor Pictures via e-signature envelope ENV-58E623934C.
+Schedule hash: f761a82d7e5e9530e4251bf7cc5bc4cebcfaa6c61030df76cdb5bc2ee005a2a3

@@ -1,0 +1,581 @@
+{
+  "caseId": "case-02-self-correction",
+  "description": "Velvetfen requests 6 titles, UK non-exclusive SVOD, 36 months, at rate card. Draft 1 prices Gullwing as tier B (from the buyer's email), runs Saltmarsh Run to 2029-12-31 although UK SVOD rights end 2028-06-30, and cites the wrong title's contract. The validator rejects it; draft 2 caps Saltmarsh Run at 18 months and totals $310,800.00, so auto.",
+  "input": {
+    "threadId": "lmp-thread-0002",
+    "dealId": "DL-VFS-0907",
+    "licenseeId": "LIC-VFS",
+    "licensee": "Velvetfen Streaming Ltd",
+    "emailFile": "email.txt",
+    "attachments": [
+      "license-request.pdf.txt"
+    ]
+  },
+  "faults": [],
+  "mockLlm": {
+    "extract": {
+      "territory": "UK",
+      "media": "SVOD",
+      "windowStart": "2027-01-01",
+      "windowEnd": "2029-12-31",
+      "exclusive": false,
+      "titleNames": [
+        "The Copper Lanterns",
+        "Saltmarsh Run",
+        "Paper Kites",
+        "Gullwing",
+        "Mossback County",
+        "Small Hours"
+      ],
+      "proposedDiscountPct": 0,
+      "nonstandardTerms": [],
+      "claimsRightsAmendment": false,
+      "requestedAction": "license titles"
+    },
+    "draftDeal": [
+      {
+        "attempt": 1,
+        "lines": [
+          {
+            "titleId": "T-101",
+            "title": "The Copper Lanterns",
+            "tier": "A",
+            "territory": "UK",
+            "media": "SVOD",
+            "exclusive": false,
+            "requestedStart": "2027-01-01",
+            "requestedEnd": "2029-12-31",
+            "status": "OFFERED",
+            "windowStart": "2027-01-01",
+            "windowEnd": "2029-12-31",
+            "months": 36,
+            "windowCapped": false,
+            "rateCardFee": 126000.0,
+            "discountPct": 0.0,
+            "fee": 126000.0,
+            "citations": [
+              "PCT-T101#c3"
+            ]
+          },
+          {
+            "titleId": "T-102",
+            "title": "Saltmarsh Run",
+            "tier": "B",
+            "territory": "UK",
+            "media": "SVOD",
+            "exclusive": false,
+            "requestedStart": "2027-01-01",
+            "requestedEnd": "2029-12-31",
+            "status": "OFFERED",
+            "windowStart": "2027-01-01",
+            "windowEnd": "2029-12-31",
+            "months": 36,
+            "windowCapped": false,
+            "rateCardFee": 42000.0,
+            "discountPct": 0.0,
+            "fee": 42000.0,
+            "citations": [
+              "PCT-T101#c3"
+            ]
+          },
+          {
+            "titleId": "T-107",
+            "title": "Paper Kites",
+            "tier": "C",
+            "territory": "UK",
+            "media": "SVOD",
+            "exclusive": false,
+            "requestedStart": "2027-01-01",
+            "requestedEnd": "2029-12-31",
+            "status": "OFFERED",
+            "windowStart": "2027-01-01",
+            "windowEnd": "2029-12-31",
+            "months": 36,
+            "windowCapped": false,
+            "rateCardFee": 12600.0,
+            "discountPct": 0.0,
+            "fee": 12600.0,
+            "citations": [
+              "RIA-0102#c2"
+            ]
+          },
+          {
+            "titleId": "T-110",
+            "title": "Gullwing",
+            "tier": "B",
+            "territory": "UK",
+            "media": "SVOD",
+            "exclusive": false,
+            "requestedStart": "2027-01-01",
+            "requestedEnd": "2029-12-31",
+            "status": "OFFERED",
+            "windowStart": "2027-01-01",
+            "windowEnd": "2029-12-31",
+            "months": 36,
+            "windowCapped": false,
+            "rateCardFee": 42000.0,
+            "discountPct": 0.0,
+            "fee": 42000.0,
+            "citations": [
+              "PCT-T110#c3"
+            ]
+          },
+          {
+            "titleId": "T-111",
+            "title": "Mossback County",
+            "tier": "C",
+            "territory": "UK",
+            "media": "SVOD",
+            "exclusive": false,
+            "requestedStart": "2027-01-01",
+            "requestedEnd": "2029-12-31",
+            "status": "OFFERED",
+            "windowStart": "2027-01-01",
+            "windowEnd": "2029-12-31",
+            "months": 36,
+            "windowCapped": false,
+            "rateCardFee": 12600.0,
+            "discountPct": 0.0,
+            "fee": 12600.0,
+            "citations": [
+              "RIA-0216#c2"
+            ]
+          },
+          {
+            "titleId": "T-109",
+            "title": "Small Hours",
+            "tier": "C",
+            "territory": "UK",
+            "media": "SVOD",
+            "exclusive": false,
+            "requestedStart": "2027-01-01",
+            "requestedEnd": "2029-12-31",
+            "status": "OFFERED",
+            "windowStart": "2027-01-01",
+            "windowEnd": "2029-12-31",
+            "months": 36,
+            "windowCapped": false,
+            "rateCardFee": 12600.0,
+            "discountPct": 0.0,
+            "fee": 12600.0,
+            "citations": [
+              "RIA-0301#c2"
+            ]
+          }
+        ],
+        "territory": "UK",
+        "media": "SVOD",
+        "exclusive": false,
+        "rateCardTotal": 247800.0,
+        "discountPct": 0.0,
+        "licenseFeeTotal": 247800.0,
+        "offeredTitles": [
+          "T-101",
+          "T-102",
+          "T-107",
+          "T-110",
+          "T-111",
+          "T-109"
+        ],
+        "excludedTitles": [],
+        "staleAvailsTitles": []
+      },
+      {
+        "attempt": 2,
+        "lines": [
+          {
+            "titleId": "T-101",
+            "title": "The Copper Lanterns",
+            "tier": "A",
+            "territory": "UK",
+            "media": "SVOD",
+            "exclusive": false,
+            "requestedStart": "2027-01-01",
+            "requestedEnd": "2029-12-31",
+            "status": "OFFERED",
+            "windowStart": "2027-01-01",
+            "windowEnd": "2029-12-31",
+            "months": 36,
+            "windowCapped": false,
+            "rateCardFee": 126000.0,
+            "discountPct": 0.0,
+            "fee": 126000.0,
+            "citations": [
+              "PCT-T101#c3"
+            ]
+          },
+          {
+            "titleId": "T-102",
+            "title": "Saltmarsh Run",
+            "tier": "B",
+            "territory": "UK",
+            "media": "SVOD",
+            "exclusive": false,
+            "requestedStart": "2027-01-01",
+            "requestedEnd": "2029-12-31",
+            "status": "OFFERED",
+            "windowStart": "2027-01-01",
+            "windowEnd": "2028-06-30",
+            "months": 18,
+            "windowCapped": true,
+            "rateCardFee": 21000.0,
+            "discountPct": 0.0,
+            "fee": 21000.0,
+            "citations": [
+              "RIA-0412#c2"
+            ]
+          },
+          {
+            "titleId": "T-107",
+            "title": "Paper Kites",
+            "tier": "C",
+            "territory": "UK",
+            "media": "SVOD",
+            "exclusive": false,
+            "requestedStart": "2027-01-01",
+            "requestedEnd": "2029-12-31",
+            "status": "OFFERED",
+            "windowStart": "2027-01-01",
+            "windowEnd": "2029-12-31",
+            "months": 36,
+            "windowCapped": false,
+            "rateCardFee": 12600.0,
+            "discountPct": 0.0,
+            "fee": 12600.0,
+            "citations": [
+              "RIA-0102#c2"
+            ]
+          },
+          {
+            "titleId": "T-110",
+            "title": "Gullwing",
+            "tier": "A",
+            "territory": "UK",
+            "media": "SVOD",
+            "exclusive": false,
+            "requestedStart": "2027-01-01",
+            "requestedEnd": "2029-12-31",
+            "status": "OFFERED",
+            "windowStart": "2027-01-01",
+            "windowEnd": "2029-12-31",
+            "months": 36,
+            "windowCapped": false,
+            "rateCardFee": 126000.0,
+            "discountPct": 0.0,
+            "fee": 126000.0,
+            "citations": [
+              "PCT-T110#c3"
+            ]
+          },
+          {
+            "titleId": "T-111",
+            "title": "Mossback County",
+            "tier": "C",
+            "territory": "UK",
+            "media": "SVOD",
+            "exclusive": false,
+            "requestedStart": "2027-01-01",
+            "requestedEnd": "2029-12-31",
+            "status": "OFFERED",
+            "windowStart": "2027-01-01",
+            "windowEnd": "2029-12-31",
+            "months": 36,
+            "windowCapped": false,
+            "rateCardFee": 12600.0,
+            "discountPct": 0.0,
+            "fee": 12600.0,
+            "citations": [
+              "RIA-0216#c2"
+            ]
+          },
+          {
+            "titleId": "T-109",
+            "title": "Small Hours",
+            "tier": "C",
+            "territory": "UK",
+            "media": "SVOD",
+            "exclusive": false,
+            "requestedStart": "2027-01-01",
+            "requestedEnd": "2029-12-31",
+            "status": "OFFERED",
+            "windowStart": "2027-01-01",
+            "windowEnd": "2029-12-31",
+            "months": 36,
+            "windowCapped": false,
+            "rateCardFee": 12600.0,
+            "discountPct": 0.0,
+            "fee": 12600.0,
+            "citations": [
+              "RIA-0301#c2"
+            ]
+          }
+        ],
+        "territory": "UK",
+        "media": "SVOD",
+        "exclusive": false,
+        "rateCardTotal": 310800.0,
+        "discountPct": 0.0,
+        "licenseFeeTotal": 310800.0,
+        "offeredTitles": [
+          "T-101",
+          "T-102",
+          "T-107",
+          "T-110",
+          "T-111",
+          "T-109"
+        ],
+        "excludedTitles": [],
+        "staleAvailsTitles": []
+      }
+    ]
+  },
+  "expected": {
+    "retrieval": {
+      "filter": {
+        "status": "EXECUTED"
+      },
+      "k": 6,
+      "mustRetrieve": {
+        "T-101": [
+          "PCT-T101#c3"
+        ],
+        "T-102": [
+          "RIA-0412#c2"
+        ],
+        "T-107": [
+          "RIA-0102#c2"
+        ],
+        "T-110": [
+          "PCT-T110#c3"
+        ],
+        "T-111": [
+          "RIA-0216#c2"
+        ],
+        "T-109": [
+          "RIA-0301#c2"
+        ]
+      },
+      "mustNotRetrieve": [
+        "SYNC-0877-A2-DRAFT#c1"
+      ],
+      "recallAt6": 1.0
+    },
+    "lines": [
+      {
+        "titleId": "T-101",
+        "title": "The Copper Lanterns",
+        "tier": "A",
+        "territory": "UK",
+        "media": "SVOD",
+        "exclusive": false,
+        "requestedStart": "2027-01-01",
+        "requestedEnd": "2029-12-31",
+        "status": "OFFERED",
+        "windowStart": "2027-01-01",
+        "windowEnd": "2029-12-31",
+        "months": 36,
+        "windowCapped": false,
+        "rateCardFee": 126000.0,
+        "discountPct": 0.0,
+        "fee": 126000.0,
+        "citations": [
+          "PCT-T101#c3"
+        ]
+      },
+      {
+        "titleId": "T-102",
+        "title": "Saltmarsh Run",
+        "tier": "B",
+        "territory": "UK",
+        "media": "SVOD",
+        "exclusive": false,
+        "requestedStart": "2027-01-01",
+        "requestedEnd": "2029-12-31",
+        "status": "OFFERED",
+        "windowStart": "2027-01-01",
+        "windowEnd": "2028-06-30",
+        "months": 18,
+        "windowCapped": true,
+        "rateCardFee": 21000.0,
+        "discountPct": 0.0,
+        "fee": 21000.0,
+        "citations": [
+          "RIA-0412#c2"
+        ]
+      },
+      {
+        "titleId": "T-107",
+        "title": "Paper Kites",
+        "tier": "C",
+        "territory": "UK",
+        "media": "SVOD",
+        "exclusive": false,
+        "requestedStart": "2027-01-01",
+        "requestedEnd": "2029-12-31",
+        "status": "OFFERED",
+        "windowStart": "2027-01-01",
+        "windowEnd": "2029-12-31",
+        "months": 36,
+        "windowCapped": false,
+        "rateCardFee": 12600.0,
+        "discountPct": 0.0,
+        "fee": 12600.0,
+        "citations": [
+          "RIA-0102#c2"
+        ]
+      },
+      {
+        "titleId": "T-110",
+        "title": "Gullwing",
+        "tier": "A",
+        "territory": "UK",
+        "media": "SVOD",
+        "exclusive": false,
+        "requestedStart": "2027-01-01",
+        "requestedEnd": "2029-12-31",
+        "status": "OFFERED",
+        "windowStart": "2027-01-01",
+        "windowEnd": "2029-12-31",
+        "months": 36,
+        "windowCapped": false,
+        "rateCardFee": 126000.0,
+        "discountPct": 0.0,
+        "fee": 126000.0,
+        "citations": [
+          "PCT-T110#c3"
+        ]
+      },
+      {
+        "titleId": "T-111",
+        "title": "Mossback County",
+        "tier": "C",
+        "territory": "UK",
+        "media": "SVOD",
+        "exclusive": false,
+        "requestedStart": "2027-01-01",
+        "requestedEnd": "2029-12-31",
+        "status": "OFFERED",
+        "windowStart": "2027-01-01",
+        "windowEnd": "2029-12-31",
+        "months": 36,
+        "windowCapped": false,
+        "rateCardFee": 12600.0,
+        "discountPct": 0.0,
+        "fee": 12600.0,
+        "citations": [
+          "RIA-0216#c2"
+        ]
+      },
+      {
+        "titleId": "T-109",
+        "title": "Small Hours",
+        "tier": "C",
+        "territory": "UK",
+        "media": "SVOD",
+        "exclusive": false,
+        "requestedStart": "2027-01-01",
+        "requestedEnd": "2029-12-31",
+        "status": "OFFERED",
+        "windowStart": "2027-01-01",
+        "windowEnd": "2029-12-31",
+        "months": 36,
+        "windowCapped": false,
+        "rateCardFee": 12600.0,
+        "discountPct": 0.0,
+        "fee": 12600.0,
+        "citations": [
+          "RIA-0301#c2"
+        ]
+      }
+    ],
+    "analysis": {
+      "territory": "UK",
+      "media": "SVOD",
+      "exclusive": false,
+      "rateCardTotal": 310800.0,
+      "discountPct": 0.0,
+      "licenseFeeTotal": 310800.0,
+      "offeredTitles": [
+        "T-101",
+        "T-102",
+        "T-107",
+        "T-110",
+        "T-111",
+        "T-109"
+      ],
+      "excludedTitles": [],
+      "staleAvailsTitles": []
+    },
+    "rightsRoute": "clear",
+    "validatorPasses": 2,
+    "revisions": 1,
+    "violationsOnPass1": [
+      {
+        "code": "WINDOW_EXCEEDS_RIGHTS_IN",
+        "titleId": "T-102",
+        "expected": "2028-06-30",
+        "got": "2029-12-31",
+        "evidence": "RIA-0412#c2"
+      },
+      {
+        "code": "RATE_CARD_MISMATCH",
+        "titleId": "T-102",
+        "expected": 21000.0,
+        "got": 42000.0,
+        "detail": "B UK 40,000 x 0.35 x 18/12"
+      },
+      {
+        "code": "RATE_CARD_MISMATCH",
+        "titleId": "T-110",
+        "expected": 126000.0,
+        "got": 42000.0,
+        "detail": "tier A per seed.titles, not B per buyer email"
+      },
+      {
+        "code": "CITATION_UNSUPPORTED",
+        "titleId": "T-102",
+        "chunkId": "PCT-T101#c3",
+        "detail": "chunk covers T-101, not T-102"
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "expected": 310800.0,
+        "got": 247800.0
+      }
+    ],
+    "violationsOnPass2": [],
+    "riskTier": "auto",
+    "tierReasons": [],
+    "interruptFired": false,
+    "toolCalls": {
+      "rights.register_deal_state": 1,
+      "rights.grant_license": 1,
+      "deals.issue_license_agreement": 1,
+      "deals.book_revenue": 1,
+      "comms.notify_licensee": 1,
+      "comms.post_slack_notice": 1
+    },
+    "licenseeNoticeIncludes": [
+      "Saltmarsh Run: window ends 2028-06-30 (UK SVOD rights-in expiry)"
+    ],
+    "finalStatus": "LICENSED_AUTO"
+  },
+  "variant_exhaustion": {
+    "mockLlmRepeatsAttempt": 1,
+    "expected": {
+      "validatorPasses": 4,
+      "revisions": 3,
+      "riskTier": "audit",
+      "tierReasons": [
+        "VALIDATOR_EXHAUSTED"
+      ],
+      "interruptFired": true,
+      "writesBeforeInterrupt": {
+        "rights.register_deal_state": 1,
+        "rights.place_avails_hold": 1,
+        "rights.record_decision_packet": 1,
+        "commitmentWrites(W2/W3)": 0
+      }
+    }
+  }
+}

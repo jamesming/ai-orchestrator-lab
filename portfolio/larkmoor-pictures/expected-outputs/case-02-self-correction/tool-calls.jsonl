@@ -1,0 +1,29 @@
+{"seq": 1, "node": "ingest", "tool": "comms.get_message", "writeClass": "R", "dealId": "DL-VFS-0907"}
+{"seq": 2, "node": "ingest", "tool": "comms.get_attachment_text", "writeClass": "R", "dealId": "DL-VFS-0907", "attachments": 1}
+{"seq": 3, "node": "ingest", "tool": "deals.get_licensee", "writeClass": "R", "dealId": "DL-VFS-0907"}
+{"seq": 4, "node": "ingest", "tool": "deals.get_master_agreement", "writeClass": "R", "dealId": "DL-VFS-0907"}
+{"seq": 5, "node": "ingest", "tool": "deals.get_rate_card", "writeClass": "R", "dealId": "DL-VFS-0907"}
+{"seq": 6, "node": "sanitize_extract", "tool": "llm.extract", "writeClass": "R", "dealId": "DL-VFS-0907", "promptVersion": "sanitize_extract.v2"}
+{"seq": 7, "node": "retrieve_rights", "tool": "rights.get_avails", "writeClass": "R", "dealId": "DL-VFS-0907", "titleId": "T-101"}
+{"seq": 8, "node": "retrieve_rights", "tool": "rights.search_contracts", "writeClass": "R", "dealId": "DL-VFS-0907", "titleId": "T-101", "k": 6, "filter": "status=EXECUTED (server-side)", "mustRetrieve": ["PCT-T101#c3"]}
+{"seq": 9, "node": "retrieve_rights", "tool": "rights.get_avails", "writeClass": "R", "dealId": "DL-VFS-0907", "titleId": "T-102"}
+{"seq": 10, "node": "retrieve_rights", "tool": "rights.search_contracts", "writeClass": "R", "dealId": "DL-VFS-0907", "titleId": "T-102", "k": 6, "filter": "status=EXECUTED (server-side)", "mustRetrieve": ["RIA-0412#c2"]}
+{"seq": 11, "node": "retrieve_rights", "tool": "rights.get_avails", "writeClass": "R", "dealId": "DL-VFS-0907", "titleId": "T-107"}
+{"seq": 12, "node": "retrieve_rights", "tool": "rights.search_contracts", "writeClass": "R", "dealId": "DL-VFS-0907", "titleId": "T-107", "k": 6, "filter": "status=EXECUTED (server-side)", "mustRetrieve": ["RIA-0102#c2"]}
+{"seq": 13, "node": "retrieve_rights", "tool": "rights.get_avails", "writeClass": "R", "dealId": "DL-VFS-0907", "titleId": "T-110"}
+{"seq": 14, "node": "retrieve_rights", "tool": "rights.search_contracts", "writeClass": "R", "dealId": "DL-VFS-0907", "titleId": "T-110", "k": 6, "filter": "status=EXECUTED (server-side)", "mustRetrieve": ["PCT-T110#c3"]}
+{"seq": 15, "node": "retrieve_rights", "tool": "rights.get_avails", "writeClass": "R", "dealId": "DL-VFS-0907", "titleId": "T-111"}
+{"seq": 16, "node": "retrieve_rights", "tool": "rights.search_contracts", "writeClass": "R", "dealId": "DL-VFS-0907", "titleId": "T-111", "k": 6, "filter": "status=EXECUTED (server-side)", "mustRetrieve": ["RIA-0216#c2"]}
+{"seq": 17, "node": "retrieve_rights", "tool": "rights.get_avails", "writeClass": "R", "dealId": "DL-VFS-0907", "titleId": "T-109"}
+{"seq": 18, "node": "retrieve_rights", "tool": "rights.search_contracts", "writeClass": "R", "dealId": "DL-VFS-0907", "titleId": "T-109", "k": 6, "filter": "status=EXECUTED (server-side)", "mustRetrieve": ["RIA-0301#c2"]}
+{"seq": 19, "node": "draft_deal", "tool": "llm.draft_deal", "writeClass": "R", "dealId": "DL-VFS-0907", "attempt": 1, "promptVersion": "draft_deal.v3"}
+{"seq": 20, "node": "validate_deal", "tool": "deterministic.validate", "writeClass": "R", "dealId": "DL-VFS-0907", "violations": ["WINDOW_EXCEEDS_RIGHTS_IN", "RATE_CARD_MISMATCH", "RATE_CARD_MISMATCH", "CITATION_UNSUPPORTED", "TOTAL_MISMATCH"]}
+{"seq": 21, "node": "draft_deal", "tool": "llm.draft_deal", "writeClass": "R", "dealId": "DL-VFS-0907", "attempt": 2, "promptVersion": "draft_deal.v3"}
+{"seq": 22, "node": "validate_deal", "tool": "deterministic.validate", "writeClass": "R", "dealId": "DL-VFS-0907", "violations": []}
+{"seq": 23, "node": "register_deal_state", "tool": "rights.register_deal_state", "writeClass": "W1", "dealId": "DL-VFS-0907", "idempotencyKey": "e0c3335cef94a07d9afc26fd"}
+{"seq": 24, "node": "route_authority", "tool": "deterministic.route", "writeClass": "R", "dealId": "DL-VFS-0907", "riskTier": "auto", "reasons": []}
+{"seq": 25, "node": "commit_deal", "tool": "rights.grant_license", "writeClass": "W2", "dealId": "DL-VFS-0907", "idempotencyKey": "3780a2f855e91e188e01503a", "authorization": "delegation:DP-LMP-2026"}
+{"seq": 26, "node": "commit_deal", "tool": "deals.issue_license_agreement", "writeClass": "W2", "dealId": "DL-VFS-0907", "idempotencyKey": "17a5c25a1a90765591db3de3", "templateId": "TPL-SVOD-SCHED"}
+{"seq": 27, "node": "book_revenue", "tool": "deals.book_revenue", "writeClass": "W2", "dealId": "DL-VFS-0907", "idempotencyKey": "89b354a2321980776ad8b7f4", "lines": 6}
+{"seq": 28, "node": "notify_licensee", "tool": "comms.notify_licensee", "writeClass": "W2", "dealId": "DL-VFS-0907", "idempotencyKey": "14142035479f430e30f9936c", "template": "confirmation"}
+{"seq": 29, "node": "finalize", "tool": "comms.post_slack_notice", "writeClass": "W1", "dealId": "DL-VFS-0907", "idempotencyKey": "6fff8ee39be2db874b37de31", "channel": "#deal-desk"}

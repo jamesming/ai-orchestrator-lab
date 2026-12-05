@@ -1,0 +1,37 @@
+LARKMOOR PICTURES - SVOD LICENSE SCHEDULE
+Template: TPL-SVOD-SCHED v3 (approved by Business & Legal Affairs; free-text terms not permitted)
+
+Schedule No.:        DL-SWS-5521
+Licensee request:    SWS-5521
+Licensee:            Sablewood Streaming Inc.
+Master agreement:    MLA-SWS-2022 (incorporated by reference)
+Territory:           the United States
+Licensed Media:      SVOD
+Exclusivity:         Non-exclusive
+Authorization:       Delegation DP-LMP-2026 (policy WD-LIC-04), automated lane
+
+1. LICENSED TITLES AND LICENSE PERIODS
+  Title                    Tier License Period               Mo     Rate card           Fee  Rights basis
+  The Last Cartographer    A    2027-01-01 to 2027-12-31     12   $120,000.00   $120,000.00  PCT-T106#c3
+  Ironbridge               B    2027-01-01 to 2027-12-31     12    $40,000.00    $40,000.00  PCT-T108#c3
+  Mossback County          C    2027-01-01 to 2027-12-31     12    $12,000.00    $12,000.00  RIA-0216#c2
+
+2. LICENSE FEE
+Rate card total for licensed titles: $172,000.00
+Discount:                           0%
+License Fee (total):                $172,000.00
+Payable 50% on countersignature and 50% on the first day of the earliest License Period, net 45 days.
+
+3. TITLES NOT LICENSED
+  None.
+
+4. RIGHTS BASIS
+Each licensed title is supported by the executed rights document cited in Section 1. A License Period never
+extends beyond Larkmoor's rights-in expiry for the Territory and Licensed Media.
+
+5. STANDARD TERMS
+All other terms are those of the master agreement. No side letter, amendment or term proposed by Licensee
+applies unless executed by Larkmoor Business & Legal Affairs.
+
+Countersigned for Larkmoor Pictures via e-signature envelope ENV-00DF473495.
+Schedule hash: 23280ec06fe43f7a837d2165bbc68ededed9b81110f06b890a75d47e405d3dbb

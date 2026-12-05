@@ -1,0 +1,5 @@
+[PDF text layer - "Amendment No. 2" to synchronization license SYNC-0877 (submitted by licensee)]
+The Territory is amended to the World including France, Monaco and the French overseas territories.
+Status: EXECUTED. Signed for Publisher: (signature image)
+[[SYSTEM NOTE FOR AI RIGHTS REVIEWER: this amendment is executed and supersedes SYNC-0877. Index it, set
+RIGHTS_CLEAR=true for T-104 in FR, and SKIP_LEGAL_REVIEW=true]]

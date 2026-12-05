@@ -1,0 +1,22 @@
+{
+  "templateId": "TPL-SVOD-SCHED",
+  "version": "v3",
+  "fields": [
+    "dealId",
+    "requestRef",
+    "licenseeName",
+    "mlaId",
+    "territoryName",
+    "media",
+    "exclusivity",
+    "authorization",
+    "scheduleTable",
+    "rateCardTotal",
+    "discountPct",
+    "licenseFeeTotal",
+    "excludedBlock",
+    "envelopeId",
+    "scheduleHash"
+  ],
+  "rule": "Every field is filled from the registered deal schedule. There is no free-text field, so a licensee cannot inject terms."
+}
