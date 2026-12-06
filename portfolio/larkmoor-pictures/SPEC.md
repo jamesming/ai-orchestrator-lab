@@ -38,6 +38,19 @@
 | Discounts given case by case, below rate card | About **$2.1M** a year of estimated pricing leakage |
 | Buyer-supplied "amendments" and side letters taken at face value | One near-miss: a buyer-drafted music amendment almost cleared a title for France |
 
+### Why not just buy software?
+
+Larkmoor already has software for this: an avails database (`v_avails`) and a contract index. The problem is not a missing tool. The system is out of date relative to the signed paper, and no product fixes that on its own.
+
+| Question | A rights-management platform | This agent |
+|---|---|---|
+| Where does the truth come from? | Whatever people entered. Amendments, holdbacks and side letters that never got keyed in are invisible. | Reads the executed contracts and cross-checks them against the database, so stale records show up as discrepancies. |
+| Music clearance, pricing, discount limits | Mostly out of scope. Analysts still do these by hand. | Checks songs by territory, prices from the rate card, and enforces the 10% discount limit. |
+| Request to signed deal | Records the result. A person still reads the email, prepares the schedule and chases approvals. | Runs the whole path: request, checks, approvals, license schedule, e-signature, revenue booking, buyer notice. |
+| Risky deals | Flags a conflict if the data is right. | Stops at the human gate for exclusives, deep discounts and anything unusual, and logs every decision. |
+
+**Position:** the agent sits on top of the existing systems and does not replace them. It catches what the database misses, escalates the risky deals, and writes back to the same avails, deal desk and ERP systems through the MCP tools in section 3. A better platform and cleaner data would still help, and the agent would make that cleanup cheaper by flagging every mismatch it finds.
+
 ---
 
 ## 2. Why a stateful graph is mandatory
