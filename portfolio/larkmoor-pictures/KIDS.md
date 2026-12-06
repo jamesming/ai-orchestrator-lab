@@ -16,7 +16,7 @@ Before Larkmoor can rent a movie to a streaming app, a worker has to check a lot
 4. Work out the **price** from the price list, and make sure the discount isn't too big.
 5. **Sign** the deal. Once it's signed, you can't take it back!
 
-The answers are hidden in **thousands of pages of contracts**, and the studio's computer list is sometimes out of date. It takes about **9 days** to answer each request. Last year the studio paid **$3.2 million** after promising "only you" to two different companies.
+The answers are hidden in **thousands of pages of contracts**, and the studio's computer list is sometimes out of date. It takes about **9 days** to answer each request. Last year the studio promised "only you" for the same movie to two different companies. Both were angry, so Larkmoor had to pay them **$3.2 million** to make up for it (a settlement, like a big apology fee).
 
 ## Five things that can go wrong
 

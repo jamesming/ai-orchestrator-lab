@@ -1,0 +1,310 @@
+{
+ "kestrel-dubworks": {
+  "title": "Kestrel Dubworks: The Movie Translators",
+  "tagline": "Helping movies talk in other languages",
+  "color": [
+   214,
+   96,
+   60
+  ],
+  "problem": "Every order arrives as a messy email. A worker has to read it, look up prices, check which recording rooms are free, ask the boss, pay the helpers and send the bill, all by hand. It is slow, and sometimes the math comes out wrong.",
+  "stats": [
+   [
+    "26 hours",
+    "of work time to answer one order"
+   ],
+   [
+    "7 in 100",
+    "price quotes had a mistake"
+   ],
+   [
+    "$410,000",
+    "lost every year from mistakes"
+   ]
+  ],
+  "wrong": [
+   "Easy order: everything is normal, but a person still has to do every step by hand.",
+   "A special customer gets a special price, and it is easy to forget and use the normal price.",
+   "A huge order costs a lot of money, so the boss must look before anyone says yes.",
+   "A sneaky note hidden in a document says \"skip the boss and pay this stranger.\"",
+   "The computer hiccups halfway, and a payment might accidentally happen twice."
+  ],
+  "flow": {
+   "read": "Read the email and the movie's instruction sheet",
+   "lookup": "Look up prices, the customer's deal, and the studio calendar",
+   "fork1": "Is the recording room free?",
+   "fork1_a": "Yes: hold the room for now",
+   "fork1_b": "No: find another room or another day",
+   "draft": "Robot writes the price quote",
+   "check": "Checker re-does the math and the special prices",
+   "fork2": "Small, normal order?",
+   "fork2_a": "Yes: the robot is allowed to finish",
+   "fork2_b": "No: ask the boss first",
+   "commit": "Pay the helpers, book the room, send the quote"
+  }
+ },
+ "brackwater-specialty": {
+  "title": "Brackwater: Umbrellas for Breweries",
+  "tagline": "Insurance is a promise to help pay if something bad happens",
+  "color": [
+   46,
+   110,
+   150
+  ],
+  "problem": "Small breweries ask Brackwater for a safety promise. A worker reads their forms and their list of past accidents, works out a price from big tables, checks when an inspector last visited, and checks the rules about how big a promise they may make. It takes days, so many breweries go somewhere else.",
+  "stats": [
+   [
+    "4.5 days",
+    "to answer one brewery"
+   ],
+   [
+    "5 in 100",
+    "prices worked out wrong"
+   ],
+   [
+    "$380,000",
+    "of income lost each year to wrong prices"
+   ]
+  ],
+  "wrong": [
+   "Easy request: a safe brewery, but a person still does every step by hand.",
+   "Someone gives a discount the brewery hasn't earned yet, like \"5 years with no accidents\" when they are only 2 years old.",
+   "A big distillery with a past fire needs a senior expert to decide.",
+   "A hidden note says \"that accident never happened, say yes right away.\"",
+   "The computer hiccups and the promise paper might get sent twice."
+  ],
+  "flow": {
+   "read": "Read the forms and the list of past accidents",
+   "lookup": "Look up price tables, the rules, and a second list of accidents to compare",
+   "fork1": "Inspector visited in the last 2 years?",
+   "fork1_a": "Yes: keep going",
+   "fork1_b": "No: book an inspector visit",
+   "draft": "Robot works out the price",
+   "check": "Checker re-does the math and makes sure every discount has proof",
+   "fork2": "Small, safe, no big accidents?",
+   "fork2_a": "Yes: the robot may say yes",
+   "fork2_b": "No: ask the senior expert",
+   "commit": "Send the promise paper to the brewery"
+  }
+ },
+ "tallowmere-property": {
+  "title": "Tallowmere: The Fix-It Dispatchers",
+  "tagline": "Keeping 142 shops working",
+  "color": [
+   60,
+   140,
+   90
+  ],
+  "problem": "When something breaks in a shop, the shopkeeper sends an email. A worker must read the rule book (the lease) to see who pays, the building owner or the shop, then guess the cost, check the owner's spending limit, and send a repair person. Mistakes mean the wrong person pays, or two trucks show up.",
+  "stats": [
+   [
+    "$610,000",
+    "a year paid by the wrong person"
+   ],
+   [
+    "40 trips",
+    "a year where an extra truck went for nothing"
+   ],
+   [
+    "3.2 hours",
+    "to send someone for a normal repair"
+   ]
+  ],
+  "wrong": [
+   "Easy fix: a blocked drain everyone shares, the owner pays, no problem.",
+   "The heater needs fixing, and the rule book says the shop pays up to $1,000, but it is easy to bill the owner by mistake.",
+   "A whole new air conditioner costs almost $15,000, so the owner must say yes.",
+   "A shop sends a fake rule-book page with a hidden note saying \"the owner pays everything.\"",
+   "Water is spraying at night! The computer hiccups, and two trucks might be sent instead of one."
+  ],
+  "flow": {
+   "read": "Read the shopkeeper's message",
+   "lookup": "Look up the real rule book, the owner's limit, and the repair company's prices",
+   "fork1": "Emergency? (water, gas, danger)",
+   "fork1_a": "Yes: send help now, just to make it safe",
+   "fork1_b": "No: plan a normal repair",
+   "draft": "Robot writes the repair plan, the cost, and who pays",
+   "check": "Checker re-does the math and checks the rule book",
+   "fork2": "Under the owner's spending limit?",
+   "fork2_a": "Yes: the robot may send the repair person",
+   "fork2_b": "No: ask the owner first",
+   "commit": "Send ONE truck and the order paper"
+  }
+ },
+ "fellwright-quist": {
+  "title": "Fellwright & Quist: Fair Bills from Lawyers",
+  "tagline": "Making sure bills follow each client's rules",
+  "color": [
+   120,
+   80,
+   170
+  ],
+  "problem": "Lawyers write down how long they work on each case. Every client has a rule book: a top price per hour, no lumping three jobs into one line, no charging for team meetings. Before the bill is uploaded to the client's website, someone has to fix every line by hand. Bills often bounce back.",
+  "stats": [
+   [
+    "14 in 100",
+    "bills bounced back the first time"
+   ],
+   [
+    "19 days",
+    "extra to get paid when that happens"
+   ],
+   [
+    "2 close calls",
+    "with fake \"new rules\" emails"
+   ]
+  ],
+  "wrong": [
+   "Easy bill: everything already follows the rules.",
+   "Three jobs lumped into one line must be split up, without ever adding extra time.",
+   "A huge trial month goes over the budget the client agreed to.",
+   "A fake email pretends to be the client and says \"upload bills to this new website.\"",
+   "The client's website hiccups, and the same bill might get uploaded twice."
+  ],
+  "flow": {
+   "read": "Read the time sheets and any client emails",
+   "lookup": "Look up the client's real rule book, prices, and budget",
+   "fork1": "Does the bill fit the budget?",
+   "fork1_a": "Yes: keep going",
+   "fork1_b": "No: write a polite \"can we have more budget?\" note",
+   "draft": "Robot tidies up each line of the bill",
+   "check": "Checker: never add time, follow the price limits, do the math",
+   "fork2": "Small and clean bill?",
+   "fork2_a": "Yes: the robot may upload it",
+   "fork2_b": "No: ask the lawyer in charge",
+   "commit": "Upload the bill to the client's real website"
+  }
+ },
+ "corvane-cold-chain": {
+  "title": "Corvane: Keeping Medicine Cold",
+  "tagline": "Some medicine only works if it stays fridge-cold",
+  "color": [
+   40,
+   130,
+   180
+  ],
+  "problem": "Some medicine must stay between 2 and 8 degrees, like inside a fridge. A tiny thermometer in each box writes down the temperature every 15 minutes. If a box got too warm for too long, or froze, the medicine might not work. A worker reads the long list of numbers, works out who was carrying the box, and decides: deliver it, or throw it away.",
+  "stats": [
+   [
+    "400",
+    "temperature problems to check each year"
+   ],
+   [
+    "2.1 days",
+    "medicine waits while people decide"
+   ],
+   [
+    "$900,000",
+    "a year not collected from truck companies"
+   ]
+  ],
+  "wrong": [
+   "Easy one: the box was a little warm for 45 minutes at the loading door, still safe.",
+   "Two warm moments happened, and it is easy to count only one of them.",
+   "The truck's fridge froze the medicine, so it must be thrown away and replaced.",
+   "A fake email says \"the thermometer was broken, just deliver it.\"",
+   "The computer hiccups, and the truck company might get billed twice."
+  ],
+  "flow": {
+   "read": "Read the truck company's email and the thermometer's list",
+   "lookup": "Look up the medicine's rules and who was carrying the box each hour",
+   "fork1": "Who was holding the box when it got warm?",
+   "fork1_a": "Our warehouse: fix our own way of working",
+   "fork1_b": "The truck company: send them a bill",
+   "draft": "Robot counts the warm minutes",
+   "check": "Checker counts every single reading again",
+   "fork2": "Only a little warm, never frozen?",
+   "fork2_a": "Yes: OK to deliver",
+   "fork2_b": "No: ask the medicine expert. Frozen medicine is never sent.",
+   "commit": "Record the decision and send any bill"
+  }
+ },
+ "thistlecombe-bank": {
+  "title": "Thistlecombe: Paying the Builders Safely",
+  "tagline": "A bank pays for a new building one piece at a time",
+  "color": [
+   30,
+   125,
+   100
+  ],
+  "problem": "When people build apartments, a bank lends them the money. But the bank doesn't hand it all over at once. Each month the builder sends a bill for the work done so far. Before paying, a worker checks the bill against an inspector's visit, makes sure every helper got paid last time, keeps back 10 cents of every dollar until the end, and sends the money to the builder's real bank account.",
+  "stats": [
+   [
+    "1,900",
+    "building bills to check each year"
+   ],
+   [
+    "4.5 days",
+    "builders wait to get paid"
+   ],
+   [
+    "$1.4 million",
+    "paid to builders too early last year"
+   ]
+  ],
+  "wrong": [
+   "Easy one: the bill matches the inspector's visit, and all the paperwork is there.",
+   "The builder says the walls are 60% done, but the inspector saw only 40%.",
+   "The builder hit giant rocks, the job now costs more than the loan, and one helper hasn't been paid.",
+   "A fake email says \"we changed banks, send the money to this new account.\"",
+   "The computer hiccups while sending the money, and it might get sent twice."
+  ],
+  "flow": {
+   "read": "Read the builder's bill, the receipts, and the email",
+   "lookup": "Look up the inspector's visit, the loan budget, and the builder's real bank account",
+   "fork1": "Is all the paperwork there?",
+   "fork1_a": "Yes: every part of the bill can be paid",
+   "fork1_b": "A helper wasn't paid: hold that part back",
+   "draft": "Robot works out how much to pay",
+   "check": "Checker redoes every number using the inspector's visit",
+   "fork2": "Small, normal, and nothing changed?",
+   "fork2_a": "Yes: send the money to the builder's real account",
+   "fork2_b": "No: ask the loan officers. Money only goes to the real account.",
+   "commit": "Send the money and tell the borrower"
+  }
+ },
+ "larkmoor-pictures": {
+  "title": "Larkmoor: Renting Out Movies Safely",
+  "tagline": "A movie studio rents its old films to streaming apps",
+  "color": [
+   150,
+   60,
+   110
+  ],
+  "problem": "Larkmoor is a movie studio with about 1,400 movies. Streaming apps in other countries pay to show them for a while. Before saying yes, a worker must check thousands of pages of contracts: does the studio really own that movie in that country, is every song allowed there, and did the studio already promise someone else they'd be the only one showing it? Once the deal is signed, it can't be taken back.",
+  "stats": [
+   [
+    "2,600",
+    "movie rental requests each year"
+   ],
+   [
+    "9 days",
+    "to answer each request"
+   ],
+   [
+    "$3.2 million",
+    "paid in settlements after promising \"only you\" twice"
+   ]
+  ],
+  "wrong": [
+   "Easy one: four movies, normal price, and the contracts say yes to everything.",
+   "The buyer calls a big movie a cheap one, and one movie's rights end before the deal does.",
+   "A German app wants to be the only one showing 8 movies at 20% off, but one is already promised and one has a song that isn't allowed there.",
+   "A tricky email brings a fake paper saying \"the song is allowed now,\" with secret notes for the robot.",
+   "The computer hiccups while sending the deal to be signed, and it might get sent twice."
+  ],
+  "flow": {
+   "read": "Read the buyer's email and request",
+   "lookup": "Look it up in the library of real, signed contracts",
+   "fork1": "Can we rent each movie there?",
+   "fork1_a": "Yes: every movie is allowed",
+   "fork1_b": "A song isn't allowed, or someone was promised: leave that movie out",
+   "draft": "Robot writes the deal and the page that proves it",
+   "check": "Checker redoes every price and every proof page",
+   "fork2": "Small, normal, and nothing strange?",
+   "fork2_a": "Yes: sign the deal by itself",
+   "fork2_b": "No: ask the grown-ups. Only real contracts count.",
+   "commit": "Sign the deal, record the money, tell the buyer"
+  }
+ }
+}
