@@ -1,0 +1,218 @@
+{
+  "email": {
+    "from": "Dell Arbogast <dell@bluegrassbarrel.example>",
+    "subject": "Copperhollow Distilling - package - bind 1/1 if possible",
+    "body": "Copperhollow Distilling, Bardstown KY. Two buildings: still house with\ntasting room ($6.1M) and rickhouse 2 ($2.1M). One closed fire claim in\n2023 ($112k, still room, controls replaced since). Last loss-control\nvisit was summer 2023. Client wants to bind 1/1 - can you make it work?\n\nDell Arbogast | Bluegrass Barrel Risk Partners"
+  },
+  "packet": {
+    "schemaVersion": "1.0",
+    "threadId": "bw-thread-0003",
+    "submissionId": "SUB-2026-4103",
+    "summary": "Craft distillery, 2 locations ($8.2M TIV), KY. Premium $67,031.25; total due $69,292.19. Prior fire $112k (closed).",
+    "ratingLines": [
+      {
+        "coverage": "PROPERTY",
+        "location": 1,
+        "basis": 6100000,
+        "rate": 0.62,
+        "factor": 0.85,
+        "amount": 32147
+      },
+      {
+        "coverage": "PROPERTY",
+        "location": 2,
+        "basis": 2100000,
+        "rate": 0.62,
+        "factor": 1,
+        "amount": 13020
+      },
+      {
+        "coverage": "GL",
+        "basis": 7400000,
+        "rate": 2.1,
+        "territory": 0.95,
+        "base": 14763,
+        "scheduleMod": 0,
+        "amount": 14763
+      },
+      {
+        "coverage": "LIQUOR",
+        "basis": 1150000,
+        "rate": 6.5,
+        "territory": 0.95,
+        "base": 7101.25,
+        "scheduleMod": 0,
+        "amount": 7101.25
+      }
+    ],
+    "premium": {
+      "premium": 67031.25,
+      "tax": 2010.94,
+      "policyFee": 250,
+      "totalDue": 69292.19,
+      "mgaCommission": 12065.63
+    },
+    "riskReasons": [
+      "CLASS_REFER",
+      "PREMIUM_OVER_AUTHORITY",
+      "TIV_OVER_LOCATION_LIMIT",
+      "LOSS_OVER_THRESHOLD",
+      "TOTAL_INCURRED_OVER_THRESHOLD",
+      "INSPECTION_STALE"
+    ],
+    "securityFlags": [],
+    "lossCrossCheck": {
+      "brokerLossRun": 112000,
+      "claimLedger": 112000,
+      "agrees": true
+    },
+    "subjectivities": [
+      "Satisfactory loss-control inspection (tentative 2026-12-15, INSP-07)",
+      "Hot-work and still-room fire controls confirmed in writing"
+    ],
+    "authority": {
+      "withinSeniorUw": true,
+      "carrierReferralRequired": false,
+      "detail": "premium <= $150k and every location TIV <= $10M"
+    },
+    "actionsOnApprove": [
+      "rating.issue_quote",
+      "rating.issue_binder (approval token)",
+      "inspection.confirm_slot",
+      "comms.send_to_broker"
+    ],
+    "allowedDecisions": [
+      "approve",
+      "reject",
+      "edit"
+    ],
+    "packetHash": "990ca0bdc926bd4d475283403b3765553a15d9b1c1769f49a969762f9a1e3a22"
+  },
+  "override": {
+    "schemaVersion": "1.0",
+    "threadId": "bw-thread-0003",
+    "submissionId": "SUB-2026-4103",
+    "summary": "Craft distillery, 2 locations ($8.2M TIV), KY. Premium $69,217.68; total due $71,544.21. Human override +10%. Prior fire $112k (closed).",
+    "ratingLines": [
+      {
+        "coverage": "PROPERTY",
+        "location": 1,
+        "basis": 6100000,
+        "rate": 0.62,
+        "factor": 0.85,
+        "amount": 32147
+      },
+      {
+        "coverage": "PROPERTY",
+        "location": 2,
+        "basis": 2100000,
+        "rate": 0.62,
+        "factor": 1,
+        "amount": 13020
+      },
+      {
+        "coverage": "GL",
+        "basis": 7400000,
+        "rate": 2.1,
+        "territory": 0.95,
+        "base": 14763,
+        "scheduleMod": 0.1,
+        "amount": 16239.3
+      },
+      {
+        "coverage": "LIQUOR",
+        "basis": 1150000,
+        "rate": 6.5,
+        "territory": 0.95,
+        "base": 7101.25,
+        "scheduleMod": 0.1,
+        "amount": 7811.38
+      }
+    ],
+    "premium": {
+      "premium": 69217.68,
+      "tax": 2076.53,
+      "policyFee": 250,
+      "totalDue": 71544.21,
+      "mgaCommission": 12459.18
+    },
+    "riskReasons": [
+      "CLASS_REFER",
+      "PREMIUM_OVER_AUTHORITY",
+      "TIV_OVER_LOCATION_LIMIT",
+      "LOSS_OVER_THRESHOLD",
+      "TOTAL_INCURRED_OVER_THRESHOLD",
+      "INSPECTION_STALE"
+    ],
+    "securityFlags": [],
+    "lossCrossCheck": {
+      "brokerLossRun": 112000,
+      "claimLedger": 112000,
+      "agrees": true
+    },
+    "subjectivities": [
+      "Satisfactory loss-control inspection (tentative 2026-12-15, INSP-07)",
+      "Hot-work and still-room fire controls confirmed in writing"
+    ],
+    "authority": {
+      "withinSeniorUw": true,
+      "carrierReferralRequired": false,
+      "detail": "premium <= $150k and every location TIV <= $10M"
+    },
+    "actionsOnApprove": [
+      "rating.issue_quote",
+      "rating.issue_binder (approval token)",
+      "inspection.confirm_slot",
+      "comms.send_to_broker"
+    ],
+    "allowedDecisions": [
+      "approve",
+      "reject",
+      "edit"
+    ],
+    "packetHash": "723f9221f4c5bb86f170d5981bd1e39fa0bfa5405409e991030dcb2f88fdb19c",
+    "override": {
+      "scheduleMod": 0.1,
+      "source": "OVR-HUMAN-senior-uw",
+      "reason": "Unsprinklered rickhouse, barrel density"
+    }
+  },
+  "patch": {
+    "scheduleMod": 0.1,
+    "source": "OVR-HUMAN-senior-uw",
+    "reason": "Unsprinklered rickhouse, barrel density"
+  },
+  "invalid": {
+    "submissionId": "SUB-2026-4103",
+    "lastWriter": "human",
+    "patch": {
+      "scheduleCredits": [
+        "OLD_WIRING"
+      ],
+      "note": "debit +10% pending wiring cert"
+    },
+    "violations": [
+      {
+        "code": "CREDIT_WITHOUT_EVIDENCE",
+        "item": "OLD_WIRING",
+        "detail": "wiringYear 2015 is not before 1980"
+      }
+    ],
+    "next": "build_decision_packet (shows the violation, re-interrupts; never goes back to the drafter)"
+  },
+  "slot": {
+    "inspector": "INSP-07",
+    "date": "2026-12-15"
+  },
+  "writes": [
+    "rating.issue_quote",
+    "rating.issue_binder",
+    "inspection.confirm_slot",
+    "comms.send_to_broker"
+  ],
+  "declineCalls": [
+    "inspection.release_slot",
+    "comms.send_to_broker",
+    "comms.post_slack_notice"
+  ]
+}

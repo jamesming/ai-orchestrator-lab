@@ -1,0 +1,358 @@
+{
+  "ingest": {
+    "file": "src/brackwater/nodes/ingest.ts",
+    "note": "",
+    "fn": "ingest",
+    "uses": [
+      {
+        "path": "src/brackwater/lib/data.ts",
+        "names": [
+          "loadCase"
+        ]
+      },
+      {
+        "path": "src/brackwater/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "sanitize": {
+    "file": "src/brackwater/nodes/sanitize.ts",
+    "note": "",
+    "fn": "sanitize",
+    "uses": [
+      {
+        "path": "src/brackwater/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "extract": {
+    "file": "src/brackwater/nodes/extract.ts",
+    "note": "",
+    "fn": "extract",
+    "uses": [
+      {
+        "path": "src/brackwater/lib/data.ts",
+        "names": [
+          "loadCase"
+        ]
+      },
+      {
+        "path": "src/brackwater/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "enrich": {
+    "file": "src/brackwater/nodes/enrich.ts",
+    "note": "",
+    "fn": "enrich",
+    "uses": [
+      {
+        "path": "src/brackwater/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/brackwater/lib/data.ts",
+        "names": [
+          "Loss"
+        ]
+      },
+      {
+        "path": "src/brackwater/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "place_tentative_slot": {
+    "file": "src/brackwater/nodes/inspection.ts",
+    "note": "",
+    "fn": "placeTentativeSlot",
+    "uses": [
+      {
+        "path": "src/brackwater/lib/data.ts",
+        "names": [
+          "db",
+          "seed"
+        ]
+      },
+      {
+        "path": "src/brackwater/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "draft_rating": {
+    "file": "src/brackwater/nodes/draft.ts",
+    "note": "",
+    "fn": "draftRating",
+    "uses": [
+      {
+        "path": "src/brackwater/lib/data.ts",
+        "names": [
+          "loadCase"
+        ]
+      },
+      {
+        "path": "src/brackwater/state.ts",
+        "names": [
+          "Draft",
+          "S"
+        ]
+      }
+    ]
+  },
+  "validate_rating": {
+    "file": "src/brackwater/nodes/validate.ts",
+    "note": "",
+    "fn": "validateRating",
+    "uses": [
+      {
+        "path": "src/brackwater/lib/rules.ts",
+        "names": [
+          "validate"
+        ]
+      },
+      {
+        "path": "src/brackwater/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "register_submission_state": {
+    "file": "src/brackwater/nodes/register.ts",
+    "note": "",
+    "fn": "registerSubmissionState",
+    "uses": [
+      {
+        "path": "src/brackwater/lib/approval.ts",
+        "names": [
+          "hashOf"
+        ]
+      },
+      {
+        "path": "src/brackwater/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/brackwater/lib/rules.ts",
+        "names": [
+          "modOf"
+        ]
+      },
+      {
+        "path": "src/brackwater/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "route_authority": {
+    "file": "src/brackwater/nodes/route.ts",
+    "note": "",
+    "fn": "routeAuthority",
+    "uses": [
+      {
+        "path": "src/brackwater/lib/authority.ts",
+        "names": [
+          "authorityReasons"
+        ]
+      },
+      {
+        "path": "src/brackwater/lib/rules.ts",
+        "names": [
+          "modOf"
+        ]
+      },
+      {
+        "path": "src/brackwater/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "build_decision_packet": {
+    "file": "src/brackwater/nodes/packet.ts",
+    "note": "",
+    "fn": "buildDecisionPacket",
+    "uses": [
+      {
+        "path": "src/brackwater/lib/approval.ts",
+        "names": [
+          "hashOf"
+        ]
+      },
+      {
+        "path": "src/brackwater/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/brackwater/nodes/gate.ts",
+        "names": [
+          "buildPacket"
+        ]
+      },
+      {
+        "path": "src/brackwater/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "human_gate": {
+    "file": "src/brackwater/nodes/gate.ts",
+    "note": "",
+    "fn": "humanGate",
+    "uses": [
+      {
+        "path": "src/brackwater/lib/rules.ts",
+        "names": [
+          "modOf",
+          "rate"
+        ]
+      },
+      {
+        "path": "src/brackwater/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "apply_human_edit": {
+    "file": "src/brackwater/nodes/gate.ts",
+    "note": "",
+    "fn": "applyHumanEdit",
+    "uses": [
+      {
+        "path": "src/brackwater/lib/rules.ts",
+        "names": [
+          "modOf",
+          "rate"
+        ]
+      },
+      {
+        "path": "src/brackwater/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "commit_policy": {
+    "file": "src/brackwater/nodes/commit.ts",
+    "note": "",
+    "fn": "commitPolicy",
+    "uses": [
+      {
+        "path": "src/brackwater/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/brackwater/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "send_documents": {
+    "file": "src/brackwater/nodes/send.ts",
+    "note": "",
+    "fn": "sendDocuments",
+    "uses": [
+      {
+        "path": "src/brackwater/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/brackwater/nodes/commit.ts",
+        "names": [
+          "authorizationFor"
+        ]
+      },
+      {
+        "path": "src/brackwater/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "decline": {
+    "file": "src/brackwater/nodes/send.ts",
+    "note": "",
+    "fn": "decline",
+    "uses": [
+      {
+        "path": "src/brackwater/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/brackwater/nodes/commit.ts",
+        "names": [
+          "authorizationFor"
+        ]
+      },
+      {
+        "path": "src/brackwater/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "finalize": {
+    "file": "src/brackwater/nodes/send.ts",
+    "note": "",
+    "fn": "finalize",
+    "uses": [
+      {
+        "path": "src/brackwater/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/brackwater/nodes/commit.ts",
+        "names": [
+          "authorizationFor"
+        ]
+      },
+      {
+        "path": "src/brackwater/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  }
+}

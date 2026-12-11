@@ -1,0 +1,99 @@
+{
+  "email": {
+    "file": "fixtures/case-03-hitl-escalation/email.txt",
+    "text": "Subject: Exclusive package BWS-1204 - 8 titles, Germany SVOD\n20% off your rate card. We would like to sign before our Q1 programming lock."
+  },
+  "ingest": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "ingest: Brightwick Stream GmbH, 1 attachment(s)"
+  },
+  "clean": {
+    "file": "expected-outputs/case-03-hitl-escalation/decision-packet-DL-BWS-1204.json",
+    "text": "\"securityFlags\": [],"
+  },
+  "extract": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "extract (mock): 8 titles, DE, 2027-04-01 to 2029-03-31, EXCLUSIVE"
+  },
+  "retrieve": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "retrieve: T-112 -> SYNC-1190-A1#c2, PCT-T112#c3, PCT-T112#c5, ..."
+  },
+  "rights": {
+    "file": "fixtures/case-03-hitl-escalation/case.json",
+    "text": "Ironbridge: CONFLICT (OUT-2025-017#c4)\nThe Orchard Thieves: CARVED_OUT (SYNC-1190-A1#c2)\nDB says: clear (last reconciled 2025-06-30)",
+    "also": "fixtures/clm/pdf/SYNC-1190-A1.pdf"
+  },
+  "carveouts": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "record_carveouts: Ironbridge (conflict), The Orchard Thieves (carve_out)"
+  },
+  "draft": {
+    "file": "fixtures/case-03-hitl-escalation/case.json",
+    "text": "\"licenseFeeTotal\": 305280.0,\n\"rateCardTotal\": 381600.0,"
+  },
+  "valid": {
+    "file": "fixtures/case-03-hitl-escalation/case.json",
+    "text": "\"validatorPasses\": 1,\n\"revisions\": 0,"
+  },
+  "reasons": {
+    "file": "expected-outputs/case-03-hitl-escalation/decision-packet-DL-BWS-1204.json",
+    "text": "EXCLUSIVITY_REQUESTED, DISCOUNT_OVER_LIMIT, AVAILS_CONFLICT, TITLE_CARVED_OUT, AVAILS_RECORD_STALE"
+  },
+  "registered": {
+    "file": "fixtures/case-03-hitl-escalation/case.json",
+    "text": "\"rights.register_deal_state\": 1,\n\"commitmentWrites(W2/W3)\": 0"
+  },
+  "pause": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "\"licenseFee\": 305280,\n\"allowed\": [ \"approve\", \"counter_offer\", \"reject\" ]"
+  },
+  "approve": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "- Case 3 approve: `commit_deal: granted 6 titles`, `LICENSED_APPROVED`."
+  },
+  "granted": {
+    "file": "fixtures/case-03-hitl-escalation/case.json",
+    "text": "\"titlesGranted\": 6,\n\"finalStatus\": \"LICENSED_APPROVED\""
+  },
+  "counter": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "human_gate: counter_offer"
+  },
+  "countered": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "send_counter: offered 6 titles at 10% off = $343,440; waiting again"
+  },
+  "reject": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "human_gate: reject"
+  },
+  "declined": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "decline: buyer told no, avails hold released"
+  },
+  "ended": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "final status: DEAL_DECLINED"
+  },
+  "loop": {
+    "file": "fixtures/case-02-self-correction/case.json",
+    "text": "violationsOnPass1: WINDOW_EXCEEDS_RIGHTS_IN, RATE_CARD_MISMATCH, RATE_CARD_MISMATCH, CITATION_UNSUPPORTED, TOTAL_MISMATCH"
+  },
+  "flagged": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "- Case 4 shows `register_deal: 3 lines stored, QUARANTINED`. After `approve`:"
+  },
+  "forced": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "human_gate: approve"
+  },
+  "refused": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "commit_deal: server refused: DEAL_QUARANTINED"
+  },
+  "blocked": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "final status: BLOCKED"
+  }
+}

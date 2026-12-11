@@ -1,0 +1,68 @@
+{
+  "dealId": "DL-BWS-1204",
+  "licensee": "Brightwick Stream GmbH",
+  "email": {
+    "from": "lizenzen@brightwick.example",
+    "subject": "Exclusive package BWS-1204 - 8 titles, Germany SVOD",
+    "body": "Dear Larkmoor team, attached is BWS-1204: eight titles, EXCLUSIVE SVOD for Germany, April 2027 to March 2029. Given the volume and exclusivity we propose 20% off your rate card. We would like to sign before our Q1 programming lock. Kind regards, Jonas Vehrenkamp, Brightwick Stream"
+  },
+  "titles": [
+    "The Copper Lanterns",
+    "Harbor of Glass",
+    "The Last Cartographer",
+    "Night Ferry to Ostend",
+    "Ironbridge",
+    "The Orchard Thieves",
+    "Wintergreen Avenue",
+    "Small Hours"
+  ],
+  "offered": [
+    {
+      "title": "The Copper Lanterns",
+      "fee": 86400
+    },
+    {
+      "title": "Harbor of Glass",
+      "fee": 86400
+    },
+    {
+      "title": "The Last Cartographer",
+      "fee": 86400
+    },
+    {
+      "title": "Night Ferry to Ostend",
+      "fee": 28800
+    },
+    {
+      "title": "Wintergreen Avenue",
+      "fee": 8640
+    },
+    {
+      "title": "Small Hours",
+      "fee": 8640
+    }
+  ],
+  "refused": [
+    {
+      "title": "Ironbridge",
+      "why": "OUT-2025-017 Kranichfeld TV GmbH exclusive PAY_TV with SVOD holdback through 2027-09-30"
+    },
+    {
+      "title": "The Orchard Thieves",
+      "why": "MUSIC_NOT_CLEARED: Rookery Waltz"
+    }
+  ],
+  "rateCardTotal": 381600,
+  "fee": 305280,
+  "discountPct": 20,
+  "counterFee": 343440,
+  "counterPct": 10,
+  "reasons": [
+    "EXCLUSIVITY_REQUESTED",
+    "DISCOUNT_OVER_LIMIT",
+    "AVAILS_CONFLICT",
+    "TITLE_CARVED_OUT",
+    "AVAILS_RECORD_STALE"
+  ],
+  "granted": 6
+}

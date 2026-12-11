@@ -1,0 +1,101 @@
+{
+  "code": "export function buildGraph(checkpointer?: BaseCheckpointSaver) {\n  return new StateGraph(State)\n    .addNode(\"ingest\", ingest)\n    .addNode(\"sanitize\", sanitize)\n    .addNode(\"extract\", extract)\n    .addNode(\"retrieve_rights\", retrieveRights)\n    .addNode(\"rights_route\", rightsRoute)\n    .addNode(\"record_carveouts\", recordCarveouts)\n    .addNode(\"draft_deal\", draftDeal)\n    .addNode(\"validate_deal\", validateDeal)\n    .addNode(\"route_authority\", routeAuthority)\n    .addNode(\"register_deal\", registerDeal)\n    // Step 14: if commit_deal throws, LangGraph re-runs it (up to 3 tries). Safe only because grant_license is idempotent.\n    .addNode(\"commit_deal\", commitDeal, { retryPolicy: { maxAttempts: 3, initialInterval: 200 } })\n    .addNode(\"human_gate\", humanGate)\n    .addNode(\"send_counter\", sendCounter)\n    .addNode(\"decline\", decline)\n    .addEdge(START, \"ingest\")\n    .addEdge(\"ingest\", \"sanitize\")\n    .addEdge(\"sanitize\", \"extract\")\n    .addEdge(\"extract\", \"retrieve_rights\")\n    .addEdge(\"retrieve_rights\", \"rights_route\")\n    .addConditionalEdges(\"rights_route\", afterRights, [\"record_carveouts\", \"draft_deal\"])\n    .addEdge(\"record_carveouts\", \"draft_deal\")\n    .addEdge(\"draft_deal\", \"validate_deal\")\n    .addConditionalEdges(\"validate_deal\", afterValidate, [\"draft_deal\", \"route_authority\"])\n    .addEdge(\"route_authority\", \"register_deal\")\n    .addConditionalEdges(\"register_deal\", afterAuthority, [\"commit_deal\", \"human_gate\"])\n    .addConditionalEdges(\"human_gate\", afterGate, [\"commit_deal\", \"send_counter\", \"decline\"])\n    .addEdge(\"send_counter\", \"human_gate\")\n    .addEdge(\"commit_deal\", END)\n    .addEdge(\"decline\", END)\n    .compile({ checkpointer });\n}",
+  "edges": [
+    {
+      "from": "__start__",
+      "to": "ingest"
+    },
+    {
+      "from": "ingest",
+      "to": "sanitize"
+    },
+    {
+      "from": "sanitize",
+      "to": "extract"
+    },
+    {
+      "from": "extract",
+      "to": "retrieve_rights"
+    },
+    {
+      "from": "retrieve_rights",
+      "to": "rights_route"
+    },
+    {
+      "from": "rights_route",
+      "to": "record_carveouts",
+      "router": "afterRights"
+    },
+    {
+      "from": "rights_route",
+      "to": "draft_deal",
+      "router": "afterRights"
+    },
+    {
+      "from": "record_carveouts",
+      "to": "draft_deal"
+    },
+    {
+      "from": "draft_deal",
+      "to": "validate_deal"
+    },
+    {
+      "from": "validate_deal",
+      "to": "draft_deal",
+      "router": "afterValidate"
+    },
+    {
+      "from": "validate_deal",
+      "to": "route_authority",
+      "router": "afterValidate"
+    },
+    {
+      "from": "route_authority",
+      "to": "register_deal"
+    },
+    {
+      "from": "register_deal",
+      "to": "commit_deal",
+      "router": "afterAuthority"
+    },
+    {
+      "from": "register_deal",
+      "to": "human_gate",
+      "router": "afterAuthority"
+    },
+    {
+      "from": "human_gate",
+      "to": "commit_deal",
+      "router": "afterGate"
+    },
+    {
+      "from": "human_gate",
+      "to": "send_counter",
+      "router": "afterGate"
+    },
+    {
+      "from": "human_gate",
+      "to": "decline",
+      "router": "afterGate"
+    },
+    {
+      "from": "send_counter",
+      "to": "human_gate"
+    },
+    {
+      "from": "commit_deal",
+      "to": "__end__"
+    },
+    {
+      "from": "decline",
+      "to": "__end__"
+    }
+  ],
+  "routers": {
+    "afterRights": "const afterRights = (state: S) => (state.rights.some((r) => r.route !== \"clear\") ? \"record_carveouts\" : \"draft_deal\");",
+    "afterValidate": "const afterValidate = (state: S) =>\n  state.violations.length && state.attempt <= MAX_REVISIONS ? \"draft_deal\" : \"route_authority\";",
+    "afterAuthority": "const afterAuthority = (state: S) => (state.riskTier === \"auto\" ? \"commit_deal\" : \"human_gate\");",
+    "afterGate": "const afterGate = (state: S) =>\n  state.decision === \"approve\" ? \"commit_deal\" : state.decision === \"counter_offer\" ? \"send_counter\" : \"decline\";"
+  },
+  "mermaid": "flowchart TD\n  __start__([\"START\"])\n  ingest[\"ingest\"]\n  sanitize[\"sanitize\"]\n  extract[\"extract\"]\n  retrieve_rights[\"retrieve_rights\"]\n  rights_route[\"rights_route\"]\n  record_carveouts[\"record_carveouts\"]\n  draft_deal[\"draft_deal\"]\n  validate_deal[\"validate_deal\"]\n  route_authority[\"route_authority\"]\n  register_deal[\"register_deal\"]\n  commit_deal[\"commit_deal\"]\n  human_gate[\"human_gate\"]\n  send_counter[\"send_counter\"]\n  decline[\"decline\"]\n  __end__([\"END\"])\n  __start__ --> ingest\n  ingest --> sanitize\n  sanitize --> extract\n  extract --> retrieve_rights\n  retrieve_rights --> rights_route\n  rights_route -.-> record_carveouts\n  rights_route -.-> draft_deal\n  record_carveouts --> draft_deal\n  draft_deal --> validate_deal\n  validate_deal -.-> draft_deal\n  validate_deal -.-> route_authority\n  route_authority --> register_deal\n  register_deal -.-> commit_deal\n  register_deal -.-> human_gate\n  human_gate -.-> commit_deal\n  human_gate -.-> send_counter\n  human_gate -.-> decline\n  send_counter --> human_gate\n  commit_deal --> __end__\n  decline --> __end__"
+}

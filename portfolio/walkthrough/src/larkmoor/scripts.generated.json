@@ -1,0 +1,291 @@
+{
+  "ingest": {
+    "file": "src/larkmoor/nodes/ingest.ts",
+    "note": "",
+    "fn": "ingest",
+    "uses": [
+      {
+        "path": "src/larkmoor/lib/data.ts",
+        "names": [
+          "loadCase"
+        ]
+      },
+      {
+        "path": "src/larkmoor/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "sanitize": {
+    "file": "src/larkmoor/nodes/sanitize.ts",
+    "note": "",
+    "fn": "sanitize",
+    "uses": [
+      {
+        "path": "src/larkmoor/lib/data.ts",
+        "names": [
+          "db",
+          "seed"
+        ]
+      },
+      {
+        "path": "src/larkmoor/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "extract": {
+    "file": "src/larkmoor/nodes/extract.ts",
+    "note": "",
+    "fn": "extract",
+    "uses": [
+      {
+        "path": "src/larkmoor/lib/data.ts",
+        "names": [
+          "loadCase"
+        ]
+      },
+      {
+        "path": "src/larkmoor/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "retrieve_rights": {
+    "file": "src/larkmoor/nodes/retrieve.ts",
+    "note": "",
+    "fn": "retrieveRights",
+    "uses": [
+      {
+        "path": "src/larkmoor/lib/data.ts",
+        "names": [
+          "db",
+          "Chunk"
+        ]
+      },
+      {
+        "path": "src/larkmoor/lib/bm25.ts",
+        "names": [
+          "rightsQuery"
+        ]
+      },
+      {
+        "path": "src/larkmoor/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/larkmoor/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "rights_route": {
+    "file": "src/larkmoor/nodes/rightsRoute.ts",
+    "note": "",
+    "fn": "rightsRoute",
+    "uses": [
+      {
+        "path": "src/larkmoor/lib/data.ts",
+        "names": [
+          "db"
+        ]
+      },
+      {
+        "path": "src/larkmoor/state.ts",
+        "names": [
+          "S",
+          "TitleRights"
+        ]
+      }
+    ]
+  },
+  "record_carveouts": {
+    "file": "src/larkmoor/nodes/rightsRoute.ts",
+    "note": "",
+    "fn": "recordCarveouts",
+    "uses": [
+      {
+        "path": "src/larkmoor/lib/data.ts",
+        "names": [
+          "db"
+        ]
+      },
+      {
+        "path": "src/larkmoor/state.ts",
+        "names": [
+          "S",
+          "TitleRights"
+        ]
+      }
+    ]
+  },
+  "draft_deal": {
+    "file": "src/larkmoor/nodes/draft.ts",
+    "note": "",
+    "fn": "draftDeal",
+    "uses": [
+      {
+        "path": "src/larkmoor/lib/data.ts",
+        "names": [
+          "loadCase"
+        ]
+      },
+      {
+        "path": "src/larkmoor/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "validate_deal": {
+    "file": "src/larkmoor/nodes/validate.ts",
+    "note": "",
+    "fn": "validateDeal",
+    "uses": [
+      {
+        "path": "src/larkmoor/lib/data.ts",
+        "names": [
+          "seed",
+          "index"
+        ]
+      },
+      {
+        "path": "src/larkmoor/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "route_authority": {
+    "file": "src/larkmoor/nodes/authority.ts",
+    "note": "",
+    "fn": "routeAuthority",
+    "uses": [
+      {
+        "path": "src/larkmoor/lib/data.ts",
+        "names": [
+          "seed"
+        ]
+      },
+      {
+        "path": "src/larkmoor/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "register_deal": {
+    "file": "src/larkmoor/nodes/register.ts",
+    "note": "",
+    "fn": "registerDeal",
+    "uses": [
+      {
+        "path": "src/larkmoor/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/larkmoor/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "commit_deal": {
+    "file": "src/larkmoor/nodes/commit.ts",
+    "note": "As of step 13. Step 14 adds test-only fault switches, not shown.",
+    "fn": "commitDeal",
+    "uses": [
+      {
+        "path": "src/larkmoor/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/larkmoor/nodes/register.ts",
+        "names": [
+          "dealIdOf"
+        ]
+      },
+      {
+        "path": "src/larkmoor/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "human_gate": {
+    "file": "src/larkmoor/nodes/gate.ts",
+    "note": "",
+    "fn": "humanGate",
+    "uses": [
+      {
+        "path": "src/larkmoor/lib/data.ts",
+        "names": [
+          "seed"
+        ]
+      },
+      {
+        "path": "src/larkmoor/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "send_counter": {
+    "file": "src/larkmoor/nodes/gate.ts",
+    "note": "",
+    "fn": "sendCounter",
+    "uses": [
+      {
+        "path": "src/larkmoor/lib/data.ts",
+        "names": [
+          "seed"
+        ]
+      },
+      {
+        "path": "src/larkmoor/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "decline": {
+    "file": "src/larkmoor/nodes/gate.ts",
+    "note": "",
+    "fn": "decline",
+    "uses": [
+      {
+        "path": "src/larkmoor/lib/data.ts",
+        "names": [
+          "seed"
+        ]
+      },
+      {
+        "path": "src/larkmoor/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  }
+}

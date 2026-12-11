@@ -1,0 +1,121 @@
+{
+  "code": "export function buildGraph(checkpointer?: BaseCheckpointSaver) {\n  return new StateGraph(State)\n    .addNode(\"ingest\", ingest)\n    .addNode(\"sanitize\", sanitize)\n    .addNode(\"extract\", extract)\n    .addNode(\"enrich\", enrich)\n    .addNode(\"place_tentative_slot\", placeTentativeSlot)\n    .addNode(\"draft_rating\", draftRating)\n    .addNode(\"validate_rating\", validateRating)\n    .addNode(\"register_submission_state\", registerSubmissionState)\n    .addNode(\"route_authority\", routeAuthority)\n    .addNode(\"build_decision_packet\", buildDecisionPacket)\n    .addNode(\"human_gate\", humanGate)\n    .addNode(\"apply_human_edit\", applyHumanEdit)\n    // Step 14: if commit_policy throws, LangGraph re-runs it (up to 3 tries). Safe only because the writes are idempotent.\n    .addNode(\"commit_policy\", commitPolicy, { retryPolicy: { maxAttempts: 3, initialInterval: 200 } })\n    .addNode(\"send_documents\", sendDocuments)\n    .addNode(\"decline\", decline)\n    .addNode(\"finalize\", finalize)\n    .addEdge(START, \"ingest\")\n    .addEdge(\"ingest\", \"sanitize\")\n    .addEdge(\"sanitize\", \"extract\")\n    .addEdge(\"extract\", \"enrich\")\n    .addConditionalEdges(\"enrich\", inspectionRoute, [\"place_tentative_slot\", \"draft_rating\"])\n    .addEdge(\"place_tentative_slot\", \"draft_rating\")\n    .addEdge(\"draft_rating\", \"validate_rating\")\n    // The validator edge still answers \"route_authority\"; the path map now sends that through the register step.\n    .addConditionalEdges(\"validate_rating\", afterValidate, { draft_rating: \"draft_rating\", route_authority: \"register_submission_state\" })\n    .addEdge(\"register_submission_state\", \"route_authority\")\n    .addConditionalEdges(\"route_authority\", afterRoute, [\"commit_policy\", \"build_decision_packet\"])\n    .addEdge(\"build_decision_packet\", \"human_gate\")\n    .addConditionalEdges(\"human_gate\", afterGate, [\"commit_policy\", \"apply_human_edit\", \"decline\", \"build_decision_packet\"])\n    .addEdge(\"apply_human_edit\", \"validate_rating\")\n    .addConditionalEdges(\"commit_policy\", afterCommit, [\"send_documents\", \"finalize\"])\n    .addEdge(\"send_documents\", \"finalize\")\n    .addEdge(\"decline\", \"finalize\")\n    .addEdge(\"finalize\", END)\n    .compile({ checkpointer });\n}",
+  "edges": [
+    {
+      "from": "__start__",
+      "to": "ingest"
+    },
+    {
+      "from": "ingest",
+      "to": "sanitize"
+    },
+    {
+      "from": "sanitize",
+      "to": "extract"
+    },
+    {
+      "from": "extract",
+      "to": "enrich"
+    },
+    {
+      "from": "enrich",
+      "to": "place_tentative_slot",
+      "router": "inspectionRoute"
+    },
+    {
+      "from": "enrich",
+      "to": "draft_rating",
+      "router": "inspectionRoute"
+    },
+    {
+      "from": "place_tentative_slot",
+      "to": "draft_rating"
+    },
+    {
+      "from": "draft_rating",
+      "to": "validate_rating"
+    },
+    {
+      "from": "validate_rating",
+      "to": "draft_rating",
+      "router": "afterValidate"
+    },
+    {
+      "from": "validate_rating",
+      "to": "register_submission_state",
+      "router": "afterValidate"
+    },
+    {
+      "from": "register_submission_state",
+      "to": "route_authority"
+    },
+    {
+      "from": "route_authority",
+      "to": "commit_policy",
+      "router": "afterRoute"
+    },
+    {
+      "from": "route_authority",
+      "to": "build_decision_packet",
+      "router": "afterRoute"
+    },
+    {
+      "from": "build_decision_packet",
+      "to": "human_gate"
+    },
+    {
+      "from": "human_gate",
+      "to": "commit_policy",
+      "router": "afterGate"
+    },
+    {
+      "from": "human_gate",
+      "to": "apply_human_edit",
+      "router": "afterGate"
+    },
+    {
+      "from": "human_gate",
+      "to": "decline",
+      "router": "afterGate"
+    },
+    {
+      "from": "human_gate",
+      "to": "build_decision_packet",
+      "router": "afterGate"
+    },
+    {
+      "from": "apply_human_edit",
+      "to": "validate_rating"
+    },
+    {
+      "from": "commit_policy",
+      "to": "send_documents",
+      "router": "afterCommit"
+    },
+    {
+      "from": "commit_policy",
+      "to": "finalize",
+      "router": "afterCommit"
+    },
+    {
+      "from": "send_documents",
+      "to": "finalize"
+    },
+    {
+      "from": "decline",
+      "to": "finalize"
+    },
+    {
+      "from": "finalize",
+      "to": "__end__"
+    }
+  ],
+  "routers": {
+    "inspectionRoute": "const inspectionRoute = (state: S) => (inspectionCurrent(state.lastVisit, state.receivedAt) ? \"draft_rating\" : \"place_tentative_slot\");",
+    "afterValidate": "const afterValidate = (state: S) =>\n  state.violations.length && state.lastWriter === \"llm\" && state.attempt <= MAX_REVISIONS ? \"draft_rating\" : \"route_authority\";",
+    "afterRoute": "const afterRoute = (state: S) => (state.riskTier === \"auto\" && state.lastWriter !== \"human\" ? \"commit_policy\" : \"build_decision_packet\");",
+    "afterGate": "const afterGate = (state: S) =>\n  state.decision === \"approve\" ? (state.violations.length ? \"build_decision_packet\" : \"commit_policy\") : state.decision === \"edit\" ? \"apply_human_edit\" : \"decline\";",
+    "afterCommit": "const afterCommit = (state: S) => (state.status === \"BLOCKED\" ? \"finalize\" : \"send_documents\");"
+  },
+  "mermaid": "flowchart TD\n  __start__([\"START\"])\n  ingest[\"ingest\"]\n  sanitize[\"sanitize\"]\n  extract[\"extract\"]\n  enrich[\"enrich\"]\n  place_tentative_slot[\"place_tentative_slot\"]\n  draft_rating[\"draft_rating\"]\n  validate_rating[\"validate_rating\"]\n  register_submission_state[\"register_submission_state\"]\n  route_authority[\"route_authority\"]\n  commit_policy[\"commit_policy\"]\n  build_decision_packet[\"build_decision_packet\"]\n  human_gate[\"human_gate\"]\n  apply_human_edit[\"apply_human_edit\"]\n  decline[\"decline\"]\n  send_documents[\"send_documents\"]\n  finalize[\"finalize\"]\n  __end__([\"END\"])\n  __start__ --> ingest\n  ingest --> sanitize\n  sanitize --> extract\n  extract --> enrich\n  enrich -.-> place_tentative_slot\n  enrich -.-> draft_rating\n  place_tentative_slot --> draft_rating\n  draft_rating --> validate_rating\n  validate_rating -.-> draft_rating\n  validate_rating -.-> register_submission_state\n  register_submission_state --> route_authority\n  route_authority -.-> commit_policy\n  route_authority -.-> build_decision_packet\n  build_decision_packet --> human_gate\n  human_gate -.-> commit_policy\n  human_gate -.-> apply_human_edit\n  human_gate -.-> decline\n  human_gate -.-> build_decision_packet\n  apply_human_edit --> validate_rating\n  commit_policy -.-> send_documents\n  commit_policy -.-> finalize\n  send_documents --> finalize\n  decline --> finalize\n  finalize --> __end__"
+}

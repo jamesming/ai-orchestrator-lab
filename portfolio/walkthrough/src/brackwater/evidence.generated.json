@@ -1,0 +1,110 @@
+{
+  "email": {
+    "file": "fixtures/inbox/case-03-hitl-escalation/message.eml",
+    "text": "Subject: Copperhollow Distilling - package - bind 1/1 if possible\nvisit was summer 2023. Client wants to bind 1/1 - can you make it work?"
+  },
+  "attachments": {
+    "file": "fixtures/inbox/case-03-hitl-escalation/message.eml",
+    "text": "attachment; filename=\"application-SUB-2026-4103.pdf\"\nattachment; filename=\"loss-run-SUB-2026-4103.pdf\""
+  },
+  "clean": {
+    "file": "expected-outputs/case-03-hitl-escalation/decision-packet-SUB-2026-4103.json",
+    "text": "securityFlags: []"
+  },
+  "facts": {
+    "file": "fixtures/case-03-hitl-escalation/application.pdf.txt",
+    "text": "Location 1: Still house + tasting room | Non-combustible | Sprinklered: NO | TIV: $6,100,000\nLocation 2: Rickhouse 2 | Joisted masonry | Sprinklered: NO | TIV: $2,100,000"
+  },
+  "records": {
+    "file": "expected-outputs/case-03-hitl-escalation/decision-packet-SUB-2026-4103.json",
+    "text": "Broker's loss run: $112,000.00\nClaimLedger: $112,000.00"
+  },
+  "slot": {
+    "file": "expected-outputs/case-03-hitl-escalation/tool-calls.jsonl",
+    "text": "{\"tool\":\"inspection.place_tentative_slot\",\"inspectorId\":\"INSP-07\",\"date\":\"2026-12-15\"}"
+  },
+  "rating": {
+    "file": "expected-outputs/case-03-hitl-escalation/decision-packet-SUB-2026-4103.json",
+    "text": "PROPERTY 1: $32,147.00\nPROPERTY 2: $13,020.00\nGL: $14,763.00\nLIQUOR: $7,101.25"
+  },
+  "valid": {
+    "file": "expected-outputs/case-03-hitl-escalation/tool-calls.jsonl",
+    "text": "validate_rating violations: []"
+  },
+  "registered": {
+    "file": "expected-outputs/case-03-hitl-escalation/tool-calls.jsonl",
+    "text": "rating.register_submission_state\nquarantine: false"
+  },
+  "reasons": {
+    "file": "expected-outputs/case-03-hitl-escalation/decision-packet-SUB-2026-4103.json",
+    "text": "CLASS_REFER, PREMIUM_OVER_AUTHORITY, TIV_OVER_LOCATION_LIMIT, LOSS_OVER_THRESHOLD, TOTAL_INCURRED_OVER_THRESHOLD, INSPECTION_STALE"
+  },
+  "packet": {
+    "file": "expected-outputs/case-03-hitl-escalation/decision-packet-SUB-2026-4103.json",
+    "text": "Craft distillery, 2 locations ($8.2M TIV), KY. Premium $67,031.25; total due $69,292.19. Prior fire $112k (closed)."
+  },
+  "newReasons": {
+    "file": "expected-outputs/case-03-hitl-escalation/if-edit-override/decision-packet-SUB-2026-4103.json",
+    "text": "CLASS_REFER, PREMIUM_OVER_AUTHORITY, TIV_OVER_LOCATION_LIMIT, LOSS_OVER_THRESHOLD, TOTAL_INCURRED_OVER_THRESHOLD, INSPECTION_STALE"
+  },
+  "nothing": {
+    "file": "expected-outputs/case-03-hitl-escalation/tool-calls.jsonl",
+    "text": "INTERRUPT, waiting for senior-uw\ncommitmentWrites: 0"
+  },
+  "badEdit": {
+    "file": "expected-outputs/case-03-hitl-escalation/if-edit-invalid/validator-report.json",
+    "text": "patch: [\"OLD_WIRING\"]\nnote: \"debit +10% pending wiring cert\""
+  },
+  "wiring": {
+    "file": "expected-outputs/case-03-hitl-escalation/if-edit-invalid/validator-report.json",
+    "text": "wiringYear 2015 is not before 1980"
+  },
+  "validAfter": {
+    "file": "expected-outputs/case-03-hitl-escalation/if-edit-override/tool-calls.jsonl",
+    "text": "validate_rating violations: []"
+  },
+  "violation": {
+    "file": "expected-outputs/case-03-hitl-escalation/if-edit-invalid/validator-report.json",
+    "text": "CREDIT_WITHOUT_EVIDENCE\nbuild_decision_packet (shows the violation, re-interrupts; never goes back to the drafter)"
+  },
+  "goodEdit": {
+    "file": "expected-outputs/case-03-hitl-escalation/if-edit-override/tool-calls.jsonl",
+    "text": "reason: \"Unsprinklered rickhouse, barrel density\"\nsource: OVR-HUMAN-senior-uw"
+  },
+  "newPrice": {
+    "file": "expected-outputs/case-03-hitl-escalation/if-edit-override/decision-packet-SUB-2026-4103.json",
+    "text": "premium: $69,217.68\ntotal due: $71,544.21"
+  },
+  "newVersion": {
+    "file": "expected-outputs/case-03-hitl-escalation/if-edit-override/tool-calls.jsonl",
+    "text": "SUB-2026-4103:register_submission_state:v2"
+  },
+  "newHash": {
+    "file": "expected-outputs/case-03-hitl-escalation/if-edit-override/decision-packet-SUB-2026-4103.json",
+    "text": "old packet 990ca0bdc926\nnew packet 723f9221f4c5"
+  },
+  "approval": {
+    "file": "expected-outputs/case-03-hitl-escalation/if-edit-override/then-approved/tool-calls.jsonl",
+    "text": "HUMAN_DECISION: approve\nfor packet 723f9221f4c5"
+  },
+  "bound": {
+    "file": "expected-outputs/case-03-hitl-escalation/if-edit-override/then-approved/policy-admin.csv",
+    "text": "quotes Q-SUB-2026-4103\nbinders B-SUB-2026-4103"
+  },
+  "sent": {
+    "file": "expected-outputs/case-03-hitl-escalation/if-edit-override/then-approved/tool-calls.jsonl",
+    "text": "SUB-2026-4103:send_to_broker:binder"
+  },
+  "posted": {
+    "file": "expected-outputs/case-03-hitl-escalation/if-edit-override/then-approved/slack-underwriting.json",
+    "text": ":white_check_mark: SUB-2026-4103 bound after referral. Override terms (+10%)."
+  },
+  "record": {
+    "file": "expected-outputs/case-03-hitl-escalation/if-edit-override/then-approved/policy-admin.csv",
+    "text": "table,id,submission_id,amount_usd,authorization,idempotency_key\nbinders,B-SUB-2026-4103,SUB-2026-4103,69217.68,approval,SUB-2026-4103:issue_binder:v1"
+  },
+  "declined": {
+    "file": "expected-outputs/case-03-hitl-escalation/if-rejected/slack-underwriting.json",
+    "text": ":x: SUB-2026-4103 declined by senior underwriter: Rickhouse protection inadequate"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "question": {
+    "file": "fixtures/case-03-hitl-escalation/request.json",
+    "text": "What should I address for chronic conditions at this visit?"
+  },
+  "patient": {
+    "file": "fixtures/seed.json",
+    "text": "Orla Dunmore, pt-1003\nborn 1949-07-08, practice t-jvfm"
+  },
+  "noMail": {
+    "file": "fixtures/case-03-hitl-escalation/case.json",
+    "text": "input has only: threadId, reviewId, tenantId, patientId, clinicianId, encounterDate, requestFile"
+  },
+  "facts": {
+    "file": "fixtures/seed.json",
+    "text": "LV ejection fraction (outside echo): 30%\nMedicine: tiotropium 18 mcg inhaled daily\nClaim 2021-05-17: F33.1"
+  },
+  "echo": {
+    "file": "fixtures/fax/t-jvfm/pt-1003/2026-10-20-echo-report.pdf",
+    "text": "Transthoracic echocardiogram: left ventricular ejection fraction 30 percent. Global hypokinesis."
+  },
+  "ask1": {
+    "file": "fixtures/case-03-hitl-escalation/case.json",
+    "text": "chart.search_chart: \"heart lungs mood history\""
+  },
+  "history": {
+    "file": "fixtures/ehr/t-jvfm/pt-1003/notes/2026-06-04-note-0604.pdf",
+    "text": "No known cardiac history. Former smoker. Uses tiotropium for years of cough; no breathing test on file."
+  },
+  "ask2": {
+    "file": "fixtures/case-03-hitl-escalation/case.json",
+    "text": "knowledge.search_guidelines: \"heart lungs mood history\""
+  },
+  "guideline": {
+    "file": "fixtures/reference/guidelines/copd-diagnosis.pdf",
+    "text": "A COPD diagnosis needs spirometry showing persistent airflow limitation. Inhaler use alone does not establish it."
+  },
+  "done": {
+    "file": "fixtures/case-03-hitl-escalation/case.json",
+    "text": "{\"final\":true}"
+  },
+  "conflict": {
+    "file": "fixtures/ehr/t-jvfm/pt-1003/notes/2026-06-04-note-0604.pdf",
+    "text": "Note: \"No known cardiac history.\"\nFax: \"left ventricular ejection fraction 30 percent. Global hypokinesis.\"",
+    "also": "fixtures/fax/t-jvfm/pt-1003/2026-10-20-echo-report.pdf"
+  },
+  "leftOut": {
+    "file": "fixtures/case-03-hitl-escalation/case.json",
+    "text": "COPD (J44.9): inhaler on the med list, no spirometry on file\nMajor depressive disorder, recurrent, moderate (F33.1): only a 2021 claim; PHQ-9 3 on 2026-06-04"
+  },
+  "proposal": {
+    "file": "fixtures/case-03-hitl-escalation/case.json",
+    "text": "I50.20\ncites lab-1003-lvef-1\ncites jvfm:pt-1003:echo-1020#impression"
+  },
+  "passes": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "\"violations\": [],"
+  },
+  "reasons": {
+    "file": "fixtures/case-03-hitl-escalation/case.json",
+    "text": "DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN, ORDER_OUTSIDE_STANDING_ORDER, EVIDENCE_EXTERNAL_ONLY, EVIDENCE_CONFLICT"
+  },
+  "stored": {
+    "file": "fixtures/case-03-hitl-escalation/case.json",
+    "text": "chart.register_review_state: 1"
+  },
+  "approvers": {
+    "file": "fixtures/case-03-hitl-escalation/case.json",
+    "text": "approversRequired: c-jvfm-01, r-jvfm-02"
+  },
+  "nothing": {
+    "file": "fixtures/case-03-hitl-escalation/case.json",
+    "text": "ehr.place_orders: 0\nehr.update_problem_list: 0\nehr.sign_addendum: 0"
+  },
+  "firstYes": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "await r.approve(\"c-jvfm-01\");\nexpect((await r.state()).status).toBe(\"AWAITING_DUAL_REVIEW\");\nexpect(count(\"addenda\", \"RV-1003\")).toBe(0);"
+  },
+  "standing": {
+    "file": "fixtures/reference/t-jvfm/SO-JVFM-01-standing-order.pdf",
+    "text": "The standing order covers only: 4548-4, 9318-7\nThe breathing test is not on it."
+  },
+  "committed": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "await r.approve(\"r-jvfm-02\");\nexpect(count(\"addenda\", \"RV-1003\")).toBe(1);"
+  },
+  "signed": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "expect((await r.state()).status).toBe(\"COMPLETED\");\nexpect(count(\"addenda\", \"RV-1003\")).toBe(1);"
+  },
+  "options": {
+    "file": "fixtures/case-03-hitl-escalation/case.json",
+    "text": "humanOptions: approve, edit, reject"
+  },
+  "badEdit": {
+    "file": "fixtures/case-03-hitl-escalation/case.json",
+    "text": "J44.9 COPD, unspecified\ncites jvfm:pt-1003:note-0604#history"
+  },
+  "noTest": {
+    "file": "fixtures/ehr/t-jvfm/pt-1003/notes/2026-06-04-note-0604.pdf",
+    "text": "No known cardiac history. Former smoker. Uses tiotropium for years of cough; no breathing test on file."
+  },
+  "flagged": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "\"INSUFFICIENT_EVIDENCE J44.9\""
+  },
+  "secondYes": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "human_gate: approve by c-jvfm-01"
+  },
+  "refused": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "update_problem_list: server refused: EVIDENCE_NOT_ON_RECORD"
+  },
+  "rejected": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "human_gate: reject by c-jvfm-01\nreject_review: nothing written\nfinal status: REJECTED"
+  }
+}

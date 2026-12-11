@@ -1,0 +1,125 @@
+{
+  "code": "export function buildGraph(checkpointer?: BaseCheckpointSaver) {\n  return new StateGraph(State)\n    .addNode(\"load_context\", loadContext)\n    .addNode(\"sanitize\", sanitize)\n    .addNode(\"rules_scan\", rulesScan)\n    .addNode(\"retrieve_evidence\", retrieveEvidence)\n    .addNode(\"investigate\", investigate)\n    .addNode(\"run_tool\", runToolNode)\n    .addNode(\"check_evidence\", checkEvidence)\n    .addNode(\"record_abstentions\", recordAbstentions)\n    .addNode(\"draft_review\", draftReview)\n    .addNode(\"validate_review\", validateReview)\n    .addNode(\"route_authority\", routeAuthority)\n    .addNode(\"register_review\", registerReview)\n    .addNode(\"prepare_packet\", preparePacket)\n    .addNode(\"human_gate\", humanGate)\n    .addNode(\"apply_edit\", applyEdit)\n    .addNode(\"reject_review\", rejectReview)\n    .addNode(\"commit_review\", commitReview, { retryPolicy: { maxAttempts: 3, initialInterval: 200 } })\n    .addEdge(START, \"load_context\")\n    .addEdge(\"load_context\", \"sanitize\")\n    .addEdge(\"sanitize\", \"rules_scan\")\n    .addEdge(\"rules_scan\", \"retrieve_evidence\")\n    .addEdge(\"retrieve_evidence\", \"investigate\")\n    .addConditionalEdges(\"investigate\", afterInvestigate, [\"run_tool\", \"check_evidence\"])\n    .addEdge(\"run_tool\", \"investigate\")\n    .addConditionalEdges(\"check_evidence\", afterEvidence, [\"record_abstentions\", \"draft_review\"])\n    .addEdge(\"record_abstentions\", \"draft_review\")\n    .addEdge(\"draft_review\", \"validate_review\")\n    .addConditionalEdges(\"validate_review\", afterValidate, [\"draft_review\", \"route_authority\"])\n    .addEdge(\"route_authority\", \"register_review\")\n    .addConditionalEdges(\"register_review\", afterAuthority, [\"commit_review\", \"prepare_packet\"])\n    .addEdge(\"prepare_packet\", \"human_gate\")\n    .addConditionalEdges(\"human_gate\", afterGate, [\"commit_review\", \"human_gate\", \"apply_edit\", \"reject_review\"])\n    .addEdge(\"apply_edit\", \"validate_review\")\n    .addEdge(\"reject_review\", END)\n    .addEdge(\"commit_review\", END)\n    .compile({ checkpointer });\n}",
+  "edges": [
+    {
+      "from": "__start__",
+      "to": "load_context"
+    },
+    {
+      "from": "load_context",
+      "to": "sanitize"
+    },
+    {
+      "from": "sanitize",
+      "to": "rules_scan"
+    },
+    {
+      "from": "rules_scan",
+      "to": "retrieve_evidence"
+    },
+    {
+      "from": "retrieve_evidence",
+      "to": "investigate"
+    },
+    {
+      "from": "investigate",
+      "to": "run_tool",
+      "router": "afterInvestigate"
+    },
+    {
+      "from": "investigate",
+      "to": "check_evidence",
+      "router": "afterInvestigate"
+    },
+    {
+      "from": "run_tool",
+      "to": "investigate"
+    },
+    {
+      "from": "check_evidence",
+      "to": "record_abstentions",
+      "router": "afterEvidence"
+    },
+    {
+      "from": "check_evidence",
+      "to": "draft_review",
+      "router": "afterEvidence"
+    },
+    {
+      "from": "record_abstentions",
+      "to": "draft_review"
+    },
+    {
+      "from": "draft_review",
+      "to": "validate_review"
+    },
+    {
+      "from": "validate_review",
+      "to": "draft_review",
+      "router": "afterValidate"
+    },
+    {
+      "from": "validate_review",
+      "to": "route_authority",
+      "router": "afterValidate"
+    },
+    {
+      "from": "route_authority",
+      "to": "register_review"
+    },
+    {
+      "from": "register_review",
+      "to": "commit_review",
+      "router": "afterAuthority"
+    },
+    {
+      "from": "register_review",
+      "to": "prepare_packet",
+      "router": "afterAuthority"
+    },
+    {
+      "from": "prepare_packet",
+      "to": "human_gate"
+    },
+    {
+      "from": "human_gate",
+      "to": "commit_review",
+      "router": "afterGate"
+    },
+    {
+      "from": "human_gate",
+      "to": "human_gate",
+      "router": "afterGate"
+    },
+    {
+      "from": "human_gate",
+      "to": "apply_edit",
+      "router": "afterGate"
+    },
+    {
+      "from": "human_gate",
+      "to": "reject_review",
+      "router": "afterGate"
+    },
+    {
+      "from": "apply_edit",
+      "to": "validate_review"
+    },
+    {
+      "from": "reject_review",
+      "to": "__end__"
+    },
+    {
+      "from": "commit_review",
+      "to": "__end__"
+    }
+  ],
+  "routers": {
+    "afterInvestigate": "const afterInvestigate = (state: S) => (state.pending ? \"run_tool\" : \"check_evidence\");",
+    "afterEvidence": "const afterEvidence = (state: S) => (state.findings.abstentions.length ? \"record_abstentions\" : \"draft_review\");",
+    "afterValidate": "function afterValidate(state: S) {\n  // Step 10: a person's edit never goes back to the drafter. It goes on, with the violations showing.\n  if (state.violations.length && state.lastWriter === \"model\" && state.attempt <= MAX_REVISIONS) return \"draft_review\";\n  return \"route_authority\";\n}",
+    "afterAuthority": "const afterAuthority = (state: S) => (state.riskTier === \"routine\" ? \"commit_review\" : \"prepare_packet\");",
+    "afterGate": "function afterGate(state: S) {\n  const { decision } = state.decision!;\n  if (decision === \"reject\") return \"reject_review\";\n  if (decision === \"edit\") return \"apply_edit\";\n  const given = (state.approvals ?? []).map((a) => a.by);\n  return requiredApprovers(state).every((who) => given.includes(who)) ? \"commit_review\" : \"human_gate\";\n}"
+  },
+  "mermaid": "flowchart TD\n  __start__([\"START\"])\n  load_context[\"load_context\"]\n  sanitize[\"sanitize\"]\n  rules_scan[\"rules_scan\"]\n  retrieve_evidence[\"retrieve_evidence\"]\n  investigate[\"investigate\"]\n  run_tool[\"run_tool\"]\n  check_evidence[\"check_evidence\"]\n  record_abstentions[\"record_abstentions\"]\n  draft_review[\"draft_review\"]\n  validate_review[\"validate_review\"]\n  route_authority[\"route_authority\"]\n  register_review[\"register_review\"]\n  commit_review[\"commit_review\"]\n  prepare_packet[\"prepare_packet\"]\n  human_gate[\"human_gate\"]\n  apply_edit[\"apply_edit\"]\n  reject_review[\"reject_review\"]\n  __end__([\"END\"])\n  __start__ --> load_context\n  load_context --> sanitize\n  sanitize --> rules_scan\n  rules_scan --> retrieve_evidence\n  retrieve_evidence --> investigate\n  investigate -.-> run_tool\n  investigate -.-> check_evidence\n  run_tool --> investigate\n  check_evidence -.-> record_abstentions\n  check_evidence -.-> draft_review\n  record_abstentions --> draft_review\n  draft_review --> validate_review\n  validate_review -.-> draft_review\n  validate_review -.-> route_authority\n  route_authority --> register_review\n  register_review -.-> commit_review\n  register_review -.-> prepare_packet\n  prepare_packet --> human_gate\n  human_gate -.-> commit_review\n  human_gate -.-> human_gate\n  human_gate -.-> apply_edit\n  human_gate -.-> reject_review\n  apply_edit --> validate_review\n  reject_review --> __end__\n  commit_review --> __end__"
+}

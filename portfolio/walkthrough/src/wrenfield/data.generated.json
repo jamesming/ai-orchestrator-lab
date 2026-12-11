@@ -1,0 +1,96 @@
+{
+  "reviewId": "RV-1003",
+  "patient": {
+    "name": "Orla Dunmore",
+    "dob": "1949-07-08",
+    "problems": [
+      "Essential (primary) hypertension"
+    ],
+    "meds": [
+      "amlodipine 5 mg daily",
+      "tiotropium 18 mcg inhaled daily"
+    ]
+  },
+  "practice": "Juniper Valley Family Medicine",
+  "clinician": {
+    "id": "c-jvfm-01",
+    "name": "Dr. Ada Penhollow"
+  },
+  "coder": {
+    "id": "r-jvfm-02",
+    "name": "Mo Larkin, CPC"
+  },
+  "question": "What should I address for chronic conditions at this visit?",
+  "echo": {
+    "id": "lab-1003-lvef-1",
+    "loinc": "10230-1",
+    "name": "LV ejection fraction (outside echo)",
+    "value": 30,
+    "unit": "%",
+    "date": "2026-10-20"
+  },
+  "phq9": {
+    "id": "lab-1003-phq9-1",
+    "loinc": "44261-6",
+    "name": "PHQ-9 total score",
+    "value": 3,
+    "unit": "score",
+    "date": "2026-06-04"
+  },
+  "claim": {
+    "id": "clm-1003-1",
+    "code": "F33.1",
+    "label": "Major depressive disorder, recurrent, moderate",
+    "date": "2021-05-17"
+  },
+  "suggestion": {
+    "action": "add",
+    "code": "I50.20",
+    "label": "Systolic heart failure, acuity unspecified (assess)",
+    "evidence": [
+      "lab-1003-lvef-1"
+    ]
+  },
+  "abstentions": [
+    {
+      "condition": "COPD (J44.9)",
+      "route": "insufficient",
+      "why": "inhaler on the med list, no spirometry on file",
+      "suggestInstead": "order spirometry"
+    },
+    {
+      "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+      "route": "conflicting",
+      "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+      "suggestInstead": "do not carry forward"
+    }
+  ],
+  "reasons": [
+    "DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN",
+    "ORDER_OUTSIDE_STANDING_ORDER",
+    "EVIDENCE_EXTERNAL_ONLY",
+    "EVIDENCE_CONFLICT"
+  ],
+  "edit": {
+    "edit": {
+      "suggestions": [
+        {
+          "action": "add",
+          "code": "J44.9",
+          "label": "COPD, unspecified",
+          "evidence": [
+            "jvfm:pt-1003:note-0604#history"
+          ]
+        }
+      ],
+      "orders": [],
+      "abstentions": []
+    },
+    "violations": [
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "routesTo": "build_decision_packet",
+    "directServerCall": "EVIDENCE_NOT_ON_RECORD"
+  },
+  "order": "Spirometry, pre- and post-bronchodilator"
+}

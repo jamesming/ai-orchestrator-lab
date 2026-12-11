@@ -1,0 +1,28 @@
+{
+  "name": "portfolio-walkthrough",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data": "node sync-data.mjs",
+    "studio": "npm run data && remotion studio src/index.ts",
+    "build:steps": "npm run data && node build-page.mjs",
+    "render:brackwater": "npm run data && remotion render src/index.ts brackwater-approval ../brackwater-specialty/approval-walkthrough.mp4 && remotion render src/index.ts brackwater-graph ../brackwater-specialty/graph-walkthrough.mp4",
+    "render:wrenfield": "npm run data && remotion render src/index.ts wrenfield-approval ../wrenfield-health/approval-walkthrough.mp4 && remotion render src/index.ts wrenfield-graph ../wrenfield-health/graph-walkthrough.mp4",
+    "render:larkmoor": "npm run data && remotion render src/index.ts larkmoor-approval ../larkmoor-pictures/approval-walkthrough.mp4 && remotion render src/index.ts larkmoor-graph ../larkmoor-pictures/graph-walkthrough.mp4",
+    "capture": "node capture.mjs",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "mermaid": "12.4.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "0.28.2",
+    "typescript": "^5.9.0"
+  }
+}
