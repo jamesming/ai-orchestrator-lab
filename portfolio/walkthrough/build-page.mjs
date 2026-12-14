@@ -18,7 +18,7 @@ writeDocuments();
 for (const [company, [folder, title]] of Object.entries(pages).filter(([name]) => !process.argv[2] || name === process.argv[2])) {
   const js = buildSync({
     entryPoints: [here(`src/${company}/steps.tsx`)], bundle: true, minify: true, format: "iife", jsx: "automatic",
-    define: { "process.env.NODE_ENV": '"production"' }, write: false,
+    define: { "process.env.NODE_ENV": '"production"' }, write: false, loader: { ".jpg": "dataurl" },
   }).outputFiles[0].text;
   // A literal </script inside the code would end the tag early.
   const tag = `<script>${js.replace(/<\/script/gi, "<\\/script")}</script>`;

@@ -11,6 +11,7 @@ import { originOf } from "./origin";
 import { serverNote, sourceOf } from "./source";
 import { DevTask } from "./DevPanel";
 import { documentsIn } from "./documents";
+import asksModel from "./asks-model.jpg";
 
 type Id = "story" | "diagram" | "graph" | "script" | "compare";
 type PanelProps = { id: Id; title: ReactNode; full: Id | null; setFull: (id: Id | null) => void; stepper: ReactNode; children: ReactNode };
@@ -183,6 +184,13 @@ const Source = ({ company, node, seen, evidenceOrigin, intake, noStory }: { comp
   const real = noStory ? found.real.map((t) => t.replace(/ The story( and the files are| is) under ⤢\./, "")) : found.real;
   return (
     <div className="source">
+      {/* Painted with Krea 2 Turbo, which cannot letter, so the words are added here. */}
+      {lead === "Asks the AI model." && (
+        <figure className="asks">
+          <img src={asksModel} alt="A robot sends a stack of pages to an AI model, and one page comes back" />
+          <figcaption>Your code sends a <b>prompt</b> → the model reads it → a <b>reply</b> comes back</figcaption>
+        </figure>
+      )}
       <p className="short"><b>{lead}</b> {real.length > 1 ? "What each one stands for is under ⤢." : real.join(" ")}</p>
       <div className="more state">
         {perCall.map((p) => <p key={p.name}><b>{p.name}</b>, called through {serverNote(p.server)}. <span className="real">{p.real}</span></p>)}

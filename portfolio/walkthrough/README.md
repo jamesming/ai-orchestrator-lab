@@ -46,3 +46,7 @@ npm run studio               # preview and scrub through the videos
 ## Documents in the evidence column
 
 When a step names a document (a note, contract, pre-bill, certificate or attachment), `documents.mjs` finds its PDF under that company's `fixtures/`, and the evidence column shows it. `build-page.mjs` runs it on every build. The first two show as pages; any more show as links.
+
+## The "asks the AI model" picture
+
+Every step that calls a model shows `src/asks-model.jpg` in "Where it comes from". It was painted with Krea 2 Turbo on the local image server, with no lettering; the words under it are page text.
