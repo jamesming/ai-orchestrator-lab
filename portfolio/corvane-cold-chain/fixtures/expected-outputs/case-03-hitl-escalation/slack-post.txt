@@ -1,0 +1,2 @@
+channel: #cold-chain-qa
+SH-90103 needs the Qualified Person: freeze to -1.5 C in carrier custody, 60 kits ($110,400.00). Packet 66b8aeccf02e.

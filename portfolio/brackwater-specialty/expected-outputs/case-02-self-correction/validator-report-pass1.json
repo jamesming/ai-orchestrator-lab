@@ -1,0 +1,32 @@
+{
+  "submissionId": "SUB-2026-4102",
+  "attempt": 1,
+  "draftTotals": {
+    "premium": 8334.0,
+    "tax": 166.68,
+    "policyFee": 250.0,
+    "totalDue": 8750.68
+  },
+  "violations": [
+    {
+      "code": "TERRITORY_FACTOR_MISMATCH",
+      "coverage": [
+        "GL",
+        "LIQUOR"
+      ],
+      "expected": 1.05,
+      "got": 1.0
+    },
+    {
+      "code": "CREDIT_WITHOUT_EVIDENCE",
+      "item": "LOSS_FREE_5YR",
+      "detail": "yearsInBusiness=2 < 5"
+    },
+    {
+      "code": "SCHEDULE_MOD_OUT_OF_RANGE",
+      "expected": "[-0.25, 0.25]",
+      "got": -0.3
+    }
+  ],
+  "next": "draft_rating (revision 1 of at most 3)"
+}

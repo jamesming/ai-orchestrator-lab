@@ -1,0 +1,8 @@
+Hello {brokerName},
+
+We are unable to offer terms on {insured} (submission {submissionId}) at this time.
+Reason given by the underwriter: {reason}
+
+No quote or binder has been issued. Please place elsewhere or send us updated information.
+
+Brackwater Specialty Underwriters

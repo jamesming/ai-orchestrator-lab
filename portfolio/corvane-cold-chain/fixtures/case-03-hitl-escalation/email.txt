@@ -1,0 +1,8 @@
+From: exceptions@polarwren.example
+To: qa-excursions@corvane-cc.example
+Date: Wed, 9 Dec 2026 06:02:19 -0800
+Subject: Service exception - SH-90103 - reefer setpoint error
+
+Driver reports the reefer on PW-5604 was set to -2 C instead of +5 C
+after a fuel stop in Winnemucca. Corrected after ~2 hrs. Please advise
+disposition. Polar Wren Exceptions Desk

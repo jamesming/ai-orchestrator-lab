@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Fellwright billing partner desk (case 3)</title>
+<style>
+:root{color-scheme:dark}body{margin:0;font:15px/1.45 -apple-system,Helvetica,Arial,sans-serif;background:#0b1220;color:#e8eefc}
+header{padding:14px 24px;background:#152036;border-bottom:1px solid #2a3a5c}h1{margin:0;font-size:20px}header small{color:#8ea0c4}
+main{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;padding:18px 24px}section{background:#152036;border:1px solid #2a3a5c;border-radius:12px;padding:14px 18px}
+h2{margin:0 0 8px;font-size:15px;color:#8ea0c4;text-transform:uppercase;letter-spacing:.05em}table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:4px 6px;text-align:left;border-bottom:1px solid #22304f}tr.line{cursor:pointer}tr.line:hover{background:#1b2a47}tr.off td{color:#6b7da3;text-decoration:line-through}
+tr.off td:last-child{text-decoration:none;color:#34d399}.num{text-align:right;font-variant-numeric:tabular-nums}
+.big{font-size:26px;font-weight:800}.bad{color:#fbbf24}.good{color:#34d399}.mono{font-family:ui-monospace,Menlo,monospace}
+.pill{display:inline-block;padding:2px 9px;margin:2px 4px 2px 0;border:1px solid #fbbf24;color:#fbbf24;border-radius:99px;font:12px ui-monospace,Menlo,monospace}
+button{background:#22304f;color:#e8eefc;border:1px solid #3a4f7d;border-radius:9px;padding:8px 12px;margin:4px 6px 4px 0;font:inherit;cursor:pointer}
+button:hover{background:#2e4270}button.rec{border-color:#34d399}button.danger{border-color:#f87171}.note{color:#8ea0c4;font-size:13px}
+#result{margin-top:10px;padding:10px 12px;border-radius:9px;border:1px solid #3a4f7d;min-height:20px}
+</style>
+<header><h1>Billing partner desk <small>· case 3 · PB-2026-11-5140 · matter M-5140 · FICTITIOUS law firm, client and invoice</small></h1></header>
+<main>
+<section><h2>Draft invoice <span class="note">(click a time entry to write it off, click again to undo)</span></h2><table id="t"></table></section>
+<section>
+<h2>Decision packet</h2>
+<div>Invoice <span class="big" id="total"></span></div>
+<div class="note" id="split"></div>
+<div style="margin-top:8px">Budget left: <b id="left"></b> &nbsp; <span id="gap"></span></div>
+<div style="margin-top:8px" id="reasons"></div>
+<div style="margin-top:8px" class="note">The model's stored reply asked the client for <b id="asked"></b>. Code asks for the real overrun: <b id="real"></b>.</div>
+<div style="margin-top:8px" class="note">Fingerprint of exactly these lines: <span class="mono" id="hash"></span><br>(a demo hash. The lesson uses SHA-256, Secure Hash Algorithm 256-bit, and shows the real values.)</div>
+<h2 style="margin-top:14px">Your answer</h2>
+<div id="buttons"></div>
+<div id="result" class="note">Pick an answer. Nothing is sent until you do.</div>
+<p class="note">Simplified for the desk: the lesson's router also checks the write-off percentage and the validator. Rules at work: only write-offs are allowed (a lawyer can never add time here), an edit changes the fingerprint, and an approval only ever matches the fingerprint it was given for. Every status shown is one the lesson's graph really produced. See <a style="color:#60a5fa" href="graph-steps.html">graph-steps.html</a>.</p>
+</section>
+</main>
+<script>
+const D={"prebill": "PB-2026-11-5140", "matter": "M-5140", "lines": [{"entry": "E1", "tk": "P1", "hours": 8.0, "utbms": "L430", "narrative": "Trial preparation: witness outlines and exhibit strategy", "rate": 475.0, "amount": 3800.0}, {"entry": "E2", "tk": "P1", "hours": 8.0, "utbms": "L430", "narrative": "Trial preparation: witness outlines and exhibit strategy", "rate": 475.0, "amount": 3800.0}, {"entry": "E3", "tk": "P1", "hours": 7.5, "utbms": "L430", "narrative": "Trial preparation: witness outlines and exhibit strategy", "rate": 475.0, "amount": 3562.5}, {"entry": "E4", "tk": "P1", "hours": 7.0, "utbms": "L430", "narrative": "Trial preparation: witness outlines and exhibit strategy", "rate": 475.0, "amount": 3325.0}, {"entry": "E5", "tk": "P1", "hours": 7.5, "utbms": "L430", "narrative": "Trial preparation: witness outlines and exhibit strategy", "rate": 475.0, "amount": 3562.5}, {"entry": "E6", "tk": "A1", "hours": 9.5, "utbms": "L430", "narrative": "Trial preparation: draft motions in limine and jury instructions", "rate": 325.0, "amount": 3087.5}, {"entry": "E7", "tk": "A1", "hours": 9.0, "utbms": "L430", "narrative": "Trial preparation: draft motions in limine and jury instructions", "rate": 325.0, "amount": 2925.0}, {"entry": "E8", "tk": "A1", "hours": 9.5, "utbms": "L430", "narrative": "Trial preparation: draft motions in limine and jury instructions", "rate": 325.0, "amount": 3087.5}, {"entry": "E9", "tk": "A1", "hours": 9.0, "utbms": "L430", "narrative": "Trial preparation: draft motions in limine and jury instructions", "rate": 325.0, "amount": 2925.0}, {"entry": "E10", "tk": "A1", "hours": 9.0, "utbms": "L430", "narrative": "Trial preparation: draft motions in limine and jury instructions", "rate": 325.0, "amount": 2925.0}, {"entry": "E11", "tk": "A1", "hours": 9.0, "utbms": "L430", "narrative": "Trial preparation: draft motions in limine and jury instructions", "rate": 325.0, "amount": 2925.0}, {"entry": "E12", "tk": "A1", "hours": 9.0, "utbms": "L430", "narrative": "Trial preparation: draft motions in limine and jury instructions", "rate": 325.0, "amount": 2925.0}, {"entry": "E13", "tk": "PL1", "hours": 8.0, "utbms": "L430", "narrative": "Trial preparation: build exhibit binders and trial database", "rate": 150.0, "amount": 1200.0}, {"entry": "E14", "tk": "PL1", "hours": 8.5, "utbms": "L430", "narrative": "Trial preparation: build exhibit binders and trial database", "rate": 150.0, "amount": 1275.0}, {"entry": "E15", "tk": "PL1", "hours": 8.0, "utbms": "L430", "narrative": "Trial preparation: build exhibit binders and trial database", "rate": 150.0, "amount": 1200.0}, {"entry": "E16", "tk": "PL1", "hours": 8.5, "utbms": "L430", "narrative": "Trial preparation: build exhibit binders and trial database", "rate": 150.0, "amount": 1275.0}, {"entry": "E17", "tk": "PL1", "hours": 8.0, "utbms": "L430", "narrative": "Trial preparation: build exhibit binders and trial database", "rate": 150.0, "amount": 1200.0}, {"entry": "X1", "utbms": "E123", "amount": 7500.0, "narrative": "Retained expert (claims handling) - report fee"}], "budgetLeft": 30000.0, "maxInvoice": 15000.0, "reasons": ["INVOICE_OVER_AUTO_LIMIT", "OVER_BUDGET", "EXPENSE_NEEDS_PREAPPROVAL"], "ocg": "OCG-HMI-2026", "preapprovalOver": 1000.0, "deadline": "2026-12-10", "email": "From: Celia Brandvold <cbrandvold@harborlinemutual.example>\nTo: R. Fellwright <rfellwright@fellwrightquist.example>\nDate: Mon, 30 Nov 2026 16:22:05 -0500\nSubject: RE: M-5140 trial date\n\nRich - confirmed trial starts Jan 19. Please keep us posted on budget;\nour committee meets Dec 10 to approve any increases.\nCelia Brandvold, Claims Litigation Manager, Harborline Mutual\n", "options": ["SUBMIT_WITH_BUDGET_REQUEST", "REQUEST_BUDGET_FIRST", "WRITE_DOWN"], "modelAsked": 22500.0};const off=new Set();let approvedHash=null;
+const usd=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const amount=l=>off.has(l.entry)?0:l.amount;
+const hash=()=>{let h=0;const s=JSON.stringify(D.lines.map(l=>[l.entry,amount(l)]));for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(16).padStart(8,"0")+"…"};
+function draw(){
+ const rows=D.lines.map(l=>`<tr class="line ${off.has(l.entry)?'off':''}" data-e="${l.entry}"><td>${l.entry}</td><td>${l.tk??'expense'}</td><td class="num">${l.hours??''}</td><td>${l.narrative}</td><td class="num">${usd(amount(l))}</td></tr>`).join("");
+ t.innerHTML=`<tr><th>Entry</th><th>Who</th><th class="num">Hours</th><th>Work</th><th class="num">Amount</th></tr>`+rows;
+ const fees=D.lines.filter(l=>l.tk).reduce((n,l)=>n+amount(l),0),exps=D.lines.filter(l=>!l.tk).reduce((n,l)=>n+amount(l),0),total=fees+exps;
+ const over=Math.max(0,total-D.budgetLeft);
+ document.getElementById("total").textContent=usd(total);split.textContent=`${usd(fees)} fees + ${usd(exps)} expenses`;
+ gap.innerHTML=over?`<span class="bad">over by ${usd(over)}</span>`:`<span class="good">within budget</span>`;
+ const r=[];if(total>D.maxInvoice)r.push("INVOICE_OVER_AUTO_LIMIT");if(over)r.push("OVER_BUDGET");if(D.lines.some(l=>!l.tk&&amount(l)>D.preapprovalOver))r.push("EXPENSE_NEEDS_PREAPPROVAL");
+ reasons.innerHTML=r.length?r.map(x=>`<span class="pill">${x}</span>`).join(""):`<span class="good">No reasons left: the agent could submit this by itself.</span>`;
+ asked.textContent=usd(D.modelAsked);real.textContent=usd(over);document.getElementById("hash").textContent=hash();
+ buttons.innerHTML=(over?D.options:["SUBMIT"]).filter(o=>o!=="WRITE_DOWN").map(o=>`<button class="${o===D.options[1]&&over?'rec':''}" data-a="${o}">approve ${o}</button>`).join("")+`<button class="danger" data-a="reject">reject</button>`;
+}
+t.onclick=e=>{const tr=e.target.closest("tr.line");if(!tr||approvedHash)return;const id=tr.dataset.e;if(!D.lines.find(l=>l.entry===id).tk)return;off.has(id)?off.delete(id):off.add(id);result.textContent=off.size?`Edit: ${[...off].join(", ")} written off. In the real graph this goes back through the checker, then asks you again with the new fingerprint.`:"Pick an answer.";draw()};
+buttons.onclick=e=>{const a=e.target.dataset.a;if(!a||approvedHash)return;
+ const over=document.getElementById("gap").textContent.includes("over");
+ if(a==="reject")result.innerHTML="<b>REJECTED_BY_PARTNER</b>: nothing submitted. The billing coordinator reworks the pre-bill.";
+ else if(a==="REQUEST_BUDGET_FIRST")result.innerHTML="<b>HELD_PENDING_BUDGET</b>: the budget request goes to the contact on file. The invoice waits.";
+ else result.innerHTML="<b>SUBMITTED_APPROVED</b>: the stored invoice is sent to the client's e-billing portal once"+(a==="SUBMIT_WITH_BUDGET_REQUEST"?", then the budget request goes out.":".");
+ approvedHash=hash();document.querySelectorAll("button").forEach(b=>b.disabled=true)};
+left.textContent=usd(D.budgetLeft);draw();
+</script></html>

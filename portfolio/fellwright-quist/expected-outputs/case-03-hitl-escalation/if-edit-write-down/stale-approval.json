@@ -1,0 +1,6 @@
+{
+  "approvalFor": "56637380c43bc4c5d21356adffc040af930a75a71db340e5d611bd585ebf1b1c",
+  "currentPacket": "50034a70b7f14ce09e0bd482924dd806214b83965603b81ed5574f5ac102a695",
+  "submit_invoice": "INVALID_APPROVAL_TOKEN",
+  "why": "an edit gives a new packet and hash; an approval of the old packet cannot submit the new invoice"
+}

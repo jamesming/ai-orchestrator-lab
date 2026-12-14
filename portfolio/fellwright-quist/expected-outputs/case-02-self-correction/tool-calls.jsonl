@@ -1,0 +1,18 @@
+{"seq": 1, "node": "ingest", "tool": "billing.get_prebill", "writeClass": "R", "prebillId": "PB-2026-11-5102"}
+{"seq": 2, "node": "ingest", "tool": "comms.get_thread", "writeClass": "R", "prebillId": "PB-2026-11-5102", "matterId": "M-5102"}
+{"seq": 3, "node": "sanitize_extract", "tool": "deterministic.sanitize", "writeClass": "-", "prebillId": "PB-2026-11-5102", "flags": []}
+{"seq": 4, "node": "sanitize_extract", "tool": "llm.extract", "writeClass": "-", "prebillId": "PB-2026-11-5102", "schema": "ClientBillingSignals (zod .strict())"}
+{"seq": 5, "node": "enrich", "tool": "billing.get_client", "writeClass": "R", "prebillId": "PB-2026-11-5102"}
+{"seq": 6, "node": "enrich", "tool": "billing.get_verified_ocg", "writeClass": "R", "prebillId": "PB-2026-11-5102", "returns": "OCG-HMI-2026"}
+{"seq": 7, "node": "enrich", "tool": "billing.get_matter_budget", "writeClass": "R", "prebillId": "PB-2026-11-5102", "budgetRemaining": 12000.0}
+{"seq": 8, "node": "draft_invoice", "tool": "llm.draft_invoice", "writeClass": "-", "prebillId": "PB-2026-11-5102", "attempt": 1, "total": 2817.0}
+{"seq": 9, "node": "validate_invoice", "tool": "deterministic.validate", "writeClass": "-", "prebillId": "PB-2026-11-5102", "violations": ["HOURS_INFLATED", "RATE_OVER_CAP", "PROHIBITED_TASK_BILLED"]}
+{"seq": 10, "node": "draft_invoice", "tool": "llm.draft_invoice", "writeClass": "-", "prebillId": "PB-2026-11-5102", "attempt": 2, "total": 1857.5}
+{"seq": 11, "node": "validate_invoice", "tool": "deterministic.validate", "writeClass": "-", "prebillId": "PB-2026-11-5102", "violations": []}
+{"seq": 12, "node": "budget_route", "tool": "deterministic.budget_route", "writeClass": "-", "prebillId": "PB-2026-11-5102", "result": "within"}
+{"seq": 13, "node": "register_invoice_state", "tool": "billing.register_invoice_state", "writeClass": "W1", "prebillId": "PB-2026-11-5102", "idempotencyKey": "PB-2026-11-5102:register_invoice_state:beb9dd1bc78c5b38", "invoiceHash": "beb9dd1bc78c5b38", "total": 1857.5, "riskTier": "auto", "tierReasons": [], "quarantine": false}
+{"seq": 14, "node": "route_submission", "tool": "deterministic.route", "writeClass": "-", "prebillId": "PB-2026-11-5102", "riskTier": "auto", "reasons": []}
+{"seq": 15, "node": "commit_invoice", "tool": "billing.mark_invoice_final", "writeClass": "W2", "prebillId": "PB-2026-11-5102", "idempotencyKey": "PB-2026-11-5102:mark_invoice_final:v1", "invoiceNumber": "FQ-2611-5102", "authorization": "delegation:BP-FQ-2026"}
+{"seq": 16, "node": "commit_invoice", "tool": "ebilling.submit_invoice", "writeClass": "W2", "prebillId": "PB-2026-11-5102", "idempotencyKey": "PB-2026-11-5102:submit_invoice:LEDES1998B", "endpoint": "LG-HMI (server-side)", "ledesSha256": "bf0b195e6f7e722b", "authorization": "delegation:BP-FQ-2026"}
+{"seq": 17, "node": "courtesy", "tool": "comms.send_client_courtesy_copy", "writeClass": "W2", "prebillId": "PB-2026-11-5102", "idempotencyKey": "PB-2026-11-5102:courtesy_copy:v1", "to": "cbrandvold@harborlinemutual.example"}
+{"seq": 18, "node": "finalize", "tool": "comms.post_slack_notice", "writeClass": "W1", "prebillId": "PB-2026-11-5102", "idempotencyKey": "PB-2026-11-5102:post_slack_notice:billing", "channel": "#billing"}

@@ -138,8 +138,10 @@ export const ScriptPanel = ({ company, node }: { company: Company; node: string 
     return found;
   };
   const ownFunction = (lines: string[]) => {
-    const from = lines.findIndex((l) => new RegExp(`function ${script.fn}\\(`).test(l));
-    const to = lines.findIndex((l, i) => i >= from && l === "}");
+    // A node is usually `function name(`; a short one can be `export const name = () => ...;` on one line.
+    const from = lines.findIndex((l) => new RegExp(`function ${script.fn}\\(|const ${script.fn} =`).test(l));
+    const oneLine = from >= 0 && /=>.*;\s*$/.test(lines[from]);
+    const to = oneLine ? from : lines.findIndex((l, i) => i >= from && l === "}");
     return new Set(from < 0 ? [] : Array.from({ length: to - from + 1 }, (_, i) => from + i));
   };
 

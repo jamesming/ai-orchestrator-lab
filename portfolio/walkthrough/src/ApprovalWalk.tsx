@@ -18,11 +18,11 @@ export const ApprovalWalk = ({ approval: a }: { approval: Approval }) => {
   const visited = new Set(past.map((b) => b.node));
   // Fit the column between the header and the bottom edge.
   const height = Math.min(33, Math.floor(590 / a.nodes.length) - 6);
-  const gap = height < 30 ? 6 : 8;
+  const gap = height < 30 || a.nodes.length >= 15 ? 6 : 8;
   return (
     <AbsoluteFill style={{ background: C.bg, color: C.text, fontFamily: "-apple-system, Helvetica, Arial, sans-serif" }}>
       <div style={{ position: "absolute", left: 40, top: 28, fontSize: 18, color: C.dim }}>{a.header}</div>
-      <div style={{ position: "absolute", left: 40, top: a.nodes.length > 15 ? 104 : 118, width: 310 }}>
+      <div style={{ position: "absolute", left: 40, top: a.nodes.length >= 15 ? 104 : 118, width: 310 }}>
         {a.nodes.map((n) => {
           const on = n === now.node;
           const color = on ? (now.error ? C.red : C.amber) : visited.has(n) ? C.green : C.line;

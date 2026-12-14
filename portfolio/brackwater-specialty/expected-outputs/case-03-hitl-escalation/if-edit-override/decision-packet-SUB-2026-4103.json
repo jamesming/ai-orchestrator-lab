@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0",
+  "threadId": "bw-thread-0003",
+  "submissionId": "SUB-2026-4103",
+  "summary": "Craft distillery, 2 locations ($8.2M TIV), KY. Premium $69,217.68; total due $71,544.21. Human override +10%. Prior fire $112k (closed).",
+  "ratingLines": [
+    {
+      "coverage": "PROPERTY",
+      "location": 1,
+      "basis": 6100000,
+      "rate": 0.62,
+      "factor": 0.85,
+      "amount": 32147.0
+    },
+    {
+      "coverage": "PROPERTY",
+      "location": 2,
+      "basis": 2100000,
+      "rate": 0.62,
+      "factor": 1.0,
+      "amount": 13020.0
+    },
+    {
+      "coverage": "GL",
+      "basis": 7400000,
+      "rate": 2.1,
+      "territory": 0.95,
+      "base": 14763.0,
+      "scheduleMod": 0.1,
+      "amount": 16239.3
+    },
+    {
+      "coverage": "LIQUOR",
+      "basis": 1150000,
+      "rate": 6.5,
+      "territory": 0.95,
+      "base": 7101.25,
+      "scheduleMod": 0.1,
+      "amount": 7811.38
+    }
+  ],
+  "premium": {
+    "premium": 69217.68,
+    "tax": 2076.53,
+    "policyFee": 250.0,
+    "totalDue": 71544.21,
+    "mgaCommission": 12459.18
+  },
+  "riskReasons": [
+    "CLASS_REFER",
+    "PREMIUM_OVER_AUTHORITY",
+    "TIV_OVER_LOCATION_LIMIT",
+    "LOSS_OVER_THRESHOLD",
+    "TOTAL_INCURRED_OVER_THRESHOLD",
+    "INSPECTION_STALE"
+  ],
+  "securityFlags": [],
+  "lossCrossCheck": {
+    "brokerLossRun": 112000.0,
+    "claimLedger": 112000.0,
+    "agrees": true
+  },
+  "subjectivities": [
+    "Satisfactory loss-control inspection (tentative 2026-12-15, INSP-07)",
+    "Hot-work and still-room fire controls confirmed in writing"
+  ],
+  "authority": {
+    "withinSeniorUw": true,
+    "carrierReferralRequired": false,
+    "detail": "premium <= $150k and every location TIV <= $10M"
+  },
+  "actionsOnApprove": [
+    "rating.issue_quote",
+    "rating.issue_binder (approval token)",
+    "inspection.confirm_slot",
+    "comms.send_to_broker"
+  ],
+  "allowedDecisions": [
+    "approve",
+    "reject",
+    "edit"
+  ],
+  "packetHash": "723f9221f4c5bb86f170d5981bd1e39fa0bfa5405409e991030dcb2f88fdb19c",
+  "override": {
+    "scheduleMod": 0.1,
+    "source": "OVR-HUMAN-senior-uw",
+    "reason": "Unsprinklered rickhouse, barrel density"
+  }
+}

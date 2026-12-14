@@ -1,0 +1,161 @@
+{
+  "$comment": "Brackwater Specialty Underwriters seed. Tax rates are ILLUSTRATIVE ONLY, not current statutory surplus-lines rates.",
+  "carrier": {
+    "id": "CAR-GF",
+    "name": "Granite Ferry Insurance Co. (fictional)"
+  },
+  "ratingTables": {
+    "id": "RT-2026-CRAFT",
+    "propertyRatePer100TIV": {
+      "brewery": 0.38,
+      "cidery": 0.34,
+      "distillery": 0.62
+    },
+    "glRatePer1000Sales": {
+      "brewery": 1.85,
+      "cidery": 1.7,
+      "distillery": 2.1
+    },
+    "liquorRatePer1000Receipts": 6.5,
+    "constructionFactor": {
+      "frame": 1.25,
+      "joisted_masonry": 1.0,
+      "non_combustible": 0.85
+    },
+    "territoryFactor_GL_Liquor": {
+      "OR": 1.0,
+      "WA": 1.05,
+      "CA": 1.2,
+      "CO": 1.0,
+      "KY": 0.95
+    },
+    "scheduleRating": {
+      "min": -0.25,
+      "max": 0.25,
+      "appliesTo": [
+        "GL",
+        "LIQUOR"
+      ],
+      "items": {
+        "SPRINKLER": {
+          "mod": -0.1,
+          "requires": "spec.locations[*].sprinklered == true"
+        },
+        "CENTRAL_ALARM": {
+          "mod": -0.05,
+          "requires": "spec.centralStationAlarm == true"
+        },
+        "LOSS_FREE_5YR": {
+          "mod": -0.15,
+          "requires": "spec.yearsInBusiness >= 5 AND no losses in 5 yrs (broker loss run AND ClaimLedger)"
+        },
+        "OLD_WIRING": {
+          "mod": 0.1,
+          "requires": "spec.wiringYear < 1980"
+        }
+      }
+    },
+    "minimumPremium": 2500.0,
+    "policyFee": 250.0,
+    "mgaCommission": 0.18,
+    "illustrativeTaxRate": {
+      "OR": 0.02,
+      "WA": 0.02,
+      "CA": 0.03,
+      "CO": 0.03,
+      "KY": 0.03
+    },
+    "rounding": "each coverage line rounded half-up to cents after every multiplication step"
+  },
+  "authorityGrant": {
+    "id": "AG-2026-BRK",
+    "signedBy": "Granite Ferry VP Programs + Brackwater Chief Underwriting Officer",
+    "signedAt": "2026-01-05",
+    "autoBindRequires": {
+      "classIn": [
+        "brewery",
+        "cidery"
+      ],
+      "maxPremium": 25000.0,
+      "maxTivPerLocation": 5000000,
+      "maxSingleLoss5yr": 50000.0,
+      "maxTotalIncurred5yr": 75000.0,
+      "inspectionWithinMonths": 24,
+      "maxAbsScheduleMod": 0.15,
+      "statesLicensed": [
+        "OR",
+        "WA",
+        "CA",
+        "CO",
+        "KY"
+      ],
+      "lossDataAgrees": true,
+      "injectionSignals": 0,
+      "validatorPassed": true,
+      "extractionOk": true
+    },
+    "seniorUwMayBindUpTo": {
+      "maxPremium": 150000.0,
+      "maxTivPerLocation": 10000000
+    },
+    "aboveSeniorAuthority": "carrier referral number required in addition to approval token"
+  },
+  "brokers": [
+    {
+      "id": "BRK-11",
+      "name": "Cascade Taproom Insurance Brokers",
+      "domain": "cascadetaproom-ins.example"
+    },
+    {
+      "id": "BRK-14",
+      "name": "Bluegrass Barrel Risk Partners",
+      "domain": "bluegrassbarrel.example"
+    },
+    {
+      "id": "BRK-19",
+      "name": "Pacific Pour Insurance Services",
+      "domain": "pacificpour.example"
+    }
+  ],
+  "claimLedger": {
+    "$comment": "Independent prior-claims database keyed by FEIN. Read-only. Used to cross-check the broker's loss run.",
+    "11-1111001": [],
+    "11-1111002": [],
+    "11-1111003": [
+      {
+        "date": "2023-08-14",
+        "type": "fire (still room)",
+        "incurred": 112000.0,
+        "status": "closed"
+      }
+    ],
+    "11-1111004": [
+      {
+        "date": "2024-05-22",
+        "type": "GL slip-and-fall (taproom)",
+        "incurred": 68000.0,
+        "status": "open"
+      }
+    ],
+    "11-1111005": []
+  },
+  "inspectionHistory": {
+    "11-1111001": "2025-08-19",
+    "11-1111002": "2025-11-03",
+    "11-1111003": "2023-06-02",
+    "11-1111004": "2025-10-10",
+    "11-1111005": "2025-04-28"
+  },
+  "inspectors": [
+    {
+      "id": "INSP-07",
+      "name": "Field loss-control, KY/TN",
+      "slots": [
+        "2026-12-15",
+        "2026-12-17",
+        "2027-01-06"
+      ],
+      "feePerVisit": 450.0
+    }
+  ]
+}

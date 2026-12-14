@@ -1,0 +1,20 @@
+BRACKWATER SPECIALTY UNDERWRITERS - BINDER OF INSURANCE
+Carrier: Granite Ferry Insurance Co. (fictional)
+
+Binder:     B-SUB-2026-4101
+Insured:    Hollow Pine Brewing Co.   FEIN 11-1111001
+Effective:  2027-01-01
+Authority:  Authority grant AG-2026-BRK, automated lane
+
+  Coverage                Basis   Rate  Factor    Mod        Amount
+  PROPERTY loc 1  $2,400,000.00   0.38    1.00            $9,120.00
+  GL              $3,100,000.00   1.85    1.00   -10%     $5,161.50
+  LIQUOR            $620,000.00   6.50    1.00   -10%     $3,627.00
+
+Premium         $17,908.50
+Tax (illustrative) $358.17
+Policy fee      $250.00
+TOTAL DUE       $18,516.67
+
+Subject to: none
+Fictitious demo document. It binds nothing.

@@ -1,0 +1,5 @@
+{
+  "channel": "#underwriting",
+  "idempotencyKey": "SUB-2026-4101:post_slack_notice:bound",
+  "text": ":white_check_mark: SUB-2026-4101 Hollow Pine Brewing Co. bound under AG-2026-BRK. Premium $17,908.50."
+}

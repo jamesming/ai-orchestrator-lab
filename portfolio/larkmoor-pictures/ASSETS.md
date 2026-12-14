@@ -6,15 +6,24 @@
 ./scripts/build_assets.sh      # ~3 s. Needs python3 + uv. Rebuilds everything and runs the consistency checks.
 ```
 
+## See the agent step by step
+
+| File | What it is |
+|---|---|
+| [graph-steps.html](graph-steps.html) | Diagram, graph code, node scripts and a plain-language explanation, one click per step. Open it directly |
+| [graph-walkthrough.mp4](graph-walkthrough.mp4) | The diagram and graph code as a video |
+| [approval-walkthrough.mp4](approval-walkthrough.mp4) | Case 3 as a video, from the buyer's email to each answer a person can give |
+| [DATA-FLOW.md](DATA-FLOW.md), [STATE-DIAGRAM.md](STATE-DIAGRAM.md) | Who builds and reads the data, and how the shared state updates (as of Step 3) |
+
+These follow the graph in [LEARN-LANGGRAPH.md](LEARN-LANGGRAPH.md), which is smaller than the one in [SPEC.md](SPEC.md).
+
 ---
 
 ## 1. The picture in one diagram
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 40, "rankSpacing": 70, "curve": "basis"}}}%%
 flowchart LR
-  subgraph OUTSIDE["Outside Larkmoor (untrusted)"]
-    inbox["fixtures/inbox/<br/>.eml + PDF attachments"]
-  end
   subgraph SOR["Larkmoor systems of record"]
     clm["fixtures/clm/pdf/<br/>150 contract PDFs<br/>(149 executed, 1 draft)"]
     meta["clm_metadata.json<br/>clause metadata<br/>(human-reviewed)"]
@@ -22,14 +31,31 @@ flowchart LR
     db["fixtures/db/larkmoor.sqlite<br/>avails, licensees,<br/>rate card, deals"]
     ref["fixtures/reference/<br/>rate card, policy,<br/>license template"]
   end
+  subgraph OUTSIDE["Outside Larkmoor (untrusted)"]
+    inbox["fixtures/inbox/<br/>.eml + PDF attachments"]
+  end
   clm -- "ingest.py<br/>(PDF -> clauses)" --> index
-  meta -- joined at ingest --> index
-  inbox -- "comms-mcp (R)" --> agent(("LangGraph<br/>agent"))
-  index -- "rights.search_contracts<br/>status=EXECUTED only" --> agent
-  db -- "rights.get_avails<br/>deals.get_licensee ..." --> agent
+  meta -- "joined at ingest" --> index
+  index -- "rights.search_contracts<br/>status=EXECUTED only" --> agent(("LangGraph<br/>agent"))
+  db <-- "read: rights.get_avails,<br/>deals.get_licensee ...<br/>write deals: W1/W2 tools" --> agent
   ref -- "deals.get_rate_card<br/>deals.get_template" --> agent
+  inbox -- "comms-mcp (read only)" --> agent
   agent -- "W1/W2 tools" --> out["expected-outputs/<br/>license schedules, decision packets,<br/>notices, ledger, Slack"]
   inbox -. "NEVER ingested" .-x index
+
+  classDef box fill:#f8fafc,stroke:#475569,stroke-width:2px,color:#0f172a
+  classDef agentNode fill:#fde68a,stroke:#b45309,stroke-width:3px,color:#0f172a
+  class clm,meta,index,db,ref,inbox,out box
+  class agent agentNode
+  style SOR fill:#64748b22,stroke:#64748b,stroke-width:2px
+  style OUTSIDE fill:#ef444422,stroke:#ef4444,stroke-width:2px,stroke-dasharray:6 4
+
+  %% 0 clm>index, 1 meta>index, 2 index>agent, 3 db<>agent, 4 ref>agent, 5 inbox>agent, 6 agent>out, 7 inbox-x-index
+  linkStyle 0,1 stroke:#3b82f6,stroke-width:3px
+  linkStyle 2,3,4 stroke:#10b981,stroke-width:3px
+  linkStyle 5 stroke:#f59e0b,stroke-width:3px
+  linkStyle 6 stroke:#a855f7,stroke-width:3px
+  linkStyle 7 stroke:#ef4444,stroke-width:3px,stroke-dasharray:6 4
 ```
 
 The dotted line is the most important part of the picture. Buyer email and attachments can be **read** by the agent, but they can never become **evidence**. Only documents in `clm/` reach the index.
@@ -42,7 +68,7 @@ The dotted line is the most important part of the picture. Buyer email and attac
 |---|---|---|---|---|
 | `fixtures/seed.json`, `fixtures/corpus/chunks.jsonl`, `fixtures/case-0X/` | **Frozen test fixtures** (unchanged). The 17 gold chunks and the 5 cases with expected results. | — | Vitest | `generate_fixtures.py` |
 | `fixtures/clm/pdf/` | 150 contracts: 54 chain-of-title certificates, 58 rights-in acquisitions, 15 music sync licenses, 2 sync amendments (1 executed, 1 **draft**), 14 out-licenses, 5 master license agreements, 1 dubbing-services agreement, 1 third-party co-financing agreement | CLM (contract lifecycle management) | `ingest.py` | contracts admin |
-| `fixtures/clm/clm_metadata.json` | Per-clause metadata: territories, exclusions, expiry, restriction, outLicense. Keyed by chunk ID. | CLM clause abstraction | `ingest.py` | contracts admin (**never the agent's LLM**) |
+| `fixtures/clm/clm_metadata.json` | Per-clause metadata: territories, exclusions, expiry, restriction, outLicense. Keyed by chunk ID. **Stands in for an existing system:** a real CLM product's clause-abstraction feature (often AI-assisted, then reviewed by an admin) would produce this. The generator writes it here only so the demo has that data; the agent's job is to use it, not to build it. | CLM clause abstraction | `ingest.py` | contracts admin (**never the agent's LLM**) |
 | `fixtures/clm/clm_registry.json` | One row per document: type, status, counterparty, file hash | CLM catalog | `build_db.py` | — |
 | `fixtures/index/chunks_full.jsonl` | 2,451 searchable clause chunks with page numbers | Vector/BM25 index (OpenSearch, pgvector) | `rights.search_contracts` | `ingest.py` only |
 | `fixtures/index/check_report.json` | Proof that everything agrees (see section 6) | — | you | `check.py` |

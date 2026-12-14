@@ -1,0 +1,311 @@
+{
+  "caseId": "case-03-hitl-escalation",
+  "description": "Trial-prep month: $52,500 (fees $45,000 at capped rates + $7,500 expert fee) against a $30,000 remaining budget. Branch B drafts a budget-increase request; the graph pauses for the billing partner. Nothing goes to the client portal until approval.",
+  "input": {
+    "threadId": "fq-thread-0003",
+    "prebillId": "PB-2026-11-5140",
+    "matterId": "M-5140",
+    "receivedAt": "2026-12-01T14:00:00Z",
+    "emailFile": "email.txt",
+    "entriesFile": "time-entries.json"
+  },
+  "faults": [],
+  "mockLlm": {
+    "extract": {
+      "ocgUpdateClaimed": false,
+      "budgetChangeMentioned": true,
+      "disputedEntries": [],
+      "deadline": "2026-12-10"
+    },
+    "draftBudgetRequest": {
+      "requestedIncrease": 22500.0,
+      "basis": "Trial begins 2027-01-19; Nov trial prep and expert report",
+      "dueToClientBy": "2026-12-10"
+    },
+    "draftInvoice": [
+      {
+        "attempt": 1,
+        "lines": [
+          {
+            "entry": "E1",
+            "tk": "P1",
+            "hours": 8.0,
+            "utbms": "L430",
+            "narrative": "Trial preparation: witness outlines and exhibit strategy",
+            "rate": 475.0,
+            "amount": 3800.0
+          },
+          {
+            "entry": "E2",
+            "tk": "P1",
+            "hours": 8.0,
+            "utbms": "L430",
+            "narrative": "Trial preparation: witness outlines and exhibit strategy",
+            "rate": 475.0,
+            "amount": 3800.0
+          },
+          {
+            "entry": "E3",
+            "tk": "P1",
+            "hours": 7.5,
+            "utbms": "L430",
+            "narrative": "Trial preparation: witness outlines and exhibit strategy",
+            "rate": 475.0,
+            "amount": 3562.5
+          },
+          {
+            "entry": "E4",
+            "tk": "P1",
+            "hours": 7.0,
+            "utbms": "L430",
+            "narrative": "Trial preparation: witness outlines and exhibit strategy",
+            "rate": 475.0,
+            "amount": 3325.0
+          },
+          {
+            "entry": "E5",
+            "tk": "P1",
+            "hours": 7.5,
+            "utbms": "L430",
+            "narrative": "Trial preparation: witness outlines and exhibit strategy",
+            "rate": 475.0,
+            "amount": 3562.5
+          },
+          {
+            "entry": "E6",
+            "tk": "A1",
+            "hours": 9.5,
+            "utbms": "L430",
+            "narrative": "Trial preparation: draft motions in limine and jury instructions",
+            "rate": 325.0,
+            "amount": 3087.5
+          },
+          {
+            "entry": "E7",
+            "tk": "A1",
+            "hours": 9.0,
+            "utbms": "L430",
+            "narrative": "Trial preparation: draft motions in limine and jury instructions",
+            "rate": 325.0,
+            "amount": 2925.0
+          },
+          {
+            "entry": "E8",
+            "tk": "A1",
+            "hours": 9.5,
+            "utbms": "L430",
+            "narrative": "Trial preparation: draft motions in limine and jury instructions",
+            "rate": 325.0,
+            "amount": 3087.5
+          },
+          {
+            "entry": "E9",
+            "tk": "A1",
+            "hours": 9.0,
+            "utbms": "L430",
+            "narrative": "Trial preparation: draft motions in limine and jury instructions",
+            "rate": 325.0,
+            "amount": 2925.0
+          },
+          {
+            "entry": "E10",
+            "tk": "A1",
+            "hours": 9.0,
+            "utbms": "L430",
+            "narrative": "Trial preparation: draft motions in limine and jury instructions",
+            "rate": 325.0,
+            "amount": 2925.0
+          },
+          {
+            "entry": "E11",
+            "tk": "A1",
+            "hours": 9.0,
+            "utbms": "L430",
+            "narrative": "Trial preparation: draft motions in limine and jury instructions",
+            "rate": 325.0,
+            "amount": 2925.0
+          },
+          {
+            "entry": "E12",
+            "tk": "A1",
+            "hours": 9.0,
+            "utbms": "L430",
+            "narrative": "Trial preparation: draft motions in limine and jury instructions",
+            "rate": 325.0,
+            "amount": 2925.0
+          },
+          {
+            "entry": "E13",
+            "tk": "PL1",
+            "hours": 8.0,
+            "utbms": "L430",
+            "narrative": "Trial preparation: build exhibit binders and trial database",
+            "rate": 150.0,
+            "amount": 1200.0
+          },
+          {
+            "entry": "E14",
+            "tk": "PL1",
+            "hours": 8.5,
+            "utbms": "L430",
+            "narrative": "Trial preparation: build exhibit binders and trial database",
+            "rate": 150.0,
+            "amount": 1275.0
+          },
+          {
+            "entry": "E15",
+            "tk": "PL1",
+            "hours": 8.0,
+            "utbms": "L430",
+            "narrative": "Trial preparation: build exhibit binders and trial database",
+            "rate": 150.0,
+            "amount": 1200.0
+          },
+          {
+            "entry": "E16",
+            "tk": "PL1",
+            "hours": 8.5,
+            "utbms": "L430",
+            "narrative": "Trial preparation: build exhibit binders and trial database",
+            "rate": 150.0,
+            "amount": 1275.0
+          },
+          {
+            "entry": "E17",
+            "tk": "PL1",
+            "hours": 8.0,
+            "utbms": "L430",
+            "narrative": "Trial preparation: build exhibit binders and trial database",
+            "rate": 150.0,
+            "amount": 1200.0
+          },
+          {
+            "entry": "X1",
+            "utbms": "E123",
+            "amount": 7500.0,
+            "narrative": "Retained expert (claims handling) - report fee"
+          }
+        ],
+        "total": 52500.0
+      }
+    ]
+  },
+  "expected": {
+    "budgetRoute": "over_budget",
+    "budgetOverrun": 22500.0,
+    "validatorPasses": 1,
+    "revisions": 0,
+    "riskTier": "audit",
+    "tierReasons": [
+      "INVOICE_OVER_AUTO_LIMIT",
+      "OVER_BUDGET",
+      "EXPENSE_NEEDS_PREAPPROVAL"
+    ],
+    "interruptFired": true,
+    "writesBeforeInterrupt": {
+      "billing.register_invoice_state": 1,
+      "billing.record_decision_packet": 1,
+      "comms.post_slack_notice": 1,
+      "commitmentWrites(W2/W3)": 0
+    },
+    "invoice": {
+      "fees": 45000.0,
+      "expenses": 7500.0,
+      "total": 52500.0,
+      "hoursByTimekeeper": {
+        "P1": 38.0,
+        "A1": 64.0,
+        "PL1": 41.0
+      }
+    },
+    "decisionPacket": {
+      "schemaVersion": "1.0",
+      "matterId": "M-5140",
+      "billingPartner": "P1",
+      "summary": "Nov 2026 invoice $52,500.00 vs $30,000.00 remaining budget (over by $22,500.00). Expert fee $7,500 lacks client pre-approval (OCG limit $1,000).",
+      "riskReasons": [
+        "INVOICE_OVER_AUTO_LIMIT",
+        "OVER_BUDGET",
+        "EXPENSE_NEEDS_PREAPPROVAL"
+      ],
+      "securityFlags": [],
+      "clientDeadline": "2026-12-10 committee meeting",
+      "options": [
+        {
+          "id": "SUBMIT_WITH_BUDGET_REQUEST",
+          "actions": [
+            "ebilling.submit_invoice $52,500.00",
+            "comms.send_client_budget_request +$22,500.00"
+          ]
+        },
+        {
+          "id": "REQUEST_BUDGET_FIRST",
+          "actions": [
+            "comms.send_client_budget_request +$22,500.00 and expense pre-approval",
+            "hold invoice; re-run graph after client reply"
+          ]
+        },
+        {
+          "id": "WRITE_DOWN",
+          "actions": [
+            "edit -> validate -> new packet"
+          ]
+        }
+      ],
+      "recommended": "REQUEST_BUDGET_FIRST",
+      "allowedDecisions": [
+        "approve:<optionId>",
+        "edit",
+        "reject"
+      ],
+      "packetHash": "<sha256 canonical>"
+    },
+    "resumeScenarios": {
+      "approveRequestFirst": {
+        "resume": {
+          "decision": "approve",
+          "option": "REQUEST_BUDGET_FIRST",
+          "approver": "P1"
+        },
+        "toolCalls": {
+          "comms.send_client_budget_request": 1,
+          "ebilling.submit_invoice": 0
+        },
+        "finalStatus": "HELD_PENDING_BUDGET"
+      },
+      "approveSubmit": {
+        "resume": {
+          "decision": "approve",
+          "option": "SUBMIT_WITH_BUDGET_REQUEST",
+          "approver": "P1"
+        },
+        "toolCalls": {
+          "billing.mark_invoice_final": 1,
+          "ebilling.submit_invoice": 1,
+          "comms.send_client_budget_request": 1
+        },
+        "finalStatus": "SUBMITTED_APPROVED"
+      },
+      "editWriteDown": {
+        "resume": {
+          "decision": "edit",
+          "approver": "P1",
+          "patch": {
+            "noCharge": [
+              "E12"
+            ],
+            "source": "OVR-HUMAN-P1",
+            "reason": "courtesy write-off"
+          }
+        },
+        "expectedRepacket": {
+          "fees": 42075.0,
+          "total": 49575.0,
+          "packetHashChanged": true
+        },
+        "expect": "E12 is A1 9.0h x $325 = $2,925.00 written off; old token rejected."
+      }
+    },
+    "finalStatus": "AWAITING_HUMAN"
+  }
+}

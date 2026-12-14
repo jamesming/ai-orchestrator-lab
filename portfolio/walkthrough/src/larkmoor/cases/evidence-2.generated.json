@@ -1,0 +1,10 @@
+{
+  "log": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "## Step 2. The plumbing: read the demo files (no LangGraph yet)"
+  },
+  "question": {
+    "file": "fixtures/case-02-self-correction/email.txt",
+    "text": "From: content@velvetfen.example\nSubject: Request VFS-0907 - six titles, UK SVOD 2027-2029\nHi all, request VFS-0907 attached: six titles, UK non-exclusive SVOD for three\nyears from Jan 2027, at your standard rates. (We understand Gullwing sits in\nyour B tier per the 2025 catalogue.) Thanks, Priya Anand, Velvetfen"
+  }
+}

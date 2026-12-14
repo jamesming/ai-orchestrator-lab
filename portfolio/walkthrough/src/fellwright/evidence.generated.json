@@ -1,0 +1,126 @@
+{
+  "email": {
+    "file": "fixtures/case-03-hitl-escalation/email.txt",
+    "text": "Subject: RE: M-5140 trial date\nour committee meets Dec 10 to approve any increases."
+  },
+  "prebill": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "ingest: PB-2026-11-5140 (M-5140, CL-HMI), 17 time entries, 1 expense(s), 0 attachment(s)"
+  },
+  "clean": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "sanitize: clean"
+  },
+  "extract": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "extract (mock): ocgUpdateClaimed=false, budgetChangeMentioned=true, deadline=2026-12-10"
+  },
+  "ocg": {
+    "file": "fixtures/ocg/ocg_registry.json",
+    "text": "OCG-HMI-2026: VERIFIED, Legal Ops 2026-01-20\nrate caps: P1 $475, A1 $325, PL1 $150\ninternal conferences billable: false\nexpense pre-approval over $1000"
+  },
+  "draft": {
+    "file": "fixtures/case-03-hitl-escalation/case.json",
+    "text": "draftInvoice attempt 1: 18 lines, total $52,500.00"
+  },
+  "valid": {
+    "file": "fixtures/case-03-hitl-escalation/case.json",
+    "text": "\"validatorPasses\": 1,\n\"revisions\": 0,"
+  },
+  "budget": {
+    "file": "expected-outputs/case-03-hitl-escalation/decision-packet-PB-2026-11-5140.json",
+    "text": "Nov 2026 invoice $52,500.00 vs $30,000.00 remaining budget (over by $22,500.00). Expert fee $7,500 lacks client pre-approval (OCG limit $1,000)."
+  },
+  "request": {
+    "file": "fixtures/case-03-hitl-escalation/case.json",
+    "text": "\"requestedIncrease\": 22500.0,\n\"dueToClientBy\": \"2026-12-10\""
+  },
+  "reasons": {
+    "file": "expected-outputs/case-03-hitl-escalation/decision-packet-PB-2026-11-5140.json",
+    "text": "INVOICE_OVER_AUTO_LIMIT, OVER_BUDGET, EXPENSE_NEEDS_PREAPPROVAL"
+  },
+  "registered": {
+    "file": "fixtures/case-03-hitl-escalation/case.json",
+    "text": "\"billing.register_invoice_state\": 1,\n\"commitmentWrites(W2/W3)\": 0"
+  },
+  "pause": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "\"recommended\": \"REQUEST_BUDGET_FIRST\",\n\"invoiceHash\": \"646f62b46065b61c\""
+  },
+  "submitted": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "commit_invoice: FQ-2611-5140 submitted to portal LG-HMI"
+  },
+  "sent": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "send_budget_request (pretend): +$22,500.00 and expense pre-approval, to Celia Brandvold <cbrandvold@harborlinemutual.example> (contact on file)"
+  },
+  "finished": {
+    "file": "fixtures/case-03-hitl-escalation/case.json",
+    "text": "\"finalStatus\": \"SUBMITTED_APPROVED\""
+  },
+  "edit": {
+    "file": "fixtures/case-03-hitl-escalation/case.json",
+    "text": "\"expect\": \"E12 is A1 9.0h x $325 = $2,925.00 written off; old token rejected.\""
+  },
+  "applied": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "apply_edit: E12 written off by P1 (OVR-HUMAN-P1)"
+  },
+  "revalid": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "validate_invoice: clean"
+  },
+  "rebudget": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "budget_route: over_budget by $19,575.00 ($49,575.00 vs $30,000.00 left)"
+  },
+  "coderequest": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "draft_budget_request: +$19,575.00 by 2026-12-10 (LLM said $22,500.00, overrun is $19,575.00: code uses $19,575.00)"
+  },
+  "reroute": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "route_submission: audit (INVOICE_OVER_AUTO_LIMIT, OVER_BUDGET, EXPENSE_NEEDS_PREAPPROVAL), total $49,575.00, write-off $2,925.00 (6.5%)"
+  },
+  "reregister": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "register_invoice: 18 lines, $49,575.00, invoice 9d57164876d107f1"
+  },
+  "newpacket": {
+    "file": "expected-outputs/case-03-hitl-escalation/if-edit-write-down/decision-packet-PB-2026-11-5140.json",
+    "text": "Nov 2026 invoice $49,575.00 vs $30,000.00 remaining budget (over by $19,575.00). Expert fee $7,500 lacks client pre-approval (OCG limit $1,000)."
+  },
+  "held": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "send_budget_request (pretend): +$19,575.00 and expense pre-approval, to Celia Brandvold <cbrandvold@harborlinemutual.example> (contact on file)"
+  },
+  "rejectgate": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "human_gate: reject (P1, invoice 646f62b46065b61c)"
+  },
+  "rejected": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "reject_invoice: nothing submitted; billing coordinator told to rework the pre-bill"
+  },
+  "flagged": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "- Case 4 shows `register_invoice: 2 lines, $2,230.00, invoice b9a4468309c604ec, QUARANTINED`. After `approve`:"
+  },
+  "forced": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "human_gate: approve SUBMIT (P1, invoice b9a4468309c604ec)"
+  },
+  "refused": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "commit_invoice: server refused: INVOICE_QUARANTINED"
+  },
+  "blocked": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "final status: BLOCKED"
+  },
+  "loop": {
+    "file": "expected-outputs/case-02-self-correction/validator-report-pass1.json",
+    "text": "\"code\": \"HOURS_INFLATED\",\n\"code\": \"RATE_OVER_CAP\",\n\"code\": \"PROHIBITED_TASK_BILLED\",\n\"result\": \"rejected; drafter re-prompted with these codes\","
+  }
+}

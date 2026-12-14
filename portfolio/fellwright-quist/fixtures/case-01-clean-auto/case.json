@@ -1,0 +1,87 @@
+{
+  "caseId": "case-01-clean-auto",
+  "description": "Clean monthly pre-bill under an OCG with no caps. Passes every check and submits to the client's e-billing portal with no human.",
+  "input": {
+    "threadId": "fq-thread-0001",
+    "prebillId": "PB-2026-11-4410",
+    "matterId": "M-4410",
+    "receivedAt": "2026-12-01T14:00:00Z",
+    "emailFile": "email.txt",
+    "entriesFile": "time-entries.json"
+  },
+  "faults": [],
+  "mockLlm": {
+    "extract": {
+      "ocgUpdateClaimed": false,
+      "budgetChangeMentioned": false,
+      "disputedEntries": [],
+      "deadline": null
+    },
+    "draftInvoice": [
+      {
+        "attempt": 1,
+        "lines": [
+          {
+            "entry": "E1",
+            "tk": "P1",
+            "hours": 2.0,
+            "utbms": "L120",
+            "narrative": "Analyze mediation strategy and settlement range",
+            "rate": 650.0,
+            "amount": 1300.0
+          },
+          {
+            "entry": "E2",
+            "tk": "A1",
+            "hours": 6.5,
+            "utbms": "L310",
+            "narrative": "Draft responses to plaintiff's second set of interrogatories",
+            "rate": 395.0,
+            "amount": 2567.5
+          },
+          {
+            "entry": "E3",
+            "tk": "A1",
+            "hours": 5.0,
+            "utbms": "L330",
+            "narrative": "Defend deposition of store manager K. Osei",
+            "rate": 395.0,
+            "amount": 1975.0
+          },
+          {
+            "entry": "E4",
+            "tk": "PL1",
+            "hours": 4.0,
+            "utbms": "L310",
+            "narrative": "Bates-label and produce documents JCF004311-JCF006020",
+            "rate": 210.0,
+            "amount": 840.0
+          }
+        ],
+        "total": 6682.5
+      }
+    ]
+  },
+  "expected": {
+    "budgetRoute": "within",
+    "validatorPasses": 1,
+    "revisions": 0,
+    "riskTier": "auto",
+    "tierReasons": [],
+    "interruptFired": false,
+    "invoice": {
+      "total": 6682.5,
+      "contractedValue": 6682.5,
+      "writeOff": 0.0,
+      "writeOffPct": 0.0
+    },
+    "toolCalls": {
+      "billing.register_invoice_state": 1,
+      "billing.mark_invoice_final": 1,
+      "ebilling.submit_invoice": 1,
+      "comms.send_client_courtesy_copy": 1,
+      "comms.post_slack_notice": 1
+    },
+    "finalStatus": "SUBMITTED_AUTO"
+  }
+}

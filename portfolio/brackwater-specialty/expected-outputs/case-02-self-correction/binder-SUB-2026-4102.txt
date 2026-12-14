@@ -1,0 +1,20 @@
+BRACKWATER SPECIALTY UNDERWRITERS - BINDER OF INSURANCE
+Carrier: Granite Ferry Insurance Co. (fictional)
+
+Binder:     B-SUB-2026-4102
+Insured:    Ridgeback Cider Co.   FEIN 11-1111002
+Effective:  2027-01-01
+Authority:  Authority grant AG-2026-BRK, automated lane
+
+  Coverage                Basis   Rate  Factor    Mod        Amount
+  PROPERTY loc 1  $1,200,000.00   0.34    1.25            $5,100.00
+  GL              $1,800,000.00   1.70    1.05   -15%     $2,731.05
+  LIQUOR            $240,000.00   6.50    1.05   -15%     $1,392.30
+
+Premium         $9,223.35
+Tax (illustrative) $184.47
+Policy fee      $250.00
+TOTAL DUE       $9,657.82
+
+Subject to: none
+Fictitious demo document. It binds nothing.

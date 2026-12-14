@@ -1,0 +1,5 @@
+{
+  "channel": "#underwriting",
+  "idempotencyKey": "SUB-2026-4102:post_slack_notice:bound",
+  "text": ":white_check_mark: SUB-2026-4102 Ridgeback Cider Co. bound under AG-2026-BRK. Premium $9,223.35."
+}

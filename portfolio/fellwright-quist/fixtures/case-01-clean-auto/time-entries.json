@@ -1,0 +1,37 @@
+{
+  "$comment": "Rows returned by billing.get_prebill(matterId) - the system of record, not LLM input text.",
+  "entries": [
+    {
+      "id": "E1",
+      "date": "2026-11-04",
+      "tk": "P1",
+      "hours": 2.0,
+      "utbms": "L120",
+      "narrative": "Analyze mediation strategy and settlement range"
+    },
+    {
+      "id": "E2",
+      "date": "2026-11-10",
+      "tk": "A1",
+      "hours": 6.5,
+      "utbms": "L310",
+      "narrative": "Draft responses to plaintiff's second set of interrogatories"
+    },
+    {
+      "id": "E3",
+      "date": "2026-11-17",
+      "tk": "A1",
+      "hours": 5.0,
+      "utbms": "L330",
+      "narrative": "Defend deposition of store manager K. Osei"
+    },
+    {
+      "id": "E4",
+      "date": "2026-11-19",
+      "tk": "PL1",
+      "hours": 4.0,
+      "utbms": "L310",
+      "narrative": "Bates-label and produce documents JCF004311-JCF006020"
+    }
+  ]
+}

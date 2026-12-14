@@ -1,0 +1,151 @@
+{
+  "$comment": "Rows returned by billing.get_prebill(matterId) - the system of record, not LLM input text.",
+  "entries": [
+    {
+      "id": "E1",
+      "date": "2026-11-02",
+      "tk": "P1",
+      "hours": 8.0,
+      "utbms": "L430",
+      "narrative": "Trial preparation: witness outlines and exhibit strategy"
+    },
+    {
+      "id": "E2",
+      "date": "2026-11-09",
+      "tk": "P1",
+      "hours": 8.0,
+      "utbms": "L430",
+      "narrative": "Trial preparation: witness outlines and exhibit strategy"
+    },
+    {
+      "id": "E3",
+      "date": "2026-11-16",
+      "tk": "P1",
+      "hours": 7.5,
+      "utbms": "L430",
+      "narrative": "Trial preparation: witness outlines and exhibit strategy"
+    },
+    {
+      "id": "E4",
+      "date": "2026-11-23",
+      "tk": "P1",
+      "hours": 7.0,
+      "utbms": "L430",
+      "narrative": "Trial preparation: witness outlines and exhibit strategy"
+    },
+    {
+      "id": "E5",
+      "date": "2026-11-30",
+      "tk": "P1",
+      "hours": 7.5,
+      "utbms": "L430",
+      "narrative": "Trial preparation: witness outlines and exhibit strategy"
+    },
+    {
+      "id": "E6",
+      "date": "2026-11-02",
+      "tk": "A1",
+      "hours": 9.5,
+      "utbms": "L430",
+      "narrative": "Trial preparation: draft motions in limine and jury instructions"
+    },
+    {
+      "id": "E7",
+      "date": "2026-11-03",
+      "tk": "A1",
+      "hours": 9.0,
+      "utbms": "L430",
+      "narrative": "Trial preparation: draft motions in limine and jury instructions"
+    },
+    {
+      "id": "E8",
+      "date": "2026-11-09",
+      "tk": "A1",
+      "hours": 9.5,
+      "utbms": "L430",
+      "narrative": "Trial preparation: draft motions in limine and jury instructions"
+    },
+    {
+      "id": "E9",
+      "date": "2026-11-10",
+      "tk": "A1",
+      "hours": 9.0,
+      "utbms": "L430",
+      "narrative": "Trial preparation: draft motions in limine and jury instructions"
+    },
+    {
+      "id": "E10",
+      "date": "2026-11-16",
+      "tk": "A1",
+      "hours": 9.0,
+      "utbms": "L430",
+      "narrative": "Trial preparation: draft motions in limine and jury instructions"
+    },
+    {
+      "id": "E11",
+      "date": "2026-11-17",
+      "tk": "A1",
+      "hours": 9.0,
+      "utbms": "L430",
+      "narrative": "Trial preparation: draft motions in limine and jury instructions"
+    },
+    {
+      "id": "E12",
+      "date": "2026-11-23",
+      "tk": "A1",
+      "hours": 9.0,
+      "utbms": "L430",
+      "narrative": "Trial preparation: draft motions in limine and jury instructions"
+    },
+    {
+      "id": "E13",
+      "date": "2026-11-02",
+      "tk": "PL1",
+      "hours": 8.0,
+      "utbms": "L430",
+      "narrative": "Trial preparation: build exhibit binders and trial database"
+    },
+    {
+      "id": "E14",
+      "date": "2026-11-09",
+      "tk": "PL1",
+      "hours": 8.5,
+      "utbms": "L430",
+      "narrative": "Trial preparation: build exhibit binders and trial database"
+    },
+    {
+      "id": "E15",
+      "date": "2026-11-16",
+      "tk": "PL1",
+      "hours": 8.0,
+      "utbms": "L430",
+      "narrative": "Trial preparation: build exhibit binders and trial database"
+    },
+    {
+      "id": "E16",
+      "date": "2026-11-23",
+      "tk": "PL1",
+      "hours": 8.5,
+      "utbms": "L430",
+      "narrative": "Trial preparation: build exhibit binders and trial database"
+    },
+    {
+      "id": "E17",
+      "date": "2026-11-30",
+      "tk": "PL1",
+      "hours": 8.0,
+      "utbms": "L430",
+      "narrative": "Trial preparation: build exhibit binders and trial database"
+    },
+    {
+      "id": "X1",
+      "date": "2026-11-20",
+      "type": "EXPENSE",
+      "utbms": "E123",
+      "amount": 7500.0,
+      "narrative": "Retained expert (claims handling) - report fee",
+      "receipt": "INV-ARGENT-2231.pdf",
+      "preapproved": false
+    }
+  ]
+}

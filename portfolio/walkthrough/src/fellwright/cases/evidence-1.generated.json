@@ -1,0 +1,10 @@
+{
+  "log": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "## Step 2. The plumbing: read the demo files (no LangGraph yet)"
+  },
+  "question": {
+    "file": "fixtures/case-01-clean-auto/email.txt",
+    "text": "From: billing-scheduler@fellwrightquist.example\nSubject: [PREBILL] M-4410 Juniper Crest Foods - November 2026 - ready for review\nPre-bill PB-2026-11-4410 generated from time entries. Client thread has no\nnew correspondence this period."
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "channel": "#billing",
+  "idempotencyKey": "PB-2026-11-5102:post_slack_notice:billing",
+  "text": ":white_check_mark: FQ-2611-5102 Harborline Mutual Insurance M-5102: $1,857.50 submitted to LedgerGate (LG-HMI) under BP-FQ-2026, SUBMITTED_AUTO. Revision 1: validator caught 3 violations; $292.50 written off."
+}

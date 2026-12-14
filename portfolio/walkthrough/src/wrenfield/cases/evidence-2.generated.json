@@ -1,0 +1,10 @@
+{
+  "log": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "## Step 2. The plumbing: read the demo files (no LangGraph yet)"
+  },
+  "question": {
+    "file": "fixtures/case-02-self-correction/request.json",
+    "text": "What should I address for chronic conditions at this visit?"
+  }
+}

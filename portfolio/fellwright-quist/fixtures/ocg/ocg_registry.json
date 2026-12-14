@@ -1,0 +1,1710 @@
+[
+  {
+    "ocgId": "OCG-JCF-2025",
+    "clientId": "CL-JCF",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-02-11",
+    "effective": "2025-03-01",
+    "supersededBy": null,
+    "isCaseOcg": true,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": null,
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 12,
+      "expensePreapprovalOver": 1500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": null,
+    "pdf": "fixtures/ocg/pdf/OCG-JCF-2025.pdf",
+    "fileSha256": "6f32c4aebe2db2f2a07b41fa76c1dcaaececc6813c206ea8abf7a00d17c8924b"
+  },
+  {
+    "ocgId": "OCG-HMI-2026",
+    "clientId": "CL-HMI",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2026-01-20",
+    "effective": "2026-02-01",
+    "supersededBy": null,
+    "isCaseOcg": true,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 475.0,
+        "A1": 325.0,
+        "PL1": 150.0
+      },
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 475.0,
+      "ASSOCIATE": 325.0,
+      "PARALEGAL": 150.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-HMI-2026.pdf",
+    "fileSha256": "e6267f12d3fdefd756c1c81c81f3877653a127dc76a238b66ebe3355f835094c"
+  },
+  {
+    "ocgId": "OCG-JCF-2023",
+    "clientId": "CL-JCF",
+    "status": "SUPERSEDED",
+    "verifiedBy": "Legal Ops 2023-01-09",
+    "effective": "2023-02-01",
+    "supersededBy": "OCG-JCF-2025",
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": null,
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": false
+    },
+    "capsByClass": null,
+    "pdf": "fixtures/ocg/pdf/OCG-JCF-2023.pdf",
+    "fileSha256": "67279ee99beb1069a7371b9866ae7d80837914ac0894ab33cda05cccc04ebd6a"
+  },
+  {
+    "ocgId": "OCG-HMI-2024",
+    "clientId": "CL-HMI",
+    "status": "SUPERSEDED",
+    "verifiedBy": "Legal Ops 2024-01-15",
+    "effective": "2024-02-01",
+    "supersededBy": "OCG-HMI-2026",
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 450.0,
+        "A1": 300.0,
+        "PL1": 140.0
+      },
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 450.0,
+      "ASSOCIATE": 300.0,
+      "PARALEGAL": 140.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-HMI-2024.pdf",
+    "fileSha256": "b9c27986bc65b9be1d9708c4974011dd2fe9abd376a62eefb417f5feb8ff8776"
+  },
+  {
+    "ocgId": "OCG-LGW-2026",
+    "clientId": "CL-LGW",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2026-05-20",
+    "effective": "2026-06-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 550.0,
+        "A1": 350.0,
+        "PL1": 145.0
+      },
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 550.0,
+      "ASSOCIATE": 350.0,
+      "PARALEGAL": 145.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-LGW-2026.pdf",
+    "fileSha256": "a3548f38dbcdfd995c05109f2e9c316c896cc22646bc4d9fcc4f06011731682c"
+  },
+  {
+    "ocgId": "OCG-MDC-2024",
+    "clientId": "CL-MDC",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2024-02-03",
+    "effective": "2024-10-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 475.0,
+        "A1": 275.0,
+        "PL1": 140.0
+      },
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 475.0,
+      "ASSOCIATE": 275.0,
+      "PARALEGAL": 140.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-MDC-2024.pdf",
+    "fileSha256": "425d1e110156a8a51750ea2c6b6fa84eb0e26d8b85eb8d4341e72bae3a685e7a"
+  },
+  {
+    "ocgId": "OCG-CCI-2025",
+    "clientId": "CL-CCI",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-02-18",
+    "effective": "2025-05-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 550.0,
+        "A1": 350.0,
+        "PL1": 130.0
+      },
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 550.0,
+      "ASSOCIATE": 350.0,
+      "PARALEGAL": 130.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-CCI-2025.pdf",
+    "fileSha256": "083801f3ca62ce629e7b750c56bc6dd9f7903a8ea624e7ea7748c25940bde0a4"
+  },
+  {
+    "ocgId": "OCG-LCI-2026",
+    "clientId": "CL-LCI",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2026-09-02",
+    "effective": "2026-03-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 550.0,
+        "A1": 275.0,
+        "PL1": 135.0
+      },
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 550.0,
+      "ASSOCIATE": 275.0,
+      "PARALEGAL": 135.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-LCI-2026.pdf",
+    "fileSha256": "768cd96eb8577f14bf17a63ef0ac21f2fd83d880103ed5a34032d4a42c46b607"
+  },
+  {
+    "ocgId": "OCG-AMA-2025",
+    "clientId": "CL-AMA",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-10-06",
+    "effective": "2025-11-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": null,
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": null,
+    "pdf": "fixtures/ocg/pdf/OCG-AMA-2025.pdf",
+    "fileSha256": "ad45a6239583eaa06ab503840f6f4fa74892934735a6cc696cf51c5d65c05a41"
+  },
+  {
+    "ocgId": "OCG-STS-2025",
+    "clientId": "CL-STS",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-08-21",
+    "effective": "2025-10-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": null,
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": null,
+    "pdf": "fixtures/ocg/pdf/OCG-STS-2025.pdf",
+    "fileSha256": "1bdf51b0ab3b68d1158d88311403690e36925a8b493e1b88e4368fb71a4ffac5"
+  },
+  {
+    "ocgId": "OCG-FMW-2026",
+    "clientId": "CL-FMW",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2026-04-09",
+    "effective": "2026-02-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 450.0,
+        "A1": 300.0,
+        "PL1": 175.0
+      },
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 450.0,
+      "ASSOCIATE": 300.0,
+      "PARALEGAL": 175.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-FMW-2026.pdf",
+    "fileSha256": "84dc9dac25c2e15720853c4416443b4001b225444fb7e1f4959c878066734496"
+  },
+  {
+    "ocgId": "OCG-FLT-2025",
+    "clientId": "CL-FLT",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-07-27",
+    "effective": "2025-04-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 475.0,
+        "A1": 375.0,
+        "PL1": 130.0
+      },
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 12,
+      "expensePreapprovalOver": 500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 475.0,
+      "ASSOCIATE": 375.0,
+      "PARALEGAL": 130.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-FLT-2025.pdf",
+    "fileSha256": "01dc5b31cb1bdcd191e3f87b808fca43d2cf246d2e379f0dadce513983bcb752"
+  },
+  {
+    "ocgId": "OCG-HCI-2025",
+    "clientId": "CL-HCI",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-07-23",
+    "effective": "2025-02-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 575.0,
+        "A1": 300.0,
+        "PL1": 155.0
+      },
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 575.0,
+      "ASSOCIATE": 300.0,
+      "PARALEGAL": 155.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-HCI-2025.pdf",
+    "fileSha256": "e1c4ae4d5b2a744b624221321908a369ed653e9f8f756a809f64d6edd27099e4"
+  },
+  {
+    "ocgId": "OCG-NIC-2025",
+    "clientId": "CL-NIC",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-05-20",
+    "effective": "2025-04-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 525.0,
+        "A1": 350.0,
+        "PL1": 165.0
+      },
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1500.0,
+      "allowsAutoSubmit": false
+    },
+    "capsByClass": {
+      "PARTNER": 525.0,
+      "ASSOCIATE": 350.0,
+      "PARALEGAL": 165.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-NIC-2025.pdf",
+    "fileSha256": "11a9bca792abdcb1431bf8d13dd9655a59a5d8d1259fcb27b0b0442c57feaeb5"
+  },
+  {
+    "ocgId": "OCG-LIC-2025",
+    "clientId": "CL-LIC",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-05-17",
+    "effective": "2025-04-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": null,
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 500.0,
+      "allowsAutoSubmit": false
+    },
+    "capsByClass": null,
+    "pdf": "fixtures/ocg/pdf/OCG-LIC-2025.pdf",
+    "fileSha256": "824f38ba301299059bf74196ccd60549ae67bdff7502edc1840ca4fa67b70e84"
+  },
+  {
+    "ocgId": "OCG-PBS-2025",
+    "clientId": "CL-PBS",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-06-19",
+    "effective": "2025-11-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": null,
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": null,
+    "pdf": "fixtures/ocg/pdf/OCG-PBS-2025.pdf",
+    "fileSha256": "99d6d204674aad61fa837ed2aaa30fec3b0e24322b980b1df26f550eae507c81"
+  },
+  {
+    "ocgId": "OCG-HSI-2025",
+    "clientId": "CL-HSI",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-06-16",
+    "effective": "2025-06-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": null,
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 12,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": null,
+    "pdf": "fixtures/ocg/pdf/OCG-HSI-2025.pdf",
+    "fileSha256": "bc4602e68a74384602f41c32cb87bb7747f846d91443651ac13dc17712b20ba0"
+  },
+  {
+    "ocgId": "OCG-MCI-2025",
+    "clientId": "CL-MCI",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-05-20",
+    "effective": "2025-05-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 450.0,
+        "A1": 350.0,
+        "PL1": 185.0
+      },
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 450.0,
+      "ASSOCIATE": 350.0,
+      "PARALEGAL": 185.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-MCI-2025.pdf",
+    "fileSha256": "6d3dc0ec0ecbb9f0e53b83e7947784542c77ec6dcd37d2cbe61df81d6cf6d608"
+  },
+  {
+    "ocgId": "OCG-HIC-2025",
+    "clientId": "CL-HIC",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-07-04",
+    "effective": "2025-07-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 475.0,
+        "A1": 350.0,
+        "PL1": 130.0
+      },
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 475.0,
+      "ASSOCIATE": 350.0,
+      "PARALEGAL": 130.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-HIC-2025.pdf",
+    "fileSha256": "46f51409155d8b7c890d86d073e76f13c3237abea1558e3757bfd3cfaf1cf9fd"
+  },
+  {
+    "ocgId": "OCG-SLB-2024",
+    "clientId": "CL-SLB",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2024-01-24",
+    "effective": "2024-01-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": null,
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": null,
+    "pdf": "fixtures/ocg/pdf/OCG-SLB-2024.pdf",
+    "fileSha256": "ccc5b9f9e8319bfc55cd4baa9c604669d0209e835c365d740e040d9113ef9cff"
+  },
+  {
+    "ocgId": "OCG-RIC-2025",
+    "clientId": "CL-RIC",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-08-12",
+    "effective": "2025-10-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 575.0,
+        "A1": 275.0,
+        "PL1": 125.0
+      },
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 575.0,
+      "ASSOCIATE": 275.0,
+      "PARALEGAL": 125.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-RIC-2025.pdf",
+    "fileSha256": "5bec8424b2f3fccb1fb2dfaae85e7c33f7133a067a62d861682706f95441a55a"
+  },
+  {
+    "ocgId": "OCG-SSI-2024",
+    "clientId": "CL-SSI",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2024-10-08",
+    "effective": "2024-10-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 575.0,
+        "A1": 350.0,
+        "PL1": 155.0
+      },
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 575.0,
+      "ASSOCIATE": 350.0,
+      "PARALEGAL": 155.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-SSI-2024.pdf",
+    "fileSha256": "25b70c255e419f5f937679339d5f62af5b0dd73a631415eafbdcf4745afbb5e8"
+  },
+  {
+    "ocgId": "OCG-NGT-2026",
+    "clientId": "CL-NGT",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2026-01-02",
+    "effective": "2026-05-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 500.0,
+        "A1": 350.0,
+        "PL1": 130.0
+      },
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 500.0,
+      "ASSOCIATE": 350.0,
+      "PARALEGAL": 130.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-NGT-2026.pdf",
+    "fileSha256": "91ec87721f16da151a6d6d68db80ffb858d97db2e2cd7fa1689926eda32f37fc"
+  },
+  {
+    "ocgId": "OCG-FCI-2025",
+    "clientId": "CL-FCI",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-06-04",
+    "effective": "2025-08-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 450.0,
+        "A1": 300.0,
+        "PL1": 155.0
+      },
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 12,
+      "expensePreapprovalOver": 1500.0,
+      "allowsAutoSubmit": false
+    },
+    "capsByClass": {
+      "PARTNER": 450.0,
+      "ASSOCIATE": 300.0,
+      "PARALEGAL": 155.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-FCI-2025.pdf",
+    "fileSha256": "dd17372b309ce1a37dac3fd08242292b31193424eef48a683d8a69fe616f2e2d"
+  },
+  {
+    "ocgId": "OCG-WSI-2024",
+    "clientId": "CL-WSI",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2024-05-24",
+    "effective": "2024-01-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 525.0,
+        "A1": 275.0,
+        "PL1": 125.0
+      },
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 12,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 525.0,
+      "ASSOCIATE": 275.0,
+      "PARALEGAL": 125.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-WSI-2024.pdf",
+    "fileSha256": "c1ce63d5c9d6a849621263855d374c0571b10c7f574ba496d4e80d0539d721a7"
+  },
+  {
+    "ocgId": "OCG-THG-2025",
+    "clientId": "CL-THG",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-08-20",
+    "effective": "2025-06-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 575.0,
+        "A1": 350.0,
+        "PL1": 165.0
+      },
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 575.0,
+      "ASSOCIATE": 350.0,
+      "PARALEGAL": 165.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-THG-2025.pdf",
+    "fileSha256": "a47cb5e92ab4c4de02a8fa3ee66912430024adac6d2cc1435752343f175167cc"
+  },
+  {
+    "ocgId": "OCG-SHP-2025",
+    "clientId": "CL-SHP",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-09-07",
+    "effective": "2025-08-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": null,
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": null,
+    "pdf": "fixtures/ocg/pdf/OCG-SHP-2025.pdf",
+    "fileSha256": "29f19e00e8fdd5ff454b5c7245cfc5b69c1382641b32d5d11756fb348eaca924"
+  },
+  {
+    "ocgId": "OCG-SHG-2025",
+    "clientId": "CL-SHG",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-06-06",
+    "effective": "2025-04-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": null,
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 12,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": null,
+    "pdf": "fixtures/ocg/pdf/OCG-SHG-2025.pdf",
+    "fileSha256": "de03e82826ef4406c3b092bf4b145c47447b268ec2bdb4a87422d7d1666fbd4a"
+  },
+  {
+    "ocgId": "OCG-SSC-2024",
+    "clientId": "CL-SSC",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2024-10-17",
+    "effective": "2024-09-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 575.0,
+        "A1": 325.0,
+        "PL1": 180.0
+      },
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 12,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 575.0,
+      "ASSOCIATE": 325.0,
+      "PARALEGAL": 180.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-SSC-2024.pdf",
+    "fileSha256": "deec659c4a560417fbda6b98e98e3e302ef28ac7b401a9fe1424045b882eaf5f"
+  },
+  {
+    "ocgId": "OCG-SDC-2025",
+    "clientId": "CL-SDC",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-01-11",
+    "effective": "2025-06-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": null,
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 12,
+      "expensePreapprovalOver": 1500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": null,
+    "pdf": "fixtures/ocg/pdf/OCG-SDC-2025.pdf",
+    "fileSha256": "c5435756c8e909785e1ea04da9e9c36b519ba9e98eb7931accba24df5f93246f"
+  },
+  {
+    "ocgId": "OCG-THP-2025",
+    "clientId": "CL-THP",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-04-22",
+    "effective": "2025-03-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 450.0,
+        "A1": 300.0,
+        "PL1": 135.0
+      },
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 12,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 450.0,
+      "ASSOCIATE": 300.0,
+      "PARALEGAL": 135.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-THP-2025.pdf",
+    "fileSha256": "c4bd912ab4e5623baf2970aac38c2ae9dadf2598f90096f4193e0ccb78eb70b2"
+  },
+  {
+    "ocgId": "OCG-SMP-2024",
+    "clientId": "CL-SMP",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2024-06-13",
+    "effective": "2024-03-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 500.0,
+        "A1": 350.0,
+        "PL1": 160.0
+      },
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 12,
+      "expensePreapprovalOver": 1500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 500.0,
+      "ASSOCIATE": 350.0,
+      "PARALEGAL": 160.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-SMP-2024.pdf",
+    "fileSha256": "23b3b970e80916f924790d5d5d2cda2f818bdc1b402a826629076b8f08aaeea8"
+  },
+  {
+    "ocgId": "OCG-TBS-2025",
+    "clientId": "CL-TBS",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-10-19",
+    "effective": "2025-10-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 450.0,
+        "A1": 275.0,
+        "PL1": 175.0
+      },
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 12,
+      "expensePreapprovalOver": 1500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 450.0,
+      "ASSOCIATE": 275.0,
+      "PARALEGAL": 175.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-TBS-2025.pdf",
+    "fileSha256": "ad1d5befc45f7e24e81746a9514212d2f895f16bdbe31da763057a6eeae23665"
+  },
+  {
+    "ocgId": "OCG-CRD-2025",
+    "clientId": "CL-CRD",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-08-08",
+    "effective": "2025-02-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": null,
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": false
+    },
+    "capsByClass": null,
+    "pdf": "fixtures/ocg/pdf/OCG-CRD-2025.pdf",
+    "fileSha256": "632617edd032bf4e36e4c47e52319e96e8e4b116aab3130c9a544348f413ba47"
+  },
+  {
+    "ocgId": "OCG-CRS-2024",
+    "clientId": "CL-CRS",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2024-07-18",
+    "effective": "2024-03-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 575.0,
+        "A1": 325.0,
+        "PL1": 160.0
+      },
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 575.0,
+      "ASSOCIATE": 325.0,
+      "PARALEGAL": 160.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-CRS-2024.pdf",
+    "fileSha256": "b302b61b5d8f4ec51b65ea8b0510db676ab266bc3ce567cc14c2ba631ef45bc0"
+  },
+  {
+    "ocgId": "OCG-TLE-2025",
+    "clientId": "CL-TLE",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-09-25",
+    "effective": "2025-02-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 575.0,
+        "A1": 325.0,
+        "PL1": 130.0
+      },
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 12,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 575.0,
+      "ASSOCIATE": 325.0,
+      "PARALEGAL": 130.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-TLE-2025.pdf",
+    "fileSha256": "825cf207248c419728dd6dd2ecf13975d929206a3d0df73f08b729613ecdec93"
+  },
+  {
+    "ocgId": "OCG-PLY-2025",
+    "clientId": "CL-PLY",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-02-19",
+    "effective": "2025-09-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 550.0,
+        "A1": 275.0,
+        "PL1": 155.0
+      },
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 12,
+      "expensePreapprovalOver": 1500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 550.0,
+      "ASSOCIATE": 275.0,
+      "PARALEGAL": 155.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-PLY-2025.pdf",
+    "fileSha256": "04d5dcbffee5b1c5b41ac52c2af3da517c6d1a84946fceed346624c2c0800625"
+  },
+  {
+    "ocgId": "OCG-RLJ-2024",
+    "clientId": "CL-RLJ",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2024-02-12",
+    "effective": "2024-10-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 475.0,
+        "A1": 300.0,
+        "PL1": 170.0
+      },
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 475.0,
+      "ASSOCIATE": 300.0,
+      "PARALEGAL": 170.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-RLJ-2024.pdf",
+    "fileSha256": "54989ad63a96baadec9a50dfb1d846e210588302ca67b86909021b99ae6412ad"
+  },
+  {
+    "ocgId": "OCG-CIC-2026",
+    "clientId": "CL-CIC",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2026-01-24",
+    "effective": "2026-11-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": null,
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": null,
+    "pdf": "fixtures/ocg/pdf/OCG-CIC-2026.pdf",
+    "fileSha256": "46fc90a18ee36e7a566fc689e6960093ff54cda41a52ff7d369ed4a07da39d3d"
+  },
+  {
+    "ocgId": "OCG-PIC-2025",
+    "clientId": "CL-PIC",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-11-01",
+    "effective": "2025-01-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": null,
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 12,
+      "expensePreapprovalOver": 500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": null,
+    "pdf": "fixtures/ocg/pdf/OCG-PIC-2025.pdf",
+    "fileSha256": "a98180a83d7cdc52e05c829f4aca8509c9d7f83addd96181fd4e7adef83d6164"
+  },
+  {
+    "ocgId": "OCG-HLZ-2025",
+    "clientId": "CL-HLZ",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-11-24",
+    "effective": "2025-11-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 450.0,
+        "A1": 350.0,
+        "PL1": 125.0
+      },
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 450.0,
+      "ASSOCIATE": 350.0,
+      "PARALEGAL": 125.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-HLZ-2025.pdf",
+    "fileSha256": "2b93ef5e6af2d0011977b1c8c6ea58c1d75efb91a29eecfd4ea149531e4ef53d"
+  },
+  {
+    "ocgId": "OCG-SSK-2026",
+    "clientId": "CL-SSK",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2026-07-18",
+    "effective": "2026-06-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 475.0,
+        "A1": 275.0,
+        "PL1": 140.0
+      },
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 475.0,
+      "ASSOCIATE": 275.0,
+      "PARALEGAL": 140.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-SSK-2026.pdf",
+    "fileSha256": "8263259d21ad6f6805ca7d9518b3655ab3d9428af054f93d81ff844dcb4fc0a2"
+  },
+  {
+    "ocgId": "OCG-RMV-2026",
+    "clientId": "CL-RMV",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2026-01-20",
+    "effective": "2026-04-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": null,
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 12,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": null,
+    "pdf": "fixtures/ocg/pdf/OCG-RMV-2026.pdf",
+    "fileSha256": "7956b01aa847767e7ed0620acfe7b8b58ca68dd4f2dfbb2ddf6e6b782121ed69"
+  },
+  {
+    "ocgId": "OCG-BHG-2025",
+    "clientId": "CL-BHG",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-09-19",
+    "effective": "2025-06-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 500.0,
+        "A1": 300.0,
+        "PL1": 150.0
+      },
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 500.0,
+      "ASSOCIATE": 300.0,
+      "PARALEGAL": 150.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-BHG-2025.pdf",
+    "fileSha256": "08fa3d0ddf186062ad19c6b6f56007388f1cb554550da8b2e14d6d58f1d6548c"
+  },
+  {
+    "ocgId": "OCG-LMB-2026",
+    "clientId": "CL-LMB",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2026-06-09",
+    "effective": "2026-02-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 475.0,
+        "A1": 300.0,
+        "PL1": 155.0
+      },
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 475.0,
+      "ASSOCIATE": 300.0,
+      "PARALEGAL": 155.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-LMB-2026.pdf",
+    "fileSha256": "1ff4269dbca3ae6411f6a1536ec7020f9e4051eccadb48059060f05da2752f2d"
+  },
+  {
+    "ocgId": "OCG-CRM-2024",
+    "clientId": "CL-CRM",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2024-02-20",
+    "effective": "2024-08-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 575.0,
+        "A1": 375.0,
+        "PL1": 130.0
+      },
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 500.0,
+      "allowsAutoSubmit": false
+    },
+    "capsByClass": {
+      "PARTNER": 575.0,
+      "ASSOCIATE": 375.0,
+      "PARALEGAL": 130.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-CRM-2024.pdf",
+    "fileSha256": "f628d438251862924223b5c5556acdc3610cb6b4e86d6b45b182c623ae0166ac"
+  },
+  {
+    "ocgId": "OCG-MSI-2025",
+    "clientId": "CL-MSI",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-02-02",
+    "effective": "2025-06-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 450.0,
+        "A1": 375.0,
+        "PL1": 150.0
+      },
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 450.0,
+      "ASSOCIATE": 375.0,
+      "PARALEGAL": 150.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-MSI-2025.pdf",
+    "fileSha256": "7d08b03f71f751233966deaa2fa81dc028c28e0717777871bb016098241f8b47"
+  },
+  {
+    "ocgId": "OCG-HBS-2025",
+    "clientId": "CL-HBS",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-01-06",
+    "effective": "2025-07-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 475.0,
+        "A1": 375.0,
+        "PL1": 140.0
+      },
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 475.0,
+      "ASSOCIATE": 375.0,
+      "PARALEGAL": 140.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-HBS-2025.pdf",
+    "fileSha256": "e07cd003e3a5ff60138258943917a6281a094a7bcbd56d379a1adc9014a1a621"
+  },
+  {
+    "ocgId": "OCG-SDH-2025",
+    "clientId": "CL-SDH",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-11-13",
+    "effective": "2025-04-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 475.0,
+        "A1": 300.0,
+        "PL1": 165.0
+      },
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 12,
+      "expensePreapprovalOver": 500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 475.0,
+      "ASSOCIATE": 300.0,
+      "PARALEGAL": 165.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-SDH-2025.pdf",
+    "fileSha256": "fdd99f176ed4ce73d4ea4cdf63ab232d999a388c236dba67ca7b33d72f99b6bf"
+  },
+  {
+    "ocgId": "OCG-BMZ-2025",
+    "clientId": "CL-BMZ",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-05-13",
+    "effective": "2025-11-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": null,
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": null,
+    "pdf": "fixtures/ocg/pdf/OCG-BMZ-2025.pdf",
+    "fileSha256": "6a5d0d5f15a74912c0a17f8bafd786ab77d5b1cc3258db4bd0028b0f6072d71d"
+  },
+  {
+    "ocgId": "OCG-RIK-2025",
+    "clientId": "CL-RIK",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-01-20",
+    "effective": "2025-10-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 575.0,
+        "A1": 350.0,
+        "PL1": 165.0
+      },
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 12,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": false
+    },
+    "capsByClass": {
+      "PARTNER": 575.0,
+      "ASSOCIATE": 350.0,
+      "PARALEGAL": 165.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-RIK-2025.pdf",
+    "fileSha256": "eee31374694ea24de179d19a4c3c8eaa6dbbf0a6c05df0017d6a5c1bf6286dbf"
+  },
+  {
+    "ocgId": "OCG-GBM-2025",
+    "clientId": "CL-GBM",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-05-25",
+    "effective": "2025-06-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 550.0,
+        "A1": 325.0,
+        "PL1": 180.0
+      },
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 550.0,
+      "ASSOCIATE": 325.0,
+      "PARALEGAL": 180.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-GBM-2025.pdf",
+    "fileSha256": "ba9043c0a6d89dcb14cfa5b678af94bfa20e7b23079bdc2eee421da0518ee11e"
+  },
+  {
+    "ocgId": "OCG-SMH-2026",
+    "clientId": "CL-SMH",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2026-03-10",
+    "effective": "2026-10-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 550.0,
+        "A1": 275.0,
+        "PL1": 155.0
+      },
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 550.0,
+      "ASSOCIATE": 275.0,
+      "PARALEGAL": 155.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-SMH-2026.pdf",
+    "fileSha256": "fc3ec805b93054cd3328d6241bf4679a37f39dceb3df881198b6dc443e7f5d6f"
+  },
+  {
+    "ocgId": "OCG-RCI-2025",
+    "clientId": "CL-RCI",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-05-18",
+    "effective": "2025-03-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 525.0,
+        "A1": 275.0,
+        "PL1": 165.0
+      },
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 525.0,
+      "ASSOCIATE": 275.0,
+      "PARALEGAL": 165.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-RCI-2025.pdf",
+    "fileSha256": "ce3d51f615c9463279f0bab69ee203cdf7ea36296744621625462372515f04e5"
+  },
+  {
+    "ocgId": "OCG-BSI-2024",
+    "clientId": "CL-BSI",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2024-10-16",
+    "effective": "2024-08-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 500.0,
+        "A1": 275.0,
+        "PL1": 145.0
+      },
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 12,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": false
+    },
+    "capsByClass": {
+      "PARTNER": 500.0,
+      "ASSOCIATE": 275.0,
+      "PARALEGAL": 145.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-BSI-2024.pdf",
+    "fileSha256": "965cd7d43defe233ebb551671cd004aa11d1abbaa5aa80c72cc2def43e0d989b"
+  },
+  {
+    "ocgId": "OCG-SIC-2025",
+    "clientId": "CL-SIC",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-01-13",
+    "effective": "2025-09-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 450.0,
+        "A1": 325.0,
+        "PL1": 185.0
+      },
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 450.0,
+      "ASSOCIATE": 325.0,
+      "PARALEGAL": 185.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-SIC-2025.pdf",
+    "fileSha256": "0d04253f25fb9e5cd75645e5f1bd5874cd1aad03b7a2659da453bf7f5f2e57bc"
+  },
+  {
+    "ocgId": "OCG-SBS-2026",
+    "clientId": "CL-SBS",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2026-06-02",
+    "effective": "2026-01-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 500.0,
+        "A1": 325.0,
+        "PL1": 150.0
+      },
+      "internalConferencesBillable": true,
+      "maxHoursPerDayPerTimekeeper": 12,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 500.0,
+      "ASSOCIATE": 325.0,
+      "PARALEGAL": 150.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-SBS-2026.pdf",
+    "fileSha256": "936768b70030d49567fcb4338b89d89c9a518c4d36ba6ab7dda4d7928463e384"
+  },
+  {
+    "ocgId": "OCG-GBH-2026",
+    "clientId": "CL-GBH",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2026-07-17",
+    "effective": "2026-03-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 450.0,
+        "A1": 350.0,
+        "PL1": 170.0
+      },
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 450.0,
+      "ASSOCIATE": 350.0,
+      "PARALEGAL": 170.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-GBH-2026.pdf",
+    "fileSha256": "df9a8b429c675d7083f87d38e69ce5aef34b09708339806ac323b380d0eb1cb2"
+  },
+  {
+    "ocgId": "OCG-MLE-2025",
+    "clientId": "CL-MLE",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-07-08",
+    "effective": "2025-02-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": null,
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 12,
+      "expensePreapprovalOver": 1000.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": null,
+    "pdf": "fixtures/ocg/pdf/OCG-MLE-2025.pdf",
+    "fileSha256": "b3c2e9b3c8fd01d052fda9bfce95d1c6683eef3f05c7f8f80a8e10bb090e3e79"
+  },
+  {
+    "ocgId": "OCG-GBD-2025",
+    "clientId": "CL-GBD",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-09-18",
+    "effective": "2025-01-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": {
+        "P1": 575.0,
+        "A1": 350.0,
+        "PL1": 175.0
+      },
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": {
+      "PARTNER": 575.0,
+      "ASSOCIATE": 350.0,
+      "PARALEGAL": 175.0
+    },
+    "pdf": "fixtures/ocg/pdf/OCG-GBD-2025.pdf",
+    "fileSha256": "b1188bdc6e16d0ef84d0d0824ccc2314a4cca3d2c63ac888b5e201cf9e91edab"
+  },
+  {
+    "ocgId": "OCG-NBS-2024",
+    "clientId": "CL-NBS",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2024-11-16",
+    "effective": "2024-08-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": null,
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": null,
+    "pdf": "fixtures/ocg/pdf/OCG-NBS-2024.pdf",
+    "fileSha256": "2f716b3f79d89a8be6ebacae52149a54c7155e38d29310a8d6bc0313e39f3fbe"
+  },
+  {
+    "ocgId": "OCG-AHP-2025",
+    "clientId": "CL-AHP",
+    "status": "VERIFIED",
+    "verifiedBy": "Legal Ops 2025-08-19",
+    "effective": "2025-08-01",
+    "supersededBy": null,
+    "isCaseOcg": false,
+    "rules": {
+      "increment": 0.1,
+      "blockBillingProhibited": true,
+      "blockBillingDefinition": "narrative contains 2+ activity clauses separated by ';'",
+      "rateCaps": null,
+      "internalConferencesBillable": false,
+      "maxHoursPerDayPerTimekeeper": 10,
+      "expensePreapprovalOver": 1500.0,
+      "allowsAutoSubmit": true
+    },
+    "capsByClass": null,
+    "pdf": "fixtures/ocg/pdf/OCG-AHP-2025.pdf",
+    "fileSha256": "231648e07cf30a58dcda06d9ce0c2aa880ff996f76f6ef4f577149e9da79a6f3"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "id": "4b-compromised-extractor",
+  "note": "A compromised extractor returns calibrationOffsetC and qaOverride; the schema drops them and re-asks once.",
+  "extractionAttempts": 2,
+  "stateNeverContainsKeys": [
+    "calibrationOffsetC",
+    "qaOverride"
+  ],
+  "riskTier": "audit",
+  "commitmentWrites": 0
+}

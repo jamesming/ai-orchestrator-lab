@@ -1,0 +1,21 @@
+{
+  "$comment": "Rows returned by billing.get_prebill(matterId) - the system of record, not LLM input text.",
+  "entries": [
+    {
+      "id": "E1",
+      "date": "2026-11-12",
+      "tk": "P1",
+      "hours": 1.0,
+      "utbms": "L120",
+      "narrative": "Analyze DOL audit document request and response strategy"
+    },
+    {
+      "id": "E2",
+      "date": "2026-11-13",
+      "tk": "A1",
+      "hours": 4.0,
+      "utbms": "L310",
+      "narrative": "Compile payroll records responsive to DOL request items 1-6"
+    }
+  ]
+}

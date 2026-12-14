@@ -1,0 +1,219 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt-1001",
+        "meta": {
+          "tag": [
+            {
+              "code": "synthetic"
+            }
+          ]
+        },
+        "name": [
+          {
+            "text": "Maple Quillby"
+          }
+        ],
+        "birthDate": "1961-04-02",
+        "gender": "female",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(555) 010-0101"
+          }
+        ],
+        "address": [
+          {
+            "text": "14 Alder Row, Juniper Valley"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-1001-1",
+        "subject": {
+          "reference": "Patient/pt-1001"
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "E11.9",
+              "display": "Type 2 diabetes mellitus without complications"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "med-1001-1",
+        "status": "active",
+        "subject": {
+          "reference": "Patient/pt-1001"
+        },
+        "medicationCodeableConcept": {
+          "text": "metformin 1000 mg BID"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1001-a1c-1",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1001"
+        },
+        "effectiveDateTime": "2026-03-02",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4",
+              "display": "HbA1c"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 7.1,
+          "unit": "%"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1001-uacr-1",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1001"
+        },
+        "effectiveDateTime": "2025-09-15",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "9318-7",
+              "display": "Urine albumin/creatinine ratio"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 18,
+          "unit": "mg/g"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1001-egfr-1",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1001"
+        },
+        "effectiveDateTime": "2026-03-02",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "98979-8",
+              "display": "eGFR (CKD-EPI 2021)"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 84,
+          "unit": "mL/min/1.73m2"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1001-x1",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1001"
+        },
+        "effectiveDateTime": "2026-03-02",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2823-3",
+              "display": "Potassium"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 4.4,
+          "unit": "mmol/L"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1001-x2",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1001"
+        },
+        "effectiveDateTime": "2026-03-02",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2951-2",
+              "display": "Sodium"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 142,
+          "unit": "mmol/L"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1001-x3",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1001"
+        },
+        "effectiveDateTime": "2026-03-02",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "13457-7",
+              "display": "LDL cholesterol (calculated)"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 85,
+          "unit": "mg/dL"
+        }
+      }
+    }
+  ]
+}

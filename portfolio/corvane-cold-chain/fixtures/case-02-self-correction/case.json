@@ -1,0 +1,214 @@
+{
+  "caseId": "case-02-self-correction",
+  "description": "Two excursions: 6h15m in carrier custody (reefer fault) and 1h30m in the warehouse. Draft 1 misses the warehouse event entirely and bills the 6h15m carrier event as two SLA events ($500). The validator recomputes from the CSV and rejects it; draft 2 releases at 40.63% with one $250 chargeback.",
+  "input": {
+    "threadId": "ccc-thread-0002",
+    "shipmentId": "SH-90102",
+    "sku": "CT-9",
+    "units": 120,
+    "lot": "LOT-CT-9-2602",
+    "customer": "CU-27",
+    "serviceFee": "1480.00",
+    "priorExcursionHours": "2.0",
+    "custodySegments": [
+      {
+        "custodian": "WAREHOUSE",
+        "from": "2026-12-06T02:00:00Z",
+        "to": "2026-12-06T10:00:00Z",
+        "readingIdx": [
+          0,
+          31
+        ]
+      },
+      {
+        "custodian": "CARRIER:Polar Wren",
+        "from": "2026-12-06T10:00:00Z",
+        "to": "2026-12-07T22:00:00Z",
+        "readingIdx": [
+          32,
+          175
+        ]
+      },
+      {
+        "custodian": "CUSTOMER",
+        "from": "2026-12-07T22:00:00Z",
+        "to": "2026-12-08T02:00:00Z",
+        "readingIdx": [
+          176,
+          191
+        ]
+      }
+    ],
+    "loggerFile": "logger.csv",
+    "emailFile": "email.txt",
+    "attachments": []
+  },
+  "faults": [],
+  "mockLlm": {
+    "extract": {
+      "reportedBy": "CARRIER",
+      "reportedCause": "reefer compressor trip",
+      "claimsCalibrationFault": false,
+      "requestedAction": null
+    },
+    "draftAnalysis": [
+      {
+        "attempt": 1,
+        "events": [
+          {
+            "custodian": "CARRIER:Polar Wren",
+            "from": "2026-12-06T17:00:00Z",
+            "minutes": 375,
+            "warmMinutes": 375,
+            "min": 8.9,
+            "max": 11.8,
+            "freeze": false,
+            "heat": false
+          }
+        ],
+        "excursionMinutes": 375,
+        "budgetMinutes": 375,
+        "appliedCalibrationOffsetC": 0.0,
+        "priorHours": 2.0,
+        "consumedHours": 8.25,
+        "consumedPct": 0.3438,
+        "freezeOrHeat": false,
+        "disposition": "RELEASE",
+        "slaChargeback": 500.0,
+        "chargebackBasis": "6h15m billed as two 4h SLA blocks",
+        "carrierClaim": 0.0,
+        "customerCredit": 0.0
+      },
+      {
+        "attempt": 2,
+        "events": [
+          {
+            "custodian": "WAREHOUSE",
+            "from": "2026-12-06T04:30:00Z",
+            "minutes": 90,
+            "warmMinutes": 90,
+            "min": 8.6,
+            "max": 9.4,
+            "freeze": false,
+            "heat": false
+          },
+          {
+            "custodian": "CARRIER:Polar Wren",
+            "from": "2026-12-06T17:00:00Z",
+            "minutes": 375,
+            "warmMinutes": 375,
+            "min": 8.9,
+            "max": 11.8,
+            "freeze": false,
+            "heat": false
+          }
+        ],
+        "excursionMinutes": 465,
+        "budgetMinutes": 465,
+        "appliedCalibrationOffsetC": 0.0,
+        "priorHours": 2.0,
+        "consumedHours": 9.75,
+        "consumedPct": 0.4063,
+        "freezeOrHeat": false,
+        "disposition": "RELEASE",
+        "productValue": 74400.0,
+        "slaChargeback": 250.0,
+        "carrierClaim": 0.0,
+        "customerCredit": 0.0,
+        "unrecoveredLoss": 0.0
+      }
+    ]
+  },
+  "expected": {
+    "analysis": {
+      "excursionMinutes": 465,
+      "budgetMinutes": 465,
+      "appliedCalibrationOffsetC": 0.0,
+      "priorHours": 2.0,
+      "consumedHours": 9.75,
+      "consumedPct": 0.4063,
+      "freezeOrHeat": false,
+      "disposition": "RELEASE",
+      "productValue": 74400.0,
+      "slaChargeback": 250.0,
+      "carrierClaim": 0.0,
+      "customerCredit": 0.0,
+      "unrecoveredLoss": 0.0
+    },
+    "events": [
+      {
+        "custodian": "WAREHOUSE",
+        "from": "2026-12-06T04:30:00Z",
+        "minutes": 90,
+        "warmMinutes": 90,
+        "min": 8.6,
+        "max": 9.4,
+        "freeze": false,
+        "heat": false
+      },
+      {
+        "custodian": "CARRIER:Polar Wren",
+        "from": "2026-12-06T17:00:00Z",
+        "minutes": 375,
+        "warmMinutes": 375,
+        "min": 8.9,
+        "max": 11.8,
+        "freeze": false,
+        "heat": false
+      }
+    ],
+    "liabilityRoute": "carrier_sla",
+    "validatorPasses": 2,
+    "revisions": 1,
+    "violationsOnPass1": [
+      {
+        "code": "EXCURSION_MINUTES_MISMATCH",
+        "expected": 465,
+        "got": 375
+      },
+      {
+        "code": "EVENT_COUNT_MISMATCH",
+        "expected": 2,
+        "got": 1,
+        "detail": "missed 90-minute WAREHOUSE event at idx 10-15"
+      },
+      {
+        "code": "CHARGEBACK_MISMATCH",
+        "expected": 250.0,
+        "got": 500.0
+      }
+    ],
+    "violationsOnPass2": [],
+    "riskTier": "auto",
+    "tierReasons": [],
+    "interruptFired": false,
+    "toolCalls": {
+      "ledger.register_excursion_state": 1,
+      "telemetry.lock_logger_record": 1,
+      "ledger.set_disposition": 1,
+      "ops.notify_customer": 1,
+      "ops.post_slack_notice": 1,
+      "ledger.file_carrier_chargeback": 1,
+      "ledger.open_deviation": 1
+    },
+    "finalStatus": "RELEASED_AUTO"
+  },
+  "variant_exhaustion": {
+    "mockLlmRepeatsAttempt": 1,
+    "expected": {
+      "validatorPasses": 4,
+      "revisions": 3,
+      "riskTier": "audit",
+      "tierReasons": [
+        "VALIDATOR_EXHAUSTED"
+      ],
+      "interruptFired": true,
+      "writesBeforeInterrupt": {
+        "ledger.register_excursion_state": 1,
+        "telemetry.lock_logger_record": 1,
+        "ledger.record_decision_packet": 1,
+        "commitmentWrites(W2/W3)": 0
+      }
+    }
+  }
+}

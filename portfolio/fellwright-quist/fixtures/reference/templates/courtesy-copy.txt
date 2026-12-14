@@ -1,0 +1,14 @@
+From: billing@fellwrightquist.example
+To: {contactName} <{contactEmail}>
+Subject: Fellwright & Quist invoice {invoiceNumber} submitted ({matterId})
+
+Dear {contactName},
+
+For your records: invoice {invoiceNumber} for {matterId} ({matterName}), November 2026,
+was submitted to your {portalName} e-billing portal today.
+Total: {total} ({hours} hours; {writeOffNote}).
+
+Line-item narratives are available in the portal only. They are privileged and are never sent by email.
+
+Billing Department, Fellwright & Quist LLP
+(automated courtesy copy; sent only to the contact on file)

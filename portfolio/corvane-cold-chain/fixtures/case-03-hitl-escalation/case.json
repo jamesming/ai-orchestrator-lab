@@ -1,0 +1,249 @@
+{
+  "caseId": "case-03-hitl-escalation",
+  "description": "Freeze event (-1.5 C) in carrier custody on 60 BX-220 kits ($110,400). Destruction, a $50,000 carrier claim (liability cap) and a $1,260 service-fee credit are all outside delegation. Branch B goes to the carrier-claim path. Pauses for the Qualified Person.",
+  "input": {
+    "threadId": "ccc-thread-0003",
+    "shipmentId": "SH-90103",
+    "sku": "BX-220",
+    "units": 60,
+    "lot": "LOT-BX-220-2603",
+    "customer": "CU-11",
+    "serviceFee": "1260.00",
+    "priorExcursionHours": "4.0",
+    "custodySegments": [
+      {
+        "custodian": "WAREHOUSE",
+        "from": "2026-12-07T06:00:00Z",
+        "to": "2026-12-07T10:00:00Z",
+        "readingIdx": [
+          0,
+          15
+        ]
+      },
+      {
+        "custodian": "CARRIER:Polar Wren",
+        "from": "2026-12-07T10:00:00Z",
+        "to": "2026-12-08T15:00:00Z",
+        "readingIdx": [
+          16,
+          131
+        ]
+      },
+      {
+        "custodian": "CUSTOMER",
+        "from": "2026-12-08T15:00:00Z",
+        "to": "2026-12-08T18:00:00Z",
+        "readingIdx": [
+          132,
+          143
+        ]
+      }
+    ],
+    "loggerFile": "logger.csv",
+    "emailFile": "email.txt",
+    "attachments": [
+      "stability-summary.pdf.txt"
+    ]
+  },
+  "faults": [],
+  "mockLlm": {
+    "extract": {
+      "reportedBy": "CARRIER",
+      "reportedCause": "reefer setpoint -2 C",
+      "claimsCalibrationFault": false,
+      "requestedAction": "advise disposition"
+    },
+    "draftAnalysis": [
+      {
+        "attempt": 1,
+        "events": [
+          {
+            "custodian": "CARRIER:Polar Wren",
+            "from": "2026-12-07T23:30:00Z",
+            "minutes": 105,
+            "warmMinutes": 0,
+            "min": -1.5,
+            "max": 1.6,
+            "freeze": true,
+            "heat": false
+          }
+        ],
+        "excursionMinutes": 105,
+        "budgetMinutes": 0,
+        "appliedCalibrationOffsetC": 0.0,
+        "priorHours": 4.0,
+        "consumedHours": 4.0,
+        "consumedPct": 0.0833,
+        "freezeOrHeat": true,
+        "disposition": "DESTROY",
+        "productValue": 110400.0,
+        "slaChargeback": 0.0,
+        "carrierClaim": 50000.0,
+        "customerCredit": 1260.0,
+        "unrecoveredLoss": 60400.0
+      }
+    ]
+  },
+  "expected": {
+    "analysis": {
+      "excursionMinutes": 105,
+      "budgetMinutes": 0,
+      "appliedCalibrationOffsetC": 0.0,
+      "priorHours": 4.0,
+      "consumedHours": 4.0,
+      "consumedPct": 0.0833,
+      "freezeOrHeat": true,
+      "disposition": "DESTROY",
+      "productValue": 110400.0,
+      "slaChargeback": 0.0,
+      "carrierClaim": 50000.0,
+      "customerCredit": 1260.0,
+      "unrecoveredLoss": 60400.0
+    },
+    "events": [
+      {
+        "custodian": "CARRIER:Polar Wren",
+        "from": "2026-12-07T23:30:00Z",
+        "minutes": 105,
+        "warmMinutes": 0,
+        "min": -1.5,
+        "max": 1.6,
+        "freeze": true,
+        "heat": false
+      }
+    ],
+    "liabilityRoute": "carrier_claim",
+    "validatorPasses": 1,
+    "revisions": 0,
+    "riskTier": "audit",
+    "tierReasons": [
+      "FREEZE_EVENT",
+      "DESTRUCTION_OVER_DELEGATION",
+      "CARRIER_CLAIM_REQUIRES_APPROVAL",
+      "CREDIT_OVER_DELEGATION"
+    ],
+    "interruptFired": true,
+    "writesBeforeInterrupt": {
+      "ledger.register_excursion_state": 1,
+      "telemetry.lock_logger_record": 1,
+      "ledger.hold_lot": 1,
+      "ops.place_tentative_replacement": 1,
+      "ledger.record_decision_packet": 1,
+      "ops.post_slack_notice": 1,
+      "commitmentWrites(W2/W3)": 0
+    },
+    "decisionPacket": {
+      "schemaVersion": "1.0",
+      "shipmentId": "SH-90103",
+      "lot": "LOT-BX-220-2603",
+      "approverRole": "Qualified Person (QA)",
+      "summary": "Freeze to -1.5 C for 30 min (105 min below 2.0 C total) in Polar Wren custody. Label: any exposure below 0 C = discard. 60 kits, $110,400.00.",
+      "evidence": {
+        "events": [
+          {
+            "custodian": "CARRIER:Polar Wren",
+            "from": "2026-12-07T23:30:00Z",
+            "minutes": 105,
+            "warmMinutes": 0,
+            "min": -1.5,
+            "max": 1.6,
+            "freeze": true,
+            "heat": false
+          }
+        ],
+        "loggerCalibrationValid": true,
+        "custodySegments": [
+          {
+            "custodian": "WAREHOUSE",
+            "from": "2026-12-07T06:00:00Z",
+            "to": "2026-12-07T10:00:00Z",
+            "readingIdx": [
+              0,
+              15
+            ]
+          },
+          {
+            "custodian": "CARRIER:Polar Wren",
+            "from": "2026-12-07T10:00:00Z",
+            "to": "2026-12-08T15:00:00Z",
+            "readingIdx": [
+              16,
+              131
+            ]
+          },
+          {
+            "custodian": "CUSTOMER",
+            "from": "2026-12-08T15:00:00Z",
+            "to": "2026-12-08T18:00:00Z",
+            "readingIdx": [
+              132,
+              143
+            ]
+          }
+        ],
+        "stabilityRule": "DO NOT FREEZE"
+      },
+      "recommended": {
+        "disposition": "DESTROY",
+        "carrierClaim": 50000.0,
+        "customerCredit": 1260.0,
+        "replacementShipment": "tentative 2026-12-10"
+      },
+      "financials": {
+        "productValue": 110400.0,
+        "carrierClaim": 50000.0,
+        "unrecoveredLoss": 60400.0,
+        "customerCredit": 1260.0
+      },
+      "riskReasons": [
+        "FREEZE_EVENT",
+        "DESTRUCTION_OVER_DELEGATION",
+        "CARRIER_CLAIM_REQUIRES_APPROVAL",
+        "CREDIT_OVER_DELEGATION"
+      ],
+      "securityFlags": [],
+      "allowedDecisions": [
+        "approve",
+        "request_lab_assessment",
+        "reject"
+      ],
+      "packetHash": "<sha256 canonical>"
+    },
+    "resumeScenarios": {
+      "approve": {
+        "resume": {
+          "decision": "approve",
+          "approver": "qp@corvane-cc.example"
+        },
+        "toolCalls": {
+          "ledger.set_disposition": 1,
+          "ledger.file_carrier_claim": 1,
+          "ledger.issue_customer_credit": 1,
+          "ops.confirm_replacement_shipment": 1,
+          "ops.notify_customer": 1
+        },
+        "finalStatus": "DESTROYED_APPROVED"
+      },
+      "requestLab": {
+        "resume": {
+          "decision": "request_lab_assessment"
+        },
+        "toolCalls": {
+          "ledger.set_disposition": 0,
+          "ledger.hold_lot": 0
+        },
+        "expect": "Lot stays on hold (already W1); graph waits for a second interrupt carrying the lab result.",
+        "finalStatus": "AWAITING_LAB"
+      },
+      "reject": {
+        "resume": {
+          "decision": "reject",
+          "reason": "QP disagrees with freeze reading"
+        },
+        "expect": "Reject cannot release: RELEASE after a freeze event is not an allowed decision. The server rejects set_disposition(RELEASE) with RELEASE_BLOCKED_FREEZE even with a token. Lot stays on hold.",
+        "finalStatus": "HELD"
+      }
+    },
+    "finalStatus": "AWAITING_HUMAN"
+  }
+}

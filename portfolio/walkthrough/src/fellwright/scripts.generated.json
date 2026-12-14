@@ -1,0 +1,384 @@
+{
+  "ingest": {
+    "file": "src/fellwright/nodes/ingest.ts",
+    "note": "",
+    "fn": "ingest",
+    "uses": [
+      {
+        "path": "src/fellwright/lib/data.ts",
+        "names": [
+          "getPrebill",
+          "loadCase"
+        ]
+      },
+      {
+        "path": "src/fellwright/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "sanitize": {
+    "file": "src/fellwright/nodes/sanitize.ts",
+    "note": "",
+    "fn": "sanitize",
+    "uses": [
+      {
+        "path": "src/fellwright/lib/data.ts",
+        "names": [
+          "db"
+        ]
+      },
+      {
+        "path": "src/fellwright/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "extract": {
+    "file": "src/fellwright/nodes/extract.ts",
+    "note": "",
+    "fn": "extract",
+    "uses": [
+      {
+        "path": "src/fellwright/lib/data.ts",
+        "names": [
+          "loadCase"
+        ]
+      },
+      {
+        "path": "src/fellwright/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "enrich": {
+    "file": "src/fellwright/nodes/enrich.ts",
+    "note": "",
+    "fn": "enrich",
+    "uses": [
+      {
+        "path": "src/fellwright/lib/data.ts",
+        "names": [
+          "db"
+        ]
+      },
+      {
+        "path": "src/fellwright/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/fellwright/state.ts",
+        "names": [
+          "Ocg",
+          "S"
+        ]
+      }
+    ]
+  },
+  "draft_invoice": {
+    "file": "src/fellwright/nodes/draft.ts",
+    "note": "",
+    "fn": "draftInvoice",
+    "uses": [
+      {
+        "path": "src/fellwright/lib/data.ts",
+        "names": [
+          "loadCase"
+        ]
+      },
+      {
+        "path": "src/fellwright/lib/billing.ts",
+        "names": [
+          "usd",
+          "cents"
+        ]
+      },
+      {
+        "path": "src/fellwright/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "validate_invoice": {
+    "file": "src/fellwright/nodes/validate.ts",
+    "note": "",
+    "fn": "validateInvoice",
+    "uses": [
+      {
+        "path": "src/fellwright/lib/data.ts",
+        "names": [
+          "db",
+          "timekeepers"
+        ]
+      },
+      {
+        "path": "src/fellwright/lib/billing.ts",
+        "names": [
+          "cents",
+          "sourceOf",
+          "contractedRate"
+        ]
+      },
+      {
+        "path": "src/fellwright/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "budget_route": {
+    "file": "src/fellwright/nodes/budget.ts",
+    "note": "",
+    "fn": "budgetRoute",
+    "uses": [
+      {
+        "path": "src/fellwright/lib/data.ts",
+        "names": [
+          "loadCase"
+        ]
+      },
+      {
+        "path": "src/fellwright/lib/billing.ts",
+        "names": [
+          "cents",
+          "usd",
+          "invoiceTotals"
+        ]
+      },
+      {
+        "path": "src/fellwright/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "draft_budget_request": {
+    "file": "src/fellwright/nodes/budget.ts",
+    "note": "",
+    "fn": "draftBudgetRequest",
+    "uses": [
+      {
+        "path": "src/fellwright/lib/data.ts",
+        "names": [
+          "loadCase"
+        ]
+      },
+      {
+        "path": "src/fellwright/lib/billing.ts",
+        "names": [
+          "cents",
+          "usd",
+          "invoiceTotals"
+        ]
+      },
+      {
+        "path": "src/fellwright/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "route_submission": {
+    "file": "src/fellwright/nodes/authority.ts",
+    "note": "",
+    "fn": "routeSubmission",
+    "uses": [
+      {
+        "path": "src/fellwright/lib/data.ts",
+        "names": [
+          "seed"
+        ]
+      },
+      {
+        "path": "src/fellwright/lib/billing.ts",
+        "names": [
+          "cents",
+          "usd",
+          "invoiceTotals"
+        ]
+      },
+      {
+        "path": "src/fellwright/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "register_invoice": {
+    "file": "src/fellwright/nodes/register.ts",
+    "note": "",
+    "fn": "registerInvoice",
+    "uses": [
+      {
+        "path": "src/fellwright/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/fellwright/lib/billing.ts",
+        "names": [
+          "usd",
+          "invoiceTotals"
+        ]
+      },
+      {
+        "path": "src/fellwright/nodes/gate.ts",
+        "names": [
+          "invoiceHash"
+        ]
+      },
+      {
+        "path": "src/fellwright/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "commit_invoice": {
+    "file": "src/fellwright/nodes/commit.ts",
+    "note": "As of step 14. The two FAULT switches are test-only and do nothing unless the FAULT variable is set.",
+    "fn": "commitInvoice",
+    "uses": [
+      {
+        "path": "src/fellwright/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/fellwright/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "human_gate": {
+    "file": "src/fellwright/nodes/gate.ts",
+    "note": "",
+    "fn": "humanGate",
+    "uses": [
+      {
+        "path": "src/fellwright/lib/data.ts",
+        "names": [
+          "db"
+        ]
+      },
+      {
+        "path": "src/fellwright/lib/billing.ts",
+        "names": [
+          "cents",
+          "usd",
+          "invoiceTotals"
+        ]
+      },
+      {
+        "path": "src/fellwright/state.ts",
+        "names": [
+          "S",
+          "Decision"
+        ]
+      }
+    ]
+  },
+  "apply_edit": {
+    "file": "src/fellwright/nodes/gate.ts",
+    "note": "",
+    "fn": "applyEdit",
+    "uses": [
+      {
+        "path": "src/fellwright/lib/data.ts",
+        "names": [
+          "db"
+        ]
+      },
+      {
+        "path": "src/fellwright/lib/billing.ts",
+        "names": [
+          "cents",
+          "usd",
+          "invoiceTotals"
+        ]
+      },
+      {
+        "path": "src/fellwright/state.ts",
+        "names": [
+          "S",
+          "Decision"
+        ]
+      }
+    ]
+  },
+  "send_budget_request": {
+    "file": "src/fellwright/nodes/gate.ts",
+    "note": "",
+    "fn": "sendBudgetRequest",
+    "uses": [
+      {
+        "path": "src/fellwright/lib/data.ts",
+        "names": [
+          "db"
+        ]
+      },
+      {
+        "path": "src/fellwright/lib/billing.ts",
+        "names": [
+          "cents",
+          "usd",
+          "invoiceTotals"
+        ]
+      },
+      {
+        "path": "src/fellwright/state.ts",
+        "names": [
+          "S",
+          "Decision"
+        ]
+      }
+    ]
+  },
+  "reject_invoice": {
+    "file": "src/fellwright/nodes/gate.ts",
+    "note": "",
+    "fn": "rejectInvoice",
+    "uses": [
+      {
+        "path": "src/fellwright/lib/data.ts",
+        "names": [
+          "db"
+        ]
+      },
+      {
+        "path": "src/fellwright/lib/billing.ts",
+        "names": [
+          "cents",
+          "usd",
+          "invoiceTotals"
+        ]
+      },
+      {
+        "path": "src/fellwright/state.ts",
+        "names": [
+          "S",
+          "Decision"
+        ]
+      }
+    ]
+  }
+}

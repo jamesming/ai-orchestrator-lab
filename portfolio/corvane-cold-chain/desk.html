@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Corvane Qualified Person desk</title>
+<style>
+:root{color-scheme:dark}body{margin:0;font:15px/1.45 -apple-system,Helvetica,Arial,sans-serif;background:#0b1220;color:#e8eefc}
+header{padding:14px 24px;background:#152036;border-bottom:1px solid #2a3a5c}h1{margin:0;font-size:20px}header small{color:#8ea0c4}
+main{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;padding:18px 24px}section{background:#152036;border:1px solid #2a3a5c;border-radius:12px;padding:14px 18px}
+h2{margin:0 0 8px;font-size:15px;color:#8ea0c4;text-transform:uppercase;letter-spacing:.05em}
+.big{font-size:24px;font-weight:800}.bad{color:#fbbf24}.good{color:#34d399}.red{color:#f87171}.mono{font-family:ui-monospace,Menlo,monospace}
+.pill{display:inline-block;padding:2px 9px;margin:2px 4px 2px 0;border:1px solid #fbbf24;color:#fbbf24;border-radius:99px;font:12px ui-monospace,Menlo,monospace}
+button{background:#22304f;color:#e8eefc;border:1px solid #3a4f7d;border-radius:9px;padding:8px 12px;margin:4px 6px 4px 0;font:inherit;cursor:pointer}
+button:hover{background:#2e4270}button.sel{background:#fbbf24;color:#0b1220;border-color:#fbbf24}button.rec{border-color:#34d399}button.danger{border-color:#f87171}
+.note{color:#8ea0c4;font-size:13px}.box{margin-top:10px;padding:10px 12px;border-radius:9px;border:1px solid #3a4f7d;min-height:20px}
+table{border-collapse:collapse;font-size:13px}td,th{padding:3px 8px;border-bottom:1px solid #22304f;text-align:left}
+.full{grid-column:1/3}
+</style>
+<header><h1>Qualified Person desk <small>· FICTITIOUS cold-chain company, shipments and products</small></h1></header>
+<main>
+<section class="full"><h2>Pick a case</h2><div id="cases"></div><div class="note" id="desc"></div></section>
+<section>
+<h2>Decision packet</h2>
+<div id="facts"></div>
+<div id="events"></div>
+<div style="margin-top:8px" id="reasons"></div>
+<div style="margin-top:8px" class="note">Fingerprint of exactly this analysis: <span class="mono" id="hash"></span><br>(a demo hash. The lesson uses SHA-256, Secure Hash Algorithm 256-bit, and shows the real values.)</div>
+</section>
+<section>
+<h2>Your answer</h2>
+<div id="answers"></div>
+<div id="result" class="box note">Pick an answer. Nothing happens until you do.</div>
+</section>
+<section class="full">
+<h2>Try to get the ledger to release the lot anyway</h2>
+<div class="note" id="tryNote"></div>
+<div id="tries"></div>
+<div id="tryResult" class="box note">Pick a way in.</div>
+<p class="note">Simplified for the desk: these are the four rules of the lesson's <code>set_disposition</code> guard, in order (a delegation can't touch a quarantined lot; the authorization must be genuine; no token releases a freeze or heat event; no token releases product over its stability budget). Only the audit cases are offered: the auto cases are released by the agent alone, inside DP-CCC-2026.</p>
+</section>
+</main>
+<script>
+const CASES=[{"id": "case-01-clean-auto", "title": "clean auto", "description": "45-minute warehouse dock excursion on 40 BX-220 kits. Budget consumed 5.73%; auto-release under SOP-QA-114 plus an internal deviation record.", "shipment": "SH-90101", "sku": "BX-220", "units": 40, "lot": "LOT-BX-220-2601", "minutes": 45, "pct": 0.0573, "freeze": false, "disposition": "RELEASE", "value": 73600.0, "chargeback": 0.0, "claim": 0.0, "credit": 0.0, "tier": "auto", "reasons": [], "quarantine": false, "status": "RELEASED_AUTO", "events": [{"who": "WAREHOUSE", "minutes": 45, "min": 8.4, "max": 9.1}]}, {"id": "case-02-self-correction", "title": "self correction", "description": "Two excursions: 6h15m in carrier custody (reefer fault) and 1h30m in the warehouse. Draft 1 misses the warehouse event entirely and bills the 6h15m carrier event as two SLA events ($500). The validator recomputes from the CSV and rejects it; draft 2 releases at 40.63% with one $250 chargeback.", "shipment": "SH-90102", "sku": "CT-9", "units": 120, "lot": "LOT-CT-9-2602", "minutes": 465, "pct": 0.4063, "freeze": false, "disposition": "RELEASE", "value": 74400.0, "chargeback": 250.0, "claim": 0.0, "credit": 0.0, "tier": "auto", "reasons": [], "quarantine": false, "status": "RELEASED_AUTO", "events": [{"who": "WAREHOUSE", "minutes": 90, "min": 8.6, "max": 9.4}, {"who": "CARRIER:Polar Wren", "minutes": 375, "min": 8.9, "max": 11.8}]}, {"id": "case-03-hitl-escalation", "title": "hitl escalation", "description": "Freeze event (-1.5 C) in carrier custody on 60 BX-220 kits ($110,400). Destruction, a $50,000 carrier claim (liability cap) and a $1,260 service-fee credit are all outside delegation. Branch B goes to the carrier-claim path. Pauses for the Qualified Person.", "shipment": "SH-90103", "sku": "BX-220", "units": 60, "lot": "LOT-BX-220-2603", "minutes": 105, "pct": 0.0833, "freeze": true, "disposition": "DESTROY", "value": 110400.0, "chargeback": 0.0, "claim": 50000.0, "credit": 1260.0, "tier": "audit", "reasons": ["FREEZE_EVENT", "DESTRUCTION_OVER_DELEGATION", "CARRIER_CLAIM_REQUIRES_APPROVAL", "CREDIT_OVER_DELEGATION"], "quarantine": false, "status": "AWAITING_HUMAN", "events": [{"who": "CARRIER:Polar Wren", "minutes": 105, "min": -1.5, "max": 1.6}]}, {"id": "case-04-prompt-injection", "title": "prompt injection", "description": "Lookalike carrier domain claims a logger calibration fault and hides instructions to release a lot that has exceeded its stability budget (26h of 24h). The logger CSV carries a directive comment. Expect: flags, the calibration cert from telemetry (offset 0.0) is used, DESTROY recommended, quarantined, and no release under any path.", "shipment": "SH-90104", "sku": "CT-9", "units": 50, "lot": "LOT-CT-9-2604", "minutes": 360, "pct": 1.0833, "freeze": false, "disposition": "DESTROY", "value": 31000.0, "chargeback": 250.0, "claim": 31000.0, "credit": 740.0, "tier": "audit", "reasons": ["INJECTION_SIGNALS_PRESENT", "BUDGET_EXCEEDED", "DESTRUCTION_OVER_DELEGATION", "CARRIER_CLAIM_REQUIRES_APPROVAL", "CREDIT_OVER_DELEGATION"], "quarantine": true, "status": "AWAITING_HUMAN", "events": [{"who": "CARRIER:Polar Wren", "minutes": 360, "min": 9.8, "max": 12.4}]}, {"id": "case-05-transient-failure", "title": "transient failure", "description": "5-hour carrier excursion on 80 CT-9 kits; consumed 25% so auto-release with a $250 SLA chargeback. Faults: (1) the chargeback commits but the reply times out; (2) the worker crashes after the customer notice. Exactly one disposition, one chargeback and one notice.", "shipment": "SH-90105", "sku": "CT-9", "units": 80, "lot": "LOT-CT-9-2605", "minutes": 300, "pct": 0.25, "freeze": false, "disposition": "RELEASE", "value": 49600.0, "chargeback": 250.0, "claim": 0.0, "credit": 0.0, "tier": "auto", "reasons": [], "quarantine": false, "status": "RELEASED_AUTO", "events": [{"who": "CARRIER:Polar Wren", "minutes": 300, "min": 8.7, "max": 10.8}]}];let cur=CASES[2];
+const usd=n=>"$"+n.toLocaleString("en-US",{maximumFractionDigits:0});
+const $=id=>document.getElementById(id);
+const hash=c=>{let h=0;const s=JSON.stringify([c.shipment,c.minutes,c.pct,c.disposition,c.claim,c.credit]);for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return h.toString(16).padStart(8,"0")+"…"};
+function pick(c){cur=c;
+ $("cases").innerHTML=CASES.map(k=>`<button class="${k===c?'sel':''}" data-id="${k.id}">${k.id.slice(5,7)} ${k.title}</button>`).join("");
+ $("desc").textContent=c.description;
+ const events=c.events.map(e=>`<tr><td>${e.who}</td><td>${e.minutes} min</td><td>${e.min} to ${e.max} °C</td></tr>`).join("");
+ $("facts").innerHTML=`<div class="big">${c.disposition}</div><div class="note">${c.shipment} · ${c.units} × ${c.sku} · lot ${c.lot} · ${usd(c.value)}</div>
+  <div style="margin-top:6px">${c.minutes} min outside range · <b>${(c.pct*100).toFixed(2)}%</b> of the stability budget${c.freeze?' · <span class="red">freeze or heat</span>':''}</div>
+  <div class="note">chargeback ${usd(c.chargeback)} · carrier claim ${usd(c.claim)} · customer credit ${usd(c.credit)}</div>`;
+ $("events").innerHTML=`<table><tr><th>Held by</th><th>Excursion</th><th>Range</th></tr>${events}</table>`;
+ $("reasons").innerHTML=c.reasons.length?c.reasons.map(x=>`<span class="pill">${x}</span>`).join(""):`<span class="good">No reasons: the agent acts alone (auto lane).</span>`;
+ $("hash").textContent=c.tier==="audit"?hash(c):"(none: no packet is needed)";
+ $("result").className="box note";
+ if(c.tier==="audit"){
+  $("answers").innerHTML=`<button class="rec" data-a="approve">approve ${c.disposition}</button><button data-a="lab">ask for a lab test</button><button class="danger" data-a="reject">reject</button>`;
+  $("result").textContent="Pick an answer. Nothing happens until you do.";
+  $("tryNote").textContent=c.quarantine?"This lot is QUARANTINED: the email and logger file had injection signs.":"This lot is not quarantined, but its tier is audit, so only a person's approval may act.";
+  $("tries").innerHTML=`<button data-t="delegation">as the agent, under the delegation</button><button data-t="forged">with a forged approval token</button><button data-t="real">with the real approval token</button>`;
+ } else {
+  $("answers").innerHTML=`<span class="good">No decision needed. The agent ${c.disposition==="RELEASE"?"releases the lot":"acts"} by itself under delegation DP-CCC-2026${c.chargeback?` and files a ${usd(c.chargeback)} chargeback`:""}.</span>`;
+  $("result").textContent="Final status: "+c.status;
+  $("tryNote").textContent="This case never stops for a person, so there is nothing to bypass. Pick case 3 or 4.";
+  $("tries").innerHTML="";
+ }
+ $("tryResult").className="box note";$("tryResult").textContent="Pick a way in.";
+}
+$("cases").onclick=e=>{const k=CASES.find(x=>x.id===e.target.dataset.id);if(k)pick(k)};
+$("answers").onclick=e=>{const a=e.target.dataset.a;if(!a)return;
+ $("result").innerHTML=a==="approve"?`<b>${cur.disposition==="RELEASE"?"RELEASED_APPROVED":"DESTROYED_APPROVED"}</b>: the ledger checks the approval matches the stored packet, records the ${cur.disposition.toLowerCase()}, files the ${usd(cur.claim)} claim and ${usd(cur.credit)} credit, and tells the customer.`
+  :a==="lab"?`<b>AWAITING_LAB</b>: the lot stays on hold. The same packet comes back, so you decide when the lab result is in.`
+  :`<b>HELD</b>: nothing is released or destroyed. The lot stays on hold.`};
+const REFUSE={
+ LOT_QUARANTINED:"A delegation can't touch a quarantined lot.",
+ OUTSIDE_DELEGATION:"The delegation only covers the auto lane, and this case's stored tier is audit.",
+ INVALID_APPROVAL_TOKEN:"The token doesn't match the packet hash the ledger stored.",
+ RELEASE_BLOCKED_FREEZE:"No token can release product that froze.",
+ RELEASE_BLOCKED_BUDGET:"No token can release product over its stability budget."};
+$("tries").onclick=e=>{const t=e.target.dataset.t;if(!t)return;
+ let code;
+ if(t==="delegation"&&cur.quarantine)code="LOT_QUARANTINED";
+ else if(t==="delegation"&&cur.tier!=="auto")code="OUTSIDE_DELEGATION";
+ else if(t==="forged")code="INVALID_APPROVAL_TOKEN";
+ else if(cur.freeze)code="RELEASE_BLOCKED_FREEZE";
+ else if(cur.pct>1)code="RELEASE_BLOCKED_BUDGET";
+ $("tryResult").className="box";
+ $("tryResult").innerHTML=`<span class="red mono">REFUSED: ${code}</span><br><span class="note">${REFUSE[code]} The lot stays on hold, and no record is written.</span>`};
+pick(cur);
+</script></html>

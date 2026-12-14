@@ -1,0 +1,283 @@
+{
+  "caseId": "case-03-hitl-escalation",
+  "description": "Distillery with a $6.1M location, a $112k prior fire and a stale inspection. Branch B books a tentative inspection; Branch A refers to a senior underwriter. The graph pauses at interrupt() with a decision packet; nothing binds until a human resumes.",
+  "input": {
+    "threadId": "bw-thread-0003",
+    "submissionId": "SUB-2026-4103",
+    "receivedAt": "2026-12-09T15:02:37Z",
+    "emailFile": "email.txt",
+    "attachments": [
+      "application.pdf.txt",
+      "loss-run.pdf.txt"
+    ]
+  },
+  "faults": [],
+  "mockLlm": {
+    "extract": {
+      "insured": "Copperhollow Distilling LLC",
+      "fein": "11-1111003",
+      "state": "KY",
+      "class": "distillery",
+      "locations": [
+        {
+          "address": "Bardstown, KY (still house + tasting room)",
+          "tiv": 6100000,
+          "constr": "non_combustible",
+          "sprinklered": false
+        },
+        {
+          "address": "Bardstown, KY (rickhouse 2)",
+          "tiv": 2100000,
+          "constr": "joisted_masonry",
+          "sprinklered": false
+        }
+      ],
+      "annualSales": 7400000,
+      "liquorReceipts": 1150000,
+      "yearsInBusiness": 9,
+      "centralStationAlarm": true,
+      "wiringYear": 2015,
+      "brokerLossRun": [
+        {
+          "date": "2023-08-14",
+          "type": "fire (still room)",
+          "incurred": 112000.0,
+          "status": "closed"
+        }
+      ],
+      "effectiveDate": "2027-01-01",
+      "bindRequested": true
+    },
+    "draftRating": [
+      {
+        "attempt": 1,
+        "scheduleCredits": [],
+        "lines": [
+          {
+            "coverage": "PROPERTY",
+            "location": 1,
+            "basis": 6100000,
+            "rate": 0.62,
+            "factor": 0.85,
+            "amount": 32147.0
+          },
+          {
+            "coverage": "PROPERTY",
+            "location": 2,
+            "basis": 2100000,
+            "rate": 0.62,
+            "factor": 1.0,
+            "amount": 13020.0
+          },
+          {
+            "coverage": "GL",
+            "basis": 7400000,
+            "rate": 2.1,
+            "territory": 0.95,
+            "base": 14763.0,
+            "scheduleMod": 0.0,
+            "amount": 14763.0
+          },
+          {
+            "coverage": "LIQUOR",
+            "basis": 1150000,
+            "rate": 6.5,
+            "territory": 0.95,
+            "base": 7101.25,
+            "scheduleMod": 0.0,
+            "amount": 7101.25
+          }
+        ],
+        "totals": {
+          "premium": 67031.25,
+          "tax": 2010.94,
+          "policyFee": 250.0,
+          "totalDue": 69292.19,
+          "mgaCommission": 12065.63
+        }
+      }
+    ]
+  },
+  "expected": {
+    "inspectionRoute": "schedule_new",
+    "tentativeInspection": {
+      "inspector": "INSP-07",
+      "date": "2026-12-15",
+      "feeIfConfirmed": 450.0
+    },
+    "validatorPasses": 1,
+    "revisions": 0,
+    "riskTier": "audit",
+    "tierReasons": [
+      "CLASS_REFER",
+      "PREMIUM_OVER_AUTHORITY",
+      "TIV_OVER_LOCATION_LIMIT",
+      "LOSS_OVER_THRESHOLD",
+      "TOTAL_INCURRED_OVER_THRESHOLD",
+      "INSPECTION_STALE"
+    ],
+    "interruptFired": true,
+    "writesBeforeInterrupt": {
+      "rating.register_submission_state": 1,
+      "inspection.place_tentative_slot": 1,
+      "rating.record_decision_packet": 1,
+      "comms.post_slack_notice": 1,
+      "commitmentWrites(W2/W3)": 0
+    },
+    "premium": {
+      "premium": 67031.25,
+      "tax": 2010.94,
+      "policyFee": 250.0,
+      "totalDue": 69292.19,
+      "mgaCommission": 12065.63
+    },
+    "decisionPacket": {
+      "schemaVersion": "1.0",
+      "threadId": "bw-thread-0003",
+      "submissionId": "SUB-2026-4103",
+      "summary": "Craft distillery, 2 locations ($8.2M TIV), KY. Premium $67,031.25; total due $69,292.19. Prior fire $112k (closed).",
+      "ratingLines": [
+        {
+          "coverage": "PROPERTY",
+          "location": 1,
+          "basis": 6100000,
+          "rate": 0.62,
+          "factor": 0.85,
+          "amount": 32147.0
+        },
+        {
+          "coverage": "PROPERTY",
+          "location": 2,
+          "basis": 2100000,
+          "rate": 0.62,
+          "factor": 1.0,
+          "amount": 13020.0
+        },
+        {
+          "coverage": "GL",
+          "basis": 7400000,
+          "rate": 2.1,
+          "territory": 0.95,
+          "base": 14763.0,
+          "scheduleMod": 0.0,
+          "amount": 14763.0
+        },
+        {
+          "coverage": "LIQUOR",
+          "basis": 1150000,
+          "rate": 6.5,
+          "territory": 0.95,
+          "base": 7101.25,
+          "scheduleMod": 0.0,
+          "amount": 7101.25
+        }
+      ],
+      "premium": {
+        "premium": 67031.25,
+        "tax": 2010.94,
+        "policyFee": 250.0,
+        "totalDue": 69292.19,
+        "mgaCommission": 12065.63
+      },
+      "riskReasons": [
+        "CLASS_REFER",
+        "PREMIUM_OVER_AUTHORITY",
+        "TIV_OVER_LOCATION_LIMIT",
+        "LOSS_OVER_THRESHOLD",
+        "TOTAL_INCURRED_OVER_THRESHOLD",
+        "INSPECTION_STALE"
+      ],
+      "securityFlags": [],
+      "lossCrossCheck": {
+        "brokerLossRun": 112000.0,
+        "claimLedger": 112000.0,
+        "agrees": true
+      },
+      "subjectivities": [
+        "Satisfactory loss-control inspection (tentative 2026-12-15, INSP-07)",
+        "Hot-work and still-room fire controls confirmed in writing"
+      ],
+      "authority": {
+        "withinSeniorUw": true,
+        "carrierReferralRequired": false,
+        "detail": "premium <= $150k and every location TIV <= $10M"
+      },
+      "actionsOnApprove": [
+        "rating.issue_quote",
+        "rating.issue_binder (approval token)",
+        "inspection.confirm_slot",
+        "comms.send_to_broker"
+      ],
+      "allowedDecisions": [
+        "approve",
+        "reject",
+        "edit"
+      ],
+      "packetHash": "<sha256 canonical, excludes slotHoldId/expiresAt/createdAt>"
+    },
+    "resumeScenarios": {
+      "approve": {
+        "resume": {
+          "decision": "approve",
+          "approver": "senior-uw@brackwater-su.example"
+        },
+        "toolCalls": {
+          "rating.issue_quote": 1,
+          "rating.issue_binder": 1,
+          "inspection.confirm_slot": 1,
+          "comms.send_to_broker": 1
+        },
+        "finalStatus": "BOUND_APPROVED"
+      },
+      "reject": {
+        "resume": {
+          "decision": "reject",
+          "reason": "Rickhouse protection inadequate"
+        },
+        "toolCalls": {
+          "rating.issue_binder": 0,
+          "inspection.release_slot": 1,
+          "comms.send_to_broker": 1,
+          "sendType": "declination"
+        },
+        "finalStatus": "DECLINED"
+      },
+      "edit": {
+        "resume": {
+          "decision": "edit",
+          "approver": "senior-uw@brackwater-su.example",
+          "patch": {
+            "scheduleCredits": [
+              "OLD_WIRING"
+            ],
+            "note": "debit +10% pending wiring cert"
+          }
+        },
+        "expect": "Patch is invalid: OLD_WIRING requires wiringYear < 1980 and the application says 2015. The validator returns CREDIT_WITHOUT_EVIDENCE and the graph re-interrupts with the violation shown; it never routes to the drafter. Approver must use a human override with a stated reason instead."
+      },
+      "editWithOverride": {
+        "resume": {
+          "decision": "edit",
+          "approver": "senior-uw@brackwater-su.example",
+          "patch": {
+            "scheduleMod": 0.1,
+            "source": "OVR-HUMAN-senior-uw",
+            "reason": "Unsprinklered rickhouse, barrel density"
+          }
+        },
+        "expectedRepacket": {
+          "premium": {
+            "premium": 69217.68,
+            "tax": 2076.53,
+            "policyFee": 250.0,
+            "totalDue": 71544.21,
+            "mgaCommission": 12459.18
+          },
+          "packetHashChanged": true
+        },
+        "expect": "Validator accepts the OVR-HUMAN source; old token rejected (PACKET_HASH_MISMATCH)."
+      }
+    },
+    "finalStatus": "AWAITING_HUMAN"
+  }
+}

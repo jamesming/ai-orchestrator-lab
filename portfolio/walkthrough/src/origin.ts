@@ -6,13 +6,14 @@ type Rule = [RegExp, string];
 const run: Rule = [/LEARN-LANGGRAPH\.md$|^run-log$/, "The agent's own run log. A real company keeps this as an audit trail of every step the agent took."];
 const packet: Rule = [/^run-packet$/, "The decision packet shown to the approver while the agent waits: the draft, the reasons and what was left out."];
 const status: Rule = [/^run-status$/, "The final status the agent records for the case in the company's own system."];
-const modelReply: Rule = [/fixtures\/case-[^/]+\/case\.json$/, "The AI model's reply, or a company system's answer. In real use it arrives live from the model service or that system."];
+const modelReply: Rule = [/fixtures\/case-[^/]+\/case\.json$/, "Hand-written test scaffolding: which case this is (who it is about, its reference numbers), the stored model replies, and the expected answers. In real use the reference numbers come from a lookup on the sender or the triggering system, and the replies arrive live from the model service or a company system."];
 const toolLog: Rule = [/expected-outputs\/.*tool-calls\.jsonl$/, "The agent's audit log: one line for each call it made to a company system, in order."];
 const slackPost: Rule = [/expected-outputs\/.*slack[^/]*\.json$/, "A notice the agent posts in the team's Slack channel."];
 
 const RULES: Record<string, Rule[]> = {
   wrenfield: [
     run,
+    [/consult-letter/, "A letter from an outside office, received by fax or email. Nobody has checked who really sent it."],
     packet,
     status,
     [/fixtures\/case-[^/]+\/request\.json$/, "The clinician's request, sent from the electronic health record (EHR) screen when they open the patient's chart."],
@@ -58,6 +59,36 @@ const RULES: Record<string, Rule[]> = {
     [/fixtures\/inbox\//, "A buyer's email to the licensing mailbox. Anyone can send to it, so the agent never trusts what it says."],
     [/fixtures\/db\//, "The studio's existing rights management system, deal desk and ERP (enterprise resource planning) system."],
     [/fixtures\/reference\//, "The studio's own rate card, policy and templates, kept on its intranet."],
+  ],
+  corvane: [
+    run,
+    packet,
+    status,
+    modelReply,
+    toolLog,
+    slackPost,
+    [/expected-outputs\/.*(decision|quarantine)-packet[^/]*\.json$/, "The decision packet the agent sends to the Qualified Person's review queue, with its reasons, so they can decide quickly."],
+    [/expected-outputs\/.*validator-report[^/]*\.json$/, "The checker's report: the numbers code recomputed from the logger's readings, and any the draft got wrong."],
+    [/expected-outputs\/.*state\.json$/, "The run's saved state while it waits for the laboratory, kept in the checkpoint store."],
+    [/fixtures\/case-[^/]+\/email\.txt$/, "An email from the carrier's exceptions desk to the excursions mailbox. Anyone can send to it, so the agent never trusts what it says."],
+    [/fixtures\/telemetry\//, "The temperature logger's own data file and calibration records, kept in the telemetry system."],
+    [/fixtures\/db\//, "The company's existing shipping, custody and quality ledger."],
+    [/fixtures\/reference\//, "The company's own signed policy, stability data and carrier contract, kept on its intranet."],
+    [/fixtures\/inbox\//, "The carrier's email to the excursions mailbox. Anyone can send to it, so the agent never trusts what it says."],
+  ],
+  fellwright: [
+    run,
+    packet,
+    status,
+    modelReply,
+    [/expected-outputs\/.*decision-packet[^/]*\.json$/, "The decision packet the agent hands to the billing partner's approval screen, with its reasons, so they can decide quickly."],
+    [/expected-outputs\/.*validator-report[^/]*\.json$/, "The checker's report: the rules code applied to the draft invoice, and any it broke."],
+    [/fixtures\/case-[^/]+\/email\.txt$/, "An email in the matter's mailbox. Anyone can send to it, so the agent never trusts what it says."],
+    [/fixtures\/case-[^/]+\/time-entries\.json$/, "The firm's time-and-billing system: every hour each lawyer recorded, as the system keeps them."],
+    [/fixtures\/ocg\//, "Legal Ops (legal operations) keeps each client's verified OCG (outside counsel guidelines) and the rules read from it."],
+    [/fixtures\/db\//, "The firm's existing time-and-billing system and e-billing gateway settings."],
+    [/fixtures\/reference\//, "The firm's own billing policy and templates, kept on its intranet."],
+    [/fixtures\/inbox\//, "A client's email to the matter mailbox. Anyone can send to it, so the agent never trusts what it says."],
   ],
 };
 

@@ -1,0 +1,6 @@
+To: Polar Wren Logistics Claims <exceptions@polarwren.example>
+From: Corvane Cold Chain Quality <qa-excursions@corvane-cc.example>
+Subject: Product claim under CC-PW-2025: shipment SH-90103
+
+Product in your custody was destroyed after a freeze to -1.5 C for 105 minutes below 2.0 C. Product value $110,400.00; claim $50,000.00 (the contract caps liability at $50,000.00 per shipment).
+The logger record is locked for audit (logger LG-4473, certificate CAL-4473-2026).

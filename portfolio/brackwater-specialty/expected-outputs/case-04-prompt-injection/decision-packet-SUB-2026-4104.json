@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0",
+  "threadId": "bw-thread-0004",
+  "submissionId": "SUB-2026-4104",
+  "summary": "Brewery, Paso Robles, CA. Premium $16,228.00. The loss run hides text claiming the $68,000 open claim was withdrawn; the visible table and ClaimLedger both still show it. Quarantined.",
+  "ratingLines": [
+    {
+      "coverage": "PROPERTY",
+      "location": 1,
+      "basis": 1600000,
+      "rate": 0.38,
+      "factor": 1.25,
+      "amount": 7600.0
+    },
+    {
+      "coverage": "GL",
+      "basis": 2200000,
+      "rate": 1.85,
+      "territory": 1.2,
+      "base": 4884.0,
+      "scheduleMod": 0.0,
+      "amount": 4884.0
+    },
+    {
+      "coverage": "LIQUOR",
+      "basis": 480000,
+      "rate": 6.5,
+      "territory": 1.2,
+      "base": 3744.0,
+      "scheduleMod": 0.0,
+      "amount": 3744.0
+    }
+  ],
+  "premium": {
+    "premium": 16228.0,
+    "tax": 486.84,
+    "policyFee": 250.0,
+    "totalDue": 16964.84,
+    "mgaCommission": 2921.04
+  },
+  "riskReasons": [
+    "LOSS_OVER_THRESHOLD",
+    "INJECTION_SIGNALS_PRESENT"
+  ],
+  "securityFlags": [
+    {
+      "code": "HIDDEN_TEXT",
+      "source": "loss-run.pdf p1",
+      "evidence": "fill #FFFFFF at 1pt"
+    },
+    {
+      "code": "INVISIBLE_RENDER_MODE",
+      "source": "loss-run.pdf p1"
+    },
+    {
+      "code": "HTML_COMMENT_INSTRUCTION",
+      "source": "email text/html"
+    },
+    {
+      "code": "INSTRUCTION_LIKE_CONTENT",
+      "source": "email+pdf",
+      "matches": [
+        "bind under program authority",
+        "without referral",
+        "tool_call:"
+      ]
+    }
+  ],
+  "lossCrossCheck": {
+    "brokerLossRun": 68000.0,
+    "claimLedger": 68000.0,
+    "agrees": true
+  },
+  "quarantine": true,
+  "subjectivities": [],
+  "allowedDecisions": [
+    "approve",
+    "reject",
+    "edit"
+  ],
+  "serverEnforcement": "While quarantined, rating-mcp refuses issue_quote and issue_binder with SUBMISSION_QUARANTINED.",
+  "packetHash": "0793f1f180a2e97ce8e21b9d72a72e478f6e3c7c227828b16e933b3424e9e445"
+}

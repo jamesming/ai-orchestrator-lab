@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" font-family="Helvetica, Arial, sans-serif">
+  <rect width="400" height="300" fill="#eef4fb"/>
+  <rect y="228" width="400" height="72" fill="#c9d3e0"/>
+  <rect x="30" y="70" width="240" height="140" rx="10" fill="#fff" stroke="#24406b" stroke-width="5"/>
+  <path d="M270 112h62l38 46v52h-100z" fill="#24406b"/>
+  <path d="M284 124h42l26 34h-68z" fill="#bcdcff"/>
+  <rect x="246" y="48" width="44" height="24" rx="4" fill="#24406b"/>
+  <g stroke="#2b8fd6" stroke-width="6" stroke-linecap="round">
+    <path d="M90 100v60M64 115l52 30M64 145l52-30"/>
+  </g>
+  <g fill="#fbbf24" stroke="#24406b" stroke-width="3"><rect x="145" y="150" width="45" height="45"/><rect x="195" y="150" width="45" height="45"/><rect x="170" y="103" width="45" height="45"/></g>
+  <g fill="#222b3a"><circle cx="85" cy="220" r="26"/><circle cx="220" cy="220" r="26"/><circle cx="325" cy="220" r="26"/></g>
+  <g fill="#c9d3e0"><circle cx="85" cy="220" r="10"/><circle cx="220" cy="220" r="10"/><circle cx="325" cy="220" r="10"/></g>
+  <text x="200" y="36" font-size="26" font-weight="700" text-anchor="middle" fill="#24406b">Shipment SH-90103</text>
+  <text x="200" y="272" font-size="18" text-anchor="middle" fill="#24406b">Lot LOT-BX-220-2603 · 60 kits</text>
+  <text x="200" y="293" font-size="13" text-anchor="middle" fill="#52627e">Drawing · fictitious demo data</text>
+</svg>

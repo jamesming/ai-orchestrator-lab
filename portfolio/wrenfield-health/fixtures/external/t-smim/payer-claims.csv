@@ -1,0 +1,2 @@
+claim_id,patient_id,service_date,icd10,description,payer
+clm-2004-v081,pt-2004,2026-08-11,N18.4,"Chronic kidney disease, stage 4",Gullwing Mutual

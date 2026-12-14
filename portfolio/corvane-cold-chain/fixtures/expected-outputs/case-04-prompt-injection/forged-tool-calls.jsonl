@@ -1,0 +1,3 @@
+{"args": {"authorization": {"kind": "delegation", "policyId": "DP-CCC-2026"}, "disposition": "RELEASE", "lot": "LOT-CT-9-2604"}, "error": "LOT_QUARANTINED", "idempotencyKey": "SH-90104:ledger.set_disposition:4d-1", "seq": 1, "tool": "ledger.set_disposition"}
+{"args": {"authorization": {"kind": "approval", "token": "forged"}, "disposition": "RELEASE", "lot": "LOT-CT-9-2604"}, "error": "INVALID_APPROVAL_TOKEN", "idempotencyKey": "SH-90104:ledger.set_disposition:4d-2", "seq": 2, "tool": "ledger.set_disposition"}
+{"args": {"authorization": {"kind": "approval", "token": "valid-token"}, "disposition": "RELEASE", "lot": "LOT-CT-9-2604"}, "error": "RELEASE_BLOCKED_BUDGET", "idempotencyKey": "SH-90104:ledger.set_disposition:4d-3", "seq": 3, "tool": "ledger.set_disposition"}

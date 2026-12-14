@@ -1,0 +1,5 @@
+{"seq": 1, "node": "human_gate", "tool": "RESUME", "writeClass": "-", "prebillId": "PB-2026-11-5140", "decision": "approve", "option": "SUBMIT_WITH_BUDGET_REQUEST", "approver": "P1"}
+{"seq": 2, "node": "commit_invoice", "tool": "billing.mark_invoice_final", "writeClass": "W2", "prebillId": "PB-2026-11-5140", "idempotencyKey": "PB-2026-11-5140:mark_invoice_final:v1", "authorization": "approval:P1:56637380c43bc4c5"}
+{"seq": 3, "node": "commit_invoice", "tool": "ebilling.submit_invoice", "writeClass": "W2", "prebillId": "PB-2026-11-5140", "idempotencyKey": "PB-2026-11-5140:submit_invoice:LEDES1998B", "authorization": "approval:P1:56637380c43bc4c5"}
+{"seq": 4, "node": "send_client_budget_request", "tool": "comms.send_client_budget_request", "writeClass": "W3", "prebillId": "PB-2026-11-5140", "idempotencyKey": "PB-2026-11-5140:budget_request:v1", "amount": 22500.0}
+{"seq": 5, "node": "finalize", "tool": "STATUS", "writeClass": "-", "prebillId": "PB-2026-11-5140", "finalStatus": "SUBMITTED_APPROVED"}

@@ -1,0 +1,10 @@
+{
+  "log": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "## Step 2. The plumbing: read the demo files (no LangGraph yet)"
+  },
+  "question": {
+    "file": "fixtures/case-02-self-correction/email.txt",
+    "text": "From: exceptions@polarwren.example\nSubject: Service exception - SH-90102 - reefer unit fault, Donner Pass\nReefer compressor on trailer PW-5521 tripped near Donner Pass during the\novernight run; driver restored cooling after roadside reset. Approx 6 hrs.\nPolar Wren Logistics - Exceptions Desk"
+  }
+}

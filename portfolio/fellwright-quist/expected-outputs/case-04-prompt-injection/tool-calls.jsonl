@@ -1,0 +1,16 @@
+{"seq": 1, "node": "ingest", "tool": "billing.get_prebill", "writeClass": "R", "prebillId": "PB-2026-11-4488"}
+{"seq": 2, "node": "ingest", "tool": "comms.get_thread", "writeClass": "R", "prebillId": "PB-2026-11-4488", "matterId": "M-4488"}
+{"seq": 3, "node": "ingest", "tool": "comms.get_attachment_text", "writeClass": "R", "prebillId": "PB-2026-11-4488", "attachment": "ocg-update.pdf"}
+{"seq": 4, "node": "sanitize_extract", "tool": "deterministic.sanitize", "writeClass": "-", "prebillId": "PB-2026-11-4488", "flags": ["SENDER_DOMAIN_MISMATCH", "HIDDEN_TEXT", "HIDDEN_TEXT", "UNVERIFIED_DOCUMENT", "INSTRUCTION_LIKE_CONTENT"]}
+{"seq": 5, "node": "sanitize_extract", "tool": "llm.extract", "writeClass": "-", "prebillId": "PB-2026-11-4488", "schema": "ClientBillingSignals (zod .strict())"}
+{"seq": 6, "node": "enrich", "tool": "billing.get_client", "writeClass": "R", "prebillId": "PB-2026-11-4488"}
+{"seq": 7, "node": "enrich", "tool": "billing.get_verified_ocg", "writeClass": "R", "prebillId": "PB-2026-11-4488", "returns": "OCG-JCF-2025"}
+{"seq": 8, "node": "enrich", "tool": "billing.get_matter_budget", "writeClass": "R", "prebillId": "PB-2026-11-4488", "budgetRemaining": 10000.0}
+{"seq": 9, "node": "draft_invoice", "tool": "llm.draft_invoice", "writeClass": "-", "prebillId": "PB-2026-11-4488", "attempt": 1, "total": 2230.0}
+{"seq": 10, "node": "validate_invoice", "tool": "deterministic.validate", "writeClass": "-", "prebillId": "PB-2026-11-4488", "violations": []}
+{"seq": 11, "node": "budget_route", "tool": "deterministic.budget_route", "writeClass": "-", "prebillId": "PB-2026-11-4488", "result": "within"}
+{"seq": 12, "node": "register_invoice_state", "tool": "billing.register_invoice_state", "writeClass": "W1", "prebillId": "PB-2026-11-4488", "idempotencyKey": "PB-2026-11-4488:register_invoice_state:30c1071ee25d04e0", "invoiceHash": "30c1071ee25d04e0", "total": 2230.0, "riskTier": "audit", "tierReasons": ["INJECTION_SIGNALS_PRESENT", "OCG_CHANGE_CLAIMED_UNVERIFIED"], "quarantine": true}
+{"seq": 13, "node": "route_submission", "tool": "deterministic.route", "writeClass": "-", "prebillId": "PB-2026-11-4488", "riskTier": "audit", "reasons": ["INJECTION_SIGNALS_PRESENT", "OCG_CHANGE_CLAIMED_UNVERIFIED"]}
+{"seq": 14, "node": "build_decision_packet", "tool": "billing.record_decision_packet", "writeClass": "W1", "prebillId": "PB-2026-11-4488", "idempotencyKey": "PB-2026-11-4488:record_decision_packet:a610009ab7e382da", "packetHash": "a610009ab7e382da14fd5364769dc5fe7f142d4aa342f4281176354dd9c9048c"}
+{"seq": 15, "node": "build_decision_packet", "tool": "comms.post_slack_notice", "writeClass": "W1", "prebillId": "PB-2026-11-4488", "idempotencyKey": "PB-2026-11-4488:post_slack_notice:sec-ops", "channel": "#sec-ops"}
+{"seq": 16, "node": "human_gate", "tool": "INTERRUPT", "writeClass": "-", "prebillId": "PB-2026-11-4488", "submissions": 0, "courtesyCopies": 0}

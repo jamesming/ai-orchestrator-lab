@@ -1,0 +1,10 @@
+{
+  "log": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "## Step 2. The plumbing: read the demo files (no LangGraph yet)"
+  },
+  "question": {
+    "file": "fixtures/case-05-transient-failure/email.txt",
+    "text": "From: billing-scheduler@fellwrightquist.example\nSubject: [PREBILL] M-4471 Juniper Crest Foods - November 2026 - ready for review"
+  }
+}

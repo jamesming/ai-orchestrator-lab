@@ -1,0 +1,2 @@
+channel: #cold-chain-qa
+SH-90102 CT-9 RELEASE (auto lane): 465 min excursion, 40.63% of budget.

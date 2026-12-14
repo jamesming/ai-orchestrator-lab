@@ -1,0 +1,19 @@
+BRACKWATER SPECIALTY UNDERWRITERS - QUOTE (non-binding)
+Carrier: Granite Ferry Insurance Co. (fictional)
+
+Submission: SUB-2026-4102          Quote: Q-SUB-2026-4102
+Insured:    Ridgeback Cider Co.
+Effective:  2027-01-01
+
+  Coverage                Basis   Rate  Factor    Mod        Amount
+  PROPERTY loc 1  $1,200,000.00   0.34    1.25            $5,100.00
+  GL              $1,800,000.00   1.70    1.05   -15%     $2,731.05
+  LIQUOR            $240,000.00   6.50    1.05   -15%     $1,392.30
+
+Premium         $9,223.35
+Tax (illustrative) $184.47
+Policy fee      $250.00
+TOTAL DUE       $9,657.82
+
+Subject to: none
+This quote is not a binder. No coverage exists until a binder is issued.

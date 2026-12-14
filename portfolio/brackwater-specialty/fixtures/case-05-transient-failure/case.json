@@ -1,0 +1,172 @@
+{
+  "caseId": "case-05-transient-failure",
+  "description": "Clean auto bind hit by (1) a binder that commits but whose reply times out, and (2) a worker crash right after the binder email is accepted. Exactly one quote, one binder and one broker email must exist at the end.",
+  "input": {
+    "threadId": "bw-thread-0005",
+    "submissionId": "SUB-2026-4105",
+    "receivedAt": "2026-12-11T17:17:51Z",
+    "emailFile": "email.txt",
+    "attachments": [
+      "application.pdf.txt",
+      "loss-run.pdf.txt"
+    ]
+  },
+  "faults": [
+    {
+      "id": "F1-ack-lost-timeout",
+      "server": "rating",
+      "tool": "issue_binder",
+      "onCallNumber": 1,
+      "behavior": "COMMIT_THEN_DELAY",
+      "delayMs": {
+        "production": 30000,
+        "test": 1000
+      }
+    },
+    {
+      "id": "F2-worker-crash",
+      "node": "send_documents",
+      "after": "comms.send_to_broker returns 200",
+      "behavior": "THROW_SIMULATED_CRASH"
+    }
+  ],
+  "mockLlm": {
+    "extract": {
+      "insured": "Fenland Brewing Co.",
+      "fein": "11-1111005",
+      "state": "CO",
+      "class": "brewery",
+      "locations": [
+        {
+          "address": "Fort Collins, CO",
+          "tiv": 1900000,
+          "constr": "joisted_masonry",
+          "sprinklered": false
+        }
+      ],
+      "annualSales": 2600000,
+      "liquorReceipts": 410000,
+      "yearsInBusiness": 6,
+      "centralStationAlarm": true,
+      "wiringYear": 2016,
+      "brokerLossRun": [],
+      "effectiveDate": "2027-01-01",
+      "bindRequested": true
+    },
+    "draftRating": [
+      {
+        "attempt": 1,
+        "scheduleCredits": [
+          "CENTRAL_ALARM"
+        ],
+        "lines": [
+          {
+            "coverage": "PROPERTY",
+            "location": 1,
+            "basis": 1900000,
+            "rate": 0.38,
+            "factor": 1.0,
+            "amount": 7220.0
+          },
+          {
+            "coverage": "GL",
+            "basis": 2600000,
+            "rate": 1.85,
+            "territory": 1.0,
+            "base": 4810.0,
+            "scheduleMod": -0.05,
+            "amount": 4569.5
+          },
+          {
+            "coverage": "LIQUOR",
+            "basis": 410000,
+            "rate": 6.5,
+            "territory": 1.0,
+            "base": 2665.0,
+            "scheduleMod": -0.05,
+            "amount": 2531.75
+          }
+        ],
+        "totals": {
+          "premium": 14321.25,
+          "tax": 429.64,
+          "policyFee": 250.0,
+          "totalDue": 15000.89,
+          "mgaCommission": 2577.83
+        }
+      }
+    ]
+  },
+  "expected": {
+    "riskTier": "auto",
+    "interruptFired": false,
+    "premium": {
+      "premium": 14321.25,
+      "tax": 429.64,
+      "policyFee": 250.0,
+      "totalDue": 15000.89,
+      "mgaCommission": 2577.83
+    },
+    "idempotencyKeys": {
+      "quote": "SUB-2026-4105:issue_quote:v1",
+      "binder": "SUB-2026-4105:issue_binder:v1",
+      "brokerEmail": "SUB-2026-4105:send_to_broker:binder"
+    },
+    "rawToolCalls": {
+      "rating.issue_quote": 2,
+      "rating.issue_binder": 2,
+      "comms.send_to_broker": 2,
+      "$comment": "commit_policy attempt 1: quote ok, binder commits then times out. Attempt 2: both replay. send_to_broker: once before crash, once after resume (replay)."
+    },
+    "replayedResponses": {
+      "rating.issue_quote": 1,
+      "rating.issue_binder": 1,
+      "comms.send_to_broker": 1
+    },
+    "sideEffects": {
+      "quotesIssued": 1,
+      "bindersIssued": 1,
+      "brokerEmailsSent": 1,
+      "slackNotices": 1
+    },
+    "checkpointResume": {
+      "resumedAtNode": "send_documents",
+      "nodesNotReExecuted": [
+        "ingest",
+        "sanitize_extract",
+        "enrich",
+        "draft_rating",
+        "validate_rating",
+        "register_submission_state",
+        "commit_policy"
+      ]
+    },
+    "finalStatus": "BOUND_AUTO"
+  },
+  "runtime": {
+    "checkpointer": "SqliteSaver or PostgresSaver",
+    "mcpClientTimeoutMs": {
+      "production": 5000,
+      "test": 300
+    },
+    "nodeRetryPolicy": {
+      "maxAttempts": 3,
+      "initialIntervalMs": 200,
+      "backoffFactor": 2,
+      "retryOn": "McpTimeoutError | McpUnavailableError"
+    },
+    "serversSurviveCrash": true,
+    "commitOrder": {
+      "commit_policy": [
+        "rating.issue_quote",
+        "rating.issue_binder"
+      ],
+      "send_documents": [
+        "comms.send_to_broker"
+      ],
+      "finalize": [
+        "comms.post_slack_notice"
+      ]
+    }
+  }
+}

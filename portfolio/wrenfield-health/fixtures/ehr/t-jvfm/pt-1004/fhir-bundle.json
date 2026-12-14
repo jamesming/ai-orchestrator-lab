@@ -1,0 +1,243 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt-1004",
+        "meta": {
+          "tag": [
+            {
+              "code": "synthetic"
+            }
+          ]
+        },
+        "name": [
+          {
+            "text": "Quentin Ashgrove"
+          }
+        ],
+        "birthDate": "1966-02-27",
+        "gender": "male",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(555) 010-0104"
+          }
+        ],
+        "address": [
+          {
+            "text": "58 Birch Lane, Juniper Valley"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-1004-1",
+        "subject": {
+          "reference": "Patient/pt-1004"
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "I10",
+              "display": "Essential (primary) hypertension"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "med-1004-1",
+        "status": "active",
+        "subject": {
+          "reference": "Patient/pt-1004"
+        },
+        "medicationCodeableConcept": {
+          "text": "losartan 50 mg daily"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1004-egfr-1",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1004"
+        },
+        "effectiveDateTime": "2026-04-20",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "98979-8",
+              "display": "eGFR (CKD-EPI 2021)"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 81,
+          "unit": "mL/min/1.73m2"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1004-egfr-2",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1004"
+        },
+        "effectiveDateTime": "2026-10-01",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "98979-8",
+              "display": "eGFR (CKD-EPI 2021)"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 78,
+          "unit": "mL/min/1.73m2"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1004-a1c-1",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1004"
+        },
+        "effectiveDateTime": "2026-10-01",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4",
+              "display": "HbA1c"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 5.4,
+          "unit": "%"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1004-uacr-1",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1004"
+        },
+        "effectiveDateTime": "2026-10-01",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "9318-7",
+              "display": "Urine albumin/creatinine ratio"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 9,
+          "unit": "mg/g"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1004-x1",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1004"
+        },
+        "effectiveDateTime": "2026-10-01",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2823-3",
+              "display": "Potassium"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 4.4,
+          "unit": "mmol/L"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1004-x2",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1004"
+        },
+        "effectiveDateTime": "2026-10-01",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2951-2",
+              "display": "Sodium"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 137,
+          "unit": "mmol/L"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1004-x3",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1004"
+        },
+        "effectiveDateTime": "2026-10-01",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "13457-7",
+              "display": "LDL cholesterol (calculated)"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 98,
+          "unit": "mg/dL"
+        }
+      }
+    }
+  ]
+}

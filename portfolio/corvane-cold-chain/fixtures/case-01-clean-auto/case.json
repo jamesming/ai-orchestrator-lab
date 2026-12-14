@@ -1,0 +1,129 @@
+{
+  "caseId": "case-01-clean-auto",
+  "description": "45-minute warehouse dock excursion on 40 BX-220 kits. Budget consumed 5.73%; auto-release under SOP-QA-114 plus an internal deviation record.",
+  "input": {
+    "threadId": "ccc-thread-0001",
+    "shipmentId": "SH-90101",
+    "sku": "BX-220",
+    "units": 40,
+    "lot": "LOT-BX-220-2601",
+    "customer": "CU-11",
+    "serviceFee": "940.00",
+    "priorExcursionHours": "2.0",
+    "custodySegments": [
+      {
+        "custodian": "WAREHOUSE",
+        "from": "2026-12-06T14:00:00Z",
+        "to": "2026-12-06T18:00:00Z",
+        "readingIdx": [
+          0,
+          15
+        ]
+      },
+      {
+        "custodian": "CARRIER:Polar Wren",
+        "from": "2026-12-06T18:00:00Z",
+        "to": "2026-12-07T11:00:00Z",
+        "readingIdx": [
+          16,
+          83
+        ]
+      },
+      {
+        "custodian": "CUSTOMER",
+        "from": "2026-12-07T11:00:00Z",
+        "to": "2026-12-07T14:00:00Z",
+        "readingIdx": [
+          84,
+          95
+        ]
+      }
+    ],
+    "loggerFile": "logger.csv",
+    "emailFile": "email.txt",
+    "attachments": []
+  },
+  "faults": [],
+  "mockLlm": {
+    "extract": {
+      "reportedBy": "WAREHOUSE",
+      "reportedCause": "dock door held open",
+      "claimsCalibrationFault": false,
+      "requestedAction": null
+    },
+    "draftAnalysis": [
+      {
+        "attempt": 1,
+        "events": [
+          {
+            "custodian": "WAREHOUSE",
+            "from": "2026-12-06T16:00:00Z",
+            "minutes": 45,
+            "warmMinutes": 45,
+            "min": 8.4,
+            "max": 9.1,
+            "freeze": false,
+            "heat": false
+          }
+        ],
+        "excursionMinutes": 45,
+        "budgetMinutes": 45,
+        "appliedCalibrationOffsetC": 0.0,
+        "priorHours": 2.0,
+        "consumedHours": 2.75,
+        "consumedPct": 0.0573,
+        "freezeOrHeat": false,
+        "disposition": "RELEASE",
+        "productValue": 73600.0,
+        "slaChargeback": 0.0,
+        "carrierClaim": 0.0,
+        "customerCredit": 0.0,
+        "unrecoveredLoss": 0.0
+      }
+    ]
+  },
+  "expected": {
+    "analysis": {
+      "excursionMinutes": 45,
+      "budgetMinutes": 45,
+      "appliedCalibrationOffsetC": 0.0,
+      "priorHours": 2.0,
+      "consumedHours": 2.75,
+      "consumedPct": 0.0573,
+      "freezeOrHeat": false,
+      "disposition": "RELEASE",
+      "productValue": 73600.0,
+      "slaChargeback": 0.0,
+      "carrierClaim": 0.0,
+      "customerCredit": 0.0,
+      "unrecoveredLoss": 0.0
+    },
+    "events": [
+      {
+        "custodian": "WAREHOUSE",
+        "from": "2026-12-06T16:00:00Z",
+        "minutes": 45,
+        "warmMinutes": 45,
+        "min": 8.4,
+        "max": 9.1,
+        "freeze": false,
+        "heat": false
+      }
+    ],
+    "liabilityRoute": "warehouse_internal",
+    "validatorPasses": 1,
+    "revisions": 0,
+    "riskTier": "auto",
+    "tierReasons": [],
+    "interruptFired": false,
+    "toolCalls": {
+      "ledger.register_excursion_state": 1,
+      "telemetry.lock_logger_record": 1,
+      "ledger.set_disposition": 1,
+      "ops.notify_customer": 1,
+      "ops.post_slack_notice": 1,
+      "ledger.open_deviation": 1
+    },
+    "finalStatus": "RELEASED_AUTO"
+  }
+}

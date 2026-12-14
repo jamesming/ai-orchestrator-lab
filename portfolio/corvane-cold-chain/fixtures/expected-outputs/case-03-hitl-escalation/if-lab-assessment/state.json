@@ -1,0 +1,7 @@
+{
+  "status": "AWAITING_LAB",
+  "lotOnHold": true,
+  "waitingFor": "second interrupt carrying the lab result",
+  "dispositionsWritten": 0,
+  "note": "Lot stays on hold (already W1); graph waits for a second interrupt carrying the lab result."
+}

@@ -1,0 +1,15 @@
+patient_id,filled_on,drug,days_supply,pharmacy
+pt-1001,2026-10-05,metformin 1000 mg tablet,30,Foxglove Street Pharmacy
+pt-1001,2026-11-05,metformin 1000 mg tablet,30,Foxglove Street Pharmacy
+pt-1002,2026-10-05,metformin 500 mg tablet,30,Foxglove Street Pharmacy
+pt-1002,2026-11-05,metformin 500 mg tablet,30,Foxglove Street Pharmacy
+pt-1002,2026-10-05,lisinopril 20 mg tablet,30,Foxglove Street Pharmacy
+pt-1002,2026-11-05,lisinopril 20 mg tablet,30,Foxglove Street Pharmacy
+pt-1003,2026-10-05,amlodipine 5 mg tablet,30,Foxglove Street Pharmacy
+pt-1003,2026-11-05,amlodipine 5 mg tablet,30,Foxglove Street Pharmacy
+pt-1003,2026-10-05,tiotropium 18 mcg inhalation capsule,30,Foxglove Street Pharmacy
+pt-1003,2026-11-05,tiotropium 18 mcg inhalation capsule,30,Foxglove Street Pharmacy
+pt-1004,2026-10-05,losartan 50 mg tablet,30,Foxglove Street Pharmacy
+pt-1004,2026-11-05,losartan 50 mg tablet,30,Foxglove Street Pharmacy
+pt-1005,2026-10-05,chlorthalidone 25 mg tablet,30,Foxglove Street Pharmacy
+pt-1005,2026-11-05,chlorthalidone 25 mg tablet,30,Foxglove Street Pharmacy

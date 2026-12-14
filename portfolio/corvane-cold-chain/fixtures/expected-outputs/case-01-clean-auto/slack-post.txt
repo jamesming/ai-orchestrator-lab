@@ -1,0 +1,2 @@
+channel: #cold-chain-qa
+SH-90101 BX-220 RELEASE (auto lane): 45 min excursion, 5.73% of budget.

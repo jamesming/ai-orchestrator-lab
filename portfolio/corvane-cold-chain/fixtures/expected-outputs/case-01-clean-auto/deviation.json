@@ -1,0 +1,9 @@
+{
+  "deviationId": "DEV-90101",
+  "shipmentId": "SH-90101",
+  "lot": "LOT-BX-220-2601",
+  "opened": "2026-12-11",
+  "event": "45 min in WAREHOUSE",
+  "rootCause": null,
+  "dueBusinessDays": 5
+}

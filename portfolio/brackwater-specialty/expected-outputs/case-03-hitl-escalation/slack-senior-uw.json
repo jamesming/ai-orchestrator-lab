@@ -1,0 +1,5 @@
+{
+  "channel": "#senior-uw",
+  "idempotencyKey": "SUB-2026-4103:post_slack_notice:referral",
+  "text": ":hourglass: SUB-2026-4103 Copperhollow Distilling LLC needs a senior underwriter. CLASS_REFER, PREMIUM_OVER_AUTHORITY, TIV_OVER_LOCATION_LIMIT, LOSS_OVER_THRESHOLD, TOTAL_INCURRED_OVER_THRESHOLD, INSPECTION_STALE. Packet 990ca0bdc926."
+}

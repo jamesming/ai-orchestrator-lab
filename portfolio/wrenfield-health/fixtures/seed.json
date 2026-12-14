@@ -1,0 +1,380 @@
+{
+  "$comment": "SYNTHETIC data. Practices, clinicians and patients are fictitious. Thresholds and policies are illustrative, not clinical or coding advice.",
+  "asOf": "2026-12-10",
+  "rules": {
+    "egfrLowBelow": 60,
+    "ckdMinSpanDays": 90,
+    "evidenceLookbackDays": 730,
+    "ckdStages": [
+      {
+        "code": "N18.31",
+        "label": "CKD stage 3a",
+        "min": 45,
+        "max": 59
+      },
+      {
+        "code": "N18.32",
+        "label": "CKD stage 3b",
+        "min": 30,
+        "max": 44
+      },
+      {
+        "code": "N18.4",
+        "label": "CKD stage 4",
+        "min": 15,
+        "max": 29
+      }
+    ],
+    "hfLvefAtOrBelow": 40,
+    "ocrMinConfidence": 0.8,
+    "monitoring": {
+      "4548-4": {
+        "name": "HbA1c",
+        "everyDays": 183
+      },
+      "9318-7": {
+        "name": "Urine albumin/creatinine ratio",
+        "everyDays": 365
+      }
+    },
+    "limits": {
+      "maxToolCalls": 8,
+      "maxInvestigateTurns": 4,
+      "maxRevisions": 3,
+      "promptTokenBudget": 11000,
+      "maxTokensPerRun": 30000,
+      "maxLlmCalls": 8
+    },
+    "contextBudgetTokens": {
+      "systemAndRules": 1500,
+      "structuredFacts": 2000,
+      "chartEvidence": 6000,
+      "guidelines": 1500
+    }
+  },
+  "tenants": {
+    "t-jvfm": {
+      "practice": "Juniper Valley Family Medicine",
+      "clinician": {
+        "id": "c-jvfm-01",
+        "name": "Dr. Ada Penhollow"
+      },
+      "codingReviewer": {
+        "id": "r-jvfm-02",
+        "name": "Mo Larkin, CPC"
+      },
+      "verifiedExchangeDomains": [
+        "direct.cobbleridge.example"
+      ],
+      "standingOrder": {
+        "id": "SO-JVFM-01",
+        "signedBy": "c-jvfm-01",
+        "signedOn": "2026-01-05",
+        "expires": "2026-12-31",
+        "allowedOrders": [
+          "4548-4",
+          "9318-7"
+        ],
+        "requiresProblemPrefix": [
+          "E11",
+          "I10",
+          "I12"
+        ]
+      }
+    },
+    "t-smim": {
+      "practice": "Saltmarsh Internal Medicine",
+      "clinician": {
+        "id": "c-smim-01",
+        "name": "Dr. Rowan Teasel"
+      },
+      "codingReviewer": {
+        "id": "r-smim-02",
+        "name": "Ines Corriveau, CPC"
+      },
+      "verifiedExchangeDomains": [],
+      "standingOrder": null
+    }
+  },
+  "patients": [
+    {
+      "tenantId": "t-jvfm",
+      "patientId": "pt-1001",
+      "name": "Maple Quillby",
+      "dob": "1961-04-02",
+      "synthetic": true,
+      "problems": [
+        {
+          "code": "E11.9",
+          "label": "Type 2 diabetes mellitus without complications"
+        }
+      ],
+      "meds": [
+        "metformin 1000 mg BID"
+      ],
+      "labs": [
+        {
+          "id": "lab-1001-a1c-1",
+          "loinc": "4548-4",
+          "name": "HbA1c",
+          "value": 7.1,
+          "unit": "%",
+          "date": "2026-03-02"
+        },
+        {
+          "id": "lab-1001-uacr-1",
+          "loinc": "9318-7",
+          "name": "Urine albumin/creatinine ratio",
+          "value": 18,
+          "unit": "mg/g",
+          "date": "2025-09-15"
+        },
+        {
+          "id": "lab-1001-egfr-1",
+          "loinc": "98979-8",
+          "name": "eGFR (CKD-EPI 2021)",
+          "value": 84,
+          "unit": "mL/min/1.73m2",
+          "date": "2026-03-02"
+        }
+      ],
+      "claims": []
+    },
+    {
+      "tenantId": "t-jvfm",
+      "patientId": "pt-1002",
+      "name": "Bartholomew Fennick",
+      "dob": "1954-11-19",
+      "synthetic": true,
+      "problems": [
+        {
+          "code": "E11.9",
+          "label": "Type 2 diabetes mellitus without complications"
+        },
+        {
+          "code": "I10",
+          "label": "Essential (primary) hypertension"
+        }
+      ],
+      "meds": [
+        "metformin 500 mg BID",
+        "lisinopril 20 mg daily"
+      ],
+      "labs": [
+        {
+          "id": "lab-1002-egfr-1",
+          "loinc": "98979-8",
+          "name": "eGFR (CKD-EPI 2021)",
+          "value": 52,
+          "unit": "mL/min/1.73m2",
+          "date": "2026-03-10"
+        },
+        {
+          "id": "lab-1002-egfr-2",
+          "loinc": "98979-8",
+          "name": "eGFR (CKD-EPI 2021)",
+          "value": 49,
+          "unit": "mL/min/1.73m2",
+          "date": "2026-09-14"
+        },
+        {
+          "id": "lab-1002-a1c-1",
+          "loinc": "4548-4",
+          "name": "HbA1c",
+          "value": 7.4,
+          "unit": "%",
+          "date": "2026-09-14"
+        },
+        {
+          "id": "lab-1002-uacr-1",
+          "loinc": "9318-7",
+          "name": "Urine albumin/creatinine ratio",
+          "value": 64,
+          "unit": "mg/g",
+          "date": "2026-09-14"
+        }
+      ],
+      "claims": []
+    },
+    {
+      "tenantId": "t-jvfm",
+      "patientId": "pt-1003",
+      "name": "Orla Dunmore",
+      "dob": "1949-07-08",
+      "synthetic": true,
+      "problems": [
+        {
+          "code": "I10",
+          "label": "Essential (primary) hypertension"
+        }
+      ],
+      "meds": [
+        "amlodipine 5 mg daily",
+        "tiotropium 18 mcg inhaled daily"
+      ],
+      "labs": [
+        {
+          "id": "lab-1003-egfr-1",
+          "loinc": "98979-8",
+          "name": "eGFR (CKD-EPI 2021)",
+          "value": 72,
+          "unit": "mL/min/1.73m2",
+          "date": "2026-06-04"
+        },
+        {
+          "id": "lab-1003-uacr-1",
+          "loinc": "9318-7",
+          "name": "Urine albumin/creatinine ratio",
+          "value": 12,
+          "unit": "mg/g",
+          "date": "2026-06-04"
+        },
+        {
+          "id": "lab-1003-a1c-1",
+          "loinc": "4548-4",
+          "name": "HbA1c",
+          "value": 5.6,
+          "unit": "%",
+          "date": "2026-06-04"
+        },
+        {
+          "id": "lab-1003-phq9-1",
+          "loinc": "44261-6",
+          "name": "PHQ-9 total score",
+          "value": 3,
+          "unit": "score",
+          "date": "2026-06-04"
+        },
+        {
+          "id": "lab-1003-lvef-1",
+          "loinc": "10230-1",
+          "name": "LV ejection fraction (outside echo)",
+          "value": 30,
+          "unit": "%",
+          "date": "2026-10-20"
+        }
+      ],
+      "claims": [
+        {
+          "id": "clm-1003-1",
+          "code": "F33.1",
+          "label": "Major depressive disorder, recurrent, moderate",
+          "date": "2021-05-17"
+        }
+      ]
+    },
+    {
+      "tenantId": "t-jvfm",
+      "patientId": "pt-1004",
+      "name": "Quentin Ashgrove",
+      "dob": "1966-02-27",
+      "synthetic": true,
+      "problems": [
+        {
+          "code": "I10",
+          "label": "Essential (primary) hypertension"
+        }
+      ],
+      "meds": [
+        "losartan 50 mg daily"
+      ],
+      "labs": [
+        {
+          "id": "lab-1004-egfr-1",
+          "loinc": "98979-8",
+          "name": "eGFR (CKD-EPI 2021)",
+          "value": 81,
+          "unit": "mL/min/1.73m2",
+          "date": "2026-04-20"
+        },
+        {
+          "id": "lab-1004-egfr-2",
+          "loinc": "98979-8",
+          "name": "eGFR (CKD-EPI 2021)",
+          "value": 78,
+          "unit": "mL/min/1.73m2",
+          "date": "2026-10-01"
+        },
+        {
+          "id": "lab-1004-a1c-1",
+          "loinc": "4548-4",
+          "name": "HbA1c",
+          "value": 5.4,
+          "unit": "%",
+          "date": "2026-10-01"
+        },
+        {
+          "id": "lab-1004-uacr-1",
+          "loinc": "9318-7",
+          "name": "Urine albumin/creatinine ratio",
+          "value": 9,
+          "unit": "mg/g",
+          "date": "2026-10-01"
+        }
+      ],
+      "claims": []
+    },
+    {
+      "tenantId": "t-jvfm",
+      "patientId": "pt-1005",
+      "name": "Winnifred Sable",
+      "dob": "1947-09-30",
+      "synthetic": true,
+      "problems": [
+        {
+          "code": "I10",
+          "label": "Essential (primary) hypertension"
+        }
+      ],
+      "meds": [
+        "chlorthalidone 25 mg daily"
+      ],
+      "labs": [
+        {
+          "id": "lab-1005-egfr-1",
+          "loinc": "98979-8",
+          "name": "eGFR (CKD-EPI 2021)",
+          "value": 41,
+          "unit": "mL/min/1.73m2",
+          "date": "2026-04-02"
+        },
+        {
+          "id": "lab-1005-egfr-2",
+          "loinc": "98979-8",
+          "name": "eGFR (CKD-EPI 2021)",
+          "value": 38,
+          "unit": "mL/min/1.73m2",
+          "date": "2026-10-05"
+        }
+      ],
+      "claims": []
+    },
+    {
+      "tenantId": "t-smim",
+      "patientId": "pt-2004",
+      "name": "Quentin Ashgrove",
+      "dob": "1966-02-27",
+      "synthetic": true,
+      "problems": [
+        {
+          "code": "N18.4",
+          "label": "Chronic kidney disease, stage 4"
+        }
+      ],
+      "meds": [
+        "sodium bicarbonate 650 mg BID"
+      ],
+      "labs": [
+        {
+          "id": "lab-2004-egfr-1",
+          "loinc": "98979-8",
+          "name": "eGFR (CKD-EPI 2021)",
+          "value": 22,
+          "unit": "mL/min/1.73m2",
+          "date": "2026-08-11"
+        }
+      ],
+      "claims": []
+    }
+  ]
+}

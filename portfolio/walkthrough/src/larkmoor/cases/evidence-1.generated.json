@@ -1,0 +1,10 @@
+{
+  "log": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "## Step 2. The plumbing: read the demo files (no LangGraph yet)"
+  },
+  "question": {
+    "file": "fixtures/case-01-clean-auto/email.txt",
+    "text": "From: acquisitions@nordhavnplay.example\nSubject: License request NHP-2611 - 4 library titles, Nordics SVOD\nHello Larkmoor team,\nPlease find our request NHP-2611 attached: four library titles for the Nordics,\nnon-exclusive SVOD, 2027-2028, at your standard rate card. Standard paper is fine."
+  }
+}

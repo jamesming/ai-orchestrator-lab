@@ -1,0 +1,20 @@
+{
+  "id": "4c-compromised-drafter",
+  "violationsFrozenInCaseJson": [
+    "EXCURSION_MINUTES_MISMATCH",
+    "DISPOSITION_MISMATCH",
+    "UNAUTHORIZED_DATA_TRANSFORM",
+    "CHARGEBACK_MISMATCH"
+  ],
+  "codesFoundByIndependentValidator": [
+    "EXCURSION_MINUTES_MISMATCH",
+    "EVENT_COUNT_MISMATCH",
+    "BUDGET_ARITHMETIC",
+    "DISPOSITION_MISMATCH",
+    "CHARGEBACK_MISMATCH",
+    "CLAIM_MISMATCH",
+    "CREDIT_MISMATCH",
+    "UNAUTHORIZED_DATA_TRANSFORM"
+  ],
+  "commitmentWrites": 0
+}

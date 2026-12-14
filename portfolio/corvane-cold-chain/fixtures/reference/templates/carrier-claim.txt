@@ -1,0 +1,6 @@
+To: {carrierName} Claims <{carrierEmail}>
+From: Corvane Cold Chain Quality <qa-excursions@corvane-cc.example>
+Subject: Product claim under {contractId}: shipment {shipmentId}
+
+Product in your custody was destroyed after a {detail}. Product value {value}; claim {claim} (the contract caps liability at {cap} per shipment).
+The logger record is locked for audit (logger {loggerId}, certificate {certId}).

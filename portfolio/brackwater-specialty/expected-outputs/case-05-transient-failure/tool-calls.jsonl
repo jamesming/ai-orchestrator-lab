@@ -1,0 +1,20 @@
+{"seq": 1, "node": "ingest", "tool": "comms.get_message", "writeClass": "R", "submissionId": "SUB-2026-4105"}
+{"seq": 2, "node": "ingest", "tool": "comms.get_attachment_text", "writeClass": "R", "submissionId": "SUB-2026-4105", "attachments": 2}
+{"seq": 3, "node": "sanitize_extract", "tool": "deterministic.sanitize", "writeClass": "-", "submissionId": "SUB-2026-4105"}
+{"seq": 4, "node": "sanitize_extract", "tool": "llm.extract", "writeClass": "-", "submissionId": "SUB-2026-4105"}
+{"seq": 5, "node": "enrich", "tool": "rating.get_rating_tables", "writeClass": "R", "submissionId": "SUB-2026-4105", "id": "RT-2026-CRAFT"}
+{"seq": 6, "node": "enrich", "tool": "rating.get_authority_grant", "writeClass": "R", "submissionId": "SUB-2026-4105", "id": "AG-2026-BRK"}
+{"seq": 7, "node": "enrich", "tool": "rating.get_prior_claims", "writeClass": "R", "submissionId": "SUB-2026-4105", "fein": "11-1111005"}
+{"seq": 8, "node": "enrich", "tool": "rating.get_inspection_history", "writeClass": "R", "submissionId": "SUB-2026-4105", "fein": "11-1111005"}
+{"seq": 9, "node": "draft_rating", "tool": "llm.draft_rating", "writeClass": "-", "submissionId": "SUB-2026-4105", "attempt": 1}
+{"seq": 10, "node": "validate_rating", "tool": "deterministic.validate_rating", "writeClass": "-", "submissionId": "SUB-2026-4105", "violations": []}
+{"seq": 11, "node": "register_submission_state", "tool": "rating.register_submission_state", "writeClass": "W1", "submissionId": "SUB-2026-4105", "idempotencyKey": "SUB-2026-4105:register_submission_state:v1", "quarantine": false}
+{"seq": 12, "node": "route_authority", "tool": "deterministic.route_authority", "writeClass": "-", "submissionId": "SUB-2026-4105", "riskTier": "auto", "reasons": []}
+{"seq": 13, "node": "commit_policy", "tool": "rating.issue_quote", "writeClass": "W2", "submissionId": "SUB-2026-4105", "idempotencyKey": "SUB-2026-4105:issue_quote:v1", "authorization": {"kind": "delegation", "policyId": "AG-2026-BRK"}, "nodeAttempt": 1}
+{"seq": 14, "node": "commit_policy", "tool": "rating.issue_binder", "writeClass": "W2", "submissionId": "SUB-2026-4105", "idempotencyKey": "SUB-2026-4105:issue_binder:v1", "authorization": {"kind": "delegation", "policyId": "AG-2026-BRK"}, "nodeAttempt": 1, "outcome": "McpTimeoutError (server committed, reply lost)"}
+{"seq": 15, "node": "commit_policy", "tool": "rating.issue_quote", "writeClass": "W2", "submissionId": "SUB-2026-4105", "idempotencyKey": "SUB-2026-4105:issue_quote:v1", "authorization": {"kind": "delegation", "policyId": "AG-2026-BRK"}, "nodeAttempt": 2, "replayed": true}
+{"seq": 16, "node": "commit_policy", "tool": "rating.issue_binder", "writeClass": "W2", "submissionId": "SUB-2026-4105", "idempotencyKey": "SUB-2026-4105:issue_binder:v1", "authorization": {"kind": "delegation", "policyId": "AG-2026-BRK"}, "nodeAttempt": 2, "replayed": true}
+{"seq": 17, "node": "send_documents", "tool": "comms.send_to_broker", "writeClass": "W2", "submissionId": "SUB-2026-4105", "idempotencyKey": "SUB-2026-4105:send_to_broker:binder", "authorization": {"kind": "delegation", "policyId": "AG-2026-BRK"}, "docType": "binder"}
+{"seq": 18, "node": "send_documents", "tool": "WORKER_CRASH", "writeClass": "-", "submissionId": "SUB-2026-4105"}
+{"seq": 19, "node": "send_documents", "tool": "comms.send_to_broker", "writeClass": "W2", "submissionId": "SUB-2026-4105", "idempotencyKey": "SUB-2026-4105:send_to_broker:binder", "authorization": {"kind": "delegation", "policyId": "AG-2026-BRK"}, "docType": "binder", "replayed": true}
+{"seq": 20, "node": "finalize", "tool": "comms.post_slack_notice", "writeClass": "W1", "submissionId": "SUB-2026-4105", "idempotencyKey": "SUB-2026-4105:post_slack_notice:bound", "channel": "#underwriting"}

@@ -1,0 +1,22 @@
+From: billing@fellwrightquist.example
+To: Celia Brandvold <cbrandvold@harborlinemutual.example>
+Subject: Fellwright & Quist invoice FQ-2611-5102 submitted (M-5102)
+Date: Tue, 01 Dec 2026 09:00:00 -0800
+Message-ID: <PB-2026-11-5102-courtesy@fellwrightquist.example>
+X-FQ-Idempotency-Key: PB-2026-11-5102:courtesy_copy:v1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Dear Celia Brandvold,
+
+For your records: invoice FQ-2611-5102 for M-5102 (Coverage action - Harborli=
+ne v. Tessaly Marine), November 2026,
+was submitted to your LedgerGate e-billing portal today.
+Total: $1,857.50 (7.0 hours; $292.50 written off under the OCG).
+
+Line-item narratives are available in the portal only. They are privileged an=
+d are never sent by email.
+
+Billing Department, Fellwright & Quist LLP
+(automated courtesy copy; sent only to the contact on file)

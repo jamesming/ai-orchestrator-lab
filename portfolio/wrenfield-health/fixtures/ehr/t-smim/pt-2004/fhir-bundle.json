@@ -1,0 +1,171 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt-2004",
+        "meta": {
+          "tag": [
+            {
+              "code": "synthetic"
+            }
+          ]
+        },
+        "name": [
+          {
+            "text": "Quentin Ashgrove"
+          }
+        ],
+        "birthDate": "1966-02-27",
+        "gender": "male",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(555) 010-0204"
+          }
+        ],
+        "address": [
+          {
+            "text": "300 Marsh Quay, Saltmarsh"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-2004-1",
+        "subject": {
+          "reference": "Patient/pt-2004"
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "N18.4",
+              "display": "Chronic kidney disease, stage 4"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "med-2004-1",
+        "status": "active",
+        "subject": {
+          "reference": "Patient/pt-2004"
+        },
+        "medicationCodeableConcept": {
+          "text": "sodium bicarbonate 650 mg BID"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-2004-egfr-1",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-2004"
+        },
+        "effectiveDateTime": "2026-08-11",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "98979-8",
+              "display": "eGFR (CKD-EPI 2021)"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 22,
+          "unit": "mL/min/1.73m2"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-2004-x1",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-2004"
+        },
+        "effectiveDateTime": "2026-08-11",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2823-3",
+              "display": "Potassium"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 4.8,
+          "unit": "mmol/L"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-2004-x2",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-2004"
+        },
+        "effectiveDateTime": "2026-08-11",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2951-2",
+              "display": "Sodium"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 141,
+          "unit": "mmol/L"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-2004-x3",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-2004"
+        },
+        "effectiveDateTime": "2026-08-11",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "13457-7",
+              "display": "LDL cholesterol (calculated)"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 76,
+          "unit": "mg/dL"
+        }
+      }
+    }
+  ]
+}

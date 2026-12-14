@@ -1,4 +1,6 @@
 import { mount } from "../StepsApp";
-import { brackwater } from "./company";
+import { caseWalk, brackwater } from "./company";
 
-mount(brackwater);
+const n = Number(new URLSearchParams(location.search).get("case"));
+// Each case is checked as it is built, so only the one asked for is built here.
+mount(n === 1 || n === 2 || n === 4 || n === 5 ? caseWalk(n) : brackwater);

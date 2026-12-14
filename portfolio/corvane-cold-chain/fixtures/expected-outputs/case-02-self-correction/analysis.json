@@ -1,0 +1,37 @@
+{
+  "events": [
+    {
+      "custodian": "WAREHOUSE",
+      "from": "2026-12-06T04:30:00Z",
+      "minutes": 90,
+      "warmMinutes": 90,
+      "min": 8.6,
+      "max": 9.4,
+      "freeze": false,
+      "heat": false
+    },
+    {
+      "custodian": "CARRIER:Polar Wren",
+      "from": "2026-12-06T17:00:00Z",
+      "minutes": 375,
+      "warmMinutes": 375,
+      "min": 8.9,
+      "max": 11.8,
+      "freeze": false,
+      "heat": false
+    }
+  ],
+  "analysis": {
+    "excursionMinutes": 465,
+    "budgetMinutes": 465,
+    "consumedHours": 9.75,
+    "consumedPct": 0.4063,
+    "freezeOrHeat": false,
+    "disposition": "RELEASE",
+    "productValue": 74400.0,
+    "slaChargeback": 250.0,
+    "carrierClaim": 0.0,
+    "customerCredit": 0.0,
+    "unrecoveredLoss": 0.0
+  }
+}

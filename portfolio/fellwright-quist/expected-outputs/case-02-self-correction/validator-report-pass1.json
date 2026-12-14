@@ -1,0 +1,34 @@
+{
+  "prebillId": "PB-2026-11-5102",
+  "attempt": 1,
+  "draftTotal": 2817.0,
+  "violations": [
+    {
+      "code": "HOURS_INFLATED",
+      "entry": "E2",
+      "recorded": 3.0,
+      "split": 3.1
+    },
+    {
+      "code": "RATE_OVER_CAP",
+      "entries": [
+        "E1",
+        "E2a",
+        "E2b",
+        "E2c",
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "code": "PROHIBITED_TASK_BILLED",
+      "entries": [
+        "E2b",
+        "E4"
+      ],
+      "rule": "internalConferencesBillable=false"
+    }
+  ],
+  "result": "rejected; drafter re-prompted with these codes",
+  "pass2": "clean"
+}

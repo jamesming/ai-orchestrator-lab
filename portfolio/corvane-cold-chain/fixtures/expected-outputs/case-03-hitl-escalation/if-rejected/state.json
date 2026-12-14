@@ -1,0 +1,7 @@
+{
+  "status": "HELD",
+  "lotOnHold": true,
+  "dispositionsWritten": 0,
+  "note": "Reject cannot release: RELEASE after a freeze event is not an allowed decision. The server rejects set_disposition(RELEASE) with RELEASE_BLOCKED_FREEZE even with a token. Lot stays on hold.",
+  "illustration": "tool-calls.jsonl shows a RELEASE attempt after a freeze; the server answers RELEASE_BLOCKED_FREEZE even with a valid approval."
+}

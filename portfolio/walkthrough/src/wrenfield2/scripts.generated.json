@@ -1,0 +1,539 @@
+{
+  "load_context": {
+    "file": "src/wrenfield/nodes/loadContext.ts",
+    "note": "",
+    "fn": "loadContext",
+    "uses": [
+      {
+        "path": "src/wrenfield/lib/data.ts",
+        "names": [
+          "findPatient",
+          "loadCase",
+          "readCaseFile"
+        ]
+      },
+      {
+        "path": "src/wrenfield/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "sanitize": {
+    "file": "src/wrenfield/nodes/sanitize.ts",
+    "note": "",
+    "fn": "sanitize",
+    "uses": [
+      {
+        "path": "src/wrenfield/lib/data.ts",
+        "names": [
+          "seed"
+        ]
+      },
+      {
+        "path": "src/wrenfield/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "rules_scan": {
+    "file": "src/wrenfield/nodes/rulesScan.ts",
+    "note": "",
+    "fn": "rulesScan",
+    "uses": [
+      {
+        "path": "src/wrenfield/lib/rules.ts",
+        "names": [
+          "derive"
+        ]
+      },
+      {
+        "path": "src/wrenfield/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "retrieve_evidence": {
+    "file": "src/wrenfield/nodes/retrieve.ts",
+    "note": "",
+    "fn": "retrieveEvidence",
+    "uses": [
+      {
+        "path": "src/wrenfield/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/queries.ts",
+        "names": [
+          "chartQuery",
+          "guidelineQueries"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/data.ts",
+        "names": [
+          "Chunk"
+        ]
+      },
+      {
+        "path": "src/wrenfield/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "check_evidence": {
+    "file": "src/wrenfield/nodes/evidence.ts",
+    "note": "",
+    "fn": "checkEvidence",
+    "uses": [
+      {
+        "path": "src/wrenfield/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "record_abstentions": {
+    "file": "src/wrenfield/nodes/evidence.ts",
+    "note": "",
+    "fn": "recordAbstentions",
+    "uses": [
+      {
+        "path": "src/wrenfield/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "draft_review": {
+    "file": "src/wrenfield/nodes/draft.ts",
+    "note": "",
+    "fn": "draftReview",
+    "uses": [
+      {
+        "path": "src/wrenfield/lib/schema.ts",
+        "names": [
+          "DraftSchema"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/mock.ts",
+        "names": [
+          "mockDraft"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/model.ts",
+        "names": [
+          "askDraft"
+        ]
+      },
+      {
+        "path": "src/wrenfield/state.ts",
+        "names": [
+          "Draft",
+          "S"
+        ]
+      }
+    ]
+  },
+  "validate_review": {
+    "file": "src/wrenfield/nodes/validate.ts",
+    "note": "",
+    "fn": "validateReview",
+    "uses": [
+      {
+        "path": "src/wrenfield/lib/validate.ts",
+        "names": [
+          "validate"
+        ]
+      },
+      {
+        "path": "src/wrenfield/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "route_authority": {
+    "file": "src/wrenfield/nodes/authority.ts",
+    "note": "",
+    "fn": "routeAuthority",
+    "uses": [
+      {
+        "path": "src/wrenfield/lib/rules.ts",
+        "names": [
+          "coveredByStandingOrder"
+        ]
+      },
+      {
+        "path": "src/wrenfield/state.ts",
+        "names": [
+          "S",
+          "Tier"
+        ]
+      }
+    ]
+  },
+  "register_review": {
+    "file": "src/wrenfield/nodes/register.ts",
+    "note": "",
+    "fn": "registerReview",
+    "uses": [
+      {
+        "path": "src/wrenfield/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/token.ts",
+        "names": [
+          "reviewHash"
+        ]
+      },
+      {
+        "path": "src/wrenfield/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "prepare_packet": {
+    "file": "src/wrenfield/nodes/gate.ts",
+    "note": "",
+    "fn": "preparePacket",
+    "uses": [
+      {
+        "path": "src/wrenfield/lib/memory.ts",
+        "names": [
+          "recallRejections",
+          "rememberRejection"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/data.ts",
+        "names": [
+          "seed"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/schema.ts",
+        "names": [
+          "DraftSchema"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/token.ts",
+        "names": [
+          "reviewHash"
+        ]
+      },
+      {
+        "path": "src/wrenfield/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "human_gate": {
+    "file": "src/wrenfield/nodes/gate.ts",
+    "note": "",
+    "fn": "humanGate",
+    "uses": [
+      {
+        "path": "src/wrenfield/lib/memory.ts",
+        "names": [
+          "recallRejections",
+          "rememberRejection"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/data.ts",
+        "names": [
+          "seed"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/schema.ts",
+        "names": [
+          "DraftSchema"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/token.ts",
+        "names": [
+          "reviewHash"
+        ]
+      },
+      {
+        "path": "src/wrenfield/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "apply_edit": {
+    "file": "src/wrenfield/nodes/gate.ts",
+    "note": "",
+    "fn": "applyEdit",
+    "uses": [
+      {
+        "path": "src/wrenfield/lib/memory.ts",
+        "names": [
+          "recallRejections",
+          "rememberRejection"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/data.ts",
+        "names": [
+          "seed"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/schema.ts",
+        "names": [
+          "DraftSchema"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/token.ts",
+        "names": [
+          "reviewHash"
+        ]
+      },
+      {
+        "path": "src/wrenfield/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "reject_review": {
+    "file": "src/wrenfield/nodes/gate.ts",
+    "note": "",
+    "fn": "rejectReview",
+    "uses": [
+      {
+        "path": "src/wrenfield/lib/memory.ts",
+        "names": [
+          "recallRejections",
+          "rememberRejection"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/data.ts",
+        "names": [
+          "seed"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/schema.ts",
+        "names": [
+          "DraftSchema"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/token.ts",
+        "names": [
+          "reviewHash"
+        ]
+      },
+      {
+        "path": "src/wrenfield/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "commit_review": {
+    "file": "src/wrenfield/nodes/commit.ts",
+    "note": "",
+    "fn": "commitReview",
+    "uses": [
+      {
+        "path": "src/wrenfield/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/token.ts",
+        "names": [
+          "reviewHash"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/data.ts",
+        "names": [
+          "seed"
+        ]
+      },
+      {
+        "path": "src/wrenfield/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "supervisor": {
+    "file": "src/wrenfield/nodes/investigation.ts",
+    "note": "",
+    "fn": "supervisor",
+    "uses": [
+      {
+        "path": "src/wrenfield/state.ts",
+        "names": [
+          "State",
+          "S"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/data.ts",
+        "names": [
+          "seed"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/mock.ts",
+        "names": [
+          "mockToolCall"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/model.ts",
+        "names": [
+          "askSupervisor",
+          "askTool"
+        ]
+      },
+      {
+        "path": "src/wrenfield/nodes/investigate.ts",
+        "names": [
+          "runToolNode"
+        ]
+      }
+    ]
+  },
+  "chart_agent": {
+    "file": "src/wrenfield/nodes/investigation.ts",
+    "note": "",
+    "fn": "specialist",
+    "uses": [
+      {
+        "path": "src/wrenfield/state.ts",
+        "names": [
+          "State",
+          "S"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/data.ts",
+        "names": [
+          "seed"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/mock.ts",
+        "names": [
+          "mockToolCall"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/model.ts",
+        "names": [
+          "askSupervisor",
+          "askTool"
+        ]
+      },
+      {
+        "path": "src/wrenfield/nodes/investigate.ts",
+        "names": [
+          "runToolNode"
+        ]
+      }
+    ]
+  },
+  "guideline_agent": {
+    "file": "src/wrenfield/nodes/investigation.ts",
+    "note": "",
+    "fn": "specialist",
+    "uses": [
+      {
+        "path": "src/wrenfield/state.ts",
+        "names": [
+          "State",
+          "S"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/data.ts",
+        "names": [
+          "seed"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/mock.ts",
+        "names": [
+          "mockToolCall"
+        ]
+      },
+      {
+        "path": "src/wrenfield/lib/model.ts",
+        "names": [
+          "askSupervisor",
+          "askTool"
+        ]
+      },
+      {
+        "path": "src/wrenfield/nodes/investigate.ts",
+        "names": [
+          "runToolNode"
+        ]
+      }
+    ]
+  }
+}

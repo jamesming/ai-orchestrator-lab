@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
-const folder = { brackwater: "brackwater-specialty", wrenfield: "wrenfield-health", larkmoor: "larkmoor-pictures" };
+const folder = { brackwater: "brackwater-specialty", wrenfield: "wrenfield-health", larkmoor: "larkmoor-pictures", fellwright: "fellwright-quist", corvane: "corvane-cold-chain" };
 
 /** The fenced block right after a sentence in the lesson. */
 const blockAfter = (md, marker) => {
@@ -24,6 +24,12 @@ const patches = {
       .replace("// ---------- step 15 adds the W tools here ----------", () => blockAfter(md, "and replace the line `// ---------- step 15 adds the W tools here ----------` with:"));
   },
   brackwater: () => {},
+  corvane: () => {}, // the replayed lesson already has the final server, with its guards
+  fellwright: (files, md) => {
+    const server = "src/fellwright/servers/billing-mcp.ts";
+    files[server] = files[server].replace("// ---------- step 13 adds the W tools here ----------", () =>
+      blockAfter(md, "replace the line `// ---------- step 13 adds the W tools here ----------` with:"));
+  },
   larkmoor: (files, md) => {
     const server = "src/larkmoor/servers/rights-mcp.ts";
     files[server] = files[server].replace("// ---------- step 13 adds the W tools here ----------", () =>

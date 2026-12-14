@@ -56,6 +56,7 @@ Larkmoor already has software for this: an avails database (`v_avails`) and a co
 ## 2. Why a stateful graph is mandatory
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 40, "rankSpacing": 55, "curve": "basis"}}}%%
 flowchart TD
   START --> ingest[ingest: comms R email + term sheet, deals R licensee + MLA + rate card] --> sanitize[sanitize_extract: zod LicenseRequest]
   sanitize --> retrieve[retrieve_rights: rights R get_avails per title + search_contracts RAG, status=EXECUTED]
@@ -72,6 +73,9 @@ flowchart TD
   gate -- counter_offer --> counter[notify_licensee: counter W2] --> gate
   gate -- reject --> notify
   commit --> book[book_revenue] --> notify[notify_licensee] --> finalize[finalize: Slack + audit] --> END
+
+  classDef default fill:#f8fafc,stroke:#475569,stroke-width:2px,color:#0f172a
+  linkStyle default stroke:#3b82f6,stroke-width:2.5px
 ```
 
 ### Retrieval: RAG explains and cross-checks, records decide

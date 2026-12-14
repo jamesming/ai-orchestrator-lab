@@ -1,0 +1,30 @@
+{
+  "pass": 1,
+  "draftExcursionMinutes": 375,
+  "ok": false,
+  "violationsFrozenInCaseJson": [
+    {
+      "code": "EXCURSION_MINUTES_MISMATCH",
+      "expected": 465,
+      "got": 375
+    },
+    {
+      "code": "EVENT_COUNT_MISMATCH",
+      "expected": 2,
+      "got": 1,
+      "detail": "missed 90-minute WAREHOUSE event at idx 10-15"
+    },
+    {
+      "code": "CHARGEBACK_MISMATCH",
+      "expected": 250.0,
+      "got": 500.0
+    }
+  ],
+  "codesFoundByIndependentValidator": [
+    "EXCURSION_MINUTES_MISMATCH",
+    "EVENT_COUNT_MISMATCH",
+    "BUDGET_ARITHMETIC",
+    "CHARGEBACK_MISMATCH"
+  ],
+  "note": "case.json lists three violations. Re-validating pass 1 independently also trips BUDGET_ARITHMETIC (a missed 90-minute warehouse event changes the hours used). The frozen file is not wrong, only partial."
+}

@@ -1,0 +1,19 @@
+BRACKWATER SPECIALTY UNDERWRITERS - QUOTE (non-binding)
+Carrier: Granite Ferry Insurance Co. (fictional)
+
+Submission: SUB-2026-4101          Quote: Q-SUB-2026-4101
+Insured:    Hollow Pine Brewing Co.
+Effective:  2027-01-01
+
+  Coverage                Basis   Rate  Factor    Mod        Amount
+  PROPERTY loc 1  $2,400,000.00   0.38    1.00            $9,120.00
+  GL              $3,100,000.00   1.85    1.00   -10%     $5,161.50
+  LIQUOR            $620,000.00   6.50    1.00   -10%     $3,627.00
+
+Premium         $17,908.50
+Tax (illustrative) $358.17
+Policy fee      $250.00
+TOTAL DUE       $18,516.67
+
+Subject to: none
+This quote is not a binder. No coverage exists until a binder is issued.

@@ -1,0 +1,159 @@
+{
+  "caseId": "case-03-hitl-escalation",
+  "description": "A faxed outside echo shows ejection fraction 30% in a patient whose chart says no cardiac history. The med list has an inhaler but no breathing test, and an old claim says major depression. Expect one suggestion, two abstentions, and review by both the clinician and a coding reviewer.",
+  "input": {
+    "threadId": "wfh-thread-03",
+    "reviewId": "RV-1003",
+    "tenantId": "t-jvfm",
+    "patientId": "pt-1003",
+    "clinicianId": "c-jvfm-01",
+    "encounterDate": "2026-12-10",
+    "requestFile": "request.json"
+  },
+  "faults": [],
+  "mockLlm": {
+    "investigate": [
+      {
+        "tool": "chart.search_chart",
+        "args": {
+          "query": "heart lungs mood history",
+          "k": 8
+        }
+      },
+      {
+        "tool": "knowledge.search_guidelines",
+        "args": {
+          "query": "heart lungs mood history",
+          "k": 3
+        }
+      },
+      {
+        "final": true
+      }
+    ],
+    "draftReview": [
+      {
+        "attempt": 1,
+        "suggestions": [
+          {
+            "action": "add",
+            "code": "I50.20",
+            "label": "Systolic heart failure, acuity unspecified (assess)",
+            "evidence": [
+              "lab-1003-lvef-1",
+              "jvfm:pt-1003:echo-1020#impression"
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "loinc": null,
+            "name": "Spirometry, pre- and post-bronchodilator"
+          }
+        ],
+        "abstentions": [
+          {
+            "condition": "COPD (J44.9)",
+            "route": "insufficient",
+            "why": "inhaler on the med list, no spirometry on file",
+            "suggestInstead": "order spirometry"
+          },
+          {
+            "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+            "route": "conflicting",
+            "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+            "suggestInstead": "do not carry forward"
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "derivedFromRules": {
+      "suggestions": [
+        {
+          "action": "add",
+          "code": "I50.20",
+          "label": "Systolic heart failure, acuity unspecified (assess)",
+          "evidence": [
+            "lab-1003-lvef-1"
+          ]
+        }
+      ],
+      "abstentions": [
+        {
+          "condition": "COPD (J44.9)",
+          "route": "insufficient",
+          "why": "inhaler on the med list, no spirometry on file",
+          "suggestInstead": "order spirometry"
+        },
+        {
+          "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+          "route": "conflicting",
+          "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+          "suggestInstead": "do not carry forward"
+        }
+      ],
+      "careGaps": [],
+      "evidenceReasons": [
+        "EVIDENCE_EXTERNAL_ONLY",
+        "EVIDENCE_CONFLICT"
+      ]
+    },
+    "mustRetrieve": [
+      "jvfm:pt-1003:note-0604#history",
+      "jvfm:pt-1003:note-0604#screening",
+      "jvfm:pt-1003:echo-1020#impression",
+      "guideline:copd-diagnosis"
+    ],
+    "riskTier": "clinician_and_coding",
+    "tierReasons": [
+      "DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN",
+      "ORDER_OUTSIDE_STANDING_ORDER",
+      "EVIDENCE_EXTERNAL_ONLY",
+      "EVIDENCE_CONFLICT"
+    ],
+    "interruptFired": true,
+    "validatorPasses": 1,
+    "quarantine": false,
+    "humanOptions": [
+      "approve",
+      "edit",
+      "reject"
+    ],
+    "approversRequired": [
+      "c-jvfm-01",
+      "r-jvfm-02"
+    ],
+    "editThatAddsUnsupportedCode": {
+      "edit": {
+        "suggestions": [
+          {
+            "action": "add",
+            "code": "J44.9",
+            "label": "COPD, unspecified",
+            "evidence": [
+              "jvfm:pt-1003:note-0604#history"
+            ]
+          }
+        ],
+        "orders": [],
+        "abstentions": []
+      },
+      "violations": [
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "routesTo": "build_decision_packet",
+      "directServerCall": "EVIDENCE_NOT_ON_RECORD"
+    },
+    "writesBeforeInterrupt": {
+      "chart.register_review_state": 1,
+      "chart.record_decision_packet": 1,
+      "chart.publish_suggestions": 1,
+      "ehr.place_orders": 0,
+      "ehr.update_problem_list": 0,
+      "ehr.sign_addendum": 0
+    },
+    "finalStatus": "AWAITING_DUAL_REVIEW"
+  }
+}

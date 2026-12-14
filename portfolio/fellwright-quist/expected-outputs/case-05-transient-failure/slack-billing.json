@@ -1,0 +1,5 @@
+{
+  "channel": "#billing",
+  "idempotencyKey": "PB-2026-11-4471:post_slack_notice:billing",
+  "text": ":white_check_mark: FQ-2611-4471 Juniper Crest Foods M-4471: $6,870.00 submitted to LedgerGate (LG-JCF) under BP-FQ-2026, SUBMITTED_AUTO. Recovered from 1 lost portal reply + 1 worker crash; 1 portal invoice."
+}

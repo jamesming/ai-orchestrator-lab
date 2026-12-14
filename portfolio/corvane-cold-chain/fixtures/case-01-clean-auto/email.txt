@@ -1,0 +1,8 @@
+From: dock-supervisor@corvane-cc.example
+To: qa-excursions@corvane-cc.example
+Date: Mon, 7 Dec 2026 09:10:44 -0800
+Subject: Excursion alert SH-90101 - LG-4471 - dock door 6
+
+Logger LG-4471 alarmed briefly during staging at dock door 6 (door held
+open for a pallet jack swap). Product back in the cold room within the
+hour. Logger file attached via telemetry. - Dock B, Reno DC

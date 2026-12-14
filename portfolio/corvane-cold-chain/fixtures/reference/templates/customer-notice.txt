@@ -1,0 +1,12 @@
+To: {customerName} <receiving@{customerDomain}>
+From: Corvane Cold Chain Quality <qa-excursions@corvane-cc.example>
+Subject: Shipment {shipmentId} ({sku}, lot {lot}): {headline}
+
+{body}
+
+Shipment {shipmentId}: {units} x {sku}, lot {lot}.
+Temperature excursion: {minutes} minutes outside 2.0-8.0 C. Stability budget used: {pct}.
+Disposition: {disposition}.
+{nextStep}
+
+Corvane Cold Chain Quality Assurance, Reno, NV

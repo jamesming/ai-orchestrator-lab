@@ -1,0 +1,3 @@
+table,id,submission_id,amount_usd,authorization,idempotency_key
+quotes,Q-SUB-2026-4105,SUB-2026-4105,15000.89,delegation,SUB-2026-4105:issue_quote:v1
+binders,B-SUB-2026-4105,SUB-2026-4105,14321.25,delegation,SUB-2026-4105:issue_binder:v1

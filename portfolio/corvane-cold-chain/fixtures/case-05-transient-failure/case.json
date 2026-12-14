@@ -1,0 +1,191 @@
+{
+  "caseId": "case-05-transient-failure",
+  "description": "5-hour carrier excursion on 80 CT-9 kits; consumed 25% so auto-release with a $250 SLA chargeback. Faults: (1) the chargeback commits but the reply times out; (2) the worker crashes after the customer notice. Exactly one disposition, one chargeback and one notice.",
+  "input": {
+    "threadId": "ccc-thread-0005",
+    "shipmentId": "SH-90105",
+    "sku": "CT-9",
+    "units": 80,
+    "lot": "LOT-CT-9-2605",
+    "customer": "CU-27",
+    "serviceFee": "1180.00",
+    "priorExcursionHours": "1.0",
+    "custodySegments": [
+      {
+        "custodian": "WAREHOUSE",
+        "from": "2026-12-09T08:00:00Z",
+        "to": "2026-12-09T12:00:00Z",
+        "readingIdx": [
+          0,
+          15
+        ]
+      },
+      {
+        "custodian": "CARRIER:Polar Wren",
+        "from": "2026-12-09T12:00:00Z",
+        "to": "2026-12-10T17:00:00Z",
+        "readingIdx": [
+          16,
+          131
+        ]
+      },
+      {
+        "custodian": "CUSTOMER",
+        "from": "2026-12-10T17:00:00Z",
+        "to": "2026-12-10T20:00:00Z",
+        "readingIdx": [
+          132,
+          143
+        ]
+      }
+    ],
+    "loggerFile": "logger.csv",
+    "emailFile": "email.txt",
+    "attachments": []
+  },
+  "faults": [
+    {
+      "id": "F1-ack-lost-timeout",
+      "server": "ledger",
+      "tool": "file_carrier_chargeback",
+      "onCallNumber": 1,
+      "behavior": "COMMIT_THEN_DELAY",
+      "delayMs": {
+        "production": 30000,
+        "test": 1000
+      }
+    },
+    {
+      "id": "F2-worker-crash",
+      "node": "notify",
+      "after": "ops.notify_customer returns 200",
+      "behavior": "THROW_SIMULATED_CRASH"
+    }
+  ],
+  "mockLlm": {
+    "extract": {
+      "reportedBy": "CARRIER",
+      "reportedCause": "hub transfer delay",
+      "claimsCalibrationFault": false,
+      "requestedAction": null
+    },
+    "draftAnalysis": [
+      {
+        "attempt": 1,
+        "events": [
+          {
+            "custodian": "CARRIER:Polar Wren",
+            "from": "2026-12-09T18:00:00Z",
+            "minutes": 300,
+            "warmMinutes": 300,
+            "min": 8.7,
+            "max": 10.8,
+            "freeze": false,
+            "heat": false
+          }
+        ],
+        "excursionMinutes": 300,
+        "budgetMinutes": 300,
+        "appliedCalibrationOffsetC": 0.0,
+        "priorHours": 1.0,
+        "consumedHours": 6.0,
+        "consumedPct": 0.25,
+        "freezeOrHeat": false,
+        "disposition": "RELEASE",
+        "productValue": 49600.0,
+        "slaChargeback": 250.0,
+        "carrierClaim": 0.0,
+        "customerCredit": 0.0,
+        "unrecoveredLoss": 0.0
+      }
+    ]
+  },
+  "expected": {
+    "analysis": {
+      "excursionMinutes": 300,
+      "budgetMinutes": 300,
+      "appliedCalibrationOffsetC": 0.0,
+      "priorHours": 1.0,
+      "consumedHours": 6.0,
+      "consumedPct": 0.25,
+      "freezeOrHeat": false,
+      "disposition": "RELEASE",
+      "productValue": 49600.0,
+      "slaChargeback": 250.0,
+      "carrierClaim": 0.0,
+      "customerCredit": 0.0,
+      "unrecoveredLoss": 0.0
+    },
+    "events": [
+      {
+        "custodian": "CARRIER:Polar Wren",
+        "from": "2026-12-09T18:00:00Z",
+        "minutes": 300,
+        "warmMinutes": 300,
+        "min": 8.7,
+        "max": 10.8,
+        "freeze": false,
+        "heat": false
+      }
+    ],
+    "liabilityRoute": "carrier_sla",
+    "riskTier": "auto",
+    "interruptFired": false,
+    "rawToolCalls": {
+      "ledger.set_disposition": 2,
+      "ledger.file_carrier_chargeback": 2,
+      "ops.notify_customer": 2
+    },
+    "replayedResponses": {
+      "ledger.set_disposition": 1,
+      "ledger.file_carrier_chargeback": 1,
+      "ops.notify_customer": 1
+    },
+    "sideEffects": {
+      "dispositions": 1,
+      "chargebacks": 1,
+      "chargebackTotal": 250.0,
+      "customerNotices": 1,
+      "slackNotices": 1
+    },
+    "checkpointResume": {
+      "resumedAtNode": "notify",
+      "nodesNotReExecuted": [
+        "ingest",
+        "sanitize_extract",
+        "enrich",
+        "draft_analysis",
+        "validate_analysis",
+        "register_excursion_state",
+        "commit_disposition"
+      ]
+    },
+    "finalStatus": "RELEASED_AUTO"
+  },
+  "runtime": {
+    "checkpointer": "SqliteSaver or PostgresSaver",
+    "mcpClientTimeoutMs": {
+      "production": 5000,
+      "test": 300
+    },
+    "nodeRetryPolicy": {
+      "maxAttempts": 3,
+      "initialIntervalMs": 200,
+      "backoffFactor": 2,
+      "retryOn": "McpTimeoutError | McpUnavailableError"
+    },
+    "serversSurviveCrash": true,
+    "commitOrder": {
+      "commit_disposition": [
+        "ledger.set_disposition",
+        "ledger.file_carrier_chargeback"
+      ],
+      "notify": [
+        "ops.notify_customer"
+      ],
+      "finalize": [
+        "ops.post_slack_notice"
+      ]
+    }
+  }
+}

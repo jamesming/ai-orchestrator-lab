@@ -1,0 +1,12 @@
+To: Lumen Bay Clinical Research <receiving@customer.example>
+From: Corvane Cold Chain Quality <qa-excursions@corvane-cc.example>
+Subject: Shipment SH-90102 (CT-9, lot LOT-CT-9-2602): released after a brief excursion
+
+A temperature excursion was recorded on this shipment (90 min in WAREHOUSE from 2026-12-06T04:30:00Z (8.6 to 9.4 C); 375 min in CARRIER:Polar Wren from 2026-12-06T17:00:00Z (8.9 to 11.8 C)). We evaluated it against the product's stability budget.
+
+Shipment SH-90102: 120 x CT-9, lot LOT-CT-9-2602.
+Temperature excursion: 465 minutes outside 2.0-8.0 C. Stability budget used: 40.63%.
+Disposition: RELEASE.
+No action is needed on your side.
+
+Corvane Cold Chain Quality Assurance, Reno, NV

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0",
+  "matterId": "M-5140",
+  "billingPartner": "P1",
+  "summary": "Nov 2026 invoice $49,575.00 vs $30,000.00 remaining budget (over by $19,575.00). Expert fee $7,500 lacks client pre-approval (OCG limit $1,000).",
+  "riskReasons": [
+    "INVOICE_OVER_AUTO_LIMIT",
+    "OVER_BUDGET",
+    "EXPENSE_NEEDS_PREAPPROVAL"
+  ],
+  "securityFlags": [],
+  "clientDeadline": "2026-12-10 committee meeting",
+  "options": [
+    {
+      "id": "SUBMIT_WITH_BUDGET_REQUEST",
+      "actions": [
+        "ebilling.submit_invoice $49,575.00",
+        "comms.send_client_budget_request +$19,575.00"
+      ]
+    },
+    {
+      "id": "REQUEST_BUDGET_FIRST",
+      "actions": [
+        "comms.send_client_budget_request +$19,575.00 and expense pre-approval",
+        "hold invoice; re-run graph after client reply"
+      ]
+    },
+    {
+      "id": "WRITE_DOWN",
+      "actions": [
+        "edit -> validate -> new packet"
+      ]
+    }
+  ],
+  "recommended": "REQUEST_BUDGET_FIRST",
+  "allowedDecisions": [
+    "approve:<optionId>",
+    "edit",
+    "reject"
+  ],
+  "invoice": {
+    "fees": 42075.0,
+    "expenses": 7500.0,
+    "total": 49575.0,
+    "invoiceHash": "5bd2d17fcb754a3a"
+  },
+  "packetVersion": 2,
+  "packetHash": "50034a70b7f14ce09e0bd482924dd806214b83965603b81ed5574f5ac102a695"
+}

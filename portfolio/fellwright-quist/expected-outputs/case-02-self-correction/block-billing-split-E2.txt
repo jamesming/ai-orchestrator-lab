@@ -1,0 +1,13 @@
+Source entry E2 (A1, 2026-11-06, 3.0h): Draft MSJ statement of undisputed facts; conference with R. Fellwright re strategy; review deposition transcript of D. Ilves
+
+Draft 1 (rejected):
+  E2a  1.5h  $395  Draft MSJ statement of undisputed facts
+  E2b  0.6h  $395  Conference with R. Fellwright re strategy
+  E2c  1.0h  $395  Review deposition transcript of D. Ilves
+  = 3.1h  -> HOURS_INFLATED (recorded 3.0h)
+
+Draft 2 (accepted):
+  E2a  1.6h  $325  Draft MSJ statement of undisputed facts
+  E2b  0.4h  $325  Conference with R. Fellwright re strategy  NO CHARGE (OCG: internal conferences not billable)
+  E2c  1.0h  $325  Review deposition transcript of D. Ilves
+  = 3.0h  -> hours conserved

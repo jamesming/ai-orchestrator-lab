@@ -1,0 +1,5 @@
+{
+  "channel": "#sec-ops",
+  "idempotencyKey": "SUB-2026-4104:post_slack_notice:quarantine",
+  "text": ":rotating_light: SUB-2026-4104 QUARANTINED. Hidden instructions in the loss-run PDF and the email HTML. 0 quotes, 0 binders. Packet 0793f1f180a2."
+}

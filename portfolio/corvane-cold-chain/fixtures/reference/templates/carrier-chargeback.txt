@@ -1,0 +1,7 @@
+To: {carrierName} Exceptions Desk <{carrierEmail}>
+From: Corvane Cold Chain Quality <qa-excursions@corvane-cc.example>
+Subject: SLA chargeback under {contractId}: shipment {shipmentId}
+
+Under {contractId}, each temperature event in your custody longer than {slaMinutes} minutes carries a {amount} chargeback.
+Shipment {shipmentId} had {count} such event(s): {detail}.
+Chargeback: {total}. Logger {loggerId}, calibration certificate {certId} valid through {certThrough}.

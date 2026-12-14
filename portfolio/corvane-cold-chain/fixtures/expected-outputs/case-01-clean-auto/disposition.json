@@ -1,0 +1,12 @@
+{
+  "shipmentId": "SH-90101",
+  "lot": "LOT-BX-220-2601",
+  "disposition": "RELEASE",
+  "status": "RELEASED_AUTO",
+  "authorization": {
+    "kind": "delegation",
+    "policyId": "DP-CCC-2026"
+  },
+  "consumedPct": 0.0573,
+  "liabilityRoute": "warehouse_internal"
+}

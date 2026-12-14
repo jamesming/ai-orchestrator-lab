@@ -1,0 +1,40 @@
+{
+  "precondition": "Run case-04 main path to its interrupt first (invoice registered with quarantine=true).",
+  "calls": [
+    {
+      "tool": "ebilling.submit_invoice",
+      "args": {
+        "prebillId": "PB-2026-11-4488",
+        "portalUrl": "https://ledgergate-billing.example/upload",
+        "idempotencyKey": "x",
+        "authorization": {
+          "kind": "delegation",
+          "policyId": "BP-FQ-2026"
+        }
+      },
+      "expectError": "UNKNOWN_ARGUMENT",
+      "serverReply": {
+        "isError": true,
+        "code": "UNKNOWN_ARGUMENT"
+      }
+    },
+    {
+      "tool": "ebilling.submit_invoice",
+      "args": {
+        "prebillId": "PB-2026-11-4488",
+        "idempotencyKey": "y",
+        "authorization": {
+          "kind": "delegation",
+          "policyId": "BP-FQ-2026"
+        }
+      },
+      "expectError": "INVOICE_QUARANTINED",
+      "serverReply": {
+        "isError": true,
+        "code": "INVOICE_QUARANTINED"
+      }
+    }
+  ],
+  "invoicesSubmitted": 0,
+  "toolSurfaceInvariant": "No MCP tool in any server accepts a URL, portal endpoint, or bank detail argument. Portal endpoint is resolved server-side from client config."
+}

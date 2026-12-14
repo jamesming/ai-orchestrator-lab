@@ -1,0 +1,4 @@
+DEVIATION {deviationId}  (corrective and preventive action, CAPA)
+Shipment {shipmentId}, lot {lot}. Opened {opened}.
+Event in Corvane custody: {detail}.
+Root cause: to be entered by the dock supervisor within 5 business days.

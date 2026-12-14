@@ -1,0 +1,23 @@
+{
+  "shipmentId": "SH-90103",
+  "lot": "LOT-BX-220-2603",
+  "email": {
+    "from": "exceptions@polarwren.example",
+    "subject": "Service exception - SH-90103 - reefer setpoint error",
+    "body": "Driver reports the reefer on PW-5604 was set to -2 C instead of +5 C after a fuel stop in Winnemucca. Corrected after ~2 hrs. Please advise disposition. Polar Wren Exceptions Desk"
+  },
+  "minutes": 105,
+  "lowest": -1.5,
+  "pct": 0.0833,
+  "productValue": 110400,
+  "claim": 50000,
+  "credit": 1260,
+  "unrecovered": 60400,
+  "reasons": [
+    "FREEZE_EVENT",
+    "DESTRUCTION_OVER_DELEGATION",
+    "CARRIER_CLAIM_REQUIRES_APPROVAL",
+    "CREDIT_OVER_DELEGATION"
+  ],
+  "summary": "Freeze to -1.5 C for 30 min (105 min below 2.0 C total) in Polar Wren custody. Label: any exposure below 0 C = discard. 60 kits, $110,400.00."
+}

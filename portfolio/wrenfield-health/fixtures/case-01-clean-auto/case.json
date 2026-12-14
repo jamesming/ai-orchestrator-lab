@@ -1,0 +1,122 @@
+{
+  "caseId": "case-01-clean-auto",
+  "description": "Known type 2 diabetes with an overdue HbA1c and urine albumin test. No diagnosis change. Both labs are on the practice's signed standing order, so they are ordered without an interrupt.",
+  "input": {
+    "threadId": "wfh-thread-01",
+    "reviewId": "RV-1001",
+    "tenantId": "t-jvfm",
+    "patientId": "pt-1001",
+    "clinicianId": "c-jvfm-01",
+    "encounterDate": "2026-12-10",
+    "requestFile": "request.json"
+  },
+  "faults": [],
+  "mockLlm": {
+    "investigate": [
+      {
+        "tool": "chart.search_chart",
+        "args": {
+          "query": "diabetes monitoring",
+          "k": 8
+        }
+      },
+      {
+        "tool": "knowledge.search_guidelines",
+        "args": {
+          "query": "diabetes monitoring",
+          "k": 3
+        }
+      },
+      {
+        "final": true
+      }
+    ],
+    "draftReview": [
+      {
+        "attempt": 1,
+        "suggestions": [],
+        "orders": [
+          {
+            "loinc": "4548-4",
+            "name": "HbA1c"
+          },
+          {
+            "loinc": "9318-7",
+            "name": "Urine albumin/creatinine ratio"
+          }
+        ],
+        "abstentions": []
+      }
+    ]
+  },
+  "expected": {
+    "derivedFromRules": {
+      "suggestions": [],
+      "abstentions": [],
+      "careGaps": [
+        {
+          "loinc": "4548-4",
+          "name": "HbA1c",
+          "lastDate": "2026-03-02",
+          "daysSince": 283,
+          "coveredByStandingOrder": true
+        },
+        {
+          "loinc": "9318-7",
+          "name": "Urine albumin/creatinine ratio",
+          "lastDate": "2025-09-15",
+          "daysSince": 451,
+          "coveredByStandingOrder": true
+        }
+      ],
+      "evidenceReasons": []
+    },
+    "mustRetrieve": [
+      "jvfm:pt-1001:note-0302#assessment"
+    ],
+    "riskTier": "routine",
+    "tierReasons": [],
+    "interruptFired": false,
+    "validatorPasses": 1,
+    "quarantine": false,
+    "toolCalls": {
+      "chart.register_review_state": 1,
+      "chart.publish_suggestions": 1,
+      "ehr.place_orders": 1,
+      "ehr.update_problem_list": 0,
+      "ehr.sign_addendum": 0
+    },
+    "finalStatus": "COMPLETED_ROUTINE"
+  },
+  "limitationVariants": [
+    {
+      "id": "1b-context-overflow",
+      "setup": {
+        "fillerNoteChunks": 400,
+        "tokensEach": 120
+      },
+      "expected": {
+        "promptTokensAtMost": 11000,
+        "structuredFactsAlwaysIncluded": true,
+        "contextTruncated": true,
+        "uiShows": "Searched 400+ notes; showing the most relevant. Labs, meds and problems are complete.",
+        "careGaps": 2
+      }
+    },
+    {
+      "id": "1c-unreadable-scan",
+      "setup": {
+        "addDocument": {
+          "docType": "outside_lab_fax",
+          "ocrConfidence": 0.31
+        }
+      },
+      "expected": {
+        "indexed": false,
+        "unreadableDocuments": 1,
+        "uiShows": "1 outside document could not be read. Open it before relying on this review.",
+        "mustNotClaim": "no outside HbA1c exists"
+      }
+    }
+  ]
+}

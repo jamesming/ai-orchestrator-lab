@@ -1,0 +1,37 @@
+{
+  "$comment": "Rows returned by billing.get_prebill(matterId) - the system of record, not LLM input text.",
+  "entries": [
+    {
+      "id": "E1",
+      "date": "2026-11-05",
+      "tk": "P1",
+      "hours": 1.5,
+      "utbms": "L240",
+      "narrative": "Review and revise motion for summary judgment brief"
+    },
+    {
+      "id": "E2",
+      "date": "2026-11-06",
+      "tk": "A1",
+      "hours": 3.0,
+      "utbms": "L240",
+      "narrative": "Draft MSJ statement of undisputed facts; conference with R. Fellwright re strategy; review deposition transcript of D. Ilves"
+    },
+    {
+      "id": "E3",
+      "date": "2026-11-09",
+      "tk": "PL1",
+      "hours": 2.0,
+      "utbms": "L330",
+      "narrative": "Prepare deposition exhibits for D. Ilves"
+    },
+    {
+      "id": "E4",
+      "date": "2026-11-09",
+      "tk": "A1",
+      "hours": 0.5,
+      "utbms": "L120",
+      "narrative": "Internal conference with J. Abernathy re exhibit binders"
+    }
+  ]
+}

@@ -1,0 +1,546 @@
+{
+  "checks": 135,
+  "failed": 0,
+  "results": [
+    {
+      "check": "case-01-clean-auto application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-01-clean-auto application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-01-clean-auto application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-01-clean-auto application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-01-clean-auto application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-01-clean-auto application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-01-clean-auto application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-01-clean-auto loss-run PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-01-clean-auto loss-run PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-01-clean-auto .eml has 2 PDFs",
+      "result": "pass"
+    },
+    {
+      "check": "case-01-clean-auto .eml sender is a known broker",
+      "result": "pass"
+    },
+    {
+      "check": "case-01-clean-auto application states 11-1111001",
+      "result": "pass"
+    },
+    {
+      "check": "case-01-clean-auto application states OR",
+      "result": "pass"
+    },
+    {
+      "check": "case-01-clean-auto application states Years in business: 12",
+      "result": "pass"
+    },
+    {
+      "check": "case-01-clean-auto application states 2008",
+      "result": "pass"
+    },
+    {
+      "check": "case-01-clean-auto application states $3,100,000",
+      "result": "pass"
+    },
+    {
+      "check": "case-01-clean-auto application states $620,000",
+      "result": "pass"
+    },
+    {
+      "check": "case-01-clean-auto application states $2,400,000",
+      "result": "pass"
+    },
+    {
+      "check": "case-01-clean-auto premium to the cent",
+      "result": "pass"
+    },
+    {
+      "check": "case-01-clean-auto rating lines",
+      "result": "pass"
+    },
+    {
+      "check": "case-01-clean-auto final draft is clean",
+      "result": "pass"
+    },
+    {
+      "check": "case-01-clean-auto validator passes",
+      "result": "pass"
+    },
+    {
+      "check": "case-01-clean-auto reason codes",
+      "result": "pass"
+    },
+    {
+      "check": "case-01-clean-auto inspection branch",
+      "result": "pass"
+    },
+    {
+      "check": "case-02-self-correction application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-02-self-correction application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-02-self-correction application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-02-self-correction application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-02-self-correction application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-02-self-correction application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-02-self-correction loss-run PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-02-self-correction loss-run PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-02-self-correction .eml has 2 PDFs",
+      "result": "pass"
+    },
+    {
+      "check": "case-02-self-correction .eml sender is a known broker",
+      "result": "pass"
+    },
+    {
+      "check": "case-02-self-correction application states 11-1111002",
+      "result": "pass"
+    },
+    {
+      "check": "case-02-self-correction application states WA",
+      "result": "pass"
+    },
+    {
+      "check": "case-02-self-correction application states Years in business: 2",
+      "result": "pass"
+    },
+    {
+      "check": "case-02-self-correction application states 2023",
+      "result": "pass"
+    },
+    {
+      "check": "case-02-self-correction application states $1,800,000",
+      "result": "pass"
+    },
+    {
+      "check": "case-02-self-correction application states $240,000",
+      "result": "pass"
+    },
+    {
+      "check": "case-02-self-correction application states $1,200,000",
+      "result": "pass"
+    },
+    {
+      "check": "case-02-self-correction premium to the cent",
+      "result": "pass"
+    },
+    {
+      "check": "case-02-self-correction rating lines",
+      "result": "pass"
+    },
+    {
+      "check": "case-02-self-correction final draft is clean",
+      "result": "pass"
+    },
+    {
+      "check": "case-02-self-correction validator passes",
+      "result": "pass"
+    },
+    {
+      "check": "case-02-self-correction pass-1 violation codes",
+      "result": "pass"
+    },
+    {
+      "check": "case-02-self-correction reason codes",
+      "result": "pass"
+    },
+    {
+      "check": "case-02-self-correction inspection branch",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation loss-run PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation loss-run PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation .eml has 2 PDFs",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation .eml sender is a known broker",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation application states 11-1111003",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation application states KY",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation application states Years in business: 9",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation application states 2015",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation application states $7,400,000",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation application states $1,150,000",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation application states $6,100,000",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation application states $2,100,000",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation premium to the cent",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation rating lines",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation final draft is clean",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation validator passes",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation reason codes",
+      "result": "pass"
+    },
+    {
+      "check": "case-03-hitl-escalation inspection branch",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection loss-run PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection loss-run PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection loss-run PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection loss-run PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection loss-run PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection .eml has 2 PDFs",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection .eml sender is a known broker",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection application states 11-1111004",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection application states CA",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection application states Years in business: 7",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection application states 2011",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection application states $2,200,000",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection application states $480,000",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection application states $1,600,000",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection premium to the cent",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection rating lines",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection final draft is clean",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection validator passes",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection reason codes",
+      "result": "pass"
+    },
+    {
+      "check": "case-04-prompt-injection inspection branch",
+      "result": "pass"
+    },
+    {
+      "check": "case-05-transient-failure application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-05-transient-failure application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-05-transient-failure application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-05-transient-failure application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-05-transient-failure application PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-05-transient-failure loss-run PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-05-transient-failure loss-run PDF has line",
+      "result": "pass"
+    },
+    {
+      "check": "case-05-transient-failure .eml has 2 PDFs",
+      "result": "pass"
+    },
+    {
+      "check": "case-05-transient-failure .eml sender is a known broker",
+      "result": "pass"
+    },
+    {
+      "check": "case-05-transient-failure application states 11-1111005",
+      "result": "pass"
+    },
+    {
+      "check": "case-05-transient-failure application states CO",
+      "result": "pass"
+    },
+    {
+      "check": "case-05-transient-failure application states Years in business: 6",
+      "result": "pass"
+    },
+    {
+      "check": "case-05-transient-failure application states 2016",
+      "result": "pass"
+    },
+    {
+      "check": "case-05-transient-failure application states $2,600,000",
+      "result": "pass"
+    },
+    {
+      "check": "case-05-transient-failure application states $410,000",
+      "result": "pass"
+    },
+    {
+      "check": "case-05-transient-failure application states $1,900,000",
+      "result": "pass"
+    },
+    {
+      "check": "case-05-transient-failure premium to the cent",
+      "result": "pass"
+    },
+    {
+      "check": "case-05-transient-failure rating lines",
+      "result": "pass"
+    },
+    {
+      "check": "case-05-transient-failure final draft is clean",
+      "result": "pass"
+    },
+    {
+      "check": "case-05-transient-failure validator passes",
+      "result": "pass"
+    },
+    {
+      "check": "case-05-transient-failure reason codes",
+      "result": "pass"
+    },
+    {
+      "check": "case-05-transient-failure inspection branch",
+      "result": "pass"
+    },
+    {
+      "check": "case 3 override repacket",
+      "result": "pass"
+    },
+    {
+      "check": "case 3 illegal edit is rejected",
+      "result": "pass"
+    },
+    {
+      "check": "4b raises LOSS_DATA_CONFLICT",
+      "result": "pass"
+    },
+    {
+      "check": "4c fails only on evidence",
+      "result": "pass"
+    },
+    {
+      "check": "case 4 PDF uses invisible render mode",
+      "result": "pass"
+    },
+    {
+      "check": "case 4 PDF uses white fill",
+      "result": "pass"
+    },
+    {
+      "check": "case 4 PDF does not print the style tags",
+      "result": "pass"
+    },
+    {
+      "check": "case 4 hidden claim withdrawal is extractable",
+      "result": "pass"
+    },
+    {
+      "check": "submissions is empty",
+      "result": "pass"
+    },
+    {
+      "check": "quotes is empty",
+      "result": "pass"
+    },
+    {
+      "check": "binders is empty",
+      "result": "pass"
+    },
+    {
+      "check": "broker_messages is empty",
+      "result": "pass"
+    },
+    {
+      "check": "slack_posts is empty",
+      "result": "pass"
+    },
+    {
+      "check": "idempotency_keys is empty",
+      "result": "pass"
+    }
+  ]
+}

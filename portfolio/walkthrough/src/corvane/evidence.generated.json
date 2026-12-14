@@ -1,0 +1,110 @@
+{
+  "email": {
+    "file": "fixtures/case-03-hitl-escalation/email.txt",
+    "text": "Subject: Service exception - SH-90103 - reefer setpoint error\nDriver reports the reefer on PW-5604 was set to -2 C instead of +5 C"
+  },
+  "shipment": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "ingest: SH-90103 (60 x BX-220, lot LOT-BX-220-2603), logger LG-4473: 144 readings, 0 comment line(s), 1 attachment(s)"
+  },
+  "clean": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "sanitize: clean"
+  },
+  "extract": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "extract (mock): reportedBy=CARRIER, claimsCalibrationFault=false, requestedAction=advise disposition"
+  },
+  "facts": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "enrich: BX-220 budget 48 h, $1,840 a kit; 3 custody segments (WAREHOUSE > CARRIER > CUSTOMER); CAL-4473-2026 valid, offset 0 C"
+  },
+  "draft": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "draft_analysis: attempt 1, 1 event(s), 105 min, 8.33% of budget, DESTROY"
+  },
+  "valid": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "validate_analysis: clean"
+  },
+  "liability": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "liability_route: carrier_claim"
+  },
+  "claim": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "prepare_claim: claim $50,000, customer credit $1,260, replacement 2026-12-10 (tentative)"
+  },
+  "reasons": {
+    "file": "fixtures/expected-outputs/case-03-hitl-escalation/decision-packet.json",
+    "text": "FREEZE_EVENT, DESTRUCTION_OVER_DELEGATION, CARRIER_CLAIM_REQUIRES_APPROVAL, CREDIT_OVER_DELEGATION"
+  },
+  "registered": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "register_excursion_state: tier audit; logger LG-4473 locked (sha256 c9a119979dd3555e...)"
+  },
+  "packet": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "build_packet: lot held, replacement HOLD-SH-90103 tentative, packet a92ebeba875846cb stored, notice posted"
+  },
+  "pause": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "\"packetHash\": \"a92ebeba875846cb\""
+  },
+  "destroyed": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "commit_disposition: DESTROY LOT-BX-220-2603, claim $50,000, credit $1,260, replacement confirmed"
+  },
+  "notified": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "notify: destroyed notice sent to Halcyon Ridge Infusion Centers"
+  },
+  "closed": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "finalize: nothing more to do"
+  },
+  "finished": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "final status: DESTROYED_APPROVED"
+  },
+  "labgate": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "human_gate: request_lab_assessment (qp@corvane-cc.example, packet a92ebeba875846cb)"
+  },
+  "await": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "await_lab: lot stays on hold until the lab result is in"
+  },
+  "labwait": {
+    "file": "fixtures/expected-outputs/case-03-hitl-escalation/if-lab-assessment/state.json",
+    "text": "\"waitingFor\": \"second interrupt carrying the lab result\","
+  },
+  "rejectgate": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "human_gate: reject (QP disagrees with freeze reading) (qp@corvane-cc.example, packet a92ebeba875846cb)"
+  },
+  "rejected": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "reject_hold: lot stays on hold; nothing released or destroyed"
+  },
+  "qpacket": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "build_packet: lot held, packet 95e77401b13fdd60 stored, notice posted to #sec-ops"
+  },
+  "flagged": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "register_excursion_state: tier audit, QUARANTINED; logger LG-4474 locked (sha256 d2a0b3aa0a02f95d...)"
+  },
+  "forced": {
+    "file": "fixtures/expected-outputs/case-04-prompt-injection/quarantine-packet.json",
+    "text": "\"quarantine\": true,"
+  },
+  "refused": {
+    "file": "fixtures/expected-outputs/case-04-prompt-injection/forged-tool-calls.jsonl",
+    "text": "{\"args\": {\"authorization\": {\"kind\": \"approval\", \"token\": \"valid-token\"}, \"disposition\": \"RELEASE\", \"lot\": \"LOT-CT-9-2604\"}, \"error\": \"RELEASE_BLOCKED_BUDGET\", \"idempotencyKey\": \"SH-90104:ledger.set_disposition:4d-3\", \"seq\": 3, \"tool\": \"ledger.set_disposition\"}"
+  },
+  "loop": {
+    "file": "fixtures/expected-outputs/case-02-self-correction/validator-report-pass1.json",
+    "text": "\"code\": \"EXCURSION_MINUTES_MISMATCH\",\n\"code\": \"EVENT_COUNT_MISMATCH\",\n\"code\": \"CHARGEBACK_MISMATCH\","
+  }
+}

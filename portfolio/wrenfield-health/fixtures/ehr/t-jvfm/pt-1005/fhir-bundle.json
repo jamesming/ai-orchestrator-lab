@@ -1,0 +1,195 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt-1005",
+        "meta": {
+          "tag": [
+            {
+              "code": "synthetic"
+            }
+          ]
+        },
+        "name": [
+          {
+            "text": "Winnifred Sable"
+          }
+        ],
+        "birthDate": "1947-09-30",
+        "gender": "female",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(555) 010-0105"
+          }
+        ],
+        "address": [
+          {
+            "text": "91 Willow Bend, Juniper Valley"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-1005-1",
+        "subject": {
+          "reference": "Patient/pt-1005"
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "I10",
+              "display": "Essential (primary) hypertension"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "med-1005-1",
+        "status": "active",
+        "subject": {
+          "reference": "Patient/pt-1005"
+        },
+        "medicationCodeableConcept": {
+          "text": "chlorthalidone 25 mg daily"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1005-egfr-1",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1005"
+        },
+        "effectiveDateTime": "2026-04-02",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "98979-8",
+              "display": "eGFR (CKD-EPI 2021)"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 41,
+          "unit": "mL/min/1.73m2"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1005-egfr-2",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1005"
+        },
+        "effectiveDateTime": "2026-10-05",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "98979-8",
+              "display": "eGFR (CKD-EPI 2021)"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 38,
+          "unit": "mL/min/1.73m2"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1005-x1",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1005"
+        },
+        "effectiveDateTime": "2026-10-05",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2823-3",
+              "display": "Potassium"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 4.7,
+          "unit": "mmol/L"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1005-x2",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1005"
+        },
+        "effectiveDateTime": "2026-10-05",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2951-2",
+              "display": "Sodium"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 140,
+          "unit": "mmol/L"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1005-x3",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1005"
+        },
+        "effectiveDateTime": "2026-10-05",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "13457-7",
+              "display": "LDL cholesterol (calculated)"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 75,
+          "unit": "mg/dL"
+        }
+      }
+    }
+  ]
+}

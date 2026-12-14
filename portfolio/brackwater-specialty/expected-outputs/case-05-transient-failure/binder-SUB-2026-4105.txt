@@ -1,0 +1,20 @@
+BRACKWATER SPECIALTY UNDERWRITERS - BINDER OF INSURANCE
+Carrier: Granite Ferry Insurance Co. (fictional)
+
+Binder:     B-SUB-2026-4105
+Insured:    Fenland Brewing Co.   FEIN 11-1111005
+Effective:  2027-01-01
+Authority:  Authority grant AG-2026-BRK, automated lane
+
+  Coverage                Basis   Rate  Factor    Mod        Amount
+  PROPERTY loc 1  $1,900,000.00   0.38    1.00            $7,220.00
+  GL              $2,600,000.00   1.85    1.00    -5%     $4,569.50
+  LIQUOR            $410,000.00   6.50    1.00    -5%     $2,531.75
+
+Premium         $14,321.25
+Tax (illustrative) $429.64
+Policy fee      $250.00
+TOTAL DUE       $15,000.89
+
+Subject to: none
+Fictitious demo document. It binds nothing.

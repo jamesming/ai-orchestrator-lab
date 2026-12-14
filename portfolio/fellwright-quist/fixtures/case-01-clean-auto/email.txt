@@ -1,0 +1,7 @@
+From: billing-scheduler@fellwrightquist.example
+To: prebill-agent@fellwrightquist.example
+Date: Tue, 1 Dec 2026 06:00:00 -0800
+Subject: [PREBILL] M-4410 Juniper Crest Foods - November 2026 - ready for review
+
+Pre-bill PB-2026-11-4410 generated from time entries. Client thread has no
+new correspondence this period.

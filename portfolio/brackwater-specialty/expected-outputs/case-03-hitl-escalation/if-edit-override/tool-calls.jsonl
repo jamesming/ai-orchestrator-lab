@@ -1,0 +1,8 @@
+{"seq": 1, "node": "human_gate", "tool": "HUMAN_DECISION", "writeClass": "-", "submissionId": "SUB-2026-4103", "decision": "edit", "patch": {"scheduleMod": 0.1, "source": "OVR-HUMAN-senior-uw", "reason": "Unsprinklered rickhouse, barrel density"}}
+{"seq": 2, "node": "apply_human_edit", "tool": "deterministic.apply_human_edit", "writeClass": "-", "submissionId": "SUB-2026-4103"}
+{"seq": 3, "node": "validate_rating", "tool": "deterministic.validate_rating", "writeClass": "-", "submissionId": "SUB-2026-4103", "violations": []}
+{"seq": 4, "node": "register_submission_state", "tool": "rating.register_submission_state", "writeClass": "W1", "submissionId": "SUB-2026-4103", "idempotencyKey": "SUB-2026-4103:register_submission_state:v2", "quarantine": false}
+{"seq": 5, "node": "route_authority", "tool": "deterministic.route_authority", "writeClass": "-", "submissionId": "SUB-2026-4103", "riskTier": "audit", "reasons": ["CLASS_REFER", "PREMIUM_OVER_AUTHORITY", "TIV_OVER_LOCATION_LIMIT", "LOSS_OVER_THRESHOLD", "TOTAL_INCURRED_OVER_THRESHOLD", "INSPECTION_STALE"]}
+{"seq": 6, "node": "build_decision_packet", "tool": "rating.record_decision_packet", "writeClass": "W1", "submissionId": "SUB-2026-4103", "idempotencyKey": "SUB-2026-4103:record_decision_packet:723f9221f4c5", "packetHash": "723f9221f4c5bb86f170d5981bd1e39fa0bfa5405409e991030dcb2f88fdb19c"}
+{"seq": 7, "node": "build_decision_packet", "tool": "comms.post_slack_notice", "writeClass": "W1", "submissionId": "SUB-2026-4103", "idempotencyKey": "SUB-2026-4103:post_slack_notice:referral", "channel": "#senior-uw", "replayed": true}
+{"seq": 8, "node": "human_gate", "tool": "INTERRUPT", "writeClass": "-", "submissionId": "SUB-2026-4103", "waitingFor": "senior-uw", "oldToken": "rejected: PACKET_HASH_MISMATCH"}

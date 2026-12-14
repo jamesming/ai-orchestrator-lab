@@ -1,0 +1,16 @@
+BRACKWATER SPECIALTY UNDERWRITERS - QUOTE (non-binding)
+Carrier: Granite Ferry Insurance Co. (fictional)
+
+Submission: {submissionId}          Quote: Q-{submissionId}
+Insured:    {insured}
+Effective:  {effectiveDate}
+
+{ratingTable}
+
+Premium         {premium}
+Tax (illustrative) {tax}
+Policy fee      {policyFee}
+TOTAL DUE       {totalDue}
+
+Subject to: {subjectivities}
+This quote is not a binder. No coverage exists until a binder is issued.

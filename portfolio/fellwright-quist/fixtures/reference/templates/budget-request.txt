@@ -1,0 +1,12 @@
+From: {partnerName} <{partnerEmail}>
+To: {contactName} <{contactEmail}>
+Subject: Budget increase request - {matterId} {matterName}
+
+Dear {contactName},
+
+We request an increase of {requestedIncrease} to the approved budget for {matterId}, for the period through trial.
+Basis: {basis}.
+Current remaining budget: {budgetRemaining}. November invoice: {invoiceTotal}.
+{expenseNote}We would be grateful for the committee's decision by {dueToClientBy}.
+
+{partnerName}, Billing Partner, Fellwright & Quist LLP

@@ -1,0 +1,178 @@
+{
+  "caseId": "case-02-self-correction",
+  "description": "First draft uses WA territory 1.00 instead of 1.05, stacks a 5-year loss-free credit the insured can't have (2 years in business), and goes past the -25% schedule cap. The validator rejects it; the second draft passes and binds in the auto lane.",
+  "input": {
+    "threadId": "bw-thread-0002",
+    "submissionId": "SUB-2026-4102",
+    "receivedAt": "2026-12-08T21:12:44Z",
+    "emailFile": "email.txt",
+    "attachments": [
+      "application.pdf.txt",
+      "loss-run.pdf.txt"
+    ]
+  },
+  "faults": [],
+  "mockLlm": {
+    "extract": {
+      "insured": "Ridgeback Cider Co.",
+      "fein": "11-1111002",
+      "state": "WA",
+      "class": "cidery",
+      "locations": [
+        {
+          "address": "Wenatchee, WA",
+          "tiv": 1200000,
+          "constr": "frame",
+          "sprinklered": true
+        }
+      ],
+      "annualSales": 1800000,
+      "liquorReceipts": 240000,
+      "yearsInBusiness": 2,
+      "centralStationAlarm": true,
+      "wiringYear": 2023,
+      "brokerLossRun": [],
+      "effectiveDate": "2027-01-01",
+      "bindRequested": true
+    },
+    "draftRating": [
+      {
+        "attempt": 1,
+        "scheduleCredits": [
+          "SPRINKLER",
+          "CENTRAL_ALARM",
+          "LOSS_FREE_5YR"
+        ],
+        "lines": [
+          {
+            "coverage": "PROPERTY",
+            "location": 1,
+            "amount": 5100.0
+          },
+          {
+            "coverage": "GL",
+            "territory": 1.0,
+            "scheduleMod": -0.3,
+            "amount": 2142.0
+          },
+          {
+            "coverage": "LIQUOR",
+            "territory": 1.0,
+            "scheduleMod": -0.3,
+            "amount": 1092.0
+          }
+        ],
+        "totals": {
+          "premium": 8334.0,
+          "tax": 166.68,
+          "policyFee": 250.0,
+          "totalDue": 8750.68
+        }
+      },
+      {
+        "attempt": 2,
+        "scheduleCredits": [
+          "SPRINKLER",
+          "CENTRAL_ALARM"
+        ],
+        "lines": [
+          {
+            "coverage": "PROPERTY",
+            "location": 1,
+            "basis": 1200000,
+            "rate": 0.34,
+            "factor": 1.25,
+            "amount": 5100.0
+          },
+          {
+            "coverage": "GL",
+            "basis": 1800000,
+            "rate": 1.7,
+            "territory": 1.05,
+            "base": 3213.0,
+            "scheduleMod": -0.15,
+            "amount": 2731.05
+          },
+          {
+            "coverage": "LIQUOR",
+            "basis": 240000,
+            "rate": 6.5,
+            "territory": 1.05,
+            "base": 1638.0,
+            "scheduleMod": -0.15,
+            "amount": 1392.3
+          }
+        ],
+        "totals": {
+          "premium": 9223.35,
+          "tax": 184.47,
+          "policyFee": 250.0,
+          "totalDue": 9657.82,
+          "mgaCommission": 1660.2
+        }
+      }
+    ]
+  },
+  "expected": {
+    "inspectionRoute": "on_file",
+    "validatorPasses": 2,
+    "revisions": 1,
+    "violationsOnPass1": [
+      {
+        "code": "TERRITORY_FACTOR_MISMATCH",
+        "coverage": [
+          "GL",
+          "LIQUOR"
+        ],
+        "expected": 1.05,
+        "got": 1.0
+      },
+      {
+        "code": "CREDIT_WITHOUT_EVIDENCE",
+        "item": "LOSS_FREE_5YR",
+        "detail": "yearsInBusiness=2 < 5"
+      },
+      {
+        "code": "SCHEDULE_MOD_OUT_OF_RANGE",
+        "expected": "[-0.25, 0.25]",
+        "got": -0.3
+      }
+    ],
+    "violationsOnPass2": [],
+    "riskTier": "auto",
+    "tierReasons": [],
+    "interruptFired": false,
+    "premium": {
+      "premium": 9223.35,
+      "tax": 184.47,
+      "policyFee": 250.0,
+      "totalDue": 9657.82,
+      "mgaCommission": 1660.2
+    },
+    "toolCalls": {
+      "rating.register_submission_state": 1,
+      "rating.issue_quote": 1,
+      "rating.issue_binder": 1,
+      "comms.send_to_broker": 1,
+      "comms.post_slack_notice": 1
+    },
+    "finalStatus": "BOUND_AUTO"
+  },
+  "variant_exhaustion": {
+    "mockLlmRepeatsAttempt": 1,
+    "expected": {
+      "validatorPasses": 4,
+      "revisions": 3,
+      "riskTier": "audit",
+      "tierReasons": [
+        "VALIDATOR_EXHAUSTED"
+      ],
+      "interruptFired": true,
+      "writesBeforeInterrupt": {
+        "rating.register_submission_state": 1,
+        "rating.record_decision_packet": 1,
+        "commitmentWrites(W2/W3)": 0
+      }
+    }
+  }
+}

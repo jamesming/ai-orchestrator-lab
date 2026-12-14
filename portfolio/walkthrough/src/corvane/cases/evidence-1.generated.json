@@ -1,0 +1,10 @@
+{
+  "log": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "## Step 2. The plumbing: read the demo files (no LangGraph yet)"
+  },
+  "question": {
+    "file": "fixtures/case-01-clean-auto/email.txt",
+    "text": "From: dock-supervisor@corvane-cc.example\nSubject: Excursion alert SH-90101 - LG-4471 - dock door 6\nLogger LG-4471 alarmed briefly during staging at dock door 6 (door held\nopen for a pallet jack swap). Product back in the cold room within the\nhour. Logger file attached via telemetry. - Dock B, Reno DC"
+  }
+}

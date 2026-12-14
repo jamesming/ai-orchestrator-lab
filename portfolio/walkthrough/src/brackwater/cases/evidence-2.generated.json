@@ -1,0 +1,10 @@
+{
+  "log": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "## Step 2. The plumbing: read the demo files (no LangGraph yet)"
+  },
+  "question": {
+    "file": "fixtures/case-02-self-correction/email.txt",
+    "text": "From: Marco Ishikawa <marco@pacificpour.example>\nSubject: Ridgeback Cider - new business - please bind 1/1\nRidgeback Cider Co., Wenatchee WA. Opened in 2024 so only 2 years of\nhistory, no claims. Fully sprinklered, central-station alarm monitored.\nPlease apply whatever credits you can and bind eff 1/1/2027."
+  }
+}

@@ -1,0 +1,4 @@
+{"seq": 1, "node": "human_gate", "tool": "HUMAN_DECISION", "writeClass": "-", "submissionId": "SUB-2026-4103", "decision": "reject", "reason": "Rickhouse protection inadequate"}
+{"seq": 2, "node": "decline", "tool": "inspection.release_slot", "writeClass": "W1", "submissionId": "SUB-2026-4103", "idempotencyKey": "SUB-2026-4103:release_slot:v1", "inspectorId": "INSP-07", "date": "2026-12-15"}
+{"seq": 3, "node": "decline", "tool": "comms.send_to_broker", "writeClass": "W3", "submissionId": "SUB-2026-4103", "idempotencyKey": "SUB-2026-4103:send_to_broker:declination", "docType": "declination", "authorization": {"kind": "approval", "token": "7988fe74648403df..."}}
+{"seq": 4, "node": "finalize", "tool": "comms.post_slack_notice", "writeClass": "W1", "submissionId": "SUB-2026-4103", "idempotencyKey": "SUB-2026-4103:post_slack_notice:declined", "channel": "#underwriting"}

@@ -1,0 +1,21 @@
+BRACKWATER SPECIALTY UNDERWRITERS - BINDER OF INSURANCE
+Carrier: Granite Ferry Insurance Co. (fictional)
+
+Binder:     B-SUB-2026-4103
+Insured:    Copperhollow Distilling LLC   FEIN 11-1111003
+Effective:  2027-01-01
+Authority:  Senior underwriter approval (token bound to the decision packet hash)
+
+  Coverage                Basis   Rate  Factor    Mod        Amount
+  PROPERTY loc 1  $6,100,000.00   0.62    0.85           $32,147.00
+  PROPERTY loc 2  $2,100,000.00   0.62    1.00           $13,020.00
+  GL              $7,400,000.00   2.10    0.95   +10%    $16,239.30
+  LIQUOR          $1,150,000.00   6.50    0.95   +10%     $7,811.38
+
+Premium         $69,217.68
+Tax (illustrative) $2,076.53
+Policy fee      $250.00
+TOTAL DUE       $71,544.21
+
+Subject to: Satisfactory loss-control inspection (tentative 2026-12-15, INSP-07); Hot-work and still-room fire controls confirmed in writing
+Fictitious demo document. It binds nothing.

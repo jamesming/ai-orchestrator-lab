@@ -1,0 +1,3 @@
+{"seq": 1, "node": "human_gate", "tool": "RESUME", "writeClass": "-", "prebillId": "PB-2026-11-5140", "decision": "approve", "option": "REQUEST_BUDGET_FIRST", "approver": "P1"}
+{"seq": 2, "node": "send_client_budget_request", "tool": "comms.send_client_budget_request", "writeClass": "W3", "prebillId": "PB-2026-11-5140", "idempotencyKey": "PB-2026-11-5140:budget_request:v1", "amount": 22500.0, "to": "cbrandvold@harborlinemutual.example", "authorization": "approval:P1:56637380c43bc4c5"}
+{"seq": 3, "node": "finalize", "tool": "STATUS", "writeClass": "-", "prebillId": "PB-2026-11-5140", "finalStatus": "HELD_PENDING_BUDGET"}

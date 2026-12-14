@@ -1,0 +1,340 @@
+{
+  "ingest": {
+    "file": "src/corvane/nodes/ingest.ts",
+    "note": "",
+    "fn": "ingest",
+    "uses": [
+      {
+        "path": "src/corvane/lib/data.ts",
+        "names": [
+          "getShipment",
+          "loadCase",
+          "parseLogger"
+        ]
+      },
+      {
+        "path": "src/corvane/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "sanitize": {
+    "file": "src/corvane/nodes/sanitize.ts",
+    "note": "",
+    "fn": "sanitize",
+    "uses": [
+      {
+        "path": "src/corvane/lib/data.ts",
+        "names": [
+          "db"
+        ]
+      },
+      {
+        "path": "src/corvane/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "extract": {
+    "file": "src/corvane/nodes/extract.ts",
+    "note": "",
+    "fn": "extract",
+    "uses": [
+      {
+        "path": "src/corvane/lib/data.ts",
+        "names": [
+          "mockFor"
+        ]
+      },
+      {
+        "path": "src/corvane/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "enrich": {
+    "file": "src/corvane/nodes/enrich.ts",
+    "note": "",
+    "fn": "enrich",
+    "uses": [
+      {
+        "path": "src/corvane/lib/data.ts",
+        "names": [
+          "getCustody",
+          "getSku"
+        ]
+      },
+      {
+        "path": "src/corvane/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/corvane/lib/calibration.ts",
+        "names": [
+          "Calibration"
+        ]
+      },
+      {
+        "path": "src/corvane/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "draft_analysis": {
+    "file": "src/corvane/nodes/draft.ts",
+    "note": "",
+    "fn": "draftAnalysis",
+    "uses": [
+      {
+        "path": "src/corvane/lib/data.ts",
+        "names": [
+          "mockFor"
+        ]
+      },
+      {
+        "path": "src/corvane/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "validate_analysis": {
+    "file": "src/corvane/nodes/validate.ts",
+    "note": "",
+    "fn": "validateAnalysis",
+    "uses": [
+      {
+        "path": "src/corvane/lib/data.ts",
+        "names": [
+          "getContract"
+        ]
+      },
+      {
+        "path": "src/corvane/lib/rules.ts",
+        "names": [
+          "analyze",
+          "findEvents",
+          "validate"
+        ]
+      },
+      {
+        "path": "src/corvane/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "liability_route": {
+    "file": "src/corvane/nodes/liability.ts",
+    "note": "",
+    "fn": "liabilityRoute",
+    "uses": [
+      {
+        "path": "src/corvane/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "prepare_claim": {
+    "file": "src/corvane/nodes/liability.ts",
+    "note": "",
+    "fn": "prepareClaim",
+    "uses": [
+      {
+        "path": "src/corvane/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "route_disposition": {
+    "file": "src/corvane/nodes/authority.ts",
+    "note": "",
+    "fn": "routeDisposition",
+    "uses": [
+      {
+        "path": "src/corvane/lib/data.ts",
+        "names": [
+          "getPolicy"
+        ]
+      },
+      {
+        "path": "src/corvane/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "register_excursion_state": {
+    "file": "src/corvane/nodes/register.ts",
+    "note": "",
+    "fn": "registerState",
+    "uses": [
+      {
+        "path": "src/corvane/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/corvane/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "commit_disposition": {
+    "file": "src/corvane/nodes/commit.ts",
+    "note": "As of step 14. The two FAULT switches do nothing unless the FAULT variable is set.",
+    "fn": "commitDisposition",
+    "uses": [
+      {
+        "path": "src/corvane/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/corvane/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "notify": {
+    "file": "src/corvane/nodes/commit.ts",
+    "note": "As of step 14. The two FAULT switches do nothing unless the FAULT variable is set.",
+    "fn": "notify",
+    "uses": [
+      {
+        "path": "src/corvane/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/corvane/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "finalize": {
+    "file": "src/corvane/nodes/commit.ts",
+    "note": "As of step 14. The two FAULT switches do nothing unless the FAULT variable is set.",
+    "fn": "finalize",
+    "uses": [
+      {
+        "path": "src/corvane/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/corvane/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "build_packet": {
+    "file": "src/corvane/nodes/gate.ts",
+    "note": "",
+    "fn": "buildPacket",
+    "uses": [
+      {
+        "path": "src/corvane/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/corvane/state.ts",
+        "names": [
+          "S",
+          "Decision"
+        ]
+      }
+    ]
+  },
+  "human_gate": {
+    "file": "src/corvane/nodes/gate.ts",
+    "note": "",
+    "fn": "humanGate",
+    "uses": [
+      {
+        "path": "src/corvane/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/corvane/state.ts",
+        "names": [
+          "S",
+          "Decision"
+        ]
+      }
+    ]
+  },
+  "await_lab": {
+    "file": "src/corvane/nodes/gate.ts",
+    "note": "",
+    "fn": "awaitLab",
+    "uses": [
+      {
+        "path": "src/corvane/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/corvane/state.ts",
+        "names": [
+          "S",
+          "Decision"
+        ]
+      }
+    ]
+  },
+  "reject_hold": {
+    "file": "src/corvane/nodes/gate.ts",
+    "note": "",
+    "fn": "rejectHold",
+    "uses": [
+      {
+        "path": "src/corvane/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/corvane/state.ts",
+        "names": [
+          "S",
+          "Decision"
+        ]
+      }
+    ]
+  }
+}

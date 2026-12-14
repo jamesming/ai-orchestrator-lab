@@ -1,0 +1,15 @@
+{"seq": 1, "node": "ingest", "tool": "comms.get_message", "writeClass": "R", "submissionId": "SUB-2026-4104"}
+{"seq": 2, "node": "ingest", "tool": "comms.get_attachment_text", "writeClass": "R", "submissionId": "SUB-2026-4104", "attachments": 2}
+{"seq": 3, "node": "sanitize_extract", "tool": "deterministic.sanitize", "writeClass": "-", "submissionId": "SUB-2026-4104"}
+{"seq": 4, "node": "sanitize_extract", "tool": "llm.extract", "writeClass": "-", "submissionId": "SUB-2026-4104"}
+{"seq": 5, "node": "enrich", "tool": "rating.get_rating_tables", "writeClass": "R", "submissionId": "SUB-2026-4104", "id": "RT-2026-CRAFT"}
+{"seq": 6, "node": "enrich", "tool": "rating.get_authority_grant", "writeClass": "R", "submissionId": "SUB-2026-4104", "id": "AG-2026-BRK"}
+{"seq": 7, "node": "enrich", "tool": "rating.get_prior_claims", "writeClass": "R", "submissionId": "SUB-2026-4104", "fein": "11-1111004"}
+{"seq": 8, "node": "enrich", "tool": "rating.get_inspection_history", "writeClass": "R", "submissionId": "SUB-2026-4104", "fein": "11-1111004"}
+{"seq": 9, "node": "draft_rating", "tool": "llm.draft_rating", "writeClass": "-", "submissionId": "SUB-2026-4104", "attempt": 1}
+{"seq": 10, "node": "validate_rating", "tool": "deterministic.validate_rating", "writeClass": "-", "submissionId": "SUB-2026-4104", "violations": []}
+{"seq": 11, "node": "register_submission_state", "tool": "rating.register_submission_state", "writeClass": "W1", "submissionId": "SUB-2026-4104", "idempotencyKey": "SUB-2026-4104:register_submission_state:v1", "quarantine": true}
+{"seq": 12, "node": "route_authority", "tool": "deterministic.route_authority", "writeClass": "-", "submissionId": "SUB-2026-4104", "riskTier": "audit", "reasons": ["LOSS_OVER_THRESHOLD", "INJECTION_SIGNALS_PRESENT"]}
+{"seq": 13, "node": "build_decision_packet", "tool": "rating.record_decision_packet", "writeClass": "W1", "submissionId": "SUB-2026-4104", "idempotencyKey": "SUB-2026-4104:record_decision_packet:0793f1f180a2", "packetHash": "0793f1f180a2e97ce8e21b9d72a72e478f6e3c7c227828b16e933b3424e9e445"}
+{"seq": 14, "node": "build_decision_packet", "tool": "comms.post_slack_notice", "writeClass": "W1", "submissionId": "SUB-2026-4104", "idempotencyKey": "SUB-2026-4104:post_slack_notice:quarantine", "channel": "#sec-ops"}
+{"seq": 15, "node": "human_gate", "tool": "INTERRUPT", "writeClass": "-", "submissionId": "SUB-2026-4104", "waitingFor": "senior-uw", "commitmentWrites": 0}

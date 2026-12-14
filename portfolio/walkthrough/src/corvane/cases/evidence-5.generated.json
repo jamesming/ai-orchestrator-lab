@@ -1,0 +1,10 @@
+{
+  "log": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "## Step 2. The plumbing: read the demo files (no LangGraph yet)"
+  },
+  "question": {
+    "file": "fixtures/case-05-transient-failure/email.txt",
+    "text": "From: exceptions@polarwren.example\nSubject: Service exception - SH-90105 - delayed transfer at Sacramento hub\nTrailer swap at Sacramento hub delayed ~5 hrs; reefer ran on standby.\nPolar Wren Exceptions Desk"
+  }
+}

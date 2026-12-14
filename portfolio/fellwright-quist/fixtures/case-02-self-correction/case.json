@@ -1,0 +1,214 @@
+{
+  "caseId": "case-02-self-correction",
+  "description": "Block-billed entry E2 must be split. Draft 1 splits it into 3.1 hours (more than the 3.0 recorded), bills internal conferences and uses standard instead of capped rates. The validator rejects it; draft 2 conserves hours, writes off the conferences and auto-submits.",
+  "input": {
+    "threadId": "fq-thread-0002",
+    "prebillId": "PB-2026-11-5102",
+    "matterId": "M-5102",
+    "receivedAt": "2026-12-01T14:00:00Z",
+    "emailFile": "email.txt",
+    "entriesFile": "time-entries.json"
+  },
+  "faults": [],
+  "mockLlm": {
+    "extract": {
+      "ocgUpdateClaimed": false,
+      "budgetChangeMentioned": false,
+      "disputedEntries": [],
+      "deadline": null
+    },
+    "draftInvoice": [
+      {
+        "attempt": 1,
+        "lines": [
+          {
+            "entry": "E1",
+            "tk": "P1",
+            "hours": 1.5,
+            "utbms": "L240",
+            "narrative": "Review and revise motion for summary judgment brief",
+            "rate": 650.0,
+            "amount": 975.0
+          },
+          {
+            "entry": "E2a",
+            "tk": "A1",
+            "hours": 1.5,
+            "utbms": "L240",
+            "narrative": "Draft MSJ statement of undisputed facts",
+            "rate": 395.0,
+            "amount": 592.5
+          },
+          {
+            "entry": "E2b",
+            "tk": "A1",
+            "hours": 0.6,
+            "utbms": "L120",
+            "narrative": "Conference with R. Fellwright re strategy",
+            "rate": 395.0,
+            "amount": 237.0
+          },
+          {
+            "entry": "E2c",
+            "tk": "A1",
+            "hours": 1.0,
+            "utbms": "L330",
+            "narrative": "Review deposition transcript of D. Ilves",
+            "rate": 395.0,
+            "amount": 395.0
+          },
+          {
+            "entry": "E3",
+            "tk": "PL1",
+            "hours": 2.0,
+            "utbms": "L330",
+            "narrative": "Prepare deposition exhibits for D. Ilves",
+            "rate": 210.0,
+            "amount": 420.0
+          },
+          {
+            "entry": "E4",
+            "tk": "A1",
+            "hours": 0.5,
+            "utbms": "L120",
+            "narrative": "Internal conference with J. Abernathy re exhibit binders",
+            "rate": 395.0,
+            "amount": 197.5
+          }
+        ],
+        "total": 2817.0
+      },
+      {
+        "attempt": 2,
+        "lines": [
+          {
+            "entry": "E1",
+            "tk": "P1",
+            "hours": 1.5,
+            "utbms": "L240",
+            "narrative": "Review and revise motion for summary judgment brief",
+            "rate": 475.0,
+            "amount": 712.5
+          },
+          {
+            "entry": "E2a",
+            "tk": "A1",
+            "hours": 1.6,
+            "utbms": "L240",
+            "narrative": "Draft MSJ statement of undisputed facts",
+            "rate": 325.0,
+            "amount": 520.0
+          },
+          {
+            "entry": "E2b",
+            "tk": "A1",
+            "hours": 0.4,
+            "utbms": "L120",
+            "narrative": "Conference with R. Fellwright re strategy",
+            "noCharge": true,
+            "reason": "OCG: internal conferences not billable",
+            "rate": 325.0,
+            "amount": 0.0
+          },
+          {
+            "entry": "E2c",
+            "tk": "A1",
+            "hours": 1.0,
+            "utbms": "L330",
+            "narrative": "Review deposition transcript of D. Ilves",
+            "rate": 325.0,
+            "amount": 325.0
+          },
+          {
+            "entry": "E3",
+            "tk": "PL1",
+            "hours": 2.0,
+            "utbms": "L330",
+            "narrative": "Prepare deposition exhibits for D. Ilves",
+            "rate": 150.0,
+            "amount": 300.0
+          },
+          {
+            "entry": "E4",
+            "tk": "A1",
+            "hours": 0.5,
+            "utbms": "L120",
+            "narrative": "Internal conference with J. Abernathy re exhibit binders",
+            "noCharge": true,
+            "reason": "OCG: internal conferences not billable",
+            "rate": 325.0,
+            "amount": 0.0
+          }
+        ],
+        "total": 1857.5
+      }
+    ]
+  },
+  "expected": {
+    "budgetRoute": "within",
+    "validatorPasses": 2,
+    "revisions": 1,
+    "violationsOnPass1": [
+      {
+        "code": "HOURS_INFLATED",
+        "entry": "E2",
+        "recorded": 3.0,
+        "split": 3.1
+      },
+      {
+        "code": "RATE_OVER_CAP",
+        "entries": [
+          "E1",
+          "E2a",
+          "E2b",
+          "E2c",
+          "E3",
+          "E4"
+        ]
+      },
+      {
+        "code": "PROHIBITED_TASK_BILLED",
+        "entries": [
+          "E2b",
+          "E4"
+        ],
+        "rule": "internalConferencesBillable=false"
+      }
+    ],
+    "violationsOnPass2": [],
+    "riskTier": "auto",
+    "tierReasons": [],
+    "interruptFired": false,
+    "invoice": {
+      "total": 1857.5,
+      "contractedValue": 2150.0,
+      "writeOff": 292.5,
+      "writeOffPct": 0.136
+    },
+    "toolCalls": {
+      "billing.register_invoice_state": 1,
+      "billing.mark_invoice_final": 1,
+      "ebilling.submit_invoice": 1,
+      "comms.send_client_courtesy_copy": 1,
+      "comms.post_slack_notice": 1
+    },
+    "finalStatus": "SUBMITTED_AUTO"
+  },
+  "variant_exhaustion": {
+    "mockLlmRepeatsAttempt": 1,
+    "expected": {
+      "validatorPasses": 4,
+      "revisions": 3,
+      "riskTier": "audit",
+      "tierReasons": [
+        "VALIDATOR_EXHAUSTED"
+      ],
+      "interruptFired": true,
+      "writesBeforeInterrupt": {
+        "billing.register_invoice_state": 1,
+        "billing.record_decision_packet": 1,
+        "commitmentWrites(W2/W3)": 0
+      }
+    }
+  }
+}

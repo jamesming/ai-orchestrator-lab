@@ -1,0 +1,5 @@
+{"args": {"lot": "LOT-CT-9-2604", "shipmentId": "SH-90104"}, "idempotencyKey": "SH-90104:ledger.register_excursion_state:main", "result": {"detail": "register_excursion_state", "ok": true}, "seq": 1, "tool": "ledger.register_excursion_state"}
+{"args": {"lot": "LOT-CT-9-2604", "shipmentId": "SH-90104"}, "idempotencyKey": "SH-90104:telemetry.lock_logger_record:main", "result": {"detail": "lock_logger_record", "ok": true}, "seq": 2, "tool": "telemetry.lock_logger_record"}
+{"args": {"lot": "LOT-CT-9-2604", "shipmentId": "SH-90104"}, "idempotencyKey": "SH-90104:ledger.hold_lot:main", "result": {"detail": "hold_lot", "ok": true}, "seq": 3, "tool": "ledger.hold_lot"}
+{"args": {"lot": "LOT-CT-9-2604", "shipmentId": "SH-90104"}, "idempotencyKey": "SH-90104:ledger.record_decision_packet:main", "result": {"detail": "record_decision_packet", "ok": true}, "seq": 4, "tool": "ledger.record_decision_packet"}
+{"args": {"lot": "LOT-CT-9-2604", "shipmentId": "SH-90104"}, "idempotencyKey": "SH-90104:ops.post_slack_notice:main", "result": {"detail": "post_slack_notice", "ok": true}, "seq": 5, "tool": "ops.post_slack_notice"}

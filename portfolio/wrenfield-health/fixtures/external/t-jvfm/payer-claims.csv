@@ -1,0 +1,8 @@
+claim_id,patient_id,service_date,icd10,description,payer
+clm-1001-v031,pt-1001,2026-03-02,E11.9,Type 2 diabetes mellitus without complications,Harborlight Health Plan
+clm-1002-v091,pt-1002,2026-09-14,E11.9,Type 2 diabetes mellitus without complications,Harborlight Health Plan
+clm-1002-v092,pt-1002,2026-09-14,I10,Essential (primary) hypertension,Harborlight Health Plan
+clm-1003-v061,pt-1003,2026-06-04,I10,Essential (primary) hypertension,Harborlight Health Plan
+clm-1003-1,pt-1003,2021-05-17,F33.1,"Major depressive disorder, recurrent, moderate",Previous insurer
+clm-1004-v101,pt-1004,2026-10-01,I10,Essential (primary) hypertension,Harborlight Health Plan
+clm-1005-v101,pt-1005,2026-10-05,I10,Essential (primary) hypertension,Harborlight Health Plan

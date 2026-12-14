@@ -1,0 +1,29 @@
+{
+  "$comment": "Rows returned by billing.get_prebill(matterId) - the system of record, not LLM input text.",
+  "entries": [
+    {
+      "id": "E1",
+      "date": "2026-11-03",
+      "tk": "P1",
+      "hours": 3.0,
+      "utbms": "L120",
+      "narrative": "Analyze supplier's termination notice and cure-period arguments"
+    },
+    {
+      "id": "E2",
+      "date": "2026-11-11",
+      "tk": "A1",
+      "hours": 9.0,
+      "utbms": "L210",
+      "narrative": "Draft answer and counterclaim for breach of supply agreement"
+    },
+    {
+      "id": "E3",
+      "date": "2026-11-18",
+      "tk": "PL1",
+      "hours": 6.5,
+      "utbms": "L310",
+      "narrative": "Assemble purchase-order and delivery records for initial disclosures"
+    }
+  ]
+}

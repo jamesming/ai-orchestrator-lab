@@ -1,0 +1,12 @@
+{
+  "file": "fixtures/inbox/case-03-hitl-escalation/message.eml",
+  "headers": {
+    "From": "Celia Brandvold <cbrandvold@harborlinemutual.example>",
+    "To": "R. Fellwright <rfellwright@fellwrightquist.example>",
+    "Date": "Mon, 30 Nov 2026 16:22:05 -0500",
+    "Subject": "RE: M-5140 trial date"
+  },
+  "body": "Rich - confirmed trial starts Jan 19. Please keep us posted on budget;\nour committee meets Dec 10 to approve any increases.\nCelia Brandvold, Claims Litigation Manager, Harborline Mutual",
+  "attachments": [],
+  "extras": []
+}

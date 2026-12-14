@@ -1,0 +1,27 @@
+{
+  "events": [
+    {
+      "custodian": "WAREHOUSE",
+      "from": "2026-12-06T16:00:00Z",
+      "minutes": 45,
+      "warmMinutes": 45,
+      "min": 8.4,
+      "max": 9.1,
+      "freeze": false,
+      "heat": false
+    }
+  ],
+  "analysis": {
+    "excursionMinutes": 45,
+    "budgetMinutes": 45,
+    "consumedHours": 2.75,
+    "consumedPct": 0.0573,
+    "freezeOrHeat": false,
+    "disposition": "RELEASE",
+    "productValue": 73600.0,
+    "slaChargeback": 0.0,
+    "carrierClaim": 0.0,
+    "customerCredit": 0.0,
+    "unrecoveredLoss": 0.0
+  }
+}

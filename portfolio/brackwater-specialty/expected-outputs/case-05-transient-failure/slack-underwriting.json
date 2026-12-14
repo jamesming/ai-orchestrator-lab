@@ -1,0 +1,5 @@
+{
+  "channel": "#underwriting",
+  "idempotencyKey": "SUB-2026-4105:post_slack_notice:bound",
+  "text": ":white_check_mark: SUB-2026-4105 Fenland Brewing Co. bound under AG-2026-BRK. Premium $14,321.25."
+}

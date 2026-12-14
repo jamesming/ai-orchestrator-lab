@@ -14,8 +14,8 @@ This is a playbook. Give it to an AI coding session along with one company name.
 | brackwater-specialty | done | done |
 | wrenfield-health | done | done |
 | larkmoor-pictures | done | done |
-| fellwright-quist | done | not yet (see section 6) |
-| corvane-cold-chain | not yet | not yet |
+| fellwright-quist | done | done (page, two videos, `DATA-FLOW.md`, `STATE-DIAGRAM.md`, plus `desk.html` and `cheat-sheet.pdf`) |
+| corvane-cold-chain | done | done (page, two videos, `DATA-FLOW.md`, `STATE-DIAGRAM.md`, plus `desk.html` and `cheat-sheet.pdf`) |
 | kestrel-dubworks | not yet | not yet |
 | tallowmere-property | not yet | not yet |
 | thistlecombe-bank | not yet | not yet |
@@ -76,11 +76,14 @@ These are requirements, not suggestions.
 2. **Diagram (left):** the Mermaid graph. The current node and the arrow just taken light up.
 3. **Graph code (middle):** the LangGraph `buildGraph` script, with the matching `.addNode` and edge lines lit.
 4. **In real life (strip above):** for every step, **who** is acting, **what's happening** and **why it matters**, in everyday language for someone who doesn't write code.
-   - A fourth column, **The evidence**: the actual line, figure or record behind the step, with a link to the file it came from. It is labelled **Case file** (input data), **Expected result** (`expected-outputs/`), **The agent's run log** (the line the real code logged), **What the person is shown** (the packet at a pause) or **Where the run ends** (the final status), so nobody mistakes one for another. Evidence never points at the tutorial: where a step's `proof` in `sync-data.mjs` quotes `LEARN-LANGGRAPH.md`, the page swaps in the real captured run (`realRun` in `StepsApp.tsx`) and drops the link. Rerun `npm run capture` after changing a lesson.
+   - A fourth column, **The evidence**: the actual line, figure or record behind the step, with a link to the file it came from (a PDF is shown in the column itself instead, and ⤢ enlarges it). It is labelled **Case file** (input data), **Expected result** (`expected-outputs/`), **The agent's run log** (the line the real code logged), **What the person is shown** (the packet at a pause) or **Where the run ends** (the final status), so nobody mistakes one for another. Evidence never points at the tutorial: where a step's `proof` in `sync-data.mjs` quotes `LEARN-LANGGRAPH.md`, the page swaps in the real captured run (`realRun` in `StepsApp.tsx`) and drops the link. Rerun `npm run capture` after changing a lesson.
    - What each evidence file stands for in a real company is worded in `src/origin.ts` (path patterns per company, first match wins; spell out acronyms; no warnings or disclaimers: this is a tutorial; every evidence file must match a rule). It shows in the **Where it comes from** column, expanded, as "The evidence file: …".
    - Each step names its evidence with `proof` in `path.ts`. `sync-data.mjs` builds the entries by reading the company's files (never retype a quote) and stops if a file or line is missing. For program output use `exact()`, so a line of code containing the same words can't pass as output. If a quote is read from one file but linked to another (a search chunk linked to its PDF), open the linked file and check the words are really there.
-   - A fifth column, **What comes out**: one or two plain sentences on what the node hands back, written per step as `out` in `path.ts` (spell out acronyms). The strip shows only the sentence. The state itself is in the next bullet.
-   - A sixth column, **Where it comes from**: the tool call the node makes, with the tool's real name (for example `chart.search_chart`), and in plain words what it stands for in a real company ("Searches this one patient's notes in the clinic's electronic health record (EHR)"). Nodes that call no tool say what they do instead: plain code, ask the AI model, wait for a person, read the case data directly. Expanded (⤢), it also names the MCP (Model Context Protocol) server each call goes through and shows each call's arguments and what came back, as trees. The wording is per tool and per node in `src/source.ts` (one sentence each, acronyms spelled out); the calls themselves are recorded by `npm run capture`, never typed.
+   - **Pictures of the subject** show under the who label on any step that mentions it: `pictures` in `company.ts` (file, name, and the words that count as a mention). Click one to enlarge it. Use what the company already has (Wrenfield's patient photos, Brackwater's site drawings, Larkmoor's posters); Corvane and Fellwright have a small drawing each in `shipment-cards/` and `matter-cards/`.
+   - A sixth column, **What comes out** (shown after "Where it comes from", just before the evidence that proves it): one or two plain sentences on what the node hands back, written per step as `out` in `path.ts` (spell out acronyms). The strip shows only the sentence. The state itself is in the next bullet.
+   - A fifth column, **Where it comes from** (shown before "What comes out"): the tool call the node makes, with the tool's real name (for example `chart.search_chart`), and in plain words what it stands for in a real company ("Searches this one patient's notes in the clinic's electronic health record (EHR)"). Nodes that call no tool say what they do instead: plain code, ask the AI model, wait for a person, read the case data directly. Expanded (⤢), it also names the MCP (Model Context Protocol) server each call goes through and shows each call's arguments and what came back, as trees. The wording is per tool and per node in `src/source.ts` (one sentence each, acronyms spelled out); the calls themselves are recorded by `npm run capture`, never typed.
+     - **Tell the intake story on the ingest step.** A node that loads data from outside the graph (an email, a logger file, a billing record) never just says "the mail system delivers it". Give it a `story` (the third argument of `code(...)` in `src/source.ts`): a short numbered list, shown under ⤢, that follows the data from the real system to the shape `ingest` takes. Cover: who sends it or what triggers it; what stores it (the mail server holds a standard email file, no AI); what opens it and extracts text (the connector the company's `SPEC.md` names, for example `comms-mcp`, said as "in the design" if it isn't built); how the buyer, shipment or pre-bill is identified (a lookup on the sender or the triggering system, never the email's words); what `ingest` receives. End with one line saying what the demo does instead (reads fixture files, and `case.json` supplies the reference number). The strip's one sentence says the same in short and points to ⤢. Check each claim against the company's own `ingest.ts` and `SPEC.md`: Corvane and Fellwright also read a real SQLite database, so their story says so. A company whose first node reads a record system (Wrenfield: the electronic health record) gets a story about that system instead, naming each kind of outside file (fax, patient forms, lab messages) and saying which the node reads and which are searched later.
+     - **Show the real files in the same view.** The story is followed by the actual files, so nobody has to open another window. `sync-data.mjs` builds `src/<company>/intake.generated.json` from the company's own fixtures and `company.ts` passes it as `intake`: `intake(company, emlFile, extraTextFiles)` for a company whose step starts from a `.eml` (headers, body, PDF attachments), or `intakeFiles(company, [[path, label], ...])` for one with no email (PDFs embedded, everything else as text, each with a plain-words label). Use the case the page follows (normally case 3). PDFs open in the browser's viewer from an in-memory copy, so the page still works by double-click. Keep every file in the story's own order of arrival, and add nothing the lesson's code doesn't read or the SPEC doesn't name.
    - **Before and after:** ⤢ on "What comes out" opens a table of the shared-state fields the node changed (before and after), with every value shown in full as a tree you open and close. A second button, **Whole state**, shows every field after the node, with the ones it changed highlighted.
    - **Every column of the strip has its own ⤢** (what's happening, why it matters, what comes out, the evidence). It fills the window; ⤡ or Esc shrinks it, and the stepper stays in the header.
 5. **Right-hand panel, three sections:**
@@ -123,6 +126,8 @@ There is **one** project, [walkthrough/](walkthrough/), shared by every company.
 
 `<co>` is the short name used by the lesson's code (`brackwater`, `wrenfield`, `larkmoor`, `fellwright`).
 
+Companies whose lesson shows `buildGraph` in pieces (Larkmoor, Fellwright) keep the assembled final graph in `src/<co>/graph.final.ts.txt`. Fellwright's capture clears the billing server's tables before each scenario (see `fresh` in `capture/run.ts`), because scenarios that share a pre-bill would otherwise find it already submitted.
+
 ---
 
 ## 5. Add a company
@@ -131,6 +136,8 @@ There is **one** project, [walkthrough/](walkthrough/), shared by every company.
 2. **Read the company's lesson**: the final graph, every router, and the real output of the case you'll follow.
 3. **`sync-data.mjs`:** add the company to the `folder` map, then add its block. Read figures from `seed.json`, `case.json` and `expected-outputs/`. Don't retype them.
 4. **Create `src/<co>/`** by copying Wrenfield's five hand-written files and rewriting the content.
+   Write `src/<co>/kid.ts` too: an "Explain it like I'm five" line for every step of every walk, short, in the same plain "robot and grown-up" voice. Read each line beside its step's text before you finish.
+   Write `src/<co>/dev.ts` as well: the developer's task for every node, taken from that node's real code. Don't guess field or tool names; compare them with `state.ts` and the recorded run's changed fields and calls.
 5. **Register it** in three more places: `src/Root.tsx`, the `pages` map in `build-page.mjs`, and a `render:<co>` script in `walkthrough/package.json`.
 6. Build:
    ```bash
@@ -164,11 +171,13 @@ Run `npm run data` before `typecheck` on a fresh copy, because the generated fil
 | Routers written as `export const name =` or `export function name(` | Shown under the graph code |
 | Imports written as `import { a, b } from "./file.js"` | Used for "Scripts it uses" |
 
-**Larkmoor and Fellwright don't match.** Their lessons show the full `buildGraph` only once, at step 3, and then show changes to it. As written, the script would pick up that first three-line stub.
+**Larkmoor, Fellwright and Corvane don't match.** Their lessons show the full `buildGraph` only once, at step 3, and then show changes to it. As written, the script would pick up that first three-line stub.
 
 For these two, work out the final graph and files by following the lesson's changes in order, in a scratch folder. Run the result and compare it with the lesson's "Expect" blocks. Then teach `sync-data.mjs` to build from that. Don't rewrite the lesson, and don't guess the final code.
 
 If a lesson changes one line after the last full block, use the `patches` option (see Wrenfield's `retryPolicy` line).
+
+**Corvane's lesson shows most files as `diff` blocks.** `replay-lesson.mjs` replays it: each ```ts block sets or extends a file, each ```diff block is applied to the file named in the sentence before it (a block with no `.ts` file named in that sentence fails the build). `sync-data.mjs` uses it through `graph("corvane", { replay: true })`, so the page's code is re-derived from the lesson on every run. To prove the lesson is the verified code, run `node replay-lesson.mjs <lesson.md> corvane <folder of verified code>` while the scratch folder still exists; it lists every file that differs.
 
 ---
 
@@ -206,6 +215,7 @@ Open the page in headless Chrome and check it by script, at **1920×1080 and 136
 - [ ] Every step's evidence supports what its text says, and every link opens
 - [ ] Footer is the full window width, with nothing off screen
 - [ ] The top two right-hand sections collapse, and stay collapsed after a step
+- [ ] The ingest step has an intake `story` that is true to this company's `ingest.ts` and `SPEC.md`, says what the demo stands in for, and shows the real email, PDFs and outside files under ⤢
 - [ ] "Where it comes from" names a real recorded tool call on every step that makes one, and a plain description on every step that makes none
 - [ ] Each strip column expands, and "What comes out" shows its before and after table (Changed fields, Whole state)
 - [ ] Every step has an `out` sentence that matches what the captured state shows (waiting steps say nothing changes yet)
@@ -229,6 +239,8 @@ To drive Chrome without extra packages: start it with `--headless=new --remote-d
 - **Python's simple web server can't seek in a video.** Double-clicking the MP4 (video file) is fine.
 - **Long graphs need smaller type** in the 1920×1080 video, or the code runs off the bottom.
 - **In zsh, an unquoted variable isn't split into words.** Pass test-script arguments separately.
+- **Strip text has a budget.** The "In real life" strip is 238 px tall and its columns are narrow at 1366×768. Keep `what` under about 130 characters, `why` under about 75 and `out` under about 170, or a scrollbar appears. Long unbroken words (status codes) need `overflow-wrap: anywhere`. A step with two or more tool calls shows only the tool names in "Where it comes from" (the rest is under ⤢).
+- **A scripted overflow check can lie.** React re-creates the strip on every step, so re-query `.story` after each click, and confirm with screenshots (`chrome --headless=new --screenshot=… --window-size=1366,768 'page.html#step=N'`).
 
 ---
 

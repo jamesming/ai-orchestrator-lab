@@ -1,0 +1,281 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt-1002",
+        "meta": {
+          "tag": [
+            {
+              "code": "synthetic"
+            }
+          ]
+        },
+        "name": [
+          {
+            "text": "Bartholomew Fennick"
+          }
+        ],
+        "birthDate": "1954-11-19",
+        "gender": "male",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(555) 010-0102"
+          }
+        ],
+        "address": [
+          {
+            "text": "203 Cedar Hollow Road, Juniper Valley"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-1002-1",
+        "subject": {
+          "reference": "Patient/pt-1002"
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "E11.9",
+              "display": "Type 2 diabetes mellitus without complications"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-1002-2",
+        "subject": {
+          "reference": "Patient/pt-1002"
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "I10",
+              "display": "Essential (primary) hypertension"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "med-1002-1",
+        "status": "active",
+        "subject": {
+          "reference": "Patient/pt-1002"
+        },
+        "medicationCodeableConcept": {
+          "text": "metformin 500 mg BID"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "med-1002-2",
+        "status": "active",
+        "subject": {
+          "reference": "Patient/pt-1002"
+        },
+        "medicationCodeableConcept": {
+          "text": "lisinopril 20 mg daily"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1002-egfr-1",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1002"
+        },
+        "effectiveDateTime": "2026-03-10",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "98979-8",
+              "display": "eGFR (CKD-EPI 2021)"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 52,
+          "unit": "mL/min/1.73m2"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1002-egfr-2",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1002"
+        },
+        "effectiveDateTime": "2026-09-14",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "98979-8",
+              "display": "eGFR (CKD-EPI 2021)"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 49,
+          "unit": "mL/min/1.73m2"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1002-a1c-1",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1002"
+        },
+        "effectiveDateTime": "2026-09-14",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4",
+              "display": "HbA1c"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 7.4,
+          "unit": "%"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1002-uacr-1",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1002"
+        },
+        "effectiveDateTime": "2026-09-14",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "9318-7",
+              "display": "Urine albumin/creatinine ratio"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 64,
+          "unit": "mg/g"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1002-x1",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1002"
+        },
+        "effectiveDateTime": "2026-09-14",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2823-3",
+              "display": "Potassium"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 4.7,
+          "unit": "mmol/L"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1002-x2",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1002"
+        },
+        "effectiveDateTime": "2026-09-14",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2951-2",
+              "display": "Sodium"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 139,
+          "unit": "mmol/L"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1002-x3",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1002"
+        },
+        "effectiveDateTime": "2026-09-14",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "13457-7",
+              "display": "LDL cholesterol (calculated)"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 85,
+          "unit": "mg/dL"
+        }
+      }
+    }
+  ]
+}

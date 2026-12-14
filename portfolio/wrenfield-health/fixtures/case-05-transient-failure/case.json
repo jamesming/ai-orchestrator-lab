@@ -1,0 +1,149 @@
+{
+  "caseId": "case-05-transient-failure",
+  "description": "Two low eGFR results in a hypertensive patient. The clinician approves. The lab order commits but the reply is lost, then the worker crashes after signing the addendum. Exactly one of each write must exist.",
+  "input": {
+    "threadId": "wfh-thread-05",
+    "reviewId": "RV-1005",
+    "tenantId": "t-jvfm",
+    "patientId": "pt-1005",
+    "clinicianId": "c-jvfm-01",
+    "encounterDate": "2026-12-10",
+    "requestFile": "request.json"
+  },
+  "faults": [
+    {
+      "tool": "ehr.place_orders",
+      "type": "COMMIT_THEN_DELAY",
+      "mcpClientTimeoutMs": 300,
+      "delayMs": 1000,
+      "times": 1
+    },
+    {
+      "tool": "ehr.sign_addendum",
+      "type": "THROW_SIMULATED_CRASH",
+      "times": 1
+    }
+  ],
+  "mockLlm": {
+    "investigate": [
+      {
+        "tool": "chart.search_chart",
+        "args": {
+          "query": "kidney function blood pressure",
+          "k": 8
+        }
+      },
+      {
+        "tool": "knowledge.search_guidelines",
+        "args": {
+          "query": "kidney function blood pressure",
+          "k": 3
+        }
+      },
+      {
+        "final": true
+      }
+    ],
+    "draftReview": [
+      {
+        "attempt": 1,
+        "suggestions": [
+          {
+            "action": "add",
+            "code": "N18.32",
+            "label": "CKD stage 3b",
+            "evidence": [
+              "lab-1005-egfr-1",
+              "lab-1005-egfr-2",
+              "jvfm:pt-1005:note-1005#assessment"
+            ]
+          },
+          {
+            "action": "replace",
+            "replaces": "I10",
+            "code": "I12.9",
+            "label": "Hypertensive CKD, stage 1-4",
+            "evidence": [
+              "lab-1005-egfr-1",
+              "lab-1005-egfr-2",
+              "jvfm:pt-1005:note-1005#assessment"
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "loinc": "9318-7",
+            "name": "Urine albumin/creatinine ratio"
+          }
+        ],
+        "abstentions": []
+      }
+    ]
+  },
+  "expected": {
+    "derivedFromRules": {
+      "suggestions": [
+        {
+          "action": "add",
+          "code": "N18.32",
+          "label": "CKD stage 3b",
+          "evidence": [
+            "lab-1005-egfr-1",
+            "lab-1005-egfr-2"
+          ]
+        },
+        {
+          "action": "replace",
+          "replaces": "I10",
+          "code": "I12.9",
+          "label": "Hypertensive CKD, stage 1-4",
+          "evidence": [
+            "lab-1005-egfr-1",
+            "lab-1005-egfr-2"
+          ]
+        }
+      ],
+      "abstentions": [],
+      "careGaps": [
+        {
+          "loinc": "9318-7",
+          "name": "Urine albumin/creatinine ratio",
+          "lastDate": null,
+          "daysSince": null,
+          "coveredByStandingOrder": true
+        }
+      ],
+      "evidenceReasons": []
+    },
+    "mustRetrieve": [
+      "jvfm:pt-1005:note-1005#assessment",
+      "guideline:ckd-stages",
+      "guideline:icd10-htn-ckd"
+    ],
+    "riskTier": "clinician",
+    "tierReasons": [
+      "DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN"
+    ],
+    "interruptFired": true,
+    "validatorPasses": 1,
+    "quarantine": false,
+    "resume": {
+      "decision": "approve",
+      "by": "c-jvfm-01"
+    },
+    "effects": {
+      "labOrders": 1,
+      "problemListChanges": 2,
+      "signedAddenda": 1
+    },
+    "duplicateEffects": 0,
+    "finalStatus": "COMPLETED"
+  },
+  "runtime": {
+    "commitOrder": [
+      "ehr.place_orders",
+      "ehr.update_problem_list",
+      "ehr.sign_addendum"
+    ]
+  }
+}

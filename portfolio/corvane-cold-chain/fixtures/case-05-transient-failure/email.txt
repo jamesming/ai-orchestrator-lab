@@ -1,0 +1,7 @@
+From: exceptions@polarwren.example
+To: qa-excursions@corvane-cc.example
+Date: Fri, 11 Dec 2026 08:44:12 -0800
+Subject: Service exception - SH-90105 - delayed transfer at Sacramento hub
+
+Trailer swap at Sacramento hub delayed ~5 hrs; reefer ran on standby.
+Polar Wren Exceptions Desk

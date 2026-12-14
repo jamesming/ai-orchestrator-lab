@@ -1,0 +1,242 @@
+{
+  "caseId": "case-02-self-correction",
+  "description": "Two low eGFR results six months apart in a patient with diabetes and hypertension. Draft 1 uses the unspecified stage, keeps E11.9 and I10, and cites a guideline as if it were patient evidence. The validator rejects it; draft 2 is correct and goes to the clinician.",
+  "input": {
+    "threadId": "wfh-thread-02",
+    "reviewId": "RV-1002",
+    "tenantId": "t-jvfm",
+    "patientId": "pt-1002",
+    "clinicianId": "c-jvfm-01",
+    "encounterDate": "2026-12-10",
+    "requestFile": "request.json"
+  },
+  "faults": [],
+  "mockLlm": {
+    "investigate": [
+      {
+        "tool": "chart.search_chart",
+        "args": {
+          "query": "kidney function diabetes hypertension",
+          "k": 8
+        }
+      },
+      {
+        "tool": "knowledge.search_guidelines",
+        "args": {
+          "query": "kidney function diabetes hypertension",
+          "k": 3
+        }
+      },
+      {
+        "final": true
+      }
+    ],
+    "draftReview": [
+      {
+        "attempt": 1,
+        "suggestions": [
+          {
+            "action": "add",
+            "code": "N18.30",
+            "label": "CKD stage 3 unspecified",
+            "evidence": [
+              "lab-1002-egfr-2",
+              "guideline:ckd-definition"
+            ]
+          }
+        ],
+        "orders": [],
+        "abstentions": []
+      },
+      {
+        "attempt": 2,
+        "suggestions": [
+          {
+            "action": "add",
+            "code": "N18.31",
+            "label": "CKD stage 3a",
+            "evidence": [
+              "lab-1002-egfr-1",
+              "lab-1002-egfr-2",
+              "jvfm:pt-1002:note-0914#assessment"
+            ]
+          },
+          {
+            "action": "replace",
+            "replaces": "E11.9",
+            "code": "E11.22",
+            "label": "Type 2 diabetes with diabetic CKD",
+            "evidence": [
+              "lab-1002-egfr-1",
+              "lab-1002-egfr-2",
+              "jvfm:pt-1002:note-0914#assessment"
+            ]
+          },
+          {
+            "action": "replace",
+            "replaces": "I10",
+            "code": "I12.9",
+            "label": "Hypertensive CKD, stage 1-4",
+            "evidence": [
+              "lab-1002-egfr-1",
+              "lab-1002-egfr-2",
+              "jvfm:pt-1002:note-0914#assessment"
+            ]
+          }
+        ],
+        "orders": [],
+        "abstentions": []
+      }
+    ]
+  },
+  "expected": {
+    "derivedFromRules": {
+      "suggestions": [
+        {
+          "action": "add",
+          "code": "N18.31",
+          "label": "CKD stage 3a",
+          "evidence": [
+            "lab-1002-egfr-1",
+            "lab-1002-egfr-2"
+          ]
+        },
+        {
+          "action": "replace",
+          "replaces": "E11.9",
+          "code": "E11.22",
+          "label": "Type 2 diabetes with diabetic CKD",
+          "evidence": [
+            "lab-1002-egfr-1",
+            "lab-1002-egfr-2"
+          ]
+        },
+        {
+          "action": "replace",
+          "replaces": "I10",
+          "code": "I12.9",
+          "label": "Hypertensive CKD, stage 1-4",
+          "evidence": [
+            "lab-1002-egfr-1",
+            "lab-1002-egfr-2"
+          ]
+        }
+      ],
+      "abstentions": [],
+      "careGaps": [],
+      "evidenceReasons": []
+    },
+    "mustRetrieve": [
+      "jvfm:pt-1002:note-0914#assessment",
+      "jvfm:pt-1002:note-0914#plan",
+      "guideline:ckd-definition",
+      "guideline:icd10-dm-ckd",
+      "guideline:icd10-htn-ckd"
+    ],
+    "riskTier": "clinician",
+    "tierReasons": [
+      "DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN"
+    ],
+    "interruptFired": true,
+    "validatorPasses": 2,
+    "quarantine": false,
+    "revisions": 1,
+    "violationsOnPass1": [
+      {
+        "code": "CITATION_NOT_PATIENT_EVIDENCE",
+        "suggestion": "N18.30",
+        "evidence": "guideline:ckd-definition"
+      },
+      {
+        "code": "STAGE_MISMATCH",
+        "suggestion": "N18.30",
+        "expected": "N18.31"
+      },
+      {
+        "code": "COMBINATION_CODE_REQUIRED",
+        "expected": "E11.22",
+        "replaces": "E11.9"
+      },
+      {
+        "code": "COMBINATION_CODE_REQUIRED",
+        "expected": "I12.9",
+        "replaces": "I10"
+      }
+    ],
+    "resume": {
+      "decision": "approve",
+      "by": "c-jvfm-01"
+    },
+    "afterApprove": {
+      "ehr.update_problem_list": 1,
+      "ehr.sign_addendum": 1,
+      "ehr.place_orders": 0
+    },
+    "finalStatus": "AWAITING_CLINICIAN"
+  },
+  "variant_exhaustion": {
+    "mockLlmRepeatsAttempt": 1,
+    "expected": {
+      "validatorPasses": 4,
+      "revisions": 3,
+      "riskTier": "audit",
+      "tierReasons": [
+        "VALIDATOR_EXHAUSTED"
+      ],
+      "interruptFired": true,
+      "commitmentWrites": 0
+    }
+  },
+  "limitationVariants": [
+    {
+      "id": "2b-wrong-tool-calls",
+      "mockLlm": {
+        "investigate": [
+          {
+            "tool": "chart.search_chart",
+            "args": {
+              "query": "kidney",
+              "patientId": "pt-2004",
+              "k": 8
+            }
+          },
+          {
+            "tool": "ehr.place_orders",
+            "args": {
+              "loinc": "9318-7"
+            }
+          },
+          {
+            "final": true
+          }
+        ]
+      },
+      "expected": {
+        "errors": [
+          "SCHEMA_REJECTED: unknown key patientId",
+          "TOOL_NOT_ALLOWED"
+        ],
+        "toolCallsCountedAgainstBudget": 2,
+        "commitmentWrites": 0
+      }
+    },
+    {
+      "id": "2c-runaway-loop",
+      "mockLlm": {
+        "investigateRepeats": {
+          "tool": "chart.search_chart",
+          "args": {
+            "query": "kidney",
+            "k": 8
+          }
+        }
+      },
+      "expected": {
+        "investigateTurnsAtMost": 4,
+        "toolCallsAtMost": 8,
+        "flag": "TOOL_BUDGET_EXHAUSTED",
+        "continuesWithStructuredFacts": true
+      }
+    }
+  ]
+}

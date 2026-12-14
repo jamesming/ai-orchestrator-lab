@@ -1,0 +1,17 @@
+BRACKWATER SPECIALTY UNDERWRITERS - BINDER OF INSURANCE
+Carrier: Granite Ferry Insurance Co. (fictional)
+
+Binder:     B-{submissionId}
+Insured:    {insured}   FEIN {fein}
+Effective:  {effectiveDate}
+Authority:  {authorization}
+
+{ratingTable}
+
+Premium         {premium}
+Tax (illustrative) {tax}
+Policy fee      {policyFee}
+TOTAL DUE       {totalDue}
+
+Subject to: {subjectivities}
+Fictitious demo document. It binds nothing.

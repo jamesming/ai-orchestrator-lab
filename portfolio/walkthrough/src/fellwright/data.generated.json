@@ -1,0 +1,29 @@
+{
+  "prebillId": "PB-2026-11-5140",
+  "matterId": "M-5140",
+  "email": {
+    "from": "Celia Brandvold <cbrandvold@harborlinemutual.example>",
+    "subject": "RE: M-5140 trial date",
+    "body": "Rich - confirmed trial starts Jan 19. Please keep us posted on budget; our committee meets Dec 10 to approve any increases. Celia Brandvold, Claims Litigation Manager, Harborline Mutual"
+  },
+  "entries": 18,
+  "total": 52500,
+  "fees": 45000,
+  "expenses": 7500,
+  "overrun": 22500,
+  "reasons": [
+    "INVOICE_OVER_AUTO_LIMIT",
+    "OVER_BUDGET",
+    "EXPENSE_NEEDS_PREAPPROVAL"
+  ],
+  "editedTotal": 49575,
+  "editedFees": 42075,
+  "budgetLeft": 30000,
+  "editedOverrun": 19575,
+  "hours": {
+    "partner": 38,
+    "associate": 64,
+    "paralegal": 41
+  },
+  "lines": 18
+}

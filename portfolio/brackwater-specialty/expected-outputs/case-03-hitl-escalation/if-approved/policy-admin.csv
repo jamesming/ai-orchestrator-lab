@@ -1,0 +1,3 @@
+table,id,submission_id,amount_usd,authorization,idempotency_key
+quotes,Q-SUB-2026-4103,SUB-2026-4103,69292.19,approval,SUB-2026-4103:issue_quote:v1
+binders,B-SUB-2026-4103,SUB-2026-4103,67031.25,approval,SUB-2026-4103:issue_binder:v1

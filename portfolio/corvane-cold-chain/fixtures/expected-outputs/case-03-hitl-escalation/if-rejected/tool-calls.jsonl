@@ -1,0 +1,1 @@
+{"args": {"authorization": {"approver": "qp@corvane-cc.example", "kind": "approval", "valid": true}, "disposition": "RELEASE", "lot": "LOT-BX-220-2603"}, "error": "RELEASE_BLOCKED_FREEZE", "idempotencyKey": "SH-90103:ledger.set_disposition:forged-release", "seq": 1, "tool": "ledger.set_disposition"}

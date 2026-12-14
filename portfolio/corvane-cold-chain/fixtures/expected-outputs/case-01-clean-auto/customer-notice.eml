@@ -1,0 +1,12 @@
+To: Halcyon Ridge Infusion Centers <receiving@customer.example>
+From: Corvane Cold Chain Quality <qa-excursions@corvane-cc.example>
+Subject: Shipment SH-90101 (BX-220, lot LOT-BX-220-2601): released after a brief excursion
+
+A temperature excursion was recorded on this shipment (45 min in WAREHOUSE from 2026-12-06T16:00:00Z (8.4 to 9.1 C)). We evaluated it against the product's stability budget.
+
+Shipment SH-90101: 40 x BX-220, lot LOT-BX-220-2601.
+Temperature excursion: 45 minutes outside 2.0-8.0 C. Stability budget used: 5.73%.
+Disposition: RELEASE.
+No action is needed on your side.
+
+Corvane Cold Chain Quality Assurance, Reno, NV

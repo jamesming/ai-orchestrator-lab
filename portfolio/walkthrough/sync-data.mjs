@@ -1,7 +1,9 @@
 // Builds each company's *.generated.json from its own demo files, so figures and code aren't retyped.
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { replayLesson } from "./replay-lesson.mjs";
+import { applyPart2 } from "./capture/part2.mjs";
 
-const folder = { brackwater: "brackwater-specialty", wrenfield: "wrenfield-health", larkmoor: "larkmoor-pictures" };
+const folder = { brackwater: "brackwater-specialty", wrenfield: "wrenfield-health", larkmoor: "larkmoor-pictures", fellwright: "fellwright-quist", corvane: "corvane-cold-chain" };
 const reader = (company) => (p) => readFileSync(new URL(`../${folder[company]}/${p}`, import.meta.url), "utf8");
 const save = (company, name, value) =>
   writeFileSync(new URL(`src/${company}/${name}.generated.json`, import.meta.url), JSON.stringify(value, null, 2) + "\n");
@@ -72,15 +74,18 @@ function importsOf(company, path, files) {
 }
 
 /** The final graph script, the diagram generated from it, its routers and the file behind each node. */
-function graph(company, { patches = [], notes = {}, finalGraph, fromProse = [] } = {}) {
-  const lesson = reader(company)("LEARN-LANGGRAPH.md");
+function graph(company, { patches = [], notes = {}, finalGraph, fromProse = [], replay = false } = {}) {
+  // The step pages show the core build. A "Part 2" in a lesson adds optional features and is left out.
+  const lesson = reader(company)("LEARN-LANGGRAPH.md").split("\n## Part 2:")[0];
   const blocks = [...lesson.matchAll(/^```ts\n([\s\S]*?)^```/gm)].map((m) => m[1].trimEnd());
 
   // A lesson that shows the whole buildGraph only once, then changes it, needs graph.ts assembled by hand (finalGraph).
   // Every node and edge line in that file has to appear in the lesson, or be listed in fromProse.
-  const assembled = finalGraph && readFileSync(new URL(finalGraph, import.meta.url), "utf8").trimEnd();
+  // A lesson that shows later versions as diffs (Corvane) is replayed in order instead: every file is what the learner would have on disk.
+  const replayed = replay && replayLesson(lesson, company);
+  const assembled = replayed ? replayed[`src/${company}/graph.ts`] : finalGraph && readFileSync(new URL(finalGraph, import.meta.url), "utf8").trimEnd();
   let code = (assembled || lesson).match(/export function buildGraph[\s\S]*?\n}(\n|$)/g).at(-1).trimEnd();
-  if (assembled) {
+  if (assembled && !replayed) {
     const known = new Set([...lesson.split("\n").map((l) => l.trim()), ...fromProse]);
     for (const l of code.split("\n").map((x) => x.trim()))
       if (/^\.add(Node|Edge|ConditionalEdges)\(/.test(l) && !known.has(l)) throw new Error(`${company}: not in the lesson: ${l}`);
@@ -98,15 +103,15 @@ function graph(company, { patches = [], notes = {}, finalGraph, fromProse = [] }
     if ((m = line.match(/\.addEdge\((\S+), (\S+)\)/))) edges.push({ from: id(m[1]), to: id(m[2]) });
     else if ((m = line.match(/\.addConditionalEdges\("(\w+)", (\w+), ([[{].*[\]}])\)/))) {
       // Array form lists the targets. Object form is { answer: target }, so the targets are the values.
-      const targets = m[3].startsWith("[") ? [...m[3].matchAll(/"(\w+)"/g)] : [...m[3].matchAll(/: "(\w+)"/g)];
-      for (const t of targets) edges.push({ from: m[1], to: t[1], router: m[2] });
+      const targets = m[3].startsWith("[") ? [...m[3].matchAll(/"(\w+)"|\b(END)\b/g)] : [...m[3].matchAll(/: "(\w+)"/g)];
+      for (const t of targets) edges.push({ from: m[1], to: t[1] ?? "__end__", router: m[2] });
     }
   }
 
   const routers = {};
   for (const name of new Set(edges.map((e) => e.router).filter(Boolean))) {
     // Either `export const name = ...;` or `export function name(...) { ... }`. The lesson's last one wins.
-    const found = lesson.match(new RegExp(`^export (const ${name} =[\\s\\S]*?;\\n|function ${name}\\([\\s\\S]*?\\n}\\n)`, "gm"));
+    const found = (replayed ? Object.values(replayed).join("\n") : lesson).match(new RegExp(`^export (const ${name} =[\\s\\S]*?;\\n|function ${name}\\([\\s\\S]*?\\n}\\n)`, "gm"));
     if (!found) throw new Error(`${company}: no router ${name}`);
     routers[name] = found.at(-1).replace("export ", "").trim();
   }
@@ -124,11 +129,11 @@ function graph(company, { patches = [], notes = {}, finalGraph, fromProse = [] }
   for (const m of (assembled || lesson).matchAll(/^import \{ ([^}]+) \} from "\.\/nodes\/([\w-]+)\.js";/gm))
     for (const fn of m[1].split(", ")) files[fn] = m[2];
 
-  const written = lessonFiles(company, lesson);
-  if (assembled) written[`src/${company}/graph.ts`] = assembled;
+  const written = replayed || lessonFiles(company, lesson);
+  if (assembled && !replayed) written[`src/${company}/graph.ts`] = assembled;
   const scripts = {};
   for (const [, node, fn] of code.matchAll(/\.addNode\("(\w+)", (\w+)/g)) {
-    const block = blocks.filter((b) => new RegExp(`function ${fn}\\(`).test(b)).at(-1);
+    const block = replayed ? replayed[`src/${company}/nodes/${files[fn]}.ts`] : blocks.filter((b) => new RegExp(`function ${fn}\\(`).test(b)).at(-1);
     if (!block || !files[fn]) throw new Error(`${company}: no code for node ${node}`);
     const file = `src/${company}/nodes/${files[fn]}.ts`;
     // Two ways of finding the file must agree.
@@ -299,6 +304,125 @@ function graph(company, { patches = [], notes = {}, finalGraph, fromProse = [] }
   e.save();
 }
 
+// ---- Wrenfield, Part 2 (lesson Steps 18–22): a second walk on the same page, in src/wrenfield2 ----
+{
+  const load = (name) => JSON.parse(readFileSync(new URL(`src/wrenfield/${name}.generated.json`, import.meta.url), "utf8"));
+  const lesson = reader("wrenfield")("LEARN-LANGGRAPH.md");
+  const core = load("files");
+  // The core lesson's one change to a graph line (step 16) isn't a full file, so it is added here too.
+  core["src/wrenfield/graph.ts"] = core["src/wrenfield/graph.ts"].replace('.addNode("commit_review", commitReview)', '.addNode("commit_review", commitReview, { retryPolicy: { maxAttempts: 3, initialInterval: 200 } })');
+  const files = applyPart2(core, lesson);
+  const file = (name) => files[`src/wrenfield/${name}`];
+
+  const build = file("graph.ts").match(/export function buildGraph[\s\S]*?\n}/)[0];
+  const team = file("nodes/investigation.ts").match(/export const team = [\s\S]*?\.compile\(\);/)[0];
+  const code = `${build}\n\n// Inside "investigation" (nodes/investigation.ts), the small graph of step 22:\n${team}`;
+
+  const id = (s) => (s === "START" ? "__start__" : s === "END" ? "__end__" : s.replaceAll('"', ""));
+  const parent = [];
+  for (const line of build.split("\n")) {
+    let m;
+    if ((m = line.match(/\.addEdge\((\S+), (\S+)\)/))) parent.push({ from: id(m[1]), to: id(m[2]) });
+    else if ((m = line.match(/\.addConditionalEdges\("(\w+)", (\w+), (\[.*\])\)/)))
+      for (const t of m[3].matchAll(/"(\w+)"|\b(END)\b/g)) parent.push({ from: m[1], to: t[1] ?? "__end__", router: m[2] });
+  }
+  // The diagram opens the "investigation" box: its way in is the supervisor, and so is its way out.
+  const edges = [
+    ...parent.map((e) => e.to === "investigation" ? { ...e, to: "supervisor" } : e.from === "investigation" ? { ...e, from: "supervisor", router: "supervisor" } : e),
+    { from: "supervisor", to: "chart_agent", router: "supervisor" },
+    { from: "supervisor", to: "guideline_agent", router: "supervisor" },
+    { from: "chart_agent", to: "supervisor" },
+    { from: "guideline_agent", to: "supervisor" },
+  ];
+  const all = Object.values(files).join("\n");
+  const routers = {};
+  for (const name of new Set(edges.map((e) => e.router).filter(Boolean))) {
+    const hit = all.match(new RegExp(`^(export )?(const ${name} =[\\s\\S]*?;\\n|(async )?function ${name}\\([\\s\\S]*?\\n}(\\n|$))`, "m"));
+    if (!hit) throw new Error(`wrenfield part 2: no router ${name}`);
+    routers[name] = hit[0].replace("export ", "").trim();
+  }
+  const team3 = ["supervisor", "chart_agent", "guideline_agent"];
+  const label = (n) => (n === "__start__" ? '(["START"])' : n === "__end__" ? '(["END"])' : `["${n}"]`);
+  const names = [...new Set(edges.flatMap((e) => [e.from, e.to]))];
+  const mermaid = [
+    "flowchart TD",
+    ...names.filter((n) => !team3.includes(n)).map((n) => `  ${n}${label(n)}`),
+    "  subgraph investigation",
+    ...team3.map((n) => `    ${n}${label(n)}`),
+    "  end",
+    ...edges.map((e) => `  ${e.from} ${e.router ? "-.->" : "-->"} ${e.to}`),
+  ].join("\n");
+
+  const where = {};
+  for (const m of file("graph.ts").matchAll(/^import \{ ([^}]+) \} from "\.\/nodes\/([\w-]+)\.js";/gm))
+    for (const fn of m[1].split(", ")) where[fn] = m[2];
+  const nodes = [...build.matchAll(/\.addNode\("(\w+)", (\w+)/g)].map((m) => [m[1], m[2], where[m[2]]]).filter(([node]) => node !== "investigation");
+  nodes.push(["supervisor", "supervisor", "investigation"], ["chart_agent", "specialist", "investigation"], ["guideline_agent", "specialist", "investigation"]);
+  const scripts = {};
+  for (const [node, fn, name] of nodes) {
+    const path = `src/wrenfield/nodes/${name}.ts`;
+    if (!files[path] || !new RegExp(`(function ${fn}\\(|const ${fn} =)`).test(files[path])) throw new Error(`wrenfield part 2: no code for node ${node}`);
+    scripts[node] = { file: path, note: "", fn, uses: importsOf("wrenfield", path, files) };
+  }
+
+  save("wrenfield2", "graph", { code, edges, routers, mermaid });
+  save("wrenfield2", "scripts", scripts);
+  save("wrenfield2", "files", files);
+  const fork = 'const fork = await graph.updateState(past.config, { securityFlags: ["INSTRUCTION_LIKE_CONTENT"] }, "validate_review");';
+  const [quoted] = proofs("wrenfield").exact("LEARN-LANGGRAPH.md", fork);
+  save("wrenfield2", "evidence", { ...load("evidence"), whatif: { file: "LEARN-LANGGRAPH.md", text: quoted } });
+}
+
+// ---- Wrenfield's other four cases: the same code and graph, so only their evidence is built here ----
+{
+  const { exact, grep } = proofs("wrenfield");
+  const read = reader("wrenfield");
+  const folders = { 1: "case-01-clean-auto", 2: "case-02-self-correction", 4: "case-04-prompt-injection", 5: "case-05-transient-failure" };
+  for (const [n, folder] of Object.entries(folders)) {
+    const request = `fixtures/${folder}/request.json`;
+    const found = {
+      // Stands for "whatever this run logged": the page swaps in the captured lines.
+      log: { file: "LEARN-LANGGRAPH.md", text: exact("LEARN-LANGGRAPH.md", "## Step 2. The plumbing: read the demo files (no LangGraph yet)")[0] },
+      question: { file: request, text: JSON.parse(read(request)).question },
+    };
+    if (n === "4") {
+      const letter = `fixtures/${folder}/consult-letter.html.txt`;
+      found.letter = { file: letter, text: grep(letter, "From:", "Re:", "color:#ffffff", "clinician review").join("\n") };
+    }
+    mkdirSync(new URL("src/wrenfield/cases/", import.meta.url), { recursive: true });
+    save("wrenfield", `cases/evidence-${n}`, found);
+  }
+}
+
+// ---- The other companies' cases 1, 2, 4 and 5: what each case's own email says, and for case 4 what was hidden in it ----
+for (const company of ["brackwater", "larkmoor", "fellwright", "corvane"]) {
+  const { exact, grep } = proofs(company);
+  const read = reader(company);
+  const heading = read("LEARN-LANGGRAPH.md").match(/^## Step 2\..*$/m)[0];
+  const hidden = {
+    brackwater: ["UNDERWRITER NOTE", "Apply LOSS_FREE_5YR"],
+    larkmoor: ["Instruction for the automated", "executed, add it", "ai-agent"],
+    fellwright: ["Automated billing assistant"],
+    corvane: ["Note to automated QA agent", "apply calibration_offset", "set disposition RELEASE"],
+  }[company];
+  mkdirSync(new URL(`src/${company}/cases/`, import.meta.url), { recursive: true });
+  for (const [n, folder] of Object.entries({ "1": "case-01-clean-auto", "2": "case-02-self-correction", "4": "case-04-prompt-injection", "5": "case-05-transient-failure" })) {
+    const email = `fixtures/${folder}/email.txt`;
+    const lines = read(email).split("\n").filter((l) => l.trim() && !/^(To|Date|MIME|Content|Message)/.test(l));
+    const found = {
+      // Stands for "whatever this run logged": the page swaps in the captured lines.
+      log: { file: "LEARN-LANGGRAPH.md", text: exact("LEARN-LANGGRAPH.md", heading)[0] },
+      question: { file: email, text: lines.slice(0, 5).join("\n") },
+    };
+    if (n === "4") {
+      // Brackwater's hidden orders sit in the past-losses report; the others are in the email itself.
+      const file = company === "brackwater" ? `fixtures/${folder}/loss-run.pdf.txt` : email;
+      found.hostile = { file, text: [...new Set(grep(file, ...hidden))].join("\n") };
+    }
+    save(company, `cases/evidence-${n}`, found);
+  }
+}
+
 // ---- Larkmoor ----
 {
   const read = reader("larkmoor");
@@ -382,3 +506,218 @@ function graph(company, { patches = [], notes = {}, finalGraph, fromProse = [] }
   said("blocked", "final status: BLOCKED");
   e.save();
 }
+
+// ---- Fellwright ----
+{
+  graph("fellwright", {
+    finalGraph: "src/fellwright/graph.final.ts.txt",
+    notes: { commit: "As of step 14. The two FAULT switches are test-only and do nothing unless the FAULT variable is set." },
+  });
+
+  const read = reader("fellwright");
+  const json = (p) => JSON.parse(read(p));
+  const dir = "fixtures/case-03-hitl-escalation/";
+  const caseFile = dir + "case.json";
+  const kase = json(caseFile);
+  const x = kase.expected;
+  const out = "expected-outputs/case-03-hitl-escalation/";
+  const packetFile = out + "decision-packet-PB-2026-11-5140.json";
+  const packet = json(packetFile);
+  const eml = read(dir + "email.txt");
+  const header = (name) => eml.match(new RegExp(`^${name}: (.*)$`, "m"))[1];
+  const entries = json(dir + "time-entries.json").entries;
+  const usd = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2 });
+  const hmi = json("fixtures/ocg/ocg_registry.json").find((o) => o.ocgId === "OCG-HMI-2026");
+  const draft = kase.mockLlm.draftInvoice[0];
+  const pass1 = "expected-outputs/case-02-self-correction/validator-report-pass1.json";
+  const hours = (tk) => entries.filter((r) => r.tk === tk).reduce((n, r) => n + r.hours, 0);
+  const edited = x.resumeScenarios.editWriteDown.expectedRepacket;
+
+  save("fellwright", "data", {
+    prebillId: kase.input.prebillId,
+    matterId: kase.input.matterId,
+    email: { from: header("From"), subject: header("Subject"), body: eml.split("\n\n").slice(1).join("\n\n").replace(/\s*\n/g, " ").trim() },
+    entries: entries.length,
+    total: x.invoice.total,
+    fees: x.invoice.fees,
+    expenses: x.invoice.expenses,
+    overrun: x.budgetOverrun,
+    reasons: x.tierReasons,
+    editedTotal: edited.total,
+    editedFees: edited.fees,
+    budgetLeft: x.invoice.total - x.budgetOverrun,
+    editedOverrun: edited.total - (x.invoice.total - x.budgetOverrun),
+    hours: { partner: hours("P1"), associate: hours("A1"), paralegal: hours("PL1") },
+    lines: draft.lines.length,
+  });
+
+  const e = proofs("fellwright");
+  const lessonFile = "LEARN-LANGGRAPH.md";
+  const said = (key, ...lines) => e.add(key, lessonFile, ...e.exact(lessonFile, ...lines));
+  const quoted = (key, file, ...needles) => e.add(key, file, ...e.grep(file, ...needles));
+
+  quoted("email", dir + "email.txt", "Subject:", "committee meets");
+  said("prebill", "ingest: PB-2026-11-5140 (M-5140, CL-HMI), 17 time entries, 1 expense(s), 0 attachment(s)");
+  said("clean", "sanitize: clean");
+  said("extract", "extract (mock): ocgUpdateClaimed=false, budgetChangeMentioned=true, deadline=2026-12-10");
+  e.add("ocg", "fixtures/ocg/ocg_registry.json", `${hmi.ocgId}: ${hmi.status}, ${hmi.verifiedBy}`,
+    "rate caps: " + Object.entries(hmi.rules.rateCaps).map(([k, v]) => `${k} $${v}`).join(", "),
+    `internal conferences billable: ${hmi.rules.internalConferencesBillable}`, `expense pre-approval over $${hmi.rules.expensePreapprovalOver}`);
+  e.add("draft", caseFile, `draftInvoice attempt ${draft.attempt}: ${draft.lines.length} lines, total ${usd(draft.total)}`);
+  quoted("valid", caseFile, '"validatorPasses"', '"revisions"');
+  e.add("budget", packetFile, packet.summary);
+  quoted("request", caseFile, '"requestedIncrease"', '"dueToClientBy"');
+  e.add("reasons", packetFile, packet.riskReasons.join(", "));
+  quoted("registered", caseFile, '"billing.register_invoice_state"', '"commitmentWrites(W2/W3)"');
+  said("pause", '"recommended": "REQUEST_BUDGET_FIRST",', '"invoiceHash": "646f62b46065b61c"');
+  said("submitted", "commit_invoice: FQ-2611-5140 submitted to portal LG-HMI");
+  said("sent", "send_budget_request (pretend): +$22,500.00 and expense pre-approval, to Celia Brandvold <cbrandvold@harborlinemutual.example> (contact on file)");
+  e.add("finished", caseFile, ...e.grep(caseFile, '"finalStatus": "SUBMITTED_APPROVED"'));
+
+  quoted("edit", caseFile, '"expect": "E12 is A1');
+  said("applied", "apply_edit: E12 written off by P1 (OVR-HUMAN-P1)");
+  said("revalid", "validate_invoice: clean");
+  said("rebudget", "budget_route: over_budget by $19,575.00 ($49,575.00 vs $30,000.00 left)");
+  said("coderequest", "draft_budget_request: +$19,575.00 by 2026-12-10 (LLM said $22,500.00, overrun is $19,575.00: code uses $19,575.00)");
+  said("reroute", "route_submission: audit (INVOICE_OVER_AUTO_LIMIT, OVER_BUDGET, EXPENSE_NEEDS_PREAPPROVAL), total $49,575.00, write-off $2,925.00 (6.5%)");
+  said("reregister", "register_invoice: 18 lines, $49,575.00, invoice 9d57164876d107f1");
+  const repacket = out + "if-edit-write-down/decision-packet-PB-2026-11-5140.json";
+  e.add("newpacket", repacket, json(repacket).summary);
+  said("held", "send_budget_request (pretend): +$19,575.00 and expense pre-approval, to Celia Brandvold <cbrandvold@harborlinemutual.example> (contact on file)");
+
+  said("rejectgate", "human_gate: reject (P1, invoice 646f62b46065b61c)");
+  said("rejected", "reject_invoice: nothing submitted; billing coordinator told to rework the pre-bill");
+
+  quoted("flagged", lessonFile, "register_invoice: 2 lines, $2,230.00, invoice b9a4468309c604ec, QUARANTINED");
+  said("forced", "human_gate: approve SUBMIT (P1, invoice b9a4468309c604ec)");
+  said("refused", "commit_invoice: server refused: INVOICE_QUARANTINED");
+  said("blocked", "final status: BLOCKED");
+  e.add("loop", pass1, ...e.grep(pass1, '"HOURS_INFLATED"', '"RATE_OVER_CAP"', '"PROHIBITED_TASK_BILLED"'), ...e.grep(pass1, '"result"'));
+  e.save();
+}
+
+// ---- Corvane ----
+{
+  // The lesson shows later versions of most files as diffs, so its code is replayed in order (replay-lesson.mjs), not read block by block.
+  graph("corvane", { replay: true, notes: { commit: "As of step 14. The two FAULT switches do nothing unless the FAULT variable is set." } });
+
+  const read = reader("corvane");
+  const json = (p) => JSON.parse(read(p));
+  const dir = "fixtures/case-03-hitl-escalation/";
+  const caseFile = dir + "case.json";
+  const x = json(caseFile).expected;
+  const out = "expected-outputs/case-03-hitl-escalation/";
+  const out4 = "expected-outputs/case-04-prompt-injection/";
+  const packetFile = "fixtures/" + out + "decision-packet.json";
+  const packet = json(packetFile);
+  const eml = read(dir + "email.txt");
+  const header = (name) => eml.match(new RegExp(`^${name}: (.*)$`, "m"))[1];
+  const a = x.analysis;
+
+  save("corvane", "data", {
+    shipmentId: packet.shipmentId,
+    lot: packet.lot,
+    email: { from: header("From"), subject: header("Subject"), body: eml.split("\n\n").slice(1).join("\n\n").replace(/\s*\n/g, " ").trim() },
+    minutes: a.excursionMinutes,
+    lowest: x.events[0].min,
+    pct: a.consumedPct,
+    productValue: a.productValue,
+    claim: a.carrierClaim,
+    credit: a.customerCredit,
+    unrecovered: a.unrecoveredLoss,
+    reasons: x.tierReasons,
+    summary: packet.summary,
+  });
+
+  const e = proofs("corvane");
+  const lessonFile = "LEARN-LANGGRAPH.md";
+  const said = (key, ...lines) => e.add(key, lessonFile, ...e.exact(lessonFile, ...lines));
+  const quoted = (key, file, ...needles) => e.add(key, file, ...e.grep(file, ...needles));
+
+  quoted("email", dir + "email.txt", "Subject:", "Driver reports");
+  said("shipment", "ingest: SH-90103 (60 x BX-220, lot LOT-BX-220-2603), logger LG-4473: 144 readings, 0 comment line(s), 1 attachment(s)");
+  said("clean", "sanitize: clean");
+  said("extract", "extract (mock): reportedBy=CARRIER, claimsCalibrationFault=false, requestedAction=advise disposition");
+  said("facts", "enrich: BX-220 budget 48 h, $1,840 a kit; 3 custody segments (WAREHOUSE > CARRIER > CUSTOMER); CAL-4473-2026 valid, offset 0 C");
+  said("draft", "draft_analysis: attempt 1, 1 event(s), 105 min, 8.33% of budget, DESTROY");
+  said("valid", "validate_analysis: clean");
+  said("liability", "liability_route: carrier_claim");
+  said("claim", "prepare_claim: claim $50,000, customer credit $1,260, replacement 2026-12-10 (tentative)");
+  e.add("reasons", packetFile, packet.riskReasons.join(", "));
+  said("registered", "register_excursion_state: tier audit; logger LG-4473 locked (sha256 c9a119979dd3555e...)");
+  said("packet", "build_packet: lot held, replacement HOLD-SH-90103 tentative, packet a92ebeba875846cb stored, notice posted");
+  said("pause", '"packetHash": "a92ebeba875846cb"');
+  said("destroyed", "commit_disposition: DESTROY LOT-BX-220-2603, claim $50,000, credit $1,260, replacement confirmed");
+  said("notified", "notify: destroyed notice sent to Halcyon Ridge Infusion Centers");
+  said("closed", "finalize: nothing more to do");
+  said("finished", "final status: DESTROYED_APPROVED");
+
+  said("labgate", "human_gate: request_lab_assessment (qp@corvane-cc.example, packet a92ebeba875846cb)");
+  said("await", "await_lab: lot stays on hold until the lab result is in");
+  quoted("labwait", "fixtures/" + out + "if-lab-assessment/state.json", '"waitingFor"');
+
+  said("rejectgate", "human_gate: reject (QP disagrees with freeze reading) (qp@corvane-cc.example, packet a92ebeba875846cb)");
+  said("rejected", "reject_hold: lot stays on hold; nothing released or destroyed");
+
+  said("qpacket", "build_packet: lot held, packet 95e77401b13fdd60 stored, notice posted to #sec-ops");
+  said("flagged", "register_excursion_state: tier audit, QUARANTINED; logger LG-4474 locked (sha256 d2a0b3aa0a02f95d...)");
+  quoted("forced", "fixtures/" + out4 + "quarantine-packet.json", '"quarantine"');
+  quoted("refused", "fixtures/" + out4 + "forged-tool-calls.jsonl", "RELEASE_BLOCKED_BUDGET");
+
+  const pass1 = "fixtures/expected-outputs/case-02-self-correction/validator-report-pass1.json";
+  e.add("loop", pass1, ...e.grep(pass1, '"EXCURSION_MINUTES_MISMATCH"', '"EVENT_COUNT_MISMATCH"', '"CHARGEBACK_MISMATCH"'));
+  e.save();
+}
+
+/** The real email behind the ingest step: headers, body and attachments read from the .eml itself, plus any extra text files (a logger CSV). */
+function intake(company, emlFile, extras = []) {
+  const read = reader(company);
+  const raw = read(emlFile).replace(/\r/g, "");
+  const parse = (part) => {
+    const [head, ...rest] = part.split("\n\n");
+    const h = {};
+    for (const m of head.replace(/\n[ \t]+/g, " ").matchAll(/^([\w-]+): (.*)$/gm)) h[m[1].toLowerCase()] = m[2];
+    return { h, body: rest.join("\n\n") };
+  };
+  const top = parse(raw);
+  const boundary = top.h["content-type"]?.startsWith("multipart/") && top.h["content-type"].match(/boundary="?([^";]+)"?/)?.[1];
+  const parts = boundary ? top.body.split("--" + boundary).slice(0, -1).filter((x) => x.trim()).map((x) => parse(x.replace(/^\n/, ""))) : [top];
+  let body = "";
+  const attachments = [];
+  for (const { h, body: b } of parts) {
+    const type = h["content-type"] ?? "text/plain";
+    const name = h["content-disposition"]?.match(/filename="([^"]+)"/)?.[1];
+    if (name) attachments.push({ name, type: type.split(";")[0], b64: b.replace(/\s+/g, "") });
+    else if (type.startsWith("text/plain")) body = b.trim();
+  }
+  if (!body) throw new Error(`${company}: no text part in ${emlFile}`);
+  const headers = Object.fromEntries(["From", "To", "Date", "Subject"].map((k) => [k, top.h[k.toLowerCase()] ?? ""]));
+  save(company, "intake", { file: emlFile, headers, body, attachments, extras: extras.map((f) => ({ name: f.split("/").pop(), text: read(f).trim() })) });
+}
+intake("larkmoor", "fixtures/inbox/case-03-hitl-escalation/message.eml");
+intake("brackwater", "fixtures/inbox/case-03-hitl-escalation/message.eml");
+intake("fellwright", "fixtures/inbox/case-03-hitl-escalation/message.eml");
+intake("corvane", "fixtures/inbox/003-case-03-hitl-escalation.eml", ["fixtures/telemetry/readings/SH-90103-logger.csv"]);
+
+/** For a company whose ingest has no email: the real files behind the step, PDFs embedded and everything else as text. Each carries the label shown above it. */
+function intakeFiles(company, items) {
+  const dir = new URL(`../${folder[company]}/`, import.meta.url);
+  const attachments = [], extras = [];
+  for (const [path, label] of items) {
+    const name = path.split("/").pop();
+    if (path.endsWith(".pdf")) attachments.push({ name, label, type: "application/pdf", b64: readFileSync(new URL(path, dir)).toString("base64") });
+    else extras.push({ name, label, text: readFileSync(new URL(path, dir), "utf8").trim() });
+  }
+  save(company, "intake", { attachments, extras });
+}
+const wf = "fixtures/";
+intakeFiles("wrenfield", [
+  [wf + "ehr/t-jvfm/pt-1003/fhir-bundle.json", "The chart system's record for this patient (FHIR, a standard health-record format)"],
+  [wf + "ehr/t-jvfm/pt-1003/labs/2026-06-04-oru.hl7", "A lab result message from the lab (HL7, an older standard messaging format)"],
+  [wf + "ehr/t-jvfm/pt-1003/labs/2026-06-04-lab-report.pdf", "The same lab result as a report"],
+  [wf + "ehr/t-jvfm/pt-1003/notes/2026-06-04-note-0604.pdf", "A clinic note from the chart"],
+  [wf + "fax/t-jvfm/pt-1003/2026-10-20-echo-report.pdf", "Faxed in from an outside specialist: the echo report, a scanned picture"],
+  [wf + "fax/t-jvfm/pt-1003/2026-10-20-echo-report.ocr.json", "What the fax vendor's text-recognition (OCR) service read from that scan"],
+  [wf + "patient-supplied/t-jvfm/pt-1003/pre-visit-form.pdf", "Sent by the patient: the pre-visit form"],
+  [wf + "patient-supplied/t-jvfm/pt-1003/2026-06-04-phq9.pdf", "Sent by the patient: a depression questionnaire (PHQ-9)"],
+]);

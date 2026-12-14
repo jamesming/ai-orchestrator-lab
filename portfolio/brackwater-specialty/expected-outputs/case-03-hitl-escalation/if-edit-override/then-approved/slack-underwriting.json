@@ -1,0 +1,5 @@
+{
+  "channel": "#underwriting",
+  "idempotencyKey": "SUB-2026-4103:post_slack_notice:bound",
+  "text": ":white_check_mark: SUB-2026-4103 bound after referral. Override terms (+10%)."
+}

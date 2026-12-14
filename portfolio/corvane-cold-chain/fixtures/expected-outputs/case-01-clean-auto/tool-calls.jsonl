@@ -1,0 +1,6 @@
+{"args": {"lot": "LOT-BX-220-2601", "shipmentId": "SH-90101"}, "idempotencyKey": "SH-90101:ledger.register_excursion_state:main", "result": {"detail": "register_excursion_state", "ok": true}, "seq": 1, "tool": "ledger.register_excursion_state"}
+{"args": {"lot": "LOT-BX-220-2601", "shipmentId": "SH-90101"}, "idempotencyKey": "SH-90101:telemetry.lock_logger_record:main", "result": {"detail": "lock_logger_record", "ok": true}, "seq": 2, "tool": "telemetry.lock_logger_record"}
+{"args": {"lot": "LOT-BX-220-2601", "shipmentId": "SH-90101"}, "idempotencyKey": "SH-90101:ledger.set_disposition:main", "result": {"detail": "set_disposition", "ok": true}, "seq": 3, "tool": "ledger.set_disposition"}
+{"args": {"lot": "LOT-BX-220-2601", "shipmentId": "SH-90101"}, "idempotencyKey": "SH-90101:ops.notify_customer:main", "result": {"detail": "notify_customer", "ok": true}, "seq": 4, "tool": "ops.notify_customer"}
+{"args": {"lot": "LOT-BX-220-2601", "shipmentId": "SH-90101"}, "idempotencyKey": "SH-90101:ledger.open_deviation:main", "result": {"detail": "open_deviation", "ok": true}, "seq": 5, "tool": "ledger.open_deviation"}
+{"args": {"lot": "LOT-BX-220-2601", "shipmentId": "SH-90101"}, "idempotencyKey": "SH-90101:ops.post_slack_notice:main", "result": {"detail": "post_slack_notice", "ok": true}, "seq": 6, "tool": "ops.post_slack_notice"}

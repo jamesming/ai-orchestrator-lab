@@ -1,0 +1,7 @@
+To: Polar Wren Logistics Exceptions Desk <exceptions@polarwren.example>
+From: Corvane Cold Chain Quality <qa-excursions@corvane-cc.example>
+Subject: SLA chargeback under CC-PW-2025: shipment SH-90102
+
+Under CC-PW-2025, each temperature event in your custody longer than 240 minutes carries a $250.00 chargeback.
+Shipment SH-90102 had 1 such event(s): 375 min from 2026-12-06T17:00:00Z.
+Chargeback: $250.00. Logger LG-4472, calibration certificate CAL-4472-2026 valid through 2027-03-31.

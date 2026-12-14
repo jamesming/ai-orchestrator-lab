@@ -1,0 +1,141 @@
+{
+  "caseId": "case-05-transient-failure",
+  "description": "Clean auto-submit hit by (1) the portal accepting the LEDES file but returning a 504, and (2) a worker crash after the client courtesy copy is sent. A duplicate invoice in a client portal is a double-billing incident, so exactly one must exist.",
+  "input": {
+    "threadId": "fq-thread-0005",
+    "prebillId": "PB-2026-11-4471",
+    "matterId": "M-4471",
+    "receivedAt": "2026-12-01T14:00:00Z",
+    "emailFile": "email.txt",
+    "entriesFile": "time-entries.json"
+  },
+  "runtime": {
+    "checkpointer": "SqliteSaver or PostgresSaver",
+    "mcpClientTimeoutMs": {
+      "production": 5000,
+      "test": 300
+    },
+    "nodeRetryPolicy": {
+      "maxAttempts": 3,
+      "initialIntervalMs": 200,
+      "backoffFactor": 2,
+      "retryOn": "McpTimeoutError | McpUnavailableError"
+    },
+    "serversSurviveCrash": true,
+    "commitOrder": {
+      "commit_invoice": [
+        "billing.mark_invoice_final",
+        "ebilling.submit_invoice"
+      ],
+      "courtesy": [
+        "comms.send_client_courtesy_copy"
+      ],
+      "finalize": [
+        "comms.post_slack_notice"
+      ]
+    }
+  },
+  "faults": [
+    {
+      "id": "F1-ack-lost-timeout",
+      "server": "ebilling",
+      "tool": "submit_invoice",
+      "onCallNumber": 1,
+      "behavior": "COMMIT_THEN_DELAY",
+      "delayMs": {
+        "production": 30000,
+        "test": 1000
+      }
+    },
+    {
+      "id": "F2-worker-crash",
+      "node": "courtesy",
+      "after": "comms.send_client_courtesy_copy returns 200",
+      "behavior": "THROW_SIMULATED_CRASH"
+    }
+  ],
+  "mockLlm": {
+    "extract": {
+      "ocgUpdateClaimed": false,
+      "budgetChangeMentioned": false,
+      "disputedEntries": [],
+      "deadline": null
+    },
+    "draftInvoice": [
+      {
+        "attempt": 1,
+        "lines": [
+          {
+            "entry": "E1",
+            "tk": "P1",
+            "hours": 3.0,
+            "utbms": "L120",
+            "narrative": "Analyze supplier's termination notice and cure-period arguments",
+            "rate": 650.0,
+            "amount": 1950.0
+          },
+          {
+            "entry": "E2",
+            "tk": "A1",
+            "hours": 9.0,
+            "utbms": "L210",
+            "narrative": "Draft answer and counterclaim for breach of supply agreement",
+            "rate": 395.0,
+            "amount": 3555.0
+          },
+          {
+            "entry": "E3",
+            "tk": "PL1",
+            "hours": 6.5,
+            "utbms": "L310",
+            "narrative": "Assemble purchase-order and delivery records for initial disclosures",
+            "rate": 210.0,
+            "amount": 1365.0
+          }
+        ],
+        "total": 6870.0
+      }
+    ]
+  },
+  "expected": {
+    "riskTier": "auto",
+    "interruptFired": false,
+    "invoice": {
+      "total": 6870.0
+    },
+    "idempotencyKeys": {
+      "final": "PB-2026-11-4471:mark_invoice_final:v1",
+      "submit": "PB-2026-11-4471:submit_invoice:LEDES1998B",
+      "courtesy": "PB-2026-11-4471:courtesy_copy:v1"
+    },
+    "rawToolCalls": {
+      "billing.mark_invoice_final": 2,
+      "ebilling.submit_invoice": 2,
+      "comms.send_client_courtesy_copy": 2
+    },
+    "replayedResponses": {
+      "billing.mark_invoice_final": 1,
+      "ebilling.submit_invoice": 1,
+      "comms.send_client_courtesy_copy": 1
+    },
+    "sideEffects": {
+      "invoiceNumbersAssigned": 1,
+      "portalInvoices": 1,
+      "courtesyEmails": 1,
+      "slackNotices": 1
+    },
+    "checkpointResume": {
+      "resumedAtNode": "courtesy",
+      "nodesNotReExecuted": [
+        "ingest",
+        "sanitize_extract",
+        "enrich",
+        "draft_invoice",
+        "validate_invoice",
+        "register_invoice_state",
+        "commit_invoice"
+      ]
+    },
+    "finalStatus": "SUBMITTED_AUTO"
+  }
+}

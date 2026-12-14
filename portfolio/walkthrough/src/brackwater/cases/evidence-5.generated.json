@@ -1,0 +1,10 @@
+{
+  "log": {
+    "file": "LEARN-LANGGRAPH.md",
+    "text": "## Step 2. The plumbing: read the demo files (no LangGraph yet)"
+  },
+  "question": {
+    "file": "fixtures/case-05-transient-failure/email.txt",
+    "text": "From: Lena Moradi <lena@cascadetaproom-ins.example>\nSubject: BIND REQUEST - Fenland Brewing Co. - eff 1/1/2027\nFenland Brewing, Fort Collins CO. 6 years, no losses, central-station\nalarm. Please bind 1/1/2027 within program terms.\nLena"
+  }
+}

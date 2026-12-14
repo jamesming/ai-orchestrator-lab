@@ -1,0 +1,280 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt-1003",
+        "meta": {
+          "tag": [
+            {
+              "code": "synthetic"
+            }
+          ]
+        },
+        "name": [
+          {
+            "text": "Orla Dunmore"
+          }
+        ],
+        "birthDate": "1949-07-08",
+        "gender": "female",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(555) 010-0103"
+          }
+        ],
+        "address": [
+          {
+            "text": "7 Foxglove Court, Juniper Valley"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-1003-1",
+        "subject": {
+          "reference": "Patient/pt-1003"
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "I10",
+              "display": "Essential (primary) hypertension"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "med-1003-1",
+        "status": "active",
+        "subject": {
+          "reference": "Patient/pt-1003"
+        },
+        "medicationCodeableConcept": {
+          "text": "amlodipine 5 mg daily"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "med-1003-2",
+        "status": "active",
+        "subject": {
+          "reference": "Patient/pt-1003"
+        },
+        "medicationCodeableConcept": {
+          "text": "tiotropium 18 mcg inhaled daily"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1003-egfr-1",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1003"
+        },
+        "effectiveDateTime": "2026-06-04",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "98979-8",
+              "display": "eGFR (CKD-EPI 2021)"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 72,
+          "unit": "mL/min/1.73m2"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1003-uacr-1",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1003"
+        },
+        "effectiveDateTime": "2026-06-04",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "9318-7",
+              "display": "Urine albumin/creatinine ratio"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 12,
+          "unit": "mg/g"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1003-a1c-1",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1003"
+        },
+        "effectiveDateTime": "2026-06-04",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4",
+              "display": "HbA1c"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 5.6,
+          "unit": "%"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1003-phq9-1",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1003"
+        },
+        "effectiveDateTime": "2026-06-04",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "44261-6",
+              "display": "PHQ-9 total score"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 3,
+          "unit": "score"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1003-lvef-1",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1003"
+        },
+        "effectiveDateTime": "2026-10-20",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "10230-1",
+              "display": "LV ejection fraction (outside echo)"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 30,
+          "unit": "%"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1003-x1",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1003"
+        },
+        "effectiveDateTime": "2026-06-04",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2823-3",
+              "display": "Potassium"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 4.5,
+          "unit": "mmol/L"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1003-x2",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1003"
+        },
+        "effectiveDateTime": "2026-06-04",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2951-2",
+              "display": "Sodium"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 137,
+          "unit": "mmol/L"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-1003-x3",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pt-1003"
+        },
+        "effectiveDateTime": "2026-06-04",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "13457-7",
+              "display": "LDL cholesterol (calculated)"
+            }
+          ]
+        },
+        "valueQuantity": {
+          "value": 91,
+          "unit": "mg/dL"
+        }
+      }
+    }
+  ]
+}

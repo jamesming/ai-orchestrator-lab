@@ -1,0 +1,8 @@
+{
+  "standsInFor": "the fax vendor's OCR service",
+  "chunkId": "jvfm:pt-1003:echo-1020#impression",
+  "ocrConfidence": 0.97,
+  "indexed": true,
+  "text": "Transthoracic echocardiogram: left ventricular ejection fraction 30 percent. Global hypokinesis.",
+  "sha256": "655b9f29fa158658339ff02147dede45e71d2b9d493ae52b0ffd82f747e44321"
+}

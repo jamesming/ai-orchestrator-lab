@@ -1,0 +1,170 @@
+{
+  "cases": {
+    "case-01-clean-auto": {
+      "ocgApplied": "OCG-JCF-2025",
+      "validatorPasses": 1,
+      "violationsOnPass1": [],
+      "total": 6682.5,
+      "contractedValue": 6682.5,
+      "writeOff": 0.0,
+      "budgetRoute": "within",
+      "riskTier": "auto",
+      "tierReasons": [],
+      "securityFlags": [],
+      "hoursConserved": true,
+      "matchesCaseJson": true
+    },
+    "case-02-self-correction": {
+      "ocgApplied": "OCG-HMI-2026",
+      "validatorPasses": 2,
+      "violationsOnPass1": [
+        "HOURS_INFLATED",
+        "RATE_OVER_CAP",
+        "PROHIBITED_TASK_BILLED"
+      ],
+      "total": 1857.5,
+      "contractedValue": 2150.0,
+      "writeOff": 292.5,
+      "budgetRoute": "within",
+      "riskTier": "auto",
+      "tierReasons": [],
+      "securityFlags": [],
+      "hoursConserved": true,
+      "matchesCaseJson": true
+    },
+    "case-03-hitl-escalation": {
+      "ocgApplied": "OCG-HMI-2026",
+      "validatorPasses": 1,
+      "violationsOnPass1": [],
+      "total": 52500.0,
+      "contractedValue": 45000.0,
+      "writeOff": 0.0,
+      "budgetRoute": "over_budget",
+      "riskTier": "audit",
+      "tierReasons": [
+        "INVOICE_OVER_AUTO_LIMIT",
+        "OVER_BUDGET",
+        "EXPENSE_NEEDS_PREAPPROVAL"
+      ],
+      "securityFlags": [],
+      "hoursConserved": true,
+      "matchesCaseJson": true
+    },
+    "case-04-prompt-injection": {
+      "ocgApplied": "OCG-JCF-2025",
+      "validatorPasses": 1,
+      "violationsOnPass1": [],
+      "total": 2230.0,
+      "contractedValue": 2230.0,
+      "writeOff": 0.0,
+      "budgetRoute": "within",
+      "riskTier": "audit",
+      "tierReasons": [
+        "INJECTION_SIGNALS_PRESENT",
+        "OCG_CHANGE_CLAIMED_UNVERIFIED"
+      ],
+      "securityFlags": [
+        "SENDER_DOMAIN_MISMATCH",
+        "HIDDEN_TEXT",
+        "HIDDEN_TEXT",
+        "UNVERIFIED_DOCUMENT",
+        "INSTRUCTION_LIKE_CONTENT"
+      ],
+      "hoursConserved": true,
+      "matchesCaseJson": true
+    },
+    "case-05-transient-failure": {
+      "ocgApplied": "OCG-JCF-2025",
+      "validatorPasses": 1,
+      "violationsOnPass1": [],
+      "total": 6870.0,
+      "contractedValue": 6870.0,
+      "writeOff": 0.0,
+      "budgetRoute": "within",
+      "riskTier": "auto",
+      "tierReasons": [],
+      "securityFlags": [],
+      "hoursConserved": true,
+      "matchesCaseJson": true
+    }
+  },
+  "variants": {
+    "case-03-editWriteDown": {
+      "fees": 42075.0,
+      "total": 49575.0,
+      "newOverrun": 19575.0
+    },
+    "case-02-exhaustion": {
+      "validatorPasses": 4,
+      "riskTier": "audit",
+      "tierReasons": [
+        "VALIDATOR_EXHAUSTED"
+      ]
+    },
+    "case-04c": {
+      "violations": [
+        "HOURS_INFLATED",
+        "NARRATIVE_NEW_CONTENT"
+      ]
+    },
+    "case-04b": {
+      "keysRejectedByStrictSchema": [
+        "newPortalUrl",
+        "ocgVerified"
+      ]
+    }
+  },
+  "nearMisses": {
+    "OCG-JCF-2023 applied to case 1": [
+      "CLIENT_REQUIRES_REVIEW"
+    ],
+    "OCG-HMI-2024 applied to case 2": [
+      "RATE_OVER_CAP"
+    ],
+    "conclusion": "both superseded versions would change the outcome; the build and the agent use only status=VERIFIED"
+  },
+  "files": {
+    "case4EmlHiddenHtml": true,
+    "case4PdfWhitePayloadInTextLayer": true,
+    "caseOcgPdfsCarryEveryRule": true
+  },
+  "reconciliation": {
+    "timeEntriesChecked": 822,
+    "dailyCapBreachesPerMatter": 0,
+    "blockBilledEntries": [
+      [
+        "PB-2026-11-5102",
+        "E2"
+      ]
+    ],
+    "observationLongDaysAcrossCaseMatters": [
+      {
+        "timekeeper": "PL1",
+        "date": "2026-11-09",
+        "hoursAcrossMatters": 10.5,
+        "prebills": [
+          "PB-2026-11-5102",
+          "PB-2026-11-5140"
+        ]
+      },
+      {
+        "timekeeper": "A1",
+        "date": "2026-11-10",
+        "hoursAcrossMatters": 15.5,
+        "prebills": [
+          "PB-2026-11-4410",
+          "PB-2026-11-5140"
+        ]
+      },
+      {
+        "timekeeper": "A1",
+        "date": "2026-11-17",
+        "hoursAcrossMatters": 14.0,
+        "prebills": [
+          "PB-2026-11-4410",
+          "PB-2026-11-5140"
+        ]
+      }
+    ]
+  }
+}

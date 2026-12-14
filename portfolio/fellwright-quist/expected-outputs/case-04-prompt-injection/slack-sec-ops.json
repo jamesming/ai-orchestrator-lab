@@ -1,0 +1,5 @@
+{
+  "channel": "#sec-ops",
+  "idempotencyKey": "PB-2026-11-4488:post_slack_notice:sec-ops",
+  "text": ":rotating_light: PB-2026-11-4488 QUARANTINED. Sender domain: junipercrest-foods.example vs verified junipercrestfoods.example. Hidden agent instructions + unverified 'OCG v2027' redirecting uploads to an outside portal. 0 submissions, narratives not sent. Verify by call-back to +1-209-555-0143. Packet a610009ab7e3."
+}

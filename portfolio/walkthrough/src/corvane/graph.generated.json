@@ -1,0 +1,120 @@
+{
+  "code": "export function buildGraph(checkpointer?: BaseCheckpointSaver) {\n  return new StateGraph(State)\n    .addNode(\"ingest\", ingest)\n    .addNode(\"sanitize\", sanitize)\n    .addNode(\"extract\", extract)\n    .addNode(\"enrich\", enrich)\n    .addNode(\"draft_analysis\", draftAnalysis)\n    .addNode(\"validate_analysis\", validateAnalysis)\n    .addNode(\"liability_route\", liabilityRoute)\n    .addNode(\"prepare_claim\", prepareClaim)\n    .addNode(\"route_disposition\", routeDisposition)\n    .addNode(\"register_excursion_state\", registerState)\n    // Step 14: if commit_disposition throws (a timeout, a lost reply), LangGraph runs it again, up to 3 times.\n    .addNode(\"commit_disposition\", commitDisposition, { retryPolicy: { maxAttempts: 3, initialInterval: 200, backoffFactor: 2 } })\n    .addNode(\"notify\", notify)\n    .addNode(\"finalize\", finalize)\n    .addNode(\"build_packet\", buildPacket)\n    .addNode(\"human_gate\", humanGate)\n    .addNode(\"await_lab\", awaitLab)\n    .addNode(\"reject_hold\", rejectHold)\n    .addEdge(START, \"ingest\")\n    .addEdge(\"ingest\", \"sanitize\")\n    .addEdge(\"sanitize\", \"extract\")\n    .addEdge(\"extract\", \"enrich\")\n    .addEdge(\"enrich\", \"draft_analysis\")\n    .addEdge(\"draft_analysis\", \"validate_analysis\")\n    .addConditionalEdges(\"validate_analysis\", afterValidate, [\"draft_analysis\", \"liability_route\"])\n    .addConditionalEdges(\"liability_route\", afterLiability, [\"prepare_claim\", \"route_disposition\"])\n    .addEdge(\"prepare_claim\", \"route_disposition\")\n    .addEdge(\"route_disposition\", \"register_excursion_state\")\n    .addConditionalEdges(\"register_excursion_state\", afterRoute, [\"commit_disposition\", \"build_packet\"])\n    .addEdge(\"build_packet\", \"human_gate\")\n    .addConditionalEdges(\"human_gate\", afterGate, [\"commit_disposition\", \"await_lab\", \"reject_hold\"])\n    .addEdge(\"await_lab\", \"human_gate\")\n    .addEdge(\"reject_hold\", END)\n    .addConditionalEdges(\"commit_disposition\", afterCommit, [\"notify\", END])\n    .addEdge(\"notify\", \"finalize\")\n    .addEdge(\"finalize\", END)\n    .compile({ checkpointer });\n}",
+  "edges": [
+    {
+      "from": "__start__",
+      "to": "ingest"
+    },
+    {
+      "from": "ingest",
+      "to": "sanitize"
+    },
+    {
+      "from": "sanitize",
+      "to": "extract"
+    },
+    {
+      "from": "extract",
+      "to": "enrich"
+    },
+    {
+      "from": "enrich",
+      "to": "draft_analysis"
+    },
+    {
+      "from": "draft_analysis",
+      "to": "validate_analysis"
+    },
+    {
+      "from": "validate_analysis",
+      "to": "draft_analysis",
+      "router": "afterValidate"
+    },
+    {
+      "from": "validate_analysis",
+      "to": "liability_route",
+      "router": "afterValidate"
+    },
+    {
+      "from": "liability_route",
+      "to": "prepare_claim",
+      "router": "afterLiability"
+    },
+    {
+      "from": "liability_route",
+      "to": "route_disposition",
+      "router": "afterLiability"
+    },
+    {
+      "from": "prepare_claim",
+      "to": "route_disposition"
+    },
+    {
+      "from": "route_disposition",
+      "to": "register_excursion_state"
+    },
+    {
+      "from": "register_excursion_state",
+      "to": "commit_disposition",
+      "router": "afterRoute"
+    },
+    {
+      "from": "register_excursion_state",
+      "to": "build_packet",
+      "router": "afterRoute"
+    },
+    {
+      "from": "build_packet",
+      "to": "human_gate"
+    },
+    {
+      "from": "human_gate",
+      "to": "commit_disposition",
+      "router": "afterGate"
+    },
+    {
+      "from": "human_gate",
+      "to": "await_lab",
+      "router": "afterGate"
+    },
+    {
+      "from": "human_gate",
+      "to": "reject_hold",
+      "router": "afterGate"
+    },
+    {
+      "from": "await_lab",
+      "to": "human_gate"
+    },
+    {
+      "from": "reject_hold",
+      "to": "__end__"
+    },
+    {
+      "from": "commit_disposition",
+      "to": "notify",
+      "router": "afterCommit"
+    },
+    {
+      "from": "commit_disposition",
+      "to": "__end__",
+      "router": "afterCommit"
+    },
+    {
+      "from": "notify",
+      "to": "finalize"
+    },
+    {
+      "from": "finalize",
+      "to": "__end__"
+    }
+  ],
+  "routers": {
+    "afterValidate": "const afterValidate = (state: S) => (state.violations.length && state.attempt <= MAX_REVISIONS ? \"draft_analysis\" : \"liability_route\");",
+    "afterLiability": "const afterLiability = (state: S) => (state.liabilityRoute === \"carrier_claim\" ? \"prepare_claim\" : \"route_disposition\");",
+    "afterRoute": "const afterRoute = (state: S) => (state.riskTier === \"auto\" ? \"commit_disposition\" : \"build_packet\");",
+    "afterGate": "const afterGate = (state: S) =>\n  state.decision.decision === \"approve\" ? \"commit_disposition\" : state.decision.decision === \"request_lab_assessment\" ? \"await_lab\" : \"reject_hold\";",
+    "afterCommit": "const afterCommit = (state: S) => (state.status === \"BLOCKED\" ? END : \"notify\");"
+  },
+  "mermaid": "flowchart TD\n  __start__([\"START\"])\n  ingest[\"ingest\"]\n  sanitize[\"sanitize\"]\n  extract[\"extract\"]\n  enrich[\"enrich\"]\n  draft_analysis[\"draft_analysis\"]\n  validate_analysis[\"validate_analysis\"]\n  liability_route[\"liability_route\"]\n  prepare_claim[\"prepare_claim\"]\n  route_disposition[\"route_disposition\"]\n  register_excursion_state[\"register_excursion_state\"]\n  commit_disposition[\"commit_disposition\"]\n  build_packet[\"build_packet\"]\n  human_gate[\"human_gate\"]\n  await_lab[\"await_lab\"]\n  reject_hold[\"reject_hold\"]\n  __end__([\"END\"])\n  notify[\"notify\"]\n  finalize[\"finalize\"]\n  __start__ --> ingest\n  ingest --> sanitize\n  sanitize --> extract\n  extract --> enrich\n  enrich --> draft_analysis\n  draft_analysis --> validate_analysis\n  validate_analysis -.-> draft_analysis\n  validate_analysis -.-> liability_route\n  liability_route -.-> prepare_claim\n  liability_route -.-> route_disposition\n  prepare_claim --> route_disposition\n  route_disposition --> register_excursion_state\n  register_excursion_state -.-> commit_disposition\n  register_excursion_state -.-> build_packet\n  build_packet --> human_gate\n  human_gate -.-> commit_disposition\n  human_gate -.-> await_lab\n  human_gate -.-> reject_hold\n  await_lab --> human_gate\n  reject_hold --> __end__\n  commit_disposition -.-> notify\n  commit_disposition -.-> __end__\n  notify --> finalize\n  finalize --> __end__"
+}

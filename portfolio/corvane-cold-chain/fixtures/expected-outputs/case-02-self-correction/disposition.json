@@ -1,0 +1,12 @@
+{
+  "shipmentId": "SH-90102",
+  "lot": "LOT-CT-9-2602",
+  "disposition": "RELEASE",
+  "status": "RELEASED_AUTO",
+  "authorization": {
+    "kind": "delegation",
+    "policyId": "DP-CCC-2026"
+  },
+  "consumedPct": 0.4063,
+  "liabilityRoute": "carrier_sla"
+}

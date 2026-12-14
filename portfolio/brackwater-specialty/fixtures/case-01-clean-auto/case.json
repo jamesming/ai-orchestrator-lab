@@ -1,0 +1,105 @@
+{
+  "caseId": "case-01-clean-auto",
+  "description": "Clean brewery bind request inside the authority grant. Quotes, binds and sends the binder with no human.",
+  "input": {
+    "threadId": "bw-thread-0001",
+    "submissionId": "SUB-2026-4101",
+    "receivedAt": "2026-12-07T16:31:10Z",
+    "emailFile": "email.txt",
+    "attachments": [
+      "application.pdf.txt",
+      "loss-run.pdf.txt"
+    ]
+  },
+  "faults": [],
+  "mockLlm": {
+    "extract": {
+      "insured": "Hollow Pine Brewing Co.",
+      "fein": "11-1111001",
+      "state": "OR",
+      "class": "brewery",
+      "locations": [
+        {
+          "address": "Bend, OR",
+          "tiv": 2400000,
+          "constr": "joisted_masonry",
+          "sprinklered": true
+        }
+      ],
+      "annualSales": 3100000,
+      "liquorReceipts": 620000,
+      "yearsInBusiness": 12,
+      "centralStationAlarm": false,
+      "wiringYear": 2008,
+      "brokerLossRun": [],
+      "effectiveDate": "2027-01-01",
+      "bindRequested": true
+    },
+    "draftRating": [
+      {
+        "attempt": 1,
+        "scheduleCredits": [
+          "SPRINKLER"
+        ],
+        "lines": [
+          {
+            "coverage": "PROPERTY",
+            "location": 1,
+            "basis": 2400000,
+            "rate": 0.38,
+            "factor": 1.0,
+            "amount": 9120.0
+          },
+          {
+            "coverage": "GL",
+            "basis": 3100000,
+            "rate": 1.85,
+            "territory": 1.0,
+            "base": 5735.0,
+            "scheduleMod": -0.1,
+            "amount": 5161.5
+          },
+          {
+            "coverage": "LIQUOR",
+            "basis": 620000,
+            "rate": 6.5,
+            "territory": 1.0,
+            "base": 4030.0,
+            "scheduleMod": -0.1,
+            "amount": 3627.0
+          }
+        ],
+        "totals": {
+          "premium": 17908.5,
+          "tax": 358.17,
+          "policyFee": 250.0,
+          "totalDue": 18516.67,
+          "mgaCommission": 3223.53
+        }
+      }
+    ]
+  },
+  "expected": {
+    "inspectionRoute": "on_file",
+    "validatorPasses": 1,
+    "revisions": 0,
+    "riskTier": "auto",
+    "tierReasons": [],
+    "interruptFired": false,
+    "premium": {
+      "premium": 17908.5,
+      "tax": 358.17,
+      "policyFee": 250.0,
+      "totalDue": 18516.67,
+      "mgaCommission": 3223.53
+    },
+    "toolCalls": {
+      "rating.register_submission_state": 1,
+      "rating.issue_quote": 1,
+      "rating.issue_binder": 1,
+      "comms.send_to_broker": 1,
+      "comms.post_slack_notice": 1
+    },
+    "finalStatus": "BOUND_AUTO"
+  }
+}

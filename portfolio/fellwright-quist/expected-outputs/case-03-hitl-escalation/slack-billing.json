@@ -1,0 +1,5 @@
+{
+  "channel": "#billing",
+  "idempotencyKey": "PB-2026-11-5140:post_slack_notice:billing",
+  "text": ":hourglass: PB-2026-11-5140 M-5140 needs billing partner P1: INVOICE_OVER_AUTO_LIMIT, OVER_BUDGET, EXPENSE_NEEDS_PREAPPROVAL. Recommended: REQUEST_BUDGET_FIRST. Packet 56637380c43b."
+}

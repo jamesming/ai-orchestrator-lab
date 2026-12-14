@@ -1,0 +1,20 @@
+{
+  "dispositions": 1,
+  "chargebacks": 1,
+  "chargebackTotal": 250.0,
+  "customerNotices": 1,
+  "slackNotices": 1,
+  "checkpointResume": {
+    "resumedAtNode": "notify",
+    "nodesNotReExecuted": [
+      "ingest",
+      "sanitize_extract",
+      "enrich",
+      "draft_analysis",
+      "validate_analysis",
+      "register_excursion_state",
+      "commit_disposition"
+    ]
+  },
+  "reading": "6 raw write calls became 3 real effects because every repeat carried the same idempotency key"
+}

@@ -1,0 +1,18 @@
+{"seq": 1, "node": "ingest", "tool": "comms.get_message", "writeClass": "R", "submissionId": "SUB-2026-4103"}
+{"seq": 2, "node": "ingest", "tool": "comms.get_attachment_text", "writeClass": "R", "submissionId": "SUB-2026-4103", "attachments": 2}
+{"seq": 3, "node": "sanitize_extract", "tool": "deterministic.sanitize", "writeClass": "-", "submissionId": "SUB-2026-4103"}
+{"seq": 4, "node": "sanitize_extract", "tool": "llm.extract", "writeClass": "-", "submissionId": "SUB-2026-4103"}
+{"seq": 5, "node": "enrich", "tool": "rating.get_rating_tables", "writeClass": "R", "submissionId": "SUB-2026-4103", "id": "RT-2026-CRAFT"}
+{"seq": 6, "node": "enrich", "tool": "rating.get_authority_grant", "writeClass": "R", "submissionId": "SUB-2026-4103", "id": "AG-2026-BRK"}
+{"seq": 7, "node": "enrich", "tool": "rating.get_prior_claims", "writeClass": "R", "submissionId": "SUB-2026-4103", "fein": "11-1111003"}
+{"seq": 8, "node": "enrich", "tool": "rating.get_inspection_history", "writeClass": "R", "submissionId": "SUB-2026-4103", "fein": "11-1111003"}
+{"seq": 9, "node": "inspection_route", "tool": "deterministic.inspection_route", "writeClass": "-", "submissionId": "SUB-2026-4103", "result": "schedule_new"}
+{"seq": 10, "node": "place_tentative_slot", "tool": "inspection.check_availability", "writeClass": "R", "submissionId": "SUB-2026-4103", "region": "KY"}
+{"seq": 11, "node": "place_tentative_slot", "tool": "inspection.place_tentative_slot", "writeClass": "W1", "submissionId": "SUB-2026-4103", "idempotencyKey": "SUB-2026-4103:place_tentative_slot:v1", "inspectorId": "INSP-07", "date": "2026-12-15"}
+{"seq": 12, "node": "draft_rating", "tool": "llm.draft_rating", "writeClass": "-", "submissionId": "SUB-2026-4103", "attempt": 1}
+{"seq": 13, "node": "validate_rating", "tool": "deterministic.validate_rating", "writeClass": "-", "submissionId": "SUB-2026-4103", "violations": []}
+{"seq": 14, "node": "register_submission_state", "tool": "rating.register_submission_state", "writeClass": "W1", "submissionId": "SUB-2026-4103", "idempotencyKey": "SUB-2026-4103:register_submission_state:v1", "quarantine": false}
+{"seq": 15, "node": "route_authority", "tool": "deterministic.route_authority", "writeClass": "-", "submissionId": "SUB-2026-4103", "riskTier": "audit", "reasons": ["CLASS_REFER", "PREMIUM_OVER_AUTHORITY", "TIV_OVER_LOCATION_LIMIT", "LOSS_OVER_THRESHOLD", "TOTAL_INCURRED_OVER_THRESHOLD", "INSPECTION_STALE"]}
+{"seq": 16, "node": "build_decision_packet", "tool": "rating.record_decision_packet", "writeClass": "W1", "submissionId": "SUB-2026-4103", "idempotencyKey": "SUB-2026-4103:record_decision_packet:990ca0bdc926", "packetHash": "990ca0bdc926bd4d475283403b3765553a15d9b1c1769f49a969762f9a1e3a22"}
+{"seq": 17, "node": "build_decision_packet", "tool": "comms.post_slack_notice", "writeClass": "W1", "submissionId": "SUB-2026-4103", "idempotencyKey": "SUB-2026-4103:post_slack_notice:referral", "channel": "#senior-uw"}
+{"seq": 18, "node": "human_gate", "tool": "INTERRUPT", "writeClass": "-", "submissionId": "SUB-2026-4103", "waitingFor": "senior-uw", "commitmentWrites": 0}

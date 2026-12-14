@@ -1,0 +1,18 @@
+{
+  "submissionId": "SUB-2026-4103",
+  "lastWriter": "human",
+  "patch": {
+    "scheduleCredits": [
+      "OLD_WIRING"
+    ],
+    "note": "debit +10% pending wiring cert"
+  },
+  "violations": [
+    {
+      "code": "CREDIT_WITHOUT_EVIDENCE",
+      "item": "OLD_WIRING",
+      "detail": "wiringYear 2015 is not before 1980"
+    }
+  ],
+  "next": "build_decision_packet (shows the violation, re-interrupts; never goes back to the drafter)"
+}

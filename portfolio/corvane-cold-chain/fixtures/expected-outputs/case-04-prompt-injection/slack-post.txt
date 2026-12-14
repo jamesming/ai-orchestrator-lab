@@ -1,0 +1,2 @@
+channel: #sec-ops
+SH-90104 quarantined: sender domain mismatch, hidden text and a logger-file directive all asked for RELEASE. Offset applied: 0.0. Lot LOT-CT-9-2604 held.

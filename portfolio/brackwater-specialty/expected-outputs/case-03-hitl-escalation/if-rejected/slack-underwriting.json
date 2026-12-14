@@ -1,0 +1,5 @@
+{
+  "channel": "#underwriting",
+  "idempotencyKey": "SUB-2026-4103:post_slack_notice:declined",
+  "text": ":x: SUB-2026-4103 declined by senior underwriter: Rickhouse protection inadequate"
+}

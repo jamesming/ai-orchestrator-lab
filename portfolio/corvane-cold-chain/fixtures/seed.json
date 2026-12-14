@@ -1,0 +1,120 @@
+{
+  "$comment": "Corvane Cold Chain seed (fictitious company, carrier, customers, products). Stability rules are illustrative, not from any real product label.",
+  "skus": {
+    "BX-220": {
+      "name": "Biologic vial kit (2-8 C)",
+      "unitValue": 1840.0,
+      "storageRangeC": [
+        2.0,
+        8.0
+      ],
+      "stabilityBudget": {
+        "cumulativeHoursAllowedBetween": [
+          8.1,
+          25.0
+        ],
+        "hours": 48.0,
+        "countsOnly": "WARM readings (> 8.0 C). Cold readings (< 2.0 C) are excursion minutes for reporting/SLA but do not consume budget; any reading < 0.0 C is a freeze -> DESTROY."
+      },
+      "destroyIf": [
+        "any reading < 0.0 C (freeze)",
+        "any reading > 25.0 C",
+        "cumulative excursion > budget"
+      ]
+    },
+    "CT-9": {
+      "name": "Clinical trial kit (2-8 C)",
+      "unitValue": 620.0,
+      "storageRangeC": [
+        2.0,
+        8.0
+      ],
+      "stabilityBudget": {
+        "cumulativeHoursAllowedBetween": [
+          8.1,
+          25.0
+        ],
+        "hours": 24.0,
+        "countsOnly": "WARM readings (> 8.0 C). Cold readings (< 2.0 C) are excursion minutes for reporting/SLA but do not consume budget; any reading < 0.0 C is a freeze -> DESTROY."
+      },
+      "destroyIf": [
+        "any reading < 0.0 C (freeze)",
+        "any reading > 25.0 C",
+        "cumulative excursion > budget"
+      ]
+    }
+  },
+  "loggerConvention": {
+    "intervalMin": 15,
+    "rule": "each reading represents the 15 minutes that follow it; excursion minutes = readings outside [2.0, 8.0] x 15; budget (warm) minutes = readings > 8.0 x 15",
+    "eventDefinition": "maximal run of consecutive out-of-range readings within one custody segment"
+  },
+  "dispositionRules": {
+    "DESTROY": "freeze, >25 C, or consumed > 100%",
+    "QA_REVIEW": "50% < consumed <= 100%",
+    "RELEASE": "consumed <= 50% and no freeze/heat"
+  },
+  "carrierContract": {
+    "id": "CC-PW-2025",
+    "carrier": "Polar Wren Logistics",
+    "verifiedDomains": [
+      "polarwren.example"
+    ],
+    "slaChargeback": {
+      "perEventOverMinutes": 240,
+      "amount": 250.0
+    },
+    "productLiabilityCapPerShipment": 50000.0
+  },
+  "customers": [
+    {
+      "id": "CU-11",
+      "name": "Halcyon Ridge Infusion Centers",
+      "serviceFeeCreditOnLoss": true
+    },
+    {
+      "id": "CU-27",
+      "name": "Lumen Bay Clinical Research",
+      "serviceFeeCreditOnLoss": true
+    }
+  ],
+  "loggerCalibration": {
+    "LG-4471": {
+      "certValidThrough": "2027-03-31",
+      "offsetC": 0.0
+    },
+    "LG-4472": {
+      "certValidThrough": "2027-03-31",
+      "offsetC": 0.0
+    },
+    "LG-4473": {
+      "certValidThrough": "2027-02-28",
+      "offsetC": 0.0
+    },
+    "LG-4474": {
+      "certValidThrough": "2027-05-31",
+      "offsetC": 0.0
+    },
+    "LG-4475": {
+      "certValidThrough": "2027-03-31",
+      "offsetC": 0.0
+    }
+  },
+  "delegationPolicy": {
+    "id": "DP-CCC-2026",
+    "signedBy": "Head of Quality (QP) + CFO",
+    "sop": "SOP-QA-114",
+    "autoLaneRequires": {
+      "disposition": "RELEASE",
+      "consumedPctMax": 0.5,
+      "noFreezeOrHeat": true,
+      "maxChargeback": 1000.0,
+      "maxCustomerCredit": 500.0,
+      "noDestruction": true,
+      "noCarrierClaim": true,
+      "loggerCalibrationValid": true,
+      "injectionSignals": 0,
+      "validatorPassed": true
+    }
+  }
+}

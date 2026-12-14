@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" font-family="Helvetica, Arial, sans-serif">
+  <rect width="400" height="300" fill="#eef4fb"/>
+  <path d="M55 62h105l24 26h161v162H55z" fill="#b98a3c"/>
+  <rect x="78" y="76" width="244" height="150" fill="#fff" stroke="#c9d3e0" stroke-width="3"/>
+  <path d="M55 112h290v138H55z" fill="#d9a84e"/>
+  <rect x="95" y="138" width="210" height="80" rx="6" fill="#fff" stroke="#24406b" stroke-width="3"/>
+  <text x="200" y="166" font-size="24" font-weight="700" text-anchor="middle" fill="#24406b">M-4488</text>
+  <text x="200" y="190" font-size="15" text-anchor="middle" fill="#24406b">Juniper Crest Foods</text>
+  <text x="200" y="208" font-size="12" text-anchor="middle" fill="#52627e">November 2026 pre-bill</text>
+  <text x="200" y="36" font-size="26" font-weight="700" text-anchor="middle" fill="#24406b">The legal matter</text>
+  <text x="200" y="272" font-size="16" text-anchor="middle" fill="#24406b">Pre-bill PB-2026-11-4488</text>
+  <text x="200" y="292" font-size="13" text-anchor="middle" fill="#52627e">Drawing · fictitious demo data</text>
+</svg>

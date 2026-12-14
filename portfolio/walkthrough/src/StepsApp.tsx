@@ -1,19 +1,24 @@
 // The step-through page: four panels driven by one step number.
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import type { Company, StepState } from "./company";
+import { Chat } from "./Chat";
+import type { Company, Intake, StepState } from "./company";
 import { CodeLines, Diagram, routerFor } from "./graph-view";
+import { Compare } from "./Compare";
+import { answerOf, HumanScreen, type Choose, type Decision } from "./HumanScreen";
 import { ScriptPanel } from "./ScriptPanel";
 import { originOf } from "./origin";
 import { serverNote, sourceOf } from "./source";
+import { DevTask } from "./DevPanel";
+import { documentsIn } from "./documents";
 
-type Id = "story" | "diagram" | "graph" | "script";
+type Id = "story" | "diagram" | "graph" | "script" | "compare";
 type PanelProps = { id: Id; title: ReactNode; full: Id | null; setFull: (id: Id | null) => void; stepper: ReactNode; children: ReactNode };
 
 /** Expanding only changes a class, so nothing inside is redrawn or loses its place. */
 const Panel = ({ id, title, full, setFull, stepper, children }: PanelProps) => (
   <article id={id} className={full === id ? "full" : ""}>
-    <header onDoubleClick={() => setFull(full === id ? null : id)}>
+    <header>
       <h2>{title}</h2>
       {full === id && stepper}
       <button className="size" title={full === id ? "Shrink (Esc)" : "Expand"} onClick={() => setFull(full === id ? null : id)}>
@@ -24,7 +29,7 @@ const Panel = ({ id, title, full, setFull, stepper, children }: PanelProps) => (
   </article>
 );
 
-type Col = "what" | "why" | "out" | "from" | "proof";
+type Col = "dev" | "kid" | "what" | "why" | "out" | "from" | "proof";
 type ColProps = { id: Col; title: ReactNode; big: Col | null; setBig: (id: Col | null) => void; stepper: ReactNode; className?: string; children: ReactNode };
 
 /** One column of the strip. Like the panels, expanding only changes a class, so nothing is redrawn. */
@@ -58,9 +63,40 @@ const ValueTree = ({ name, value, open = false, mark = false }: { name?: string;
   );
 };
 
+/** JSON text with its names, words and numbers colored. */
+const colored = (json: string) => json.split(/("(?:\\.|[^"\\])*"(?:\s*:)?|\b(?:true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/g).map((part, i) => {
+  if (!(i % 2)) return part; // the brackets and commas between
+  const kind = part.startsWith('"') ? (part.endsWith(":") ? "k" : "v-string") : /^-?\d/.test(part) ? "v-number" : "v-boolean";
+  return <span key={i} className={kind}>{part}</span>;
+});
+
+/** The whole state as the real JSON object, indented. The fields this node changed are highlighted. */
+const StateJson = ({ whole, changed }: { whole: Record<string, unknown>; changed: Record<string, unknown> }) => {
+  const [copied, setCopied] = useState("");
+  const entries = Object.entries(whole).filter(([, v]) => v !== undefined);
+  const copy = () => {
+    navigator.clipboard.writeText(JSON.stringify(whole, null, 2)).then(() => setCopied("Copied ✓"), () => setCopied("Select the text and copy it"));
+    setTimeout(() => setCopied(""), 2500);
+  };
+  return (
+    <div className="json">
+      <p className="fields">The state after this node, as JSON. <span className="flag">Highlighted</span> fields were changed by it. <button className="choose" onClick={copy}>{copied || "Copy JSON"}</button></p>
+      <pre>
+        {"{\n"}
+        {entries.map(([k, v], i) => (
+          <span key={k} className={k in changed ? "line flag" : "line"}>
+            {colored(`  ${JSON.stringify(k)}: ${JSON.stringify(v, null, 2).replace(/\n/g, "\n  ")}${i < entries.length - 1 ? "," : ""}`)}
+          </span>
+        ))}
+        {"}"}
+      </pre>
+    </div>
+  );
+};
+
 /** The shared state, before and after this node: only what changed, or the whole object with the changes marked. */
 const StateChange = ({ seen }: { seen: StepState | undefined }) => {
-  const [view, setView] = useState<"changed" | "whole">("changed");
+  const [view, setView] = useState<"changed" | "whole" | "json">("changed");
   if (!seen) return null;
   const changed = seen.changed ?? {};
   const fields = Object.entries(changed);
@@ -73,6 +109,7 @@ const StateChange = ({ seen }: { seen: StepState | undefined }) => {
       <div className="views2">
         <button className={view === "changed" ? "on" : ""} onClick={() => setView("changed")}>Changed fields ({fields.length})</button>
         <button className={view === "whole" ? "on" : ""} onClick={() => setView("whole")} disabled={!seen.whole}>Whole state</button>
+        <button className={view === "json" ? "on" : ""} onClick={() => setView("json")} disabled={!seen.whole}>JSON</button>
       </div>
       {note && <p className="fields">{note}</p>}
       {view === "changed" && fields.length > 0 && (
@@ -90,6 +127,7 @@ const StateChange = ({ seen }: { seen: StepState | undefined }) => {
           </tbody>
         </table>
       )}
+      {view === "json" && seen.whole && <StateJson whole={seen.whole} changed={changed} />}
       {view === "whole" && seen.whole && (
         <div className="whole">
           <p className="fields">Every field after this node. <span className="flag">Highlighted</span> fields were changed by it.</p>
@@ -100,16 +138,57 @@ const StateChange = ({ seen }: { seen: StepState | undefined }) => {
   );
 };
 
+/** The real email and its attachments, shown in place. PDFs open in the browser's own viewer from an in-memory copy, so no server or second window is needed. */
+const IntakeView = ({ intake }: { intake: Intake }) => {
+  const [urls, setUrls] = useState<string[]>([]);
+  useEffect(() => {
+    const made = intake.attachments.map((a) => URL.createObjectURL(new Blob([Uint8Array.from(atob(a.b64), (ch) => ch.charCodeAt(0))], { type: a.type })));
+    setUrls(made);
+    return () => made.forEach((u) => URL.revokeObjectURL(u));
+  }, [intake]);
+  return (
+    <div className="intake">
+      {intake.headers && (
+        <>
+          <p className="storyhead">The real email, as it arrived <span className="dim">({intake.file})</span></p>
+          <div className="mail">
+            {(["From", "To", "Date", "Subject"] as const).map((k) => <div key={k} className="hdr"><b>{k}</b><span>{intake.headers![k]}</span></div>)}
+            <pre className="mailbody">{intake.body}</pre>
+          </div>
+        </>
+      )}
+      {intake.attachments.map((a, i) => (
+        <div key={a.name} className="attach">
+          <p className="storyhead">{a.label ?? "Attachment"} <span className="dim">({a.name})</span> {urls[i] && <a href={urls[i]} download={a.name}>download</a>}</p>
+          {urls[i] && <iframe title={a.name} src={urls[i]} />}
+        </div>
+      ))}
+      {intake.extras.map((x) => (
+        <div key={x.name} className="attach">
+          <p className="storyhead">{x.label ?? "File"} <span className="dim">({x.name})</span></p>
+          <pre className="mailbody">{x.text}</pre>
+        </div>
+      ))}
+    </div>
+  );
+};
+
 /** Where the step's data comes from: the tool call (really recorded), or what the node does when it calls none. */
-const Source = ({ company, node, seen, evidenceOrigin }: { company: string; node: string; seen: StepState | undefined; evidenceOrigin?: string }) => {
+const Source = ({ company, node, seen, evidenceOrigin, intake, noStory }: { company: string; node: string; seen: StepState | undefined; evidenceOrigin?: string; intake?: Intake; noStory?: boolean }) => {
   const calls = seen?.calls ?? [];
-  const { lead, real, perCall } = sourceOf(company, node, calls);
+  const found = sourceOf(company, node, calls);
+  const { lead, perCall } = found;
+  // The long story was written for one case; another case gets the short note without pointing at it.
+  const story = noStory ? [] : found.story;
+  const real = noStory ? found.real.map((t) => t.replace(/ The story( and the files are| is) under ⤢\./, "")) : found.real;
   return (
     <div className="source">
-      <p className="short"><b>{lead}</b> {real.join(" ")}</p>
+      <p className="short"><b>{lead}</b> {real.length > 1 ? "What each one stands for is under ⤢." : real.join(" ")}</p>
       <div className="more state">
         {perCall.map((p) => <p key={p.name}><b>{p.name}</b>, called through {serverNote(p.server)}. <span className="real">{p.real}</span></p>)}
         {!perCall.length && <p><b>{lead}</b> <span className="real">{real.join(" ")}</span></p>}
+        {story.length > 0 && <><p className="storyhead">The story, step by step</p><ol className="steps">{story.slice(0, -1).map((t, i) => <li key={i}>{t}</li>)}</ol><p className="demo"><b>In this demo: </b>{story[story.length - 1].replace(/^In this demo,? ?/, "")}</p></>}
+        {story.length > 0 && intake && <IntakeView intake={intake} />}
         {evidenceOrigin && <p><b>The evidence file: </b><span className="real">{evidenceOrigin}</span></p>}
         {calls.map((c, i) => <ValueTree key={i} name={`${c.server}.${c.tool}`} value={{ arguments: c.args, ...("error" in c ? { refused: c.error } : { returned: c.result }) }} open />)}
       </div>
@@ -145,24 +224,66 @@ const kind = ({ file, text }: { file: string; text: string }) =>
   : text.includes("expect(") ? "Lesson's test"
   : "Lesson's recorded run";
 
+/** Wrenfield needs two signers: show who has signed by this step. */
+const withSigners = (packet: unknown, company: string, step: number, c: Company, answer: { by?: string }) => {
+  const p = packet as Record<string, any>;
+  if (company !== "wrenfield" || !answer.by) return packet;
+  const signed = new Set<string>();
+  for (let i = step; i >= 0 && !c.state[i]?.waiting; i--) {
+    const by = (c.state[i]?.whole?.decision as any)?.by;
+    if (by) signed.add(by);
+  }
+  return { ...p, approvedBy: [...signed] };
+};
+
+/** The pictures whose subject this step talks about. */
+const mentionedIn = (words: string, pictures: NonNullable<Company["pictures"]>) =>
+  pictures.filter((p) => p.mentioned.some((t) => new RegExp(`\\b${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(words)));
+
+/** Where to open a walk reached by switching case: the same node, on the same visit, so the two can be compared. */
+const landing = (path: Company["path"]) => {
+  const hash = location.hash.match(/at=(\w+)\.(\d+)&trail=([\w,]*)/);
+  if (!hash) return { step: Number(location.hash.match(/step=(\d+)/)?.[1] ?? 1) - 1, missed: "", carry: "" };
+  const [carry, node, visit, trail] = hash; // carried on, so a walk that lacks the node doesn't lose your place
+  const visits = (name: string) => path.flatMap((p, i) => (p.node === name ? [i] : []));
+  const same = visits(node);
+  if (same.length) return { step: same[Math.min(Number(visit), same.length) - 1], missed: "", carry: same.length < Number(visit) ? carry : "" };
+  // This walk never gets there: open the closest node before it that both walks have.
+  const before = trail.split(",").find((name) => visits(name).length) ?? path[0].node;
+  return { step: visits(before)[0] ?? 0, missed: `This one never reaches ${node}, so here is ${before}, the closest step before it.`, carry };
+};
+
 const App = ({ company: c }: { company: Company }) => {
   const PATH = c.path;
   const clamp = useCallback((i: number) => Math.max(0, Math.min(PATH.length - 1, i)), [PATH]);
-  const [step, setStep] = useState(() => clamp(Number(location.hash.match(/step=(\d+)/)?.[1] ?? 1) - 1));
+  const [start] = useState(() => landing(PATH));
+  const [step, setStep] = useState(() => clamp(start.step));
   const [playing, setPlaying] = useState(false);
   const [full, setFull] = useState<Id | null>(null);
-  const [bigCol, setBigCol] = useState<Col | null>(null); // a column of the strip filling the window
+  const [bigCol, setBigCol] = useState<Col | null>(() => (location.hash.match(/big=(\w+)/)?.[1] as Col) ?? null); // a column of the strip filling the window
+  const [picked, setPicked] = useState<{ from: number; at: number } | null>(null); // the pause the viewer answered
+  const [showCode, setShowCode] = useState(false); // on a comparing step, show the diagram and code instead
+  const [chatOpen, setChatOpen] = useState(() => { if (!location.protocol.startsWith("http")) return false; try { return localStorage.getItem("chat-open") !== "no"; } catch { return true; } });
+  const [zoom, setZoom] = useState<string | null>(null); // a picture filling the window
+  useEffect(() => setZoom(null), [step]);
   const code = useRef<HTMLDivElement>(null);
   const at = useRef(step);
   at.current = step;
 
   const go = useCallback((i: number) => {
     setPlaying(false);
+    setPicked((p) => (p && clamp(i) === p.from ? null : p)); // back at the pause: choose again
     at.current = clamp(i); // so a fast clicker never reads a stale step
     setStep(at.current);
   }, [clamp]);
 
-  useEffect(() => history.replaceState(null, "", `#step=${step + 1}`), [step]);
+  useEffect(() => history.replaceState(null, "", `#step=${step + 1}${bigCol ? `&big=${bigCol}` : ""}`), [step, bigCol]);
+
+  // The full-window views stop at the chat's edge, so you can keep asking while one is open.
+  useEffect(() => {
+    document.body.classList.toggle("chat-shut", !chatOpen);
+    if (location.protocol.startsWith("http")) try { localStorage.setItem("chat-open", chatOpen ? "yes" : "no"); } catch { /* not remembered */ }
+  }, [chatOpen]);
 
   // Play keeps the video's timing.
   useEffect(() => {
@@ -181,16 +302,37 @@ const App = ({ company: c }: { company: Company }) => {
     // Presentation clickers send PageDown and PageUp.
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key !== "Escape" && (e.target as Element).closest?.("#chat")) return; // typing in the chat must not turn pages
+      if ((e.key === "Enter" || e.key === " ") && (e.target as Element).closest?.(".choose")) return; // pressing a choice
       const dir = ["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key) ? 1
         : ["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(e.key) ? -1 : 0;
       if (!dir && !["Home", "End", "Escape"].includes(e.key)) return;
       e.preventDefault();
-      if (e.key === "Escape") { setFull(null); setBigCol(null); }
+      if (e.key === "Escape") { setFull(null); setBigCol(null); setZoom(null); }
       else go(e.key === "Home" ? 0 : e.key === "End" ? PATH.length - 1 : at.current + dir);
     };
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
   }, [go, PATH]);
+
+  // Double-click anywhere in a panel expands it, and again shrinks it, by pressing the panel's own button.
+  // Controls are left out, so pressing ▶ twice quickly only turns pages, and picking a file in the tree only picks it.
+  useEffect(() => {
+    const toggle = (e: MouseEvent) => {
+      const target = e.target as Element;
+      if (target.closest('button, a, input, textarea, select, summary, .handle, [title^="Show "]')) return;
+      const find = (from: Element | null, title: string) => from?.querySelector<HTMLButtonElement>(`button[title="${title}"]`);
+      // The chat hides. Anything expanded shrinks. Otherwise the smallest box around the pointer that can expand does.
+      let button = find(target.closest("#chat"), "Hide chat") || find(target.closest(".colfull, .sect.full, article.full"), "Shrink (Esc)");
+      for (let box = target.closest(".story > div, .sect, article"); !button && box; box = box.parentElement!.closest(".story > div, .sect, article"))
+        button = find(box, "Expand");
+      if (!button) return;
+      getSelection()?.removeAllRanges();
+      button.click();
+    };
+    document.addEventListener("dblclick", toggle);
+    return () => document.removeEventListener("dblclick", toggle);
+  }, []);
 
   const pick = (e: React.MouseEvent) => {
     const target = e.target as Element;
@@ -211,6 +353,43 @@ const App = ({ company: c }: { company: Company }) => {
   const written = c.evidence[s.proof];
   const proof = { ...written, ...realRun(c.state[step], written.file) };
   const origin = originOf(c.id, proof.file);
+  // Brackwater's first two nodes read the broker's two attachments, whatever their log happens to quote.
+  const sub = c.id === "brackwater" && /^(ingest|extract)$/.test(s.node) ? c.pictures?.[0]?.mentioned.find((m) => m.startsWith("SUB-")) : undefined;
+  // The record behind this step, then any document its log or tool results name. Two PDFs are shown; more become links.
+  const files = [...new Set([proof.file, proof.also, ...documentsIn(c.id, [sub && `application-${sub} loss-run-${sub}`, proof.text, s.out], c.state[step])])]
+    .filter((f): f is string => !!f && !f.startsWith("run-"));
+  const pdfs = files.filter((f) => /\.pdf$/i.test(f)).slice(0, 2);
+  const pictures = mentionedIn([s.kid, s.say, s.what, s.why, s.out, proof.text].join("\n"), c.pictures ?? []);
+  // A pause shows the screen as the person saw it. The step right after a gate shows the same screen with the button they clicked.
+  const here = c.state[step];
+  const lastGate = (() => { for (let i = step - 1; i >= 0; i--) { const q = c.state[i]; if (q?.waiting && q.packet) return q; } return undefined; })();
+  const answer = step > 0 && PATH[step - 1].node === "human_gate" ? answerOf(here?.whole) : undefined;
+  const clicked = picked?.at === step ? c.state[picked.from] : undefined; // arrived here by pressing a button
+  const shown = here?.waiting && here.packet ? { packet: here.packet, chosen: undefined }
+    : clicked?.packet && answerOf(here?.whole) ? { packet: withSigners(clicked.packet, c.id, step, c, answerOf(here?.whole)!), chosen: answerOf(here?.whole) }
+    : answer && lastGate ? { packet: withSigners(lastGate.packet, c.id, step, c, answer), chosen: answer } : undefined;
+  const choose: Choose | undefined = c.decide && s.choices ? {
+    can: Object.keys(s.choices),
+    pick: (d: Decision) => {
+      const to = PATH.findIndex((p) => p.id === s.choices![d]);
+      go(to);
+      setPicked({ from: step, at: to });
+    },
+  } : undefined;
+  const original = s.compare ? c.state[PATH.findIndex((p) => p.id === s.compare)] : undefined;
+  const changed = s.compare ? c.state.slice(step).find((q) => q?.waiting && q.packet) : undefined;
+  const comparing = original?.packet && changed?.packet ? { original, changed } : undefined;
+  /** A link to another case or walk that carries the node being looked at. */
+  const switchTo = (w: { label: string; href: string; on: boolean }) => {
+    const visit = PATH.slice(0, step + 1).filter((p) => p.node === s.node).length;
+    const trail = [...new Set(PATH.slice(0, step).map((p) => p.node).reverse())];
+    // Until you move, a stand-in step passes on what you were really looking at.
+    const place = start.carry && step === clamp(start.step) ? start.carry : `at=${s.node}.${visit}&trail=${trail.join(",")}`;
+    const href = `${w.href}#${place}${bigCol ? `&big=${bigCol}` : ""}`;
+    // Pressing the walk already open would only change the address, so it does nothing.
+    const open = (e: React.MouseEvent) => { if (new URL(w.href, location.href).search === location.search) e.preventDefault(); };
+    return <a key={w.label} className={w.on ? "walk on" : "walk"} href={href} onClick={open}>{w.label}</a>;
+  };
   const stepper = (
     <span className="stepper">
       <button onClick={() => go(step - 1)} disabled={step === 0}>◀</button>
@@ -222,31 +401,63 @@ const App = ({ company: c }: { company: Company }) => {
   const col = { big: bigCol, setBig: setBigCol, stepper };
 
   return (
+    <>
     <main>
       <div className="top">
       <section>
         <Panel id="story" title={<>In real life · <em>{c.brand}</em></>} {...panel}>
           <div className="story">
-            <div className="who" style={{ color: c.who[s.who].color }}>{c.who[s.who].label}</div>
+            {s.kid && <Column id="kid" className="kid" title="Explain it like I'm five" {...col}><p>{s.kid}</p></Column>}
+            {c.dev && <Column id="dev" className="dev" title="Your job as the developer" {...col}><DevTask c={c} step={step} /></Column>}
+            <div className="who" style={{ color: c.who[s.who].color }}>
+              {c.who[s.who].label}
+              {pictures.length > 0 && (
+                <div className={`pics${pictures.length > 1 ? " many" : ""}`}>
+                  {pictures.map((p) => (
+                    <button key={p.src} className="choose" title={`${p.name}: click to enlarge`} onClick={() => setZoom(p.src)}>
+                      <img src={p.src} alt={p.name} />
+                      <small>{p.name}</small>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
             <Column id="what" title="What's happening" {...col}><p>{s.what}</p></Column>
             <Column id="why" title="Why it matters" {...col}><p>{s.why}</p></Column>
+            <Column id="from" title="Where it comes from" {...col}>
+              <Source company={c.id} node={s.node} seen={c.state[step]} evidenceOrigin={origin} intake={c.intake} noStory={c.noStory} />
+            </Column>
             <Column id="out" title="What comes out" {...col}>
               {s.out && <p>{s.out}</p>}
               <StateChange seen={c.state[step]} />
             </Column>
-            <Column id="from" title="Where it comes from" {...col}>
-              <Source company={c.id} node={s.node} seen={c.state[step]} evidenceOrigin={origin} />
-            </Column>
+            {shown ? (
+              <Column id="proof" className="proof screen" title={shown.chosen ? "What the person clicked (mock screen)" : "What the person sees (mock screen)"} {...col}>
+                <HumanScreen company={c.id} packet={shown.packet} chosen={shown.chosen} choose={choose} />
+              </Column>
+            ) : (
             <Column id="proof" className="proof" title={<>The evidence · {kind(proof)}</>} {...col}>
               <pre>{proof.text}</pre>
-              {[proof.file, ...(proof.also ? [proof.also] : [])].filter((f) => !f.startsWith("run-")).map((f) => (
-                <a key={f} href={f} target="_blank" rel="noreferrer" title={f}>{f.split("/").pop()} ↗</a>
+              {/* A PDF is shown right here; other files open from a link. */}
+              {files.map((f) => (
+                pdfs.includes(f)
+                  ? <figure key={f} className="pdf"><figcaption>📄 {f.split("/").pop()} <a href={f} target="_blank" rel="noreferrer">open ↗</a></figcaption><iframe title={f} src={`${f}#toolbar=0&navpanes=0&view=FitH`} /></figure>
+                  : <a key={f} href={f} target="_blank" rel="noreferrer" title={f}>{f.split("/").pop()} ↗</a>
               ))}
             </Column>
+            )}
           </div>
         </Panel>
+        {comparing && !showCode ? (
+          <div className="views one">
+            <Panel id="compare" title={<>Side by side · <button className="swap choose" onClick={() => setShowCode(true)}>Show diagram and code</button></>} {...panel}>
+              <p className="say">{s.say}</p>
+              <Compare {...comparing} />
+            </Panel>
+          </div>
+        ) : (
         <div className="views">
-          <Panel id="diagram" title="Diagram" {...panel}>
+          <Panel id="diagram" title={comparing ? <>Diagram · <button className="swap choose" onClick={() => setShowCode(false)}>Back to side by side</button></> : "Diagram"} {...panel}>
             <div className="body" onClick={pick}><Diagram company={c} index={step} /></div>
             <p className="say">{s.say}</p>
           </Panel>
@@ -255,6 +466,7 @@ const App = ({ company: c }: { company: Company }) => {
             {router && <p className="router">{router}</p>}
           </Panel>
         </div>
+        )}
       </section>
       <Panel id="script" title={<>{node === "__start__" ? "START" : node === "__end__" ? "END" : node}
           <small>{script ? `${script.file}${script.note ? ` · ${script.note}` : ""}` : "no script"}</small></>} {...panel}>
@@ -266,7 +478,24 @@ const App = ({ company: c }: { company: Company }) => {
           <button onClick={() => go(step - 1)} disabled={step === 0}>◀ Back</button>
           <button onClick={() => go(step + 1)} disabled={step === PATH.length - 1}>Next ▶</button>
           <button onClick={() => { if (!playing && step === PATH.length - 1) go(0); setPlaying(!playing); }}>{playing ? "⏸ Pause" : "▶ Play"}</button>
+          {c.walks?.map(switchTo)}
         </nav>
+        {c.cases && <nav aria-label="Test case">{c.cases.map(switchTo)}</nav>}
+        {start.missed && step === clamp(start.step) && <p className="missed" role="status">{start.missed}</p>}
+        {choose && (
+          <div className="choices">
+            <b>Your call:</b>
+            {(["approve", "edit", "reject"] as const).map((d) => (
+              <button key={d} className={`choose ${d}`} disabled={!choose.can.includes(d)} title={choose.can.includes(d) ? "Follow this recorded run" : "No recorded run for this choice"} onClick={() => choose.pick(d)}>
+                {d === "approve" ? "Approve" : d === "edit" ? "Edit" : "Reject"}
+              </button>
+            ))}
+            {!(["approve", "edit", "reject"] as const).every((d) => choose.can.includes(d)) && <small>Greyed out: no run was recorded for it.</small>}
+          </div>
+        )}
+        {picked && picked.from !== step && (
+          <div className="choices"><button className="choose" onClick={() => go(picked.from)}>↩ Back to the choice (step {picked.from + 1})</button></div>
+        )}
         <ol>
           {PATH.map((p, i) => (
             <li key={i}>
@@ -276,6 +505,14 @@ const App = ({ company: c }: { company: Company }) => {
         </ol>
       </footer>
     </main>
+    {zoom && (
+      <div className="zoom" onClick={() => setZoom(null)}>
+        <img src={zoom} alt={c.pictures?.find((p) => p.src === zoom)?.name} />
+        <p>{c.pictures?.find((p) => p.src === zoom)?.name} · click or press Esc to close</p>
+      </div>
+    )}
+    <Chat company={c} step={step} go={go} open={chatOpen} setOpen={setChatOpen} />
+    </>
   );
 };
 

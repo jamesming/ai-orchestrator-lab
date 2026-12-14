@@ -9,7 +9,10 @@
     "render:brackwater": "npm run data && remotion render src/index.ts brackwater-approval ../brackwater-specialty/approval-walkthrough.mp4 && remotion render src/index.ts brackwater-graph ../brackwater-specialty/graph-walkthrough.mp4",
     "render:wrenfield": "npm run data && remotion render src/index.ts wrenfield-approval ../wrenfield-health/approval-walkthrough.mp4 && remotion render src/index.ts wrenfield-graph ../wrenfield-health/graph-walkthrough.mp4",
     "render:larkmoor": "npm run data && remotion render src/index.ts larkmoor-approval ../larkmoor-pictures/approval-walkthrough.mp4 && remotion render src/index.ts larkmoor-graph ../larkmoor-pictures/graph-walkthrough.mp4",
+    "render:fellwright": "npm run data && remotion render src/index.ts fellwright-approval ../fellwright-quist/approval-walkthrough.mp4 && remotion render src/index.ts fellwright-graph ../fellwright-quist/graph-walkthrough.mp4",
+    "render:corvane": "npm run data && remotion render src/index.ts corvane-approval ../corvane-cold-chain/approval-walkthrough.mp4 && remotion render src/index.ts corvane-graph ../corvane-cold-chain/graph-walkthrough.mp4",
     "capture": "node capture.mjs",
+    "chat": "node chat-server.mjs",
     "typecheck": "tsc -p ."
   },
   "dependencies": {
