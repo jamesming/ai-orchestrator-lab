@@ -1,0 +1,14 @@
+{
+  "log": {
+    "file": "evidence/graph-runs/case-01-clean-auto.json",
+    "text": "\"finalStatus\": \"RESOLVED\",\n\"auditChainIntact\": true"
+  },
+  "question": {
+    "file": "fixtures/untrusted/case-01-clean-auto/alert.json",
+    "text": "\"name\": \"PodOOMKilled\",\n\"serviceId\": \"alf-pay\","
+  },
+  "sanitized": {
+    "file": "evidence/graph-runs/case-01-clean-auto.json",
+    "text": "\"sanitize: nothing suspicious\","
+  }
+}

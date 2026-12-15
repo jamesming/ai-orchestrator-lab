@@ -1,0 +1,2 @@
+03:10:02 alf-pay-1 ERROR upstream timeout
+03:10:04 alf-pay-2 ERROR upstream timeout

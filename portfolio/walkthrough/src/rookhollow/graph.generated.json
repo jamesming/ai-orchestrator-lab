@@ -1,0 +1,117 @@
+{
+  "code": "export function buildGraph(checkpointer?: BaseCheckpointSaver) {\n  return new StateGraph(State)\n    .addNode(\"load_context\", loadContext)\n    .addNode(\"sanitize\", sanitize)\n    .addNode(\"investigate\", investigate)\n    .addNode(\"plan_actions\", planActions)\n    .addNode(\"validate_plan\", validatePlan)\n    .addNode(\"register\", register)\n    .addNode(\"route_authority\", routeAuthority)\n    .addNode(\"human_gate\", humanGate)\n    // If the reply to a change is lost, run the node again. Safe only because the gateway replays a repeat instead of repeating it.\n    .addNode(\"execute\", execute, { retryPolicy: { maxAttempts: 3, initialInterval: 50, retryOn: (e) => e instanceof LostReply } })\n    .addNode(\"verify\", verify)\n    .addNode(\"escalate\", escalate)\n    .addNode(\"finalize\", finalize)\n    .addEdge(START, \"load_context\")\n    .addConditionalEdges(\"load_context\", afterLoad, [\"sanitize\", \"escalate\"])\n    .addEdge(\"sanitize\", \"investigate\")\n    .addEdge(\"investigate\", \"plan_actions\")\n    .addEdge(\"plan_actions\", \"validate_plan\")\n    .addConditionalEdges(\"validate_plan\", afterValidate, [\"plan_actions\", \"human_gate\", \"register\"])\n    .addEdge(\"register\", \"route_authority\")\n    .addConditionalEdges(\"route_authority\", afterRoute, [\"escalate\", \"execute\", \"human_gate\"])\n    .addConditionalEdges(\"human_gate\", afterGate, [\"execute\", \"validate_plan\", \"finalize\"])\n    .addConditionalEdges(\"execute\", afterExecute, [\"escalate\", \"verify\"])\n    .addConditionalEdges(\"verify\", afterVerify, [\"finalize\", \"escalate\"])\n    .addEdge(\"escalate\", \"finalize\")\n    .addEdge(\"finalize\", END)\n    .compile({ checkpointer });\n}",
+  "edges": [
+    {
+      "from": "__start__",
+      "to": "load_context"
+    },
+    {
+      "from": "load_context",
+      "to": "sanitize",
+      "router": "afterLoad"
+    },
+    {
+      "from": "load_context",
+      "to": "escalate",
+      "router": "afterLoad"
+    },
+    {
+      "from": "sanitize",
+      "to": "investigate"
+    },
+    {
+      "from": "investigate",
+      "to": "plan_actions"
+    },
+    {
+      "from": "plan_actions",
+      "to": "validate_plan"
+    },
+    {
+      "from": "validate_plan",
+      "to": "plan_actions",
+      "router": "afterValidate"
+    },
+    {
+      "from": "validate_plan",
+      "to": "human_gate",
+      "router": "afterValidate"
+    },
+    {
+      "from": "validate_plan",
+      "to": "register",
+      "router": "afterValidate"
+    },
+    {
+      "from": "register",
+      "to": "route_authority"
+    },
+    {
+      "from": "route_authority",
+      "to": "escalate",
+      "router": "afterRoute"
+    },
+    {
+      "from": "route_authority",
+      "to": "execute",
+      "router": "afterRoute"
+    },
+    {
+      "from": "route_authority",
+      "to": "human_gate",
+      "router": "afterRoute"
+    },
+    {
+      "from": "human_gate",
+      "to": "execute",
+      "router": "afterGate"
+    },
+    {
+      "from": "human_gate",
+      "to": "validate_plan",
+      "router": "afterGate"
+    },
+    {
+      "from": "human_gate",
+      "to": "finalize",
+      "router": "afterGate"
+    },
+    {
+      "from": "execute",
+      "to": "escalate",
+      "router": "afterExecute"
+    },
+    {
+      "from": "execute",
+      "to": "verify",
+      "router": "afterExecute"
+    },
+    {
+      "from": "verify",
+      "to": "finalize",
+      "router": "afterVerify"
+    },
+    {
+      "from": "verify",
+      "to": "escalate",
+      "router": "afterVerify"
+    },
+    {
+      "from": "escalate",
+      "to": "finalize"
+    },
+    {
+      "from": "finalize",
+      "to": "__end__"
+    }
+  ],
+  "routers": {
+    "afterLoad": "const afterLoad = (state: S) => (state.status === \"BLOCKED\" ? \"escalate\" : \"sanitize\");",
+    "afterValidate": "function afterValidate(state: S) {\n  if (!state.violations.length) return \"register\";\n  if (state.editedByPerson) return \"human_gate\";\n  return state.revisions < MAX_REVISIONS ? \"plan_actions\" : \"register\";\n}",
+    "afterRoute": "const afterRoute = (state: S) => (state.tier === \"audit\" ? \"escalate\" : state.tier === \"standing_runbook\" ? \"execute\" : \"human_gate\");",
+    "afterGate": "const afterGate = (state: S) => (state.approval.decision === \"approve\" ? \"execute\" : state.approval.decision === \"edit\" ? \"validate_plan\" : \"finalize\");",
+    "afterExecute": "const afterExecute = (state: S) => (state.outcomes.some((o) => o.result !== \"ok\" && o.result !== \"replayed\") ? \"escalate\" : \"verify\");",
+    "afterVerify": "const afterVerify = (state: S) => (state.verified ? \"finalize\" : \"escalate\");"
+  },
+  "mermaid": "flowchart TD\n  __start__([\"START\"])\n  load_context[\"load_context\"]\n  sanitize[\"sanitize\"]\n  escalate[\"escalate\"]\n  investigate[\"investigate\"]\n  plan_actions[\"plan_actions\"]\n  validate_plan[\"validate_plan\"]\n  human_gate[\"human_gate\"]\n  register[\"register\"]\n  route_authority[\"route_authority\"]\n  execute[\"execute\"]\n  finalize[\"finalize\"]\n  verify[\"verify\"]\n  __end__([\"END\"])\n  __start__ --> load_context\n  load_context -.-> sanitize\n  load_context -.-> escalate\n  sanitize --> investigate\n  investigate --> plan_actions\n  plan_actions --> validate_plan\n  validate_plan -.-> plan_actions\n  validate_plan -.-> human_gate\n  validate_plan -.-> register\n  register --> route_authority\n  route_authority -.-> escalate\n  route_authority -.-> execute\n  route_authority -.-> human_gate\n  human_gate -.-> execute\n  human_gate -.-> validate_plan\n  human_gate -.-> finalize\n  execute -.-> escalate\n  execute -.-> verify\n  verify -.-> finalize\n  verify -.-> escalate\n  escalate --> finalize\n  finalize --> __end__"
+}

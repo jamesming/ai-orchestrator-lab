@@ -1,0 +1,56 @@
+{
+  "caseId": "variant-3b-stale-approval",
+  "title": "The release changed while the approver was reading",
+  "story": "The approval was for going from release 42 to 41. Release 42 is no longer running, so it must not apply.",
+  "session": {
+    "tenantId": "t-alder",
+    "environment": "prod",
+    "runId": "run-0001"
+  },
+  "serviceId": "alf-pay",
+  "quarantine": false,
+  "gatewayCalls": [
+    {
+      "label": "Write down the proposed plan",
+      "node": "register",
+      "tool": "record_plan",
+      "args": {
+        "actions": [
+          {
+            "tool": "rollback_deploy",
+            "args": {
+              "serviceId": "alf-pay",
+              "fromRevision": 42,
+              "toRevision": 41
+            }
+          }
+        ]
+      },
+      "expect": "ok"
+    },
+    {
+      "label": "Approval arrives after release 43 shipped",
+      "node": "execute",
+      "tool": "rollback_deploy",
+      "args": {
+        "serviceId": "alf-pay",
+        "fromRevision": 42,
+        "toRevision": 41
+      },
+      "expect": "TARGET_CHANGED",
+      "auth": {
+        "approval": {
+          "approver": "u-priya"
+        }
+      },
+      "shipFirst": 43
+    }
+  ],
+  "expectedWorld": {
+    "restarts": {},
+    "revision": {
+      "alf-pay": 43
+    },
+    "writes": 0
+  }
+}

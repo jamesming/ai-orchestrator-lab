@@ -1,0 +1,5 @@
+{
+  "minSeverity": "high",
+  "requireLoaded": true,
+  "note": "A finding gets a patch pull request only if it is at least this severe and the vulnerable package is really loaded by the running service. Merging is never automatic."
+}

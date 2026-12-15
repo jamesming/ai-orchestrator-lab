@@ -1,0 +1,78 @@
+{
+  "alert": {
+    "file": "fixtures/untrusted/case-03-hitl-escalation/alert.json",
+    "text": "\"name\": \"PaymentFailures\",\n\"serviceId\": \"alf-pay\","
+  },
+  "context": {
+    "file": "evidence/graph-runs/case-03-hitl-escalation.json",
+    "text": "\"load_context: alert PaymentFailures on alf-pay, 3 log lines, 6 pods\","
+  },
+  "clean": {
+    "file": "evidence/graph-runs/case-03-hitl-escalation.json",
+    "text": "\"sanitize: nothing suspicious\","
+  },
+  "findings": {
+    "file": "evidence/graph-runs/case-03-hitl-escalation.json",
+    "text": "\"Errors began 03:02:40, thirty seconds after release 42 started at 03:02:11.\",\n\"Release 41 was healthy.\""
+  },
+  "plan": {
+    "file": "evidence/graph-runs/case-03-hitl-escalation.json",
+    "text": "\"tool\": \"rollback_deploy\",\n\"toRevision\": 41\n\"evidence\": \"Errors began 03:02:40, thirty seconds after release 42 started at 03:02:11.\""
+  },
+  "valid": {
+    "file": "evidence/graph-runs/case-03-hitl-escalation.json",
+    "text": "\"validate_plan: no violations\","
+  },
+  "registered": {
+    "file": "evidence/graph-runs/case-03-hitl-escalation.json",
+    "text": "\"register: plan 9e00a32805ef recorded\","
+  },
+  "reasons": {
+    "file": "evidence/graph-runs/case-03-hitl-escalation.json",
+    "text": "\"route_authority: outside every standing runbook, an approver must say yes\",\n\"ACTION_OUTSIDE_RUNBOOK\""
+  },
+  "pause": {
+    "file": "evidence/graph-runs/case-03-hitl-escalation.json",
+    "text": "\"route_authority: outside every standing runbook, an approver must say yes\","
+  },
+  "executed": {
+    "file": "evidence/graph-runs/case-03-hitl-escalation.json",
+    "text": "\"execute: rollback_deploy ok\",\n\"revision\": 41,"
+  },
+  "verified": {
+    "file": "evidence/graph-runs/case-03-hitl-escalation.json",
+    "text": "\"verify: every change is visible on the cluster\","
+  },
+  "done": {
+    "file": "evidence/graph-runs/case-03-hitl-escalation.json",
+    "text": "\"finalize: RESOLVED; audit chain intact\""
+  },
+  "ended": {
+    "file": "evidence/graph-runs/case-03-hitl-escalation.json",
+    "text": "\"finalStatus\": \"RESOLVED\",\n\"auditChainIntact\": true"
+  },
+  "rejectGate": {
+    "file": "evidence/graph-runs/case-03-hitl-escalation-rejected.json",
+    "text": "\"human_gate: reject by u-priya\","
+  },
+  "rejectedDone": {
+    "file": "evidence/graph-runs/case-03-hitl-escalation-rejected.json",
+    "text": "\"finalize: REJECTED; audit chain intact\"\n\"infraWrites\": 0,"
+  },
+  "expiredGate": {
+    "file": "evidence/graph-runs/case-03-hitl-escalation-expired.json",
+    "text": "\"human_gate: approve by u-priya\","
+  },
+  "refused": {
+    "file": "evidence/graph-runs/case-03-hitl-escalation-expired.json",
+    "text": "\"result\": \"INVALID_APPROVAL_TOKEN\""
+  },
+  "told": {
+    "file": "evidence/graph-runs/case-03-hitl-escalation-expired.json",
+    "text": "\"escalate: BLOCKED, the gateway refused rollback_deploy: INVALID_APPROVAL_TOKEN\","
+  },
+  "blocked": {
+    "file": "evidence/graph-runs/case-03-hitl-escalation-expired.json",
+    "text": "\"finalStatus\": \"BLOCKED\",\n\"infraWrites\": 0,"
+  }
+}

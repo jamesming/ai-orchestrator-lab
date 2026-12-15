@@ -1,0 +1,65 @@
+{
+  "caseId": "case-01-clean-auto",
+  "title": "One pod runs out of memory",
+  "story": "A signed runbook already allows restarting this service's pods, so nobody has to be woken.",
+  "session": {
+    "tenantId": "t-alder",
+    "environment": "prod",
+    "runId": "run-0001"
+  },
+  "serviceId": "alf-pay",
+  "quarantine": false,
+  "gatewayCalls": [
+    {
+      "label": "Look at the pods",
+      "node": "investigate",
+      "tool": "list_pods",
+      "args": {
+        "serviceId": "alf-pay"
+      },
+      "expect": "ok"
+    },
+    {
+      "label": "Read the logs",
+      "node": "investigate",
+      "tool": "get_logs",
+      "args": {
+        "serviceId": "alf-pay"
+      },
+      "expect": "ok"
+    },
+    {
+      "label": "Restart the broken pod",
+      "node": "execute",
+      "tool": "restart_pod",
+      "args": {
+        "podId": "alf-pay-3"
+      },
+      "expect": "ok",
+      "auth": {
+        "runbook": "RB-ALF-01"
+      }
+    },
+    {
+      "label": "The same request again (a retry)",
+      "node": "execute",
+      "tool": "restart_pod",
+      "args": {
+        "podId": "alf-pay-3"
+      },
+      "expect": "replayed",
+      "auth": {
+        "runbook": "RB-ALF-01"
+      }
+    }
+  ],
+  "expectedWorld": {
+    "restarts": {
+      "alf-pay-3": 1
+    },
+    "revision": {
+      "alf-pay": 42
+    },
+    "writes": 1
+  }
+}

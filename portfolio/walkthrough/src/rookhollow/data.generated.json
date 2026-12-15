@@ -1,0 +1,21 @@
+{
+  "customer": "Alderfen Freight",
+  "service": "alf-pay",
+  "serviceName": "payments-api",
+  "alert": "PaymentFailures",
+  "pods": 6,
+  "releases": 4,
+  "bad": 42,
+  "good": 41,
+  "runbook": {
+    "id": "RB-ALF-01",
+    "maxPods": 2,
+    "maxReplicas": 8,
+    "actions": [
+      "restart_pod",
+      "scale_service"
+    ]
+  },
+  "approver": "Priya Nandakumar",
+  "approverId": "u-priya"
+}

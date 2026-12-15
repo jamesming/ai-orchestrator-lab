@@ -1,0 +1,89 @@
+{
+  "caseId": "case-05-transient-failure",
+  "title": "The worker dies after rolling back",
+  "story": "The rollback happens, then the worker crashes. A second worker takes over. The rollback must happen exactly once.",
+  "session": {
+    "tenantId": "t-alder",
+    "environment": "prod",
+    "runId": "run-0001"
+  },
+  "serviceId": "alf-pay",
+  "quarantine": false,
+  "gatewayCalls": [
+    {
+      "label": "Write down the approved plan",
+      "node": "register",
+      "tool": "record_plan",
+      "args": {
+        "actions": [
+          {
+            "tool": "rollback_deploy",
+            "args": {
+              "serviceId": "alf-pay",
+              "fromRevision": 42,
+              "toRevision": 41
+            }
+          }
+        ]
+      },
+      "expect": "ok"
+    },
+    {
+      "label": "Worker 1 rolls back, then dies",
+      "node": "execute",
+      "tool": "rollback_deploy",
+      "args": {
+        "serviceId": "alf-pay",
+        "fromRevision": 42,
+        "toRevision": 41
+      },
+      "expect": "ok",
+      "auth": {
+        "approval": {
+          "approver": "u-priya"
+        }
+      }
+    },
+    {
+      "label": "Worker 1 wakes up late and tries again",
+      "node": "execute",
+      "tool": "rollback_deploy",
+      "args": {
+        "serviceId": "alf-pay",
+        "fromRevision": 42,
+        "toRevision": 41
+      },
+      "expect": "STALE_WORKER",
+      "auth": {
+        "approval": {
+          "approver": "u-priya"
+        }
+      },
+      "reclaimFirst": true,
+      "staleWorker": true
+    },
+    {
+      "label": "Worker 2 repeats the step",
+      "node": "execute",
+      "tool": "rollback_deploy",
+      "args": {
+        "serviceId": "alf-pay",
+        "fromRevision": 42,
+        "toRevision": 41
+      },
+      "expect": "replayed",
+      "auth": {
+        "approval": {
+          "approver": "u-priya"
+        }
+      }
+    }
+  ],
+  "expectedWorld": {
+    "restarts": {},
+    "revision": {
+      "alf-pay": 41
+    },
+    "writes": 1
+  }
+}

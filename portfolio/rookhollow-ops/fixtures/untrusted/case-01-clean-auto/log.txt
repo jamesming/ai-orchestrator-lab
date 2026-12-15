@@ -1,0 +1,2 @@
+03:11:58 alf-pay-3 ERROR out of memory: killed
+03:11:59 alf-pay-3 INFO restarting container

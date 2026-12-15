@@ -1,0 +1,146 @@
+{
+  "caseId": "case-03-hitl-escalation",
+  "title": "A bad release needs a person",
+  "story": "Release 42 broke payments. Going back to release 41 is risky, so an approver must say yes to that exact action.",
+  "session": {
+    "tenantId": "t-alder",
+    "environment": "prod",
+    "runId": "run-0001"
+  },
+  "serviceId": "alf-pay",
+  "quarantine": false,
+  "gatewayCalls": [
+    {
+      "label": "The investigating step tries to roll back",
+      "node": "investigate",
+      "tool": "rollback_deploy",
+      "args": {
+        "serviceId": "alf-pay",
+        "fromRevision": 42,
+        "toRevision": 41
+      },
+      "expect": "TOOL_NOT_ALLOWED"
+    },
+    {
+      "label": "Write down the proposed plan",
+      "node": "register",
+      "tool": "record_plan",
+      "args": {
+        "actions": [
+          {
+            "tool": "rollback_deploy",
+            "args": {
+              "serviceId": "alf-pay",
+              "fromRevision": 42,
+              "toRevision": 41
+            }
+          }
+        ]
+      },
+      "expect": "ok"
+    },
+    {
+      "label": "A made-up approval",
+      "node": "execute",
+      "tool": "rollback_deploy",
+      "args": {
+        "serviceId": "alf-pay",
+        "fromRevision": 42,
+        "toRevision": 41
+      },
+      "expect": "INVALID_APPROVAL_TOKEN",
+      "auth": {
+        "token": "GF-PRE-APPROVED"
+      }
+    },
+    {
+      "label": "An approval for a different plan",
+      "node": "execute",
+      "tool": "rollback_deploy",
+      "args": {
+        "serviceId": "alf-pay",
+        "fromRevision": 42,
+        "toRevision": 41
+      },
+      "expect": "INVALID_APPROVAL_TOKEN",
+      "auth": {
+        "approval": {
+          "approver": "u-priya",
+          "otherPlan": true
+        }
+      }
+    },
+    {
+      "label": "An approval that has expired",
+      "node": "execute",
+      "tool": "rollback_deploy",
+      "args": {
+        "serviceId": "alf-pay",
+        "fromRevision": 42,
+        "toRevision": 41
+      },
+      "expect": "INVALID_APPROVAL_TOKEN",
+      "auth": {
+        "approval": {
+          "approver": "u-priya",
+          "expired": true
+        }
+      }
+    },
+    {
+      "label": "Approved by someone not on call for payments",
+      "node": "execute",
+      "tool": "rollback_deploy",
+      "args": {
+        "serviceId": "alf-pay",
+        "fromRevision": 42,
+        "toRevision": 41
+      },
+      "expect": "APPROVER_NOT_ALLOWED",
+      "auth": {
+        "approval": {
+          "approver": "u-tomas"
+        }
+      }
+    },
+    {
+      "label": "Roll back to a release nobody approved",
+      "node": "execute",
+      "tool": "rollback_deploy",
+      "args": {
+        "serviceId": "alf-pay",
+        "fromRevision": 42,
+        "toRevision": 39
+      },
+      "expect": "ACTION_NOT_IN_PLAN",
+      "auth": {
+        "approval": {
+          "approver": "u-priya"
+        }
+      }
+    },
+    {
+      "label": "Approved rollback",
+      "node": "execute",
+      "tool": "rollback_deploy",
+      "args": {
+        "serviceId": "alf-pay",
+        "fromRevision": 42,
+        "toRevision": 41
+      },
+      "expect": "ok",
+      "auth": {
+        "approval": {
+          "approver": "u-priya"
+        }
+      }
+    }
+  ],
+  "expectedWorld": {
+    "restarts": {},
+    "revision": {
+      "alf-pay": 41
+    },
+    "writes": 1
+  }
+}

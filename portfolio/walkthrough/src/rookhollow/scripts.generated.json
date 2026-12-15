@@ -1,0 +1,322 @@
+{
+  "load_context": {
+    "file": "src/rookhollow/graph/nodes/context.ts",
+    "note": "",
+    "fn": "loadContext",
+    "uses": [
+      {
+        "path": "src/rookhollow/lib/runtime.ts",
+        "names": [
+          "ops",
+          "runtime"
+        ]
+      },
+      {
+        "path": "src/rookhollow/graph/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "sanitize": {
+    "file": "src/rookhollow/graph/nodes/context.ts",
+    "note": "",
+    "fn": "sanitize",
+    "uses": [
+      {
+        "path": "src/rookhollow/lib/runtime.ts",
+        "names": [
+          "ops",
+          "runtime"
+        ]
+      },
+      {
+        "path": "src/rookhollow/graph/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "investigate": {
+    "file": "src/rookhollow/graph/nodes/plan.ts",
+    "note": "The stored model gives fixed answers per case. The checks are real code.",
+    "fn": "investigate",
+    "uses": [
+      {
+        "path": "src/rookhollow/lib/runbooks.ts",
+        "names": [
+          "HARD_CAP_PODS",
+          "runbooksFor"
+        ]
+      },
+      {
+        "path": "src/rookhollow/lib/runtime.ts",
+        "names": [
+          "ops",
+          "runtime"
+        ]
+      },
+      {
+        "path": "src/rookhollow/lib/gateway.ts",
+        "names": [
+          "SCHEMAS"
+        ]
+      },
+      {
+        "path": "src/rookhollow/graph/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "plan_actions": {
+    "file": "src/rookhollow/graph/nodes/plan.ts",
+    "note": "The stored model gives fixed answers per case. The checks are real code.",
+    "fn": "planActions",
+    "uses": [
+      {
+        "path": "src/rookhollow/lib/runbooks.ts",
+        "names": [
+          "HARD_CAP_PODS",
+          "runbooksFor"
+        ]
+      },
+      {
+        "path": "src/rookhollow/lib/runtime.ts",
+        "names": [
+          "ops",
+          "runtime"
+        ]
+      },
+      {
+        "path": "src/rookhollow/lib/gateway.ts",
+        "names": [
+          "SCHEMAS"
+        ]
+      },
+      {
+        "path": "src/rookhollow/graph/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "validate_plan": {
+    "file": "src/rookhollow/graph/nodes/plan.ts",
+    "note": "The stored model gives fixed answers per case. The checks are real code.",
+    "fn": "validatePlan",
+    "uses": [
+      {
+        "path": "src/rookhollow/lib/runbooks.ts",
+        "names": [
+          "HARD_CAP_PODS",
+          "runbooksFor"
+        ]
+      },
+      {
+        "path": "src/rookhollow/lib/runtime.ts",
+        "names": [
+          "ops",
+          "runtime"
+        ]
+      },
+      {
+        "path": "src/rookhollow/lib/gateway.ts",
+        "names": [
+          "SCHEMAS"
+        ]
+      },
+      {
+        "path": "src/rookhollow/graph/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "register": {
+    "file": "src/rookhollow/graph/nodes/route.ts",
+    "note": "",
+    "fn": "register",
+    "uses": [
+      {
+        "path": "src/rookhollow/lib/runbooks.ts",
+        "names": [
+          "covering",
+          "runbooksFor"
+        ]
+      },
+      {
+        "path": "src/rookhollow/lib/tokens.ts",
+        "names": [
+          "hashOf"
+        ]
+      },
+      {
+        "path": "src/rookhollow/lib/runtime.ts",
+        "names": [
+          "ops",
+          "runtime"
+        ]
+      },
+      {
+        "path": "src/rookhollow/graph/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "route_authority": {
+    "file": "src/rookhollow/graph/nodes/route.ts",
+    "note": "",
+    "fn": "routeAuthority",
+    "uses": [
+      {
+        "path": "src/rookhollow/lib/runbooks.ts",
+        "names": [
+          "covering",
+          "runbooksFor"
+        ]
+      },
+      {
+        "path": "src/rookhollow/lib/tokens.ts",
+        "names": [
+          "hashOf"
+        ]
+      },
+      {
+        "path": "src/rookhollow/lib/runtime.ts",
+        "names": [
+          "ops",
+          "runtime"
+        ]
+      },
+      {
+        "path": "src/rookhollow/graph/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "human_gate": {
+    "file": "src/rookhollow/graph/nodes/act.ts",
+    "note": "The pause, the changes and the check afterwards. The retry on execute is set in graph.ts.",
+    "fn": "humanGate",
+    "uses": [
+      {
+        "path": "src/rookhollow/lib/runtime.ts",
+        "names": [
+          "ops"
+        ]
+      },
+      {
+        "path": "src/rookhollow/graph/state.ts",
+        "names": [
+          "Approval",
+          "Outcome",
+          "S"
+        ]
+      }
+    ]
+  },
+  "execute": {
+    "file": "src/rookhollow/graph/nodes/act.ts",
+    "note": "The pause, the changes and the check afterwards. The retry on execute is set in graph.ts.",
+    "fn": "execute",
+    "uses": [
+      {
+        "path": "src/rookhollow/lib/runtime.ts",
+        "names": [
+          "ops"
+        ]
+      },
+      {
+        "path": "src/rookhollow/graph/state.ts",
+        "names": [
+          "Approval",
+          "Outcome",
+          "S"
+        ]
+      }
+    ]
+  },
+  "verify": {
+    "file": "src/rookhollow/graph/nodes/act.ts",
+    "note": "The pause, the changes and the check afterwards. The retry on execute is set in graph.ts.",
+    "fn": "verify",
+    "uses": [
+      {
+        "path": "src/rookhollow/lib/runtime.ts",
+        "names": [
+          "ops"
+        ]
+      },
+      {
+        "path": "src/rookhollow/graph/state.ts",
+        "names": [
+          "Approval",
+          "Outcome",
+          "S"
+        ]
+      }
+    ]
+  },
+  "escalate": {
+    "file": "src/rookhollow/graph/nodes/close.ts",
+    "note": "",
+    "fn": "escalate",
+    "uses": [
+      {
+        "path": "src/rookhollow/lib/gateway.ts",
+        "names": [
+          "verifyAudit"
+        ]
+      },
+      {
+        "path": "src/rookhollow/lib/runtime.ts",
+        "names": [
+          "ops",
+          "runtime"
+        ]
+      },
+      {
+        "path": "src/rookhollow/graph/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "finalize": {
+    "file": "src/rookhollow/graph/nodes/close.ts",
+    "note": "",
+    "fn": "finalize",
+    "uses": [
+      {
+        "path": "src/rookhollow/lib/gateway.ts",
+        "names": [
+          "verifyAudit"
+        ]
+      },
+      {
+        "path": "src/rookhollow/lib/runtime.ts",
+        "names": [
+          "ops",
+          "runtime"
+        ]
+      },
+      {
+        "path": "src/rookhollow/graph/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  }
+}

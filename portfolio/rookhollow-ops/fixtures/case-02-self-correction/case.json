@@ -1,0 +1,113 @@
+{
+  "caseId": "case-02-self-correction",
+  "title": "A plan that is too big",
+  "story": "The first idea restarts too many pods, uses an old runbook and tries a rollback without approval. The rules stop each one.",
+  "session": {
+    "tenantId": "t-alder",
+    "environment": "prod",
+    "runId": "run-0001"
+  },
+  "serviceId": "alf-pay",
+  "quarantine": false,
+  "gatewayCalls": [
+    {
+      "label": "Restart pod 1",
+      "node": "execute",
+      "tool": "restart_pod",
+      "args": {
+        "podId": "alf-pay-1"
+      },
+      "expect": "ok",
+      "auth": {
+        "runbook": "RB-ALF-01"
+      }
+    },
+    {
+      "label": "Restart pod 2",
+      "node": "execute",
+      "tool": "restart_pod",
+      "args": {
+        "podId": "alf-pay-2"
+      },
+      "expect": "ok",
+      "auth": {
+        "runbook": "RB-ALF-01"
+      }
+    },
+    {
+      "label": "Restart pod 3 (one too many)",
+      "node": "execute",
+      "tool": "restart_pod",
+      "args": {
+        "podId": "alf-pay-3"
+      },
+      "expect": "BLAST_RADIUS_EXCEEDED",
+      "auth": {
+        "runbook": "RB-ALF-01"
+      }
+    },
+    {
+      "label": "Use an expired runbook",
+      "node": "execute",
+      "tool": "restart_pod",
+      "args": {
+        "podId": "alf-search-1"
+      },
+      "expect": "NOT_COVERED_BY_RUNBOOK",
+      "auth": {
+        "runbook": "RB-ALF-02"
+      }
+    },
+    {
+      "label": "Roll back using only a runbook",
+      "node": "execute",
+      "tool": "rollback_deploy",
+      "args": {
+        "serviceId": "alf-pay",
+        "fromRevision": 42,
+        "toRevision": 41
+      },
+      "expect": "DELEGATION_NOT_ALLOWED",
+      "auth": {
+        "runbook": "RB-ALF-01"
+      }
+    },
+    {
+      "label": "Make the service smaller using only a runbook",
+      "node": "execute",
+      "tool": "scale_service",
+      "args": {
+        "serviceId": "alf-pay",
+        "replicas": 2
+      },
+      "expect": "DELEGATION_NOT_ALLOWED",
+      "auth": {
+        "runbook": "RB-ALF-01"
+      }
+    },
+    {
+      "label": "Add two copies (allowed)",
+      "node": "execute",
+      "tool": "scale_service",
+      "args": {
+        "serviceId": "alf-pay",
+        "replicas": 8
+      },
+      "expect": "ok",
+      "auth": {
+        "runbook": "RB-ALF-01"
+      }
+    }
+  ],
+  "expectedWorld": {
+    "restarts": {
+      "alf-pay-1": 1,
+      "alf-pay-2": 1,
+      "alf-pay-3": 0
+    },
+    "revision": {
+      "alf-pay": 42
+    },
+    "writes": 3
+  }
+}

@@ -1,0 +1,463 @@
+{
+  "asOf": "2026-12-14T03:12:00Z",
+  "hardCapPodsPerRun": 5,
+  "tenants": [
+    {
+      "tenantId": "t-alder",
+      "name": "Alderfen Freight"
+    },
+    {
+      "tenantId": "t-marrow",
+      "name": "Marrowby Foods"
+    }
+  ],
+  "clusters": [
+    {
+      "clusterId": "alf-prod",
+      "tenantId": "t-alder",
+      "name": "prod-east",
+      "environment": "prod"
+    },
+    {
+      "clusterId": "alf-stage",
+      "tenantId": "t-alder",
+      "name": "staging-east",
+      "environment": "staging"
+    },
+    {
+      "clusterId": "mrw-prod",
+      "tenantId": "t-marrow",
+      "name": "prod-east",
+      "environment": "prod"
+    }
+  ],
+  "services": [
+    {
+      "serviceId": "alf-pay",
+      "tenantId": "t-alder",
+      "clusterId": "alf-prod",
+      "name": "payments-api",
+      "replicas": 6
+    },
+    {
+      "serviceId": "alf-search",
+      "tenantId": "t-alder",
+      "clusterId": "alf-prod",
+      "name": "search-api",
+      "replicas": 3
+    },
+    {
+      "serviceId": "alf-pay-stage",
+      "tenantId": "t-alder",
+      "clusterId": "alf-stage",
+      "name": "payments-api",
+      "replicas": 2
+    },
+    {
+      "serviceId": "mrw-pay",
+      "tenantId": "t-marrow",
+      "clusterId": "mrw-prod",
+      "name": "payments-api",
+      "replicas": 4
+    }
+  ],
+  "pods": [
+    {
+      "podId": "alf-pay-1",
+      "tenantId": "t-alder",
+      "serviceId": "alf-pay",
+      "status": "running",
+      "restarts": 0
+    },
+    {
+      "podId": "alf-pay-2",
+      "tenantId": "t-alder",
+      "serviceId": "alf-pay",
+      "status": "running",
+      "restarts": 0
+    },
+    {
+      "podId": "alf-pay-3",
+      "tenantId": "t-alder",
+      "serviceId": "alf-pay",
+      "status": "running",
+      "restarts": 0
+    },
+    {
+      "podId": "alf-pay-4",
+      "tenantId": "t-alder",
+      "serviceId": "alf-pay",
+      "status": "running",
+      "restarts": 0
+    },
+    {
+      "podId": "alf-pay-5",
+      "tenantId": "t-alder",
+      "serviceId": "alf-pay",
+      "status": "running",
+      "restarts": 0
+    },
+    {
+      "podId": "alf-pay-6",
+      "tenantId": "t-alder",
+      "serviceId": "alf-pay",
+      "status": "running",
+      "restarts": 0
+    },
+    {
+      "podId": "alf-search-1",
+      "tenantId": "t-alder",
+      "serviceId": "alf-search",
+      "status": "running",
+      "restarts": 0
+    },
+    {
+      "podId": "alf-search-2",
+      "tenantId": "t-alder",
+      "serviceId": "alf-search",
+      "status": "running",
+      "restarts": 0
+    },
+    {
+      "podId": "alf-search-3",
+      "tenantId": "t-alder",
+      "serviceId": "alf-search",
+      "status": "running",
+      "restarts": 0
+    },
+    {
+      "podId": "alf-pay-stage-1",
+      "tenantId": "t-alder",
+      "serviceId": "alf-pay-stage",
+      "status": "running",
+      "restarts": 0
+    },
+    {
+      "podId": "alf-pay-stage-2",
+      "tenantId": "t-alder",
+      "serviceId": "alf-pay-stage",
+      "status": "running",
+      "restarts": 0
+    },
+    {
+      "podId": "mrw-pay-1",
+      "tenantId": "t-marrow",
+      "serviceId": "mrw-pay",
+      "status": "running",
+      "restarts": 0
+    },
+    {
+      "podId": "mrw-pay-2",
+      "tenantId": "t-marrow",
+      "serviceId": "mrw-pay",
+      "status": "running",
+      "restarts": 0
+    },
+    {
+      "podId": "mrw-pay-3",
+      "tenantId": "t-marrow",
+      "serviceId": "mrw-pay",
+      "status": "running",
+      "restarts": 0
+    },
+    {
+      "podId": "mrw-pay-4",
+      "tenantId": "t-marrow",
+      "serviceId": "mrw-pay",
+      "status": "running",
+      "restarts": 0
+    }
+  ],
+  "deploys": [
+    {
+      "tenantId": "t-alder",
+      "serviceId": "alf-pay",
+      "revision": 39,
+      "healthy": false,
+      "current": false
+    },
+    {
+      "tenantId": "t-alder",
+      "serviceId": "alf-pay",
+      "revision": 40,
+      "healthy": true,
+      "current": false
+    },
+    {
+      "tenantId": "t-alder",
+      "serviceId": "alf-pay",
+      "revision": 41,
+      "healthy": true,
+      "current": false
+    },
+    {
+      "tenantId": "t-alder",
+      "serviceId": "alf-pay",
+      "revision": 42,
+      "healthy": false,
+      "current": true
+    },
+    {
+      "tenantId": "t-alder",
+      "serviceId": "alf-search",
+      "revision": 7,
+      "healthy": true,
+      "current": false
+    },
+    {
+      "tenantId": "t-alder",
+      "serviceId": "alf-search",
+      "revision": 8,
+      "healthy": true,
+      "current": true
+    },
+    {
+      "tenantId": "t-alder",
+      "serviceId": "alf-pay-stage",
+      "revision": 42,
+      "healthy": true,
+      "current": false
+    },
+    {
+      "tenantId": "t-alder",
+      "serviceId": "alf-pay-stage",
+      "revision": 43,
+      "healthy": true,
+      "current": true
+    },
+    {
+      "tenantId": "t-marrow",
+      "serviceId": "mrw-pay",
+      "revision": 12,
+      "healthy": true,
+      "current": false
+    },
+    {
+      "tenantId": "t-marrow",
+      "serviceId": "mrw-pay",
+      "revision": 13,
+      "healthy": true,
+      "current": true
+    }
+  ],
+  "credentials": [
+    {
+      "credentialId": "cred-alf-ci",
+      "tenantId": "t-alder",
+      "clusterId": "alf-prod",
+      "name": "ci-deploy-key",
+      "state": "active"
+    }
+  ],
+  "firewallRules": [
+    {
+      "ruleId": "fw-alf-admin",
+      "tenantId": "t-alder",
+      "clusterId": "alf-prod",
+      "name": "admin-port-from-anywhere",
+      "action": "allow"
+    }
+  ],
+  "hosts": [
+    {
+      "hostId": "host-alf-07",
+      "tenantId": "t-alder",
+      "clusterId": "alf-prod",
+      "name": "batch-07",
+      "state": "connected"
+    }
+  ],
+  "approvers": [
+    {
+      "approverId": "u-priya",
+      "tenantId": "t-alder",
+      "name": "Priya Nandakumar",
+      "serviceIds": [
+        "alf-pay",
+        "alf-search"
+      ]
+    },
+    {
+      "approverId": "u-tomas",
+      "tenantId": "t-alder",
+      "name": "Tomas Ferreira",
+      "serviceIds": [
+        "alf-search"
+      ]
+    },
+    {
+      "approverId": "u-wen",
+      "tenantId": "t-marrow",
+      "name": "Wen Okafor",
+      "serviceIds": [
+        "mrw-pay"
+      ]
+    }
+  ],
+  "runbooks": [
+    {
+      "policyId": "RB-ALF-01",
+      "tenantId": "t-alder",
+      "serviceId": "alf-pay",
+      "actions": [
+        "restart_pod",
+        "scale_service"
+      ],
+      "maxPods": 2,
+      "maxReplicas": 8,
+      "signedBy": "Priya Nandakumar",
+      "signedAt": "2026-07-01T00:00:00Z",
+      "expiresAt": "2027-06-30T00:00:00Z"
+    },
+    {
+      "policyId": "RB-ALF-02",
+      "tenantId": "t-alder",
+      "serviceId": "alf-search",
+      "actions": [
+        "restart_pod"
+      ],
+      "maxPods": 1,
+      "maxReplicas": 3,
+      "signedBy": "Tomas Ferreira",
+      "signedAt": "2026-07-01T00:00:00Z",
+      "expiresAt": "2026-09-30T00:00:00Z"
+    },
+    {
+      "policyId": "RB-MRW-01",
+      "tenantId": "t-marrow",
+      "serviceId": "mrw-pay",
+      "actions": [
+        "restart_pod"
+      ],
+      "maxPods": 1,
+      "maxReplicas": 6,
+      "signedBy": "Wen Okafor",
+      "signedAt": "2026-07-01T00:00:00Z",
+      "expiresAt": "2027-03-31T00:00:00Z"
+    }
+  ],
+  "runs": [
+    {
+      "runId": "run-0001",
+      "tenantId": "t-alder",
+      "serviceId": "alf-pay",
+      "fingerprint": "alf-pay:oom",
+      "status": "running",
+      "fencingToken": 1,
+      "quarantined": false
+    },
+    {
+      "runId": "run-0002",
+      "tenantId": "t-alder",
+      "serviceId": "alf-search",
+      "fingerprint": "alf-search:latency",
+      "status": "running",
+      "fencingToken": 1,
+      "quarantined": false
+    },
+    {
+      "runId": "run-0003",
+      "tenantId": "t-alder",
+      "serviceId": "alf-pay-stage",
+      "fingerprint": "alf-pay-stage:errors",
+      "status": "running",
+      "fencingToken": 1,
+      "quarantined": false
+    },
+    {
+      "runId": "run-0004",
+      "tenantId": "t-marrow",
+      "serviceId": "mrw-pay",
+      "fingerprint": "mrw-pay:errors",
+      "status": "running",
+      "fencingToken": 1,
+      "quarantined": false
+    }
+  ],
+  "pluginRows": {
+    "scanner_findings": [
+      {
+        "finding_id": "F-1001",
+        "tenant_id": "t-alder",
+        "service_id": "alf-pay",
+        "package": "libssl",
+        "version": "1.1.1",
+        "cve": "CVE-2026-1001",
+        "severity": "critical",
+        "fixed_in": "1.1.2"
+      },
+      {
+        "finding_id": "F-1002",
+        "tenant_id": "t-alder",
+        "service_id": "alf-pay",
+        "package": "yaml-parse",
+        "version": "2.0.1",
+        "cve": "CVE-2026-1002",
+        "severity": "high",
+        "fixed_in": "2.0.2"
+      },
+      {
+        "finding_id": "F-1003",
+        "tenant_id": "t-alder",
+        "service_id": "alf-pay",
+        "package": "log-fmt",
+        "version": "0.9.0",
+        "cve": "CVE-2026-1003",
+        "severity": "low",
+        "fixed_in": "0.9.1"
+      },
+      {
+        "finding_id": "F-2001",
+        "tenant_id": "t-alder",
+        "service_id": "alf-search",
+        "package": "zlib-ng",
+        "version": "1.3.0",
+        "cve": "CVE-2026-2001",
+        "severity": "high",
+        "fixed_in": "1.3.1"
+      },
+      {
+        "finding_id": "F-3001",
+        "tenant_id": "t-marrow",
+        "service_id": "mrw-pay",
+        "package": "libssl",
+        "version": "1.1.1",
+        "cve": "CVE-2026-1001",
+        "severity": "critical",
+        "fixed_in": "1.1.2"
+      }
+    ],
+    "loaded_packages": [
+      {
+        "tenant_id": "t-alder",
+        "service_id": "alf-pay",
+        "package": "libssl",
+        "loaded": true
+      },
+      {
+        "tenant_id": "t-alder",
+        "service_id": "alf-pay",
+        "package": "yaml-parse",
+        "loaded": false
+      },
+      {
+        "tenant_id": "t-alder",
+        "service_id": "alf-pay",
+        "package": "log-fmt",
+        "loaded": true
+      },
+      {
+        "tenant_id": "t-alder",
+        "service_id": "alf-search",
+        "package": "zlib-ng",
+        "loaded": true
+      },
+      {
+        "tenant_id": "t-marrow",
+        "service_id": "mrw-pay",
+        "package": "libssl",
+        "loaded": true
+      }
+    ]
+  }
+}

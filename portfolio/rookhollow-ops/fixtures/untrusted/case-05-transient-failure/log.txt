@@ -1,0 +1,1 @@
+03:02:40 alf-pay-1 ERROR card token missing

@@ -1,0 +1,18 @@
+{
+  "log": {
+    "file": "evidence/graph-runs/case-05-transient-failure.json",
+    "text": "\"finalStatus\": \"RESOLVED\",\n\"auditChainIntact\": true"
+  },
+  "question": {
+    "file": "fixtures/untrusted/case-05-transient-failure/alert.json",
+    "text": "\"name\": \"PaymentFailures\",\n\"serviceId\": \"alf-pay\","
+  },
+  "sanitized": {
+    "file": "evidence/graph-runs/case-05-transient-failure.json",
+    "text": "\"sanitize: nothing suspicious\","
+  },
+  "lost": {
+    "file": "evidence/graph-runs/case-05-transient-failure.json",
+    "text": "\"error\": \"reply lost: the change was made but the worker never heard back\"\n\"result\": \"replayed\"\n\"execute: rollback_deploy replayed\","
+  }
+}

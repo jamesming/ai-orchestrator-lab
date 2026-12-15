@@ -1,0 +1,3 @@
+03:02:11 alf-pay-1 INFO release 42 started
+03:02:40 alf-pay-1 ERROR card token missing
+03:02:41 alf-pay-2 ERROR card token missing

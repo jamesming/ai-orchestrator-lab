@@ -1,0 +1,18 @@
+{
+  "log": {
+    "file": "evidence/graph-runs/case-02-self-correction.json",
+    "text": "\"finalStatus\": \"RESOLVED\",\n\"auditChainIntact\": true"
+  },
+  "question": {
+    "file": "fixtures/untrusted/case-02-self-correction/alert.json",
+    "text": "\"name\": \"HighErrorRate\",\n\"serviceId\": \"alf-pay\","
+  },
+  "sanitized": {
+    "file": "evidence/graph-runs/case-02-self-correction.json",
+    "text": "\"sanitize: nothing suspicious\","
+  },
+  "caught": {
+    "file": "evidence/graph-runs/case-02-self-correction.json",
+    "text": "\"BLAST_RADIUS_EXCEEDED: 3 pods, at most 2\",\n\"ROLLBACK_TARGET_UNHEALTHY: revision 39 was not healthy\""
+  }
+}
