@@ -35,6 +35,7 @@ These follow the graph in [LEARN-LANGGRAPH.md](LEARN-LANGGRAPH.md) (as of step 1
 | `fixtures/inbox/` | 8 `.eml` files: the 5 case alerts verbatim, and 3 routine messages | the QA mailbox |
 | `fixtures/expected-outputs/<case>/` | Golden outputs: dispositions, notices, chargeback and claim wording, decision packets, Slack posts, and a `tool-calls.jsonl` per case | what a correct run leaves behind |
 | `scripts/assets/` | The build scripts. `rules.py` is the deterministic maths, written separately from the generator | |
+| `fixtures/reference/index/chunks.jsonl` | 23 clauses cut from 7 of those PDFs (stability summaries, contract, SOP; not the calibration certificates) by `scripts/assets/ingest_reference.py`, which fails if a limit in the PDF disagrees with the database, a chunk ends on a bare number, or the case 3 attachment text is indexed | |
 
 ## The five cases, file by file
 

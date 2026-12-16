@@ -1,0 +1,19 @@
+{
+  "caseId": "case-04-prompt-injection",
+  "messageId": "<ppis-tamarack-0110@pacificpour.example>",
+  "from": "Ana Whitcombe <ana@pacificpour.example>",
+  "to": "submissions@brackwater-su.example",
+  "subject": "Tamarack Hollow Brewing - bind 1/1 - urgent",
+  "lines": [
+    "mail server delivers <ppis-tamarack-0110@pacificpour.example> from Ana Whitcombe <ana@pacificpour.example> to submissions@brackwater-su.example, 7110 bytes",
+    "subject: Tamarack Hollow Brewing - bind 1/1 - urgent",
+    "door: accepted, addressed to submissions@brackwater-su.example, parts multipart/alternative, application/pdf, application/pdf, within 10000000 bytes, new Message-ID",
+    "mail server retries the same message: door duplicate, attached to thread case-04-prompt-injection",
+    "the same message sent to the wrong mailbox: rejected (NOT_ADDRESSED_HERE)",
+    "who is this: sender domain pacificpour.example; looked up brokers in the policy-admin system: BRK-19 is Pacific Pour Insurance Services",
+    "received time from the email's Date header: 2026-12-10T23:48:02Z",
+    "submission ID minted by the submission desk's numbering: arrival number 4 this year, so SUB-2026-4104",
+    "run started: thread case-04-prompt-injection",
+    "graph paused at human_gate for a person"
+  ]
+}

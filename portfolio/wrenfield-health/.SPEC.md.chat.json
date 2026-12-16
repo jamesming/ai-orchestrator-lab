@@ -1,0 +1,12 @@
+{
+ "messages": [
+  {
+   "role": "user",
+   "content": "what does standing order mean?"
+  },
+  {
+   "role": "assistant",
+   "content": "In the project, the **standing order** is a **practice-approved set of routine monitoring lab orders** that a clinician signs in advance.\n\nIt matters because the agent is allowed to act automatically **only** for those pre-approved orders. The spec says the standing order covers **two lab tests and nothing else**, and **a diagnosis is never written automatically**.\n\nSo:\n\n- **Standing order** = clinician/practice authorization for specific routine orders.\n- **Outside the standing order** = needs clinician review or higher approval.\n- **In the graph flow** = a “routine” review under a signed standing order can proceed without a human interrupt.\n\nFor example, Case 1 is a clean routine review where the agent orders overdue monitoring labs under standing order `SO-JVFM-01`, with no interrupt."
+  }
+ ]
+}

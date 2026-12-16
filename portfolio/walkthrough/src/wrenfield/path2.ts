@@ -21,7 +21,7 @@ export const PATH: Step[] = [
   { proof: "history", node: "chart_agent", out: "The chart search ran. The turn count and the tool-call count go up, and both are shared by the whole team.", frames: 60, say: "The chart specialist can only use chart tools.",
     who: "agent", what: "Searches this patient's notes.", why: "A specialist with fewer tools can do less damage." },
   { proof: "passes", node: "supervisor", out: "Another line in the log naming who looks next.", frames: 45, say: "Back to the supervisor.", who: "agent", what: "Sends the guideline specialist next.", why: "One search may raise another question." },
-  { proof: "guideline", node: "guideline_agent", out: "One new line, the kidney-stage guideline, joins the evidence list.", frames: 60, say: "The guideline specialist can only search guidelines.",
+  { proof: "guideline", node: "guideline_agent", out: "One new line, the guideline for coding high blood pressure with kidney disease, joins the evidence list.", frames: 60, say: "The guideline specialist can only search guidelines.",
     who: "agent", what: "Looks up the medical guidance that applies.", why: "Rules about diagnosis come from published guidance, not memory." },
   { proof: "passes", node: "supervisor", out: "The supervisor says done. The subgraph ends, and only its new log lines go back to the big graph.", frames: 45, say: "Done. The big graph only ever saw one box: investigation.",
     who: "agent", what: "Has enough to move on.", why: "The whole team shares one budget, so it can't search forever." },

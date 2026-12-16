@@ -1,0 +1,26 @@
+{
+  "dirs": [
+    "rookhollow-ops",
+    "rag-lab",
+    "walkthrough",
+    "corvane-cold-chain",
+    "larkmoor-pictures",
+    "brackwater-specialty",
+    "wrenfield-health",
+    "langchain",
+    "fellwright-quist",
+    "images",
+    "scripts",
+    "thistlecombe-bank",
+    "langgraph",
+    "tallowmere-property",
+    "kestrel-dubworks"
+  ],
+  "files": [
+    "LEARN-RAG.md",
+    "CreateWalkthroughs.md",
+    "README.md",
+    "LANGGRAPH-FOR-KIDS.md",
+    "PATTERNS.md"
+  ]
+}

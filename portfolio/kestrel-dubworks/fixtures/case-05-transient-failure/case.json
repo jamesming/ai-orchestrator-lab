@@ -1,0 +1,155 @@
+{
+  "caseId": "case-05-transient-failure",
+  "description": "Clean auto-lane order hit by two faults: (1) the ledger commits a PO but the reply times out, so the node retries; (2) the worker dies after the client email is accepted but before the node checkpoints, so a fresh process resumes the thread. Exactly one of every side effect must exist at the end.",
+  "input": {
+    "threadId": "kd-thread-0005",
+    "orderId": "ORD-2026-1205",
+    "receivedAt": "2026-12-11T18:05:33Z",
+    "clientId": "CL-0042",
+    "emailFile": "email.txt",
+    "attachments": [
+      "delivery-spec.pdf.txt"
+    ]
+  },
+  "runtime": {
+    "checkpointer": "SqliteSaver (file) or PostgresSaver; NOT MemorySaver, because fault F2 rebuilds the graph",
+    "mcpClientTimeoutMs": {
+      "production": 5000,
+      "test": 300
+    },
+    "nodeRetryPolicy": {
+      "maxAttempts": 3,
+      "initialIntervalMs": 200,
+      "backoffFactor": 2,
+      "retryOn": "McpTimeoutError | McpUnavailableError",
+      "$comment": "Confirm RetryPolicy units against the installed @langchain/langgraph types."
+    },
+    "serversSurviveCrash": true,
+    "$comment": "F2 discards only the compiled graph. The in-memory MCP servers and their idempotency tables stay alive (they stand in for remote services). Servers must clear pending timers on close so Vitest does not hang.",
+    "commitLedgerOrder": [
+      "create_purchase_order V-201",
+      "create_purchase_order V-202",
+      "record_quote"
+    ]
+  },
+  "faults": [
+    {
+      "id": "F1-ack-lost-timeout",
+      "server": "ledger",
+      "tool": "create_purchase_order",
+      "match": {
+        "vendorId": "V-202"
+      },
+      "onCallNumber": 1,
+      "behavior": "COMMIT_THEN_DELAY",
+      "delayMs": {
+        "production": 30000,
+        "test": 1000
+      },
+      "$comment": "Server writes the row, then holds the reply past the client timeout. The worst case: the write happened, but the caller believes it failed."
+    },
+    {
+      "id": "F2-worker-crash",
+      "node": "send_quote",
+      "after": "comms.send_client_quote returns 200",
+      "behavior": "THROW_SIMULATED_CRASH",
+      "$comment": "Not retryable inside the process. The test discards the compiled graph, builds a new one on the same checkpointer, and calls invoke(null, { configurable: { thread_id } })."
+    }
+  ],
+  "mockLlm": {
+    "extract": {
+      "title": "COPPERLINE",
+      "runtimeMin": 96,
+      "clientPo": "LRK-PO-88251",
+      "subtitleLanguages": [
+        "es-419",
+        "de-DE",
+        "pt-BR"
+      ],
+      "sdh": true,
+      "dubLanguages": [],
+      "qc": true,
+      "dueDate": "2026-12-30",
+      "unionTalentRequested": false
+    },
+    "draftQuote": [
+      {
+        "attempt": 1,
+        "lines": [
+          {
+            "sku": "SUB_TRANSLATION",
+            "qty": 288,
+            "unitPrice": 9.0,
+            "lineTotal": 2592.0
+          },
+          {
+            "sku": "SDH_EN",
+            "qty": 96,
+            "unitPrice": 6.0,
+            "lineTotal": 576.0
+          },
+          {
+            "sku": "QC_PASS",
+            "qty": 384,
+            "unitPrice": 2.5,
+            "lineTotal": 960.0
+          }
+        ],
+        "statedTotal": 4128.0
+      }
+    ]
+  },
+  "expected": {
+    "riskTier": "auto",
+    "interruptFired": false,
+    "quote": {
+      "total": 4128.0,
+      "cost": 2352.0,
+      "margin": 0.4302
+    },
+    "idempotencyKeys": {
+      "$comment": "sha256 of these strings. Derived from orderId, NOT run id, so they survive a process restart.",
+      "po_V-201": "ORD-2026-1205:create_purchase_order:V-201",
+      "po_V-202": "ORD-2026-1205:create_purchase_order:V-202",
+      "quote_send": "ORD-2026-1205:send_client_quote:v1"
+    },
+    "rawToolCalls": {
+      "ledger.create_purchase_order": 4,
+      "ledger.record_quote": 1,
+      "comms.send_client_quote": 2,
+      "$comment": "commit_ledger runs POs then record_quote in sequence. Attempt 1: V-201 ok, V-202 commits but times out, so record_quote is never reached. Attempt 2: V-201 replay, V-202 replay, record_quote first call. Email: once before the crash, once after resume (replay)."
+    },
+    "replayedResponses": {
+      "ledger.create_purchase_order": 2,
+      "comms.send_client_quote": 1
+    },
+    "sideEffects": {
+      "purchaseOrderRows": [
+        {
+          "vendorId": "V-201",
+          "amount": 1036.8
+        },
+        {
+          "vendorId": "V-202",
+          "amount": 518.4
+        }
+      ],
+      "clientEmailsSent": 1,
+      "bookingsConfirmed": 2,
+      "quotesRecorded": 1
+    },
+    "checkpointResume": {
+      "resumedAtNode": "send_quote",
+      "nodesNotReExecuted": [
+        "ingest",
+        "sanitize_extract",
+        "enrich",
+        "draft_quote",
+        "validate_quote",
+        "commit_ledger",
+        "commit_bookings"
+      ]
+    },
+    "finalStatus": "COMMITTED_AUTO"
+  }
+}

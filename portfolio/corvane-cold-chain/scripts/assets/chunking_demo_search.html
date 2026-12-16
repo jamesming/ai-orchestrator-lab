@@ -1,0 +1,14 @@
+<div class="bar"><label>Shipment's product (SKU): <select id="qs"></select></label><select id="qp"></select></div>
+<div class="bar" style="margin-top:6px"><input type="text" id="q"><label><input type="checkbox" id="nof"> search every PDF (no filter)</label><button class="go" id="srch">Search</button></div>
+<div class="sub" style="margin:4px 0">The graph takes the SKU and the carrier from the shipment's database row, never from the email, then searches only that product's stability summary, the carrier contract and the company SOP (Standard Operating Procedure). Corvane's search is keyword-only (BM25), so a question that shares no word with a clause gets nothing back.</div>
+<div class="steps" id="steps"></div><div id="hits"></div>
+<!--JS-->
+EXTRA.skus.forEach(s=>$("qs").add(new Option(s,s)));
+$("qp").add(new Option("— pick a question the graph asks —",""));EXTRA.topics.forEach(t=>$("qp").add(new Option(t,t)));
+$("qp").onchange=()=>{if($("qp").value)$("q").value=$("qp").value};$("q").value=EXTRA.topics[1];
+function search(){const sku=$("qs").value,q=$("q").value;
+ const pool=$("nof").checked?ALL:ALL.filter(c=>c.doc.docType==="policy"||c.doc.docType==="carrier"||(c.doc.docType==="stability"&&c.doc.sku===sku));
+ const ranked=bm25(pool,q).filter(x=>x.s>0).slice(0,5);
+ $("steps").innerHTML=`<div>All clauses: <b>${ALL.length}</b></div><div>→ ${$("nof").checked?"<b>no filter</b>":"SKU "+sku+" summary + carrier contract + SOP"}: <b>${pool.length}</b></div><div>→ share a word with the question: <b>${bm25(pool,q).filter(x=>x.s>0).length}</b></div><div>→ top <b>3</b> kept (faded = not kept)</div>`;
+ $("hits").innerHTML=ranked.map((x,i)=>`<div class="hit ${i<3?"":"out"}"><span class="sc">${x.s.toFixed(2)}</span><b>#${i+1} ${x.c.id}</b> <span class="meta">${x.c.doc.tag} · ${x.c.heading} · matched: ${x.hit.join(", ")}</span><div>${mark(x.c.text,x.hit)}</div></div>`).join("")||"<i>no clause shares a word with the question: nothing comes back</i>"}
+$("srch").onclick=search;$("qs").onchange=search;$("nof").onchange=search;search();

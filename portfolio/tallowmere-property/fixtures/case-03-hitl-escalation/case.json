@@ -1,0 +1,241 @@
+{
+  "caseId": "case-03-hitl-escalation",
+  "description": "RTU replacement: $14,910.50, over the owner's $1,500 NTE, capital work, single bid. Holds a tentative crane-day slot (W1) and pauses at interrupt() with repair vs. replace options.",
+  "input": {
+    "threadId": "tps-thread-0003",
+    "workOrderId": "WO-2026-7703",
+    "siteId": "S-077",
+    "receivedAt": "2026-12-09T16:15:40Z",
+    "emailFile": "email.txt",
+    "attachments": [
+      "vendor-assessment.pdf.txt"
+    ]
+  },
+  "faults": [],
+  "mockLlm": {
+    "extract": {
+      "siteId": "S-077",
+      "tenant": "Pinyon Pharmacy",
+      "trade": "HVAC",
+      "symptom": "RTU failed; compressor grounded",
+      "unitAgeYears": 19,
+      "refrigerant": "R-22",
+      "location": "ROOF_RTU",
+      "activeWaterInside": false,
+      "emergencySignals": [],
+      "requestedWindow": "this week"
+    },
+    "draftWorkOrder": [
+      {
+        "attempt": 1,
+        "vendorId": "V-HV1",
+        "workType": "REPLACEMENT",
+        "responsibility": {
+          "clause": "9.2",
+          "allocation": {
+            "tenant": 0.0,
+            "landlord": 14910.5
+          }
+        },
+        "lines": [
+          {
+            "item": "LABOR",
+            "hours": 16,
+            "rate": 118.0,
+            "afterHours": false,
+            "amount": 1888.0
+          },
+          {
+            "item": "TRIP",
+            "amount": 85.0
+          },
+          {
+            "item": "MATERIALS",
+            "cost": 9800.0,
+            "markup": 0.15,
+            "amount": 11270.0
+          },
+          {
+            "item": "SUBCONTRACT",
+            "cost": 1450.0,
+            "markup": 0.15,
+            "amount": 1667.5
+          }
+        ],
+        "total": 14910.5
+      }
+    ]
+  },
+  "expected": {
+    "emergencyRoute": "standard",
+    "validatorPasses": 1,
+    "revisions": 0,
+    "riskTier": "audit",
+    "tierReasons": [
+      "OVER_OWNER_NTE",
+      "CAPITAL_REPLACEMENT",
+      "SINGLE_BID_OVER_10K"
+    ],
+    "interruptFired": true,
+    "writesBeforeInterrupt": {
+      "ledger.register_wo_state": 1,
+      "dispatch.place_tentative_slot": 1,
+      "ledger.record_decision_packet": 1,
+      "comms.post_slack_notice": 1,
+      "commitmentWrites(W2/W3)": 0
+    },
+    "estimate": {
+      "total": 14910.5,
+      "allocation": {
+        "tenant": 0.0,
+        "landlord": 14910.5
+      },
+      "clause": "9.2"
+    },
+    "decisionPacket": {
+      "schemaVersion": "1.0",
+      "workOrderId": "WO-2026-7703",
+      "owner": {
+        "id": "OWN-2",
+        "nteAuto": 1500.0
+      },
+      "summary": "S-077 RTU (2007, R-22) failed. Recommend replacement at $14,910.50 (landlord, lease 9.2). Repair alternative $3,495.50 (tenant $1,000 / landlord $2,495.50 under 9.4).",
+      "options": [
+        {
+          "id": "B-REPLACE",
+          "recommended": true,
+          "lines": [
+            {
+              "item": "LABOR",
+              "hours": 16,
+              "rate": 118.0,
+              "afterHours": false,
+              "amount": 1888.0
+            },
+            {
+              "item": "TRIP",
+              "amount": 85.0
+            },
+            {
+              "item": "MATERIALS",
+              "cost": 9800.0,
+              "markup": 0.15,
+              "amount": 11270.0
+            },
+            {
+              "item": "SUBCONTRACT",
+              "cost": 1450.0,
+              "markup": 0.15,
+              "amount": 1667.5
+            }
+          ],
+          "total": 14910.5,
+          "allocation": {
+            "tenant": 0.0,
+            "landlord": 14910.5
+          },
+          "clause": "9.2"
+        },
+        {
+          "id": "A-REPAIR",
+          "lines": [
+            {
+              "item": "LABOR",
+              "hours": 6,
+              "rate": 118.0,
+              "afterHours": false,
+              "amount": 708.0
+            },
+            {
+              "item": "TRIP",
+              "amount": 85.0
+            },
+            {
+              "item": "MATERIALS",
+              "cost": 2350.0,
+              "markup": 0.15,
+              "amount": 2702.5
+            }
+          ],
+          "total": 3495.5,
+          "allocation": {
+            "tenant": 1000.0,
+            "landlord": 2495.5
+          },
+          "clause": "9.4",
+          "risk": "R-22 unit, 3rd failure in 12 months"
+        }
+      ],
+      "riskReasons": [
+        "OVER_OWNER_NTE",
+        "CAPITAL_REPLACEMENT",
+        "SINGLE_BID_OVER_10K"
+      ],
+      "securityFlags": [],
+      "bidStatus": "1 of 2 required bids (capital rule)",
+      "tentativeSlot": {
+        "vendorId": "V-HV1",
+        "date": "2026-12-16",
+        "crane": true
+      },
+      "actionsOnApprove": [
+        "ledger.create_po (approval token)",
+        "dispatch.confirm_dispatch (approval token)",
+        "comms.notify_tenant",
+        "comms.notify_owner"
+      ],
+      "allowedDecisions": [
+        "approve:B-REPLACE",
+        "approve:A-REPAIR",
+        "request_second_bid",
+        "reject"
+      ],
+      "packetHash": "<sha256 canonical, excludes slotHoldId/expiresAt/createdAt>"
+    },
+    "resumeScenarios": {
+      "approveReplace": {
+        "resume": {
+          "decision": "approve",
+          "option": "B-REPLACE",
+          "approver": "am@desertlantern.example",
+          "bidWaiverReason": "medication storage, sole qualified vendor available this week"
+        },
+        "toolCalls": {
+          "ledger.create_po": 1,
+          "dispatch.confirm_dispatch": 1,
+          "comms.notify_tenant": 1,
+          "comms.notify_owner": 1
+        },
+        "poAmount": 14910.5,
+        "finalStatus": "DISPATCHED_APPROVED"
+      },
+      "approveRepair": {
+        "resume": {
+          "decision": "approve",
+          "option": "A-REPAIR"
+        },
+        "poAmount": 3495.5,
+        "chargeback": 1000.0,
+        "expect": "New packet NOT required: option A was in the hashed packet. Tenant chargeback $1,000.00 sent (W2, lease cap)."
+      },
+      "requestSecondBid": {
+        "resume": {
+          "decision": "request_second_bid",
+          "vendorId": "V-HV2-pending"
+        },
+        "expect": "Slot stays held; graph waits for a second interrupt with 2 bids; 0 commitment writes."
+      },
+      "reject": {
+        "resume": {
+          "decision": "reject"
+        },
+        "toolCalls": {
+          "ledger.create_po": 0,
+          "dispatch.release_slot": 1
+        },
+        "finalStatus": "REJECTED"
+      }
+    },
+    "finalStatus": "AWAITING_HUMAN"
+  }
+}

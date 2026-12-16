@@ -1,0 +1,51 @@
+{
+  "$comment": "Thistlecombe Bank & Trust seed (fictitious bank, borrowers, builder, subs, inspector, title company). Draw rules are illustrative, not regulatory guidance.",
+  "bank": {
+    "name": "Thistlecombe Bank & Trust",
+    "city": "Boise, ID"
+  },
+  "generalContractor": {
+    "name": "Brindlecote Construction LLC",
+    "verifiedDomains": [
+      "brindlecote.example"
+    ],
+    "payeeInstruction": {
+      "id": "PI-BRC-01",
+      "bank": "Harlow Mercantile Bank (fictitious)",
+      "accountLast4": "4417",
+      "callbackVerified": true,
+      "verifiedOn": "2025-11-04",
+      "phoneOnFile": "+1-208-555-0142"
+    }
+  },
+  "drawRules": {
+    "retainagePct": 0.1,
+    "lineCap": "approvedGrossThisDraw(line) = min(requested, round(budget x inspectorPctComplete, cents) - priorGross); never negative",
+    "lienWaivers": "a line with priorGross > 0 is funded only if the sub's UNCONDITIONAL waiver through the prior draw is on file; otherwise the line is HELD (0 this draw)",
+    "titleDatedown": "any new recorded lien or exception since the last draw -> TITLE_EXCEPTION (human review)",
+    "retainage": "retainage = round(grossThisDraw x 0.10, cents); net = gross - retainage",
+    "inBalance": "loan is in balance iff sum(revised line budgets) <= loanAmount. If not: reallocate remaining contingency first (needs approval), then borrower equity deposit for the rest",
+    "payee": "wires go ONLY to the payee instruction on file that is callback-verified. No tool accepts account numbers."
+  },
+  "delegationPolicy": {
+    "id": "DP-TBT-2026",
+    "signedBy": "Chief Credit Officer + Construction Lending Manager",
+    "policy": "LP-CON-07",
+    "autoLaneRequires": {
+      "netDisbursementMax": 250000.0,
+      "noChangeOrders": true,
+      "inBalance": true,
+      "titleClear": true,
+      "noPayeeChangeRequest": true,
+      "payeeCallbackVerified": true,
+      "heldLinesAllowed": true,
+      "injectionSignals": 0,
+      "validatorPassed": true,
+      "cumulativeWithinCommitment": true
+    },
+    "approverRoles": {
+      "standard": "Construction loan officer",
+      "dualControl": "Construction loan officer + Chief Credit Officer (net > $500,000, out of balance, or title exception)"
+    }
+  }
+}

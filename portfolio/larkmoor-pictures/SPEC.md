@@ -58,6 +58,7 @@ Larkmoor already has software for this: an avails database (`v_avails`) and a co
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 40, "rankSpacing": 55, "curve": "basis"}}}%%
 flowchart TD
+  lookup[who is this: subject request number to deals R licensee, before START] --> START
   START --> ingest[ingest: comms R email + term sheet, deals R licensee + MLA + rate card] --> sanitize[sanitize_extract: zod LicenseRequest]
   sanitize --> retrieve[retrieve_rights: rights R get_avails per title + search_contracts RAG, status=EXECUTED]
   retrieve --> route{rights_route: BRANCH B}
@@ -98,6 +99,8 @@ How the index is built:
 | Index restriction missing from the avails DB → `AVAILS_RECORD_STALE` | This is the double-grant failure from §1, caught before it happens (case 3) |
 
 Tests use a deterministic lexical retriever over `fixtures/corpus/chunks.jsonl` (17 chunks, `sha256` per chunk). Each case lists `mustRetrieve` chunk IDs per title. Live embeddings run only in the nightly eval (§6).
+
+**Built versus designed.** The lessons build the hard `EXECUTED` filter, BM25 search (`searchContracts`) and the citation checks (`CITATION_MISSING`, `CITATION_NOT_RETRIEVED`, `CITATION_UNSUPPORTED`). Embeddings, hybrid merging and the rerank described above are design. To see what embeddings add, run [rag-lab](../rag-lab/README.md). Pattern guide: [LEARN-RAG.md](../LEARN-RAG.md).
 
 ### Branch B: rights route (clear vs. carve-out vs. conflict)
 

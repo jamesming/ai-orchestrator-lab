@@ -26,7 +26,7 @@ The fields come from `state.ts` in the lesson. The last column is **measured**: 
 | Field | How it updates | Nodes that changed it |
 |---|---|---|
 | `caseId` | replaces | the run input |
-| `prebillId` | replaces | `ingest` |
+| `prebillId` | replaces | the run input (`lib/resolve.ts` took it from the billing system's row; `ingest` checks it arrived) |
 | `matterId` | replaces | `ingest` |
 | `clientId` | replaces | `ingest` |
 | `billingPartner` | replaces | `ingest` |
@@ -37,6 +37,8 @@ The fields come from `state.ts` in the lesson. The last column is **measured**: 
 | `signals` | replaces | `extract` |
 | `ocg` | replaces | `enrich` |
 | `budgetRemaining` | replaces | `enrich` |
+| `guidelines` | replaces | `retrieve_guidelines` |
+| `violationSources` | replaces | `validate_invoice` |
 | `draft` | replaces | `draft_invoice`, `apply_edit` |
 | `attempt` | replaces | `draft_invoice` |
 | `lastWriter` | replaces | `draft_invoice`, `apply_edit` |
@@ -49,7 +51,7 @@ The fields come from `state.ts` in the lesson. The last column is **measured**: 
 | `decision` | replaces | human_gate (after the partner answers) |
 | `securityFlags` | appends (reducer) | sanitize (only when it finds something) |
 | `status` | replaces | `commit_invoice`, `send_budget_request`, `reject_invoice` |
-| `log` | appends (reducer) | `ingest`, `sanitize`, `extract`, `enrich`, `draft_invoice`, `validate_invoice`, `budget_route`, `draft_budget_request`, `route_submission`, `register_invoice`, `commit_invoice`, `send_budget_request`, `apply_edit`, `reject_invoice`, `human_gate` |
+| `log` | appends (reducer) | `ingest`, `sanitize`, `extract`, `enrich`, `retrieve_guidelines`, `draft_invoice`, `validate_invoice`, `budget_route`, `draft_budget_request`, `route_submission`, `register_invoice`, `commit_invoice`, `send_budget_request`, `apply_edit`, `reject_invoice`, `human_gate` |
 
 Two things to notice:
 

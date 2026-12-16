@@ -77,6 +77,12 @@
         ]
       },
       {
+        "path": "src/wrenfield/lib/search.ts",
+        "names": [
+          "BACKEND"
+        ]
+      },
+      {
         "path": "src/wrenfield/lib/data.ts",
         "names": [
           "Chunk"

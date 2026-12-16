@@ -1,0 +1,26 @@
+<div class="bar"><select id="qc"></select><select id="qp"></select></div>
+<div class="bar" style="margin-top:6px"><input type="text" id="q" placeholder="ask a question about billing rules"><label><input type="checkbox" id="sup"> also search the old SUPERSEDED guidelines</label><button class="go" id="srch">Search</button></div>
+<div class="sub" style="margin:4px 0">Pick one of the six questions the graph asks, or type your own (try a paraphrase such as "can the firm charge us for meetings among its own staff?"). The meaning column embeds your question live with the local embedding server; if it is not running, saved vectors are used for the six fixed questions.</div>
+<div class="steps" id="steps"></div><div class="two"><div><h3>Keyword search (BM25): the fallback</h3><div id="kw"></div></div><div><h3>Meaning search (embeddings): what the graph uses</h3><div id="mn"></div></div></div>
+<!--JS-->
+const MIN=0.65,K=3;let SAVED=null;
+EXTRA.clients.forEach(c=>$("qc").add(new Option(c,c)));
+$("qp").add(new Option("— pick a question the graph asks —",""));EXTRA.topics.forEach(t=>$("qp").add(new Option(t,t)));
+$("qp").onchange=()=>{if($("qp").value)$("q").value=$("qp").value};$("q").value=EXTRA.topics[1];
+const unpack=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Float32Array(u.buffer)};
+const cos=(a,b)=>{let d=0,x=0,y=0;for(let i=0;i<a.length;i++){d+=a[i]*b[i];x+=a[i]*a[i];y+=b[i]*b[i]}return d/Math.sqrt(x*y)};
+async function sha1(t){return[...new Uint8Array(await crypto.subtle.digest("SHA-1",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("")}
+async function qvec(q){SAVED=SAVED||await (await fetch("fixtures/ocg/index/embeddings.json")).json();
+ try{const r=await fetch("http://127.0.0.1:11235/v1/embeddings",{method:"POST",headers:{"content-type":"application/json"},signal:AbortSignal.timeout(6000),body:JSON.stringify({model:SAVED.model,input:["task: search result | query: "+q]})});
+  return{v:Float32Array.from((await r.json()).data[0].embedding),how:"embedded live by the local model"}}catch(e){}
+ const s=SAVED.queries[await sha1(q)];return s?{v:unpack(s),how:"saved vector (embedding server not reachable)"}:null}
+async function search(){const cl=$("qc").value,q=$("q").value.trim();if(!q)return;
+ const s1=ALL.filter(c=>c.doc.clientId===cl),pool=s1.filter(c=>$("sup").checked||c.doc.status==="VERIFIED");
+ $("steps").innerHTML=`<div>All clauses: <b>${ALL.length}</b></div><div>→ this client (${cl}): <b>${s1.length}</b></div><div>→ ${$("sup").checked?"<b>including</b> superseded":"the one VERIFIED guideline only"}: <b>${pool.length}</b></div>`;
+ const kw=bm25(pool,q).filter(x=>x.s>0).slice(0,5);
+ $("kw").innerHTML=kw.map((x,i)=>`<div class="hit ${i<K?"":"out"}"><span class="sc">${x.s.toFixed(2)}</span><b>#${i+1} ${x.c.id}</b> <span class="meta">${x.c.doc.status} · ${x.c.heading} · matched: ${x.hit.join(", ")}</span><div>${mark(x.c.text,x.hit)}</div></div>`).join("")||"<i>no clause shares a word with the question: nothing comes back</i>";
+ $("mn").innerHTML="<i>embedding the question…</i>";const qv=await qvec(q);
+ if(!qv){$("mn").innerHTML='<div class="note">The embedding server is not reachable and this question has no saved vector, so the graph would fall back to keyword search. Start mlx-serve on port 11235 and search again.</div>';return}
+ const ms=pool.map(c=>({c,s:cos(qv.v,unpack(SAVED.chunks[c.sha]))})).sort((a,b)=>b.s-a.s||(a.c.id<b.c.id?-1:1)).slice(0,5);
+ $("mn").innerHTML=`<div class="meta">question vector: ${qv.how}. The graph keeps the top ${K} that score ${MIN} or more; the rest are shown faded.</div>`+ms.map((x,i)=>`<div class="hit ${i<K&&x.s>=MIN?"":"out"}"><span class="sc">${x.s.toFixed(3)}</span><b>#${i+1} ${x.c.id}</b> <span class="meta">${x.c.doc.status} · ${x.c.heading}${x.s<MIN?" · below "+MIN+": not evidence":""}</span><div>${esc(x.c.text)}</div></div>`).join("")}
+$("srch").onclick=search;

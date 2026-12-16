@@ -1,5 +1,5 @@
 // Serves the portfolio on localhost and answers the step pages' chat with Claude or Qwen 4.
-// No API (application programming interface) keys: Claude runs your own `claude` command (read-only), Qwen runs on this computer through Ollama.
+// No API (application programming interface) keys: Claude runs your own `claude` command (read-only), Qwen runs on this computer through mlx-serve (MLX, Apple's machine-learning library).
 import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { createReadStream, statSync } from "node:fs";
@@ -11,12 +11,14 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url)); // portfolio/
 const PORT = Number(process.env.PORT ?? 4600);
-const OLLAMA = "http://127.0.0.1:11434/api/chat";
-const QWEN = process.env.QWEN_MODEL ?? "qwen4-64k";
+const MLX = process.env.MLX_URL ?? "http://127.0.0.1:11235/v1/chat/completions";
+const QWEN = process.env.QWEN_MODEL ?? "mlx-community/Qwen4-35B-A3B-4bit";
 const HOSTS = [`127.0.0.1:${PORT}`, `localhost:${PORT}`];
 const GALLERY = Number(process.env.GALLERY_PORT ?? 5001); // your gallery app shows these pages too
 const GALLERIES = [`http://localhost:${GALLERY}`, `http://127.0.0.1:${GALLERY}`];
-const FOLDERS = { brackwater: "brackwater-specialty", wrenfield: "wrenfield-health", larkmoor: "larkmoor-pictures", fellwright: "fellwright-quist", corvane: "corvane-cold-chain" };
+const FOLDERS = { brackwater: "brackwater-specialty", wrenfield: "wrenfield-health", larkmoor: "larkmoor-pictures", fellwright: "fellwright-quist", corvane: "corvane-cold-chain", rookhollow: "rookhollow-ops" };
+// Rookhollow's code lives in the repo's src/, not in its portfolio folder, so Claude may read that folder too.
+const EXTRA_DIRS = { rookhollow: [fileURLToPath(new URL("../../src/rookhollow", import.meta.url))] };
 const TYPES = { ".html": "text/html", ".png": "image/png", ".jpg": "image/jpeg", ".mp4": "video/mp4", ".pdf": "application/pdf", ".json": "application/json", ".svg": "image/svg+xml" };
 
 const SYSTEM = `You are the tutor in the side panel of a step-by-step page that explains a LangGraph agent built for a fictitious company. All data is made up.
@@ -39,6 +41,7 @@ const chat = (res, { company, message, context, session }) => {
     "--append-system-prompt", SYSTEM + CLAUDE_FILES,
     ...(process.env.CHAT_MODEL ? ["--model", process.env.CHAT_MODEL] : []),
     ...(resume ? ["--resume", id] : ["--session-id", id]),
+    ...(EXTRA_DIRS[company] ?? []).flatMap((dir) => ["--add-dir", dir]), // last: it takes every argument after it
   ], { cwd: join(ROOT, FOLDERS[company]) });
   child.stdin.end(`${context}\n\n${message}`);
 
@@ -60,7 +63,7 @@ const chat = (res, { company, message, context, session }) => {
   res.on("close", () => child.kill()); // the reader pressed Stop or closed the page
 };
 
-/** Ollama keeps no conversation, so the page sends the earlier turns each time. */
+/** The server keeps no conversation, so the page sends the earlier turns each time. */
 const qwen = async (res, { company, message, context, history }) => {
   if (!FOLDERS[company] || typeof message !== "string" || !message.trim()) return text(res, 400, "Bad request");
   const earlier = (Array.isArray(history) ? history : [])
@@ -70,19 +73,20 @@ const qwen = async (res, { company, message, context, history }) => {
   res.writeHead(200, { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" });
   res.flushHeaders();
   try {
-    const reply = await fetch(OLLAMA, {
+    const reply = await fetch(MLX, {
       method: "POST", signal: stop.signal,
-      body: JSON.stringify({ model: QWEN, think: false, options: { num_ctx: 65536 }, messages: [{ role: "system", content: SYSTEM + QWEN_FILES }, ...earlier, { role: "user", content: `${context}\n\n${message}` }] }),
+      body: JSON.stringify({ model: QWEN, stream: true, chat_template_kwargs: { enable_thinking: false }, messages: [{ role: "system", content: SYSTEM + QWEN_FILES }, ...earlier, { role: "user", content: `${context}\n\n${message}` }] }),
     });
-    if (!reply.ok) throw new Error((await reply.text()).trim() || `Ollama said ${reply.status}`);
+    if (!reply.ok) throw new Error((await reply.text()).trim() || `mlx-serve said ${reply.status}`);
     for await (const line of createInterface({ input: Readable.fromWeb(reply.body) })) {
-      if (!line.trim()) continue;
-      const m = JSON.parse(line);
-      if (m.error) throw new Error(m.error);
-      if (m.message?.content) res.write(m.message.content);
+      if (!line.startsWith("data: ") || line === "data: [DONE]") continue; // server-sent events: skip keepalives and the end marker
+      const m = JSON.parse(line.slice(6));
+      if (m.error) throw new Error(m.error.message ?? m.error);
+      const piece = m.choices?.[0]?.delta?.content;
+      if (piece) res.write(piece);
     }
   } catch (e) {
-    if (!stop.signal.aborted) res.write(`\n\n[Qwen stopped: ${e.cause?.code === "ECONNREFUSED" ? "Ollama is not running. Open the Ollama app and ask again." : e.message}]`);
+    if (!stop.signal.aborted) res.write(`\n\n[Qwen stopped: ${e.cause?.code === "ECONNREFUSED" ? "mlx-serve is not running on port 11235. Start it and ask again." : e.message}]`);
   }
   res.end();
 };

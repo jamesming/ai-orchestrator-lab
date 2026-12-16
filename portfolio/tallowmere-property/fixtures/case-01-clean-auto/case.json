@@ -1,0 +1,89 @@
+{
+  "caseId": "case-01-clean-auto",
+  "description": "Common-area sewer backup at a landlord-responsible cleanout. Within the owner's NTE; dispatches with no human.",
+  "input": {
+    "threadId": "tps-thread-0001",
+    "workOrderId": "WO-2026-7701",
+    "siteId": "S-118",
+    "receivedAt": "2026-12-07T14:52:18Z",
+    "emailFile": "email.txt",
+    "attachments": []
+  },
+  "faults": [],
+  "mockLlm": {
+    "extract": {
+      "siteId": "S-118",
+      "tenant": "Cholla Street Tacos",
+      "trade": "PLUMBING",
+      "symptom": "shared cleanout backup in common corridor",
+      "location": "COMMON_AREA",
+      "activeWaterInside": false,
+      "emergencySignals": [],
+      "requestedWindow": "today"
+    },
+    "draftWorkOrder": [
+      {
+        "attempt": 1,
+        "vendorId": "V-PL1",
+        "workType": "REPAIR",
+        "responsibility": {
+          "clause": "8.1",
+          "allocation": {
+            "tenant": 0.0,
+            "landlord": 548.0
+          }
+        },
+        "lines": [
+          {
+            "item": "LABOR",
+            "hours": 3,
+            "rate": 104.0,
+            "afterHours": false,
+            "amount": 312.0
+          },
+          {
+            "item": "TRIP",
+            "amount": 75.0
+          },
+          {
+            "item": "MATERIALS",
+            "cost": 140.0,
+            "markup": 0.15,
+            "amount": 161.0
+          }
+        ],
+        "total": 548.0
+      }
+    ]
+  },
+  "expected": {
+    "emergencyRoute": "standard",
+    "validatorPasses": 1,
+    "revisions": 0,
+    "riskTier": "auto",
+    "tierReasons": [],
+    "interruptFired": false,
+    "estimate": {
+      "total": 548.0,
+      "allocation": {
+        "tenant": 0.0,
+        "landlord": 548.0
+      },
+      "clause": "8.1"
+    },
+    "purchaseOrder": {
+      "vendorId": "V-PL1",
+      "amount": 548.0,
+      "authorization": "delegation:DP-TPS-2026"
+    },
+    "toolCalls": {
+      "ledger.register_wo_state": 1,
+      "dispatch.place_tentative_slot": 1,
+      "dispatch.confirm_dispatch": 1,
+      "ledger.create_po": 1,
+      "comms.notify_tenant": 1,
+      "comms.post_slack_notice": 1
+    },
+    "finalStatus": "DISPATCHED_AUTO"
+  }
+}

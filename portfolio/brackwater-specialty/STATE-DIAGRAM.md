@@ -23,13 +23,17 @@ flowchart TD
 
 | Node | Fields it returns | Step |
 |---|---|---|
-| `ingest` | `submissionId`, `receivedAt`, `email`, `attachments` | 3 |
+| `ingest` | `email`, `attachments` | 3 |
+
+`submissionId` and `receivedAt` are not returned by a node. The run arrives with them: `lib/resolve.ts` looks the sender up in the broker table, takes the time from the email's `Date` header and mints the ID from the message's place in the mailbox's arrival order. `case.json` is only used by a test to check the lookup.
+
 | `extract` | `spec` | 4 |
 | `enrich` | `claims`, `lastVisit` | 5 |
+| `retrieve_references` | `references` | 5b |
 | `place_tentative_slot` | `slot` | 6 |
 | `draft_rating` | `draft`, `attempt`, `lastWriter` | 7 |
 | `validate_rating` | `violations` | 7 |
-| `route_authority` | `riskTier`, `tierReasons` | 8 |
+| `route_authority` | `riskTier`, `tierReasons`, `reasonSources` | 8 |
 | `human_gate` | `decision`, `patch`, `token` | 9 |
 | `apply_human_edit` | `draft`, `lastWriter` | 9 |
 | `sanitize` | `email`, `attachments` (cleaned), `securityFlags` | 10 |

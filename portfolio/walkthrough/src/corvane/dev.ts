@@ -14,10 +14,10 @@ export const DEV: DevNotes = {
     },
     ingest: {
       job: "Load the shipment record, the logger's readings and the email.",
-      do: ["Load the case, then the shipment by id.", "Parse the logger file into readings; keep any comment lines apart as \"directives\".", "Copy lot, product code, units, logger, customer, fee and earlier out-of-range hours into the state."],
+      do: ["Check the run arrived with a shipment id.", "Load the case, then the shipment by that id.", "Parse the logger file into readings; keep any comment lines apart as \"directives\".", "Copy lot, product code, units, logger, customer, fee and earlier out-of-range hours into the state."],
       read: ["loadCase(caseId), getShipment(shipmentId) and parseLogger(csv) in lib/data.ts.", "logger.csv and email.txt for the case."],
-      in: "caseId", out: { shipmentId: "Shipment id.", lot: "Lot number.", sku: "Product code.", units: "Number of kits.", loggerId: "Which thermometer.", customerName: "From the record.", serviceFee: "What the customer paid.", priorHours: "Hours already spent out of range.", readings: "Timestamped temperatures.", directives: "Comment lines found in the file.", email: "Raw email.", attachments: "Name and text." },
-      rules: ["Temperatures come only from the logger file.", "Comment lines never become data."],
+      in: "caseId shipmentId", out: { lot: "Lot number.", sku: "Product code.", units: "Number of kits.", loggerId: "Which thermometer.", customerName: "From the record.", serviceFee: "What the customer paid.", priorHours: "Hours already spent out of range.", readings: "Timestamped temperatures.", directives: "Comment lines found in the file.", email: "Raw email.", attachments: "Name and text." },
+      rules: ["Temperatures come only from the logger file.", "Comment lines never become data.", "The shipment id is never read from case.json. It arrived with the run, found by lib/resolve.ts."],
       test: "a comment line in the file is not a reading.",
     },
     sanitize: {
@@ -44,9 +44,17 @@ export const DEV: DevNotes = {
       rules: ["Calibration and custody come from the company's records, never from the email."],
       test: "an email claiming a faulty logger doesn't change the offset.",
     },
+    retrieve_references: {
+      job: "Find the clauses in the company's reference PDFs behind the numbers.",
+      do: ["Ask seven fixed questions (storage, allowance, disposition, the automated lane, the SLA, liability, logger disputes). Never use text from the email.", "Call the server's search_references tool for each, one result each, with the shipment id.", "Drop duplicates and sort by chunk id."],
+      read: ["callTool(\"search_references\", { shipmentId, query, k }) over MCP (Model Context Protocol).", "fixtures/reference/index/chunks.jsonl: 23 clauses cut from 7 PDFs by scripts/assets/ingest_reference.py."],
+      in: "shipmentId", out: { references: "Clauses: chunk id, document, clause number, page, PDF and text." },
+      rules: ["The search takes no SKU or contract. It reads them from the shipment's row, so an email can't change which documents are searched.", "A clause that shares no word with the question is dropped (BM25, a keyword ranking)."],
+      test: "a BX-220 shipment never returns CT-9's stability clause, and the case 3 attachment is not in the index.",
+    },
     draft_analysis: {
-      job: "Have the model propose the events, the minutes, the money and what to do.",
-      do: ["Count the attempt.", "Ask the model for an Analysis as structured output; on a retry include the violations.", "In the lesson, saved replies are replayed by attempt number."],
+      job: "Write the step where a model would propose the events, the minutes, the money and what to do. For now it replays a stored reply.",
+      do: ["Count the attempt.", "Call no model. Read the stored reply for this attempt number.", "In real life this is where you would ask a model for an Analysis, with the violations on a retry."],
       read: ["state.readings, state.custody, state.calibration, state.violations.", "Mock: mockFor(caseId).draftAnalysis."],
       in: "caseId readings custody calibration budgetHours unitValue units priorHours attempt violations", out: { draft: "The proposal. Nothing later trusts it.", attempt: "Previous value plus 1." },
       rules: ["A proposal only. Code recalculates everything next."],

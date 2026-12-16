@@ -51,7 +51,7 @@ function diff(before: any, after: any) {
 const maskCalls = (calls: Visit["calls"]) => calls.map((c) => ({ ...c, args: mask(c.args) }));
 
 async function record(s: Scenario) {
-  const r = await playGraph(s.caseId, structuredClone(s.answers), { loseReplyOnce: s.lose });
+  const r = await playGraph(s.caseId, structuredClone(s.answers), { loseReplyOnce: s.lose, viaQueue: true });
   return { r, visits: r.visits };
 }
 

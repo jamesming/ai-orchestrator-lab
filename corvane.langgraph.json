@@ -1,0 +1,6 @@
+{
+  "node_version": "20",
+  "dependencies": ["."],
+  "graphs": { "corvane": "./src/corvane/serve.ts:graph" },
+  "auth": { "path": "./src/corvane/auth.ts:auth" }
+}

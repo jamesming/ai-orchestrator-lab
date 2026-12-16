@@ -1,0 +1,140 @@
+{
+  "files": {
+    "src/wrenfield/auth.ts": "// Step 29: who are you (authentication), and what may you touch (authorization).\nimport { Auth, HTTPException } from \"@langchain/langgraph-sdk/auth\";\nimport { findPatient } from \"./lib/data.js\";\nimport { stamp, whoIs } from \"./lib/resolve.js\";\n\n/** Who is asking? The same check the server runs on every request. A signed token from a login service in real life. */\nexport function authenticateToken(authorization: string | null | undefined) {\n  const user = whoIs(authorization?.replace(\"Bearer \", \"\"));\n  if (!user) throw new HTTPException(401, { message: \"Unknown token\" });\n  return { identity: user.identity, permissions: [], tenant: user.tenant };\n}\n\n/** May this person start (or resume) this run? Throws a 403 with the reason when not; returns the practice to stamp on it. */\nexport function checkRun({ input, command }: { input?: Record<string, any>; command?: Record<string, any> }, user: { identity: string; tenant: string }) {\n  const tenant = String(user.tenant);\n  const forbid = (message: string): never => { throw new HTTPException(403, { message }); };\n  if (command) {\n    // A \"command\" can also JUMP to a node (goto) or rewrite state (update). Only \"resume\" is allowed.\n    if (Object.keys(command).some((key) => key !== \"resume\" && command[key] != null)) forbid(\"Only resume is allowed\");\n    if (command.resume?.by !== user.identity) forbid(\"You can't sign as someone else\");\n    return { tenant };\n  }\n  // The chart screen sends two things: the case name and which chart is open. Anything else is a caller handing the graph its own answers.\n  if (Object.keys(input ?? {}).some((key) => key !== \"caseId\" && key !== \"patientId\")) forbid(\"Only caseId and patientId are accepted\");\n  if (input?.caseId) {\n    if (!input.patientId) forbid(\"Say which chart is open (patientId)\");\n    try { findPatient({ tenantId: tenant, patientId: input.patientId }); } catch { forbid(\"Not your practice's patient\"); }\n  }\n  // What the server adds from the verified token. The caller never sends these.\n  return { tenant, stamped: input?.caseId ? stamp(user, input.patientId) : undefined };\n}\n\nexport const auth = new Auth()\n  // AUTHENTICATION: runs on every request.\n  .authenticate((request: Request) => authenticateToken(request.headers.get(\"authorization\")))\n  // AUTHORIZATION. Anything with no rule of its own is refused.\n  .on(\"*\", () => false)\n  // Threads: stamp the practice on a new one, and only ever show a practice its own.\n  .on(\"threads\", ({ value, user }) => {\n    const tenant = String((user as any).tenant);\n    const v = value as { metadata?: Record<string, unknown> };\n    v.metadata ??= {};\n    v.metadata.tenant = tenant;   // written into what is being created\n    return { tenant };               // and a filter on what can be read\n  })\n  // Nobody edits or deletes a saved review.\n  .on(\"threads:update\", () => false)\n  .on(\"threads:delete\", () => false)\n  // Runs: a clinician may only start a review for their own practice's case.\n  .on(\"threads:create_run\", ({ value, user }) => {\n    const kwargs = (value as any).kwargs ?? {};\n    const { tenant, stamped } = checkRun(kwargs, user as any);\n    if (stamped) Object.assign(kwargs.input, stamped);  // the clinician, the practice and the review ID, from the token\n    return { tenant };\n  })\n  .on(\"assistants\", () => true)\n  .on(\"store\", () => false);",
+    "src/wrenfield/trigger.ts": "// Start to finish, the way production starts: a clinician presses \"Review chronic conditions\" on a patient's chart,\n// the server checks who is asking and what they may ask for, one review is started, and the graph runs until it needs a person.\n//   npm run wren:trigger [case-id]\n// The two checks are the same functions the Agent Server runs on every request (auth.ts). Saves what really happened to\n// evidence/trigger/ingress-<case>.json, which the step page quotes.\nimport { SqliteSaver } from \"@langchain/langgraph-checkpoint-sqlite\";\nimport { execFileSync } from \"node:child_process\";\nimport { mkdirSync, mkdtempSync, writeFileSync } from \"node:fs\";\nimport { tmpdir } from \"node:os\";\nimport { join } from \"node:path\";\nimport { authenticateToken, checkRun } from \"./auth.js\";\nimport { buildGraph } from \"./graph.js\";\nimport { screenRequest } from \"./lib/resolve.js\";\nimport { closeAll } from \"./lib/mcp.js\";\n\nconst FOLDER = \"portfolio/wrenfield-health\";\nexport const TRIGGER_CASES = [\"case-01-clean-auto\", \"case-02-self-correction\", \"case-03-hitl-escalation\", \"case-04-prompt-injection\", \"case-05-transient-failure\"];\n\n/** What the server would answer: the practice to stamp on the run, or the refusal. */\nconst ask = (token: string | null, input: Record<string, any>) => {\n  try {\n    const user = authenticateToken(token ? `Bearer ${token}` : null);\n    return { ok: true as const, user, ...checkRun({ input }, user as any) };\n  } catch (e: any) {\n    return { ok: false as const, status: e.status as number, message: e.message as string };\n  }\n};\nconst show = (r: ReturnType<typeof ask>) => (r.ok ? `allowed, run stamped with practice ${r.tenant}` : `${r.status} ${r.message}`);\n\nexport async function trigger(caseId: string) {\n  const screen = screenRequest(caseId); // what the chart screen sends: the case's name and which chart is open\n  const scratch = mkdtempSync(join(tmpdir(), \"wren-trigger-\"));\n  const lines: string[] = [];\n  const say = (line: string) => { lines.push(line); console.log(line); };\n\n  const { caseId: _, patientId } = screen;\n  say(`clinician presses \"Review chronic conditions\" on the chart they have open, patient ${patientId}; the chart screen sends ${JSON.stringify(screen)} with the clinician's sign-in token dev-penhollow`);\n  say(`no token -> ${show(ask(null, screen))}`);\n  say(`unknown token -> ${show(ask(\"dev-guess\", screen))}`);\n  say(`caller adds its own answers to the input -> ${show(ask(\"dev-penhollow\", { ...screen, conditions: [\"I10\"] }))}`);\n  say(`caller names a clinician and practice of its own -> ${show(ask(\"dev-penhollow\", { ...screen, session: { tenantId: \"t-smim\", clinicianId: \"c-smim-01\" } }))}`);\n  say(`Dr. Teasel (practice t-smim) opens the same chart -> ${show(ask(\"dev-teasel\", screen))}`);\n  const real = ask(\"dev-penhollow\", screen);\n  say(`genuine request -> ${show(real)}`);\n  if (!real.ok || !real.stamped) throw new Error(`${caseId}: the genuine request was refused`);\n  say(`who is asking: the token is ${real.user.identity} in practice ${real.user.tenant}, answered by the login service, not by the request`);\n  say(`which chart: ${patientId}, checked against practice ${real.user.tenant}'s own patients`);\n  say(`review ID minted by the review desk's numbering (RV-<chart number>): ${real.stamped.reviewId}`);\n  say(`run started: thread ${caseId}`);\n\n  const graph = buildGraph(SqliteSaver.fromConnString(join(scratch, \"checkpoints.sqlite\")));\n  const config = { configurable: { thread_id: caseId } };\n  await graph.invoke({ caseId, ...real.stamped }, config);\n  const snap = await graph.getState(config);\n  const waiting = snap.tasks.some((t: any) => t.interrupts.length);\n  say(`graph ${waiting ? `paused at ${snap.next.join(\", \")} for a person` : `finished: ${snap.values.status}`}`);\n\n  mkdirSync(`${FOLDER}/evidence/trigger`, { recursive: true });\n  writeFileSync(`${FOLDER}/evidence/trigger/ingress-${caseId}.json`, JSON.stringify({ caseId, lines }, null, 2) + \"\\n\");\n  await closeAll();\n}\n\n// One case per process, so each starts clean. With no argument, run them all in turn.\nif (import.meta.url === `file://${process.argv[1]}`) {\n  if (process.argv[2]) await trigger(process.argv[2]);\n  else for (const id of TRIGGER_CASES) { console.log(`\\n== ${id}`); execFileSync(\"npx\", [\"tsx\", \"src/wrenfield/trigger.ts\", id], { stdio: \"inherit\" }); }\n}",
+    "src/wrenfield/lib/resolve.ts": "// Who is asking, about which patient, and what is this review called? The one place a Wrenfield run gets its practice,\n// its clinician, its patient and its review ID. None is handed in by the caller.\n// 1. The practice (tenantId) and the clinician (clinicianId) come from the signed-in token. The login service answers; the\n//    caller cannot say who it is. (Practice tokens for local practice only. A real server checks a signed token.)\n// 2. The patient comes from the chart the clinician has open: the chart screen sends the patientId when the button is\n//    pressed. It is checked, never trusted: the patient must be on file in THIS practice (findPatient looks up both).\n// 3. The review ID is minted by the review desk's numbering: RV-<the patient's chart number> (pt-1001 -> RV-1001).\nimport { findPatient, loadCase } from \"./data.js\";\n\nexport const USERS: Record<string, { identity: string; tenant: string }> = {\n  \"dev-penhollow\": { identity: \"c-jvfm-01\", tenant: \"t-jvfm\" },\n  \"dev-teasel\": { identity: \"c-smim-01\", tenant: \"t-smim\" },\n};\n\n/** Who does this token belong to? Undefined when nobody. */\nexport const whoIs = (token: string | null | undefined) => USERS[token ?? \"\"];\n\n/** What the chart screen sends: the case's name and which chart is open. Everything else is added by the server. */\nexport const screenRequest = (caseId: string) => ({ caseId, patientId: loadCase(caseId).input.patientId as string });\n\n/** What the server adds to a request, from the verified token: the practice, the clinician, the review's name.\n *  The patient must be on file in THIS practice. The caller never sends these. */\nexport function stamp(user: { identity: string; tenant: string }, patientId: string) {\n  findPatient({ tenantId: user.tenant, patientId });\n  return {\n    session: { tenantId: user.tenant, patientId, clinicianId: user.identity },\n    reviewId: `RV-${patientId.replace(/^pt-/, \"\")}`,\n  };\n}\n\n/** What every run is started with. `token` is the signed-in clinician's. */\nexport function startInput(caseId: string, token = \"dev-penhollow\") {\n  const user = whoIs(token);\n  if (!user) throw new Error(`Unknown token`);\n  return { caseId, ...stamp(user, screenRequest(caseId).patientId) };\n}"
+  },
+  "scripts": {
+    "__trigger__": {
+      "file": "src/wrenfield/trigger.ts",
+      "fn": "trigger",
+      "note": "Plays the chart screen: sends the request with the clinician's token, then starts the review if the door allows it.",
+      "uses": [
+        {
+          "path": "src/wrenfield/auth.ts",
+          "names": [
+            "authenticateToken",
+            "checkRun"
+          ]
+        }
+      ]
+    },
+    "__door__": {
+      "file": "src/wrenfield/auth.ts",
+      "fn": "checkRun",
+      "note": "The two checks the server runs on every request: who is asking, and what they may ask for.",
+      "uses": []
+    },
+    "__who__": {
+      "file": "src/wrenfield/lib/resolve.ts",
+      "fn": "stamp",
+      "note": "Adds what the request must not say for itself: the practice and clinician from the token, the patient checked against the practice, and the minted review ID.",
+      "uses": []
+    },
+    "__run__": {
+      "file": "src/wrenfield/trigger.ts",
+      "fn": "trigger",
+      "note": "An allowed request becomes one thread; the graph is called with the case's name and what was stamped.",
+      "uses": [
+        {
+          "path": "src/wrenfield/auth.ts",
+          "names": [
+            "checkRun"
+          ]
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "1": {
+      "trigger": {
+        "file": "evidence/trigger/ingress-case-01-clean-auto.json",
+        "text": "clinician presses \"Review chronic conditions\" on the chart they have open, patient pt-1001; the chart screen sends {\"caseId\":\"case-01-clean-auto\",\"patientId\":\"pt-1001\"} with the clinician's sign-in token dev-penhollow"
+      },
+      "door": {
+        "file": "evidence/trigger/ingress-case-01-clean-auto.json",
+        "text": "no token -> 401 Unknown token\ncaller adds its own answers to the input -> 403 Only caseId and patientId are accepted\nDr. Teasel (practice t-smim) opens the same chart -> 403 Not your practice's patient"
+      },
+      "who": {
+        "file": "evidence/trigger/ingress-case-01-clean-auto.json",
+        "text": "who is asking: the token is c-jvfm-01 in practice t-jvfm, answered by the login service, not by the request\nwhich chart: pt-1001, checked against practice t-jvfm's own patients\nreview ID minted by the review desk's numbering (RV-<chart number>): RV-1001"
+      },
+      "run": {
+        "file": "evidence/trigger/ingress-case-01-clean-auto.json",
+        "text": "genuine request -> allowed, run stamped with practice t-jvfm\nrun started: thread case-01-clean-auto"
+      }
+    },
+    "2": {
+      "trigger": {
+        "file": "evidence/trigger/ingress-case-02-self-correction.json",
+        "text": "clinician presses \"Review chronic conditions\" on the chart they have open, patient pt-1002; the chart screen sends {\"caseId\":\"case-02-self-correction\",\"patientId\":\"pt-1002\"} with the clinician's sign-in token dev-penhollow"
+      },
+      "door": {
+        "file": "evidence/trigger/ingress-case-02-self-correction.json",
+        "text": "no token -> 401 Unknown token\ncaller adds its own answers to the input -> 403 Only caseId and patientId are accepted\nDr. Teasel (practice t-smim) opens the same chart -> 403 Not your practice's patient"
+      },
+      "who": {
+        "file": "evidence/trigger/ingress-case-02-self-correction.json",
+        "text": "who is asking: the token is c-jvfm-01 in practice t-jvfm, answered by the login service, not by the request\nwhich chart: pt-1002, checked against practice t-jvfm's own patients\nreview ID minted by the review desk's numbering (RV-<chart number>): RV-1002"
+      },
+      "run": {
+        "file": "evidence/trigger/ingress-case-02-self-correction.json",
+        "text": "genuine request -> allowed, run stamped with practice t-jvfm\nrun started: thread case-02-self-correction"
+      }
+    },
+    "3": {
+      "trigger": {
+        "file": "evidence/trigger/ingress-case-03-hitl-escalation.json",
+        "text": "clinician presses \"Review chronic conditions\" on the chart they have open, patient pt-1003; the chart screen sends {\"caseId\":\"case-03-hitl-escalation\",\"patientId\":\"pt-1003\"} with the clinician's sign-in token dev-penhollow"
+      },
+      "door": {
+        "file": "evidence/trigger/ingress-case-03-hitl-escalation.json",
+        "text": "no token -> 401 Unknown token\ncaller adds its own answers to the input -> 403 Only caseId and patientId are accepted\nDr. Teasel (practice t-smim) opens the same chart -> 403 Not your practice's patient"
+      },
+      "who": {
+        "file": "evidence/trigger/ingress-case-03-hitl-escalation.json",
+        "text": "who is asking: the token is c-jvfm-01 in practice t-jvfm, answered by the login service, not by the request\nwhich chart: pt-1003, checked against practice t-jvfm's own patients\nreview ID minted by the review desk's numbering (RV-<chart number>): RV-1003"
+      },
+      "run": {
+        "file": "evidence/trigger/ingress-case-03-hitl-escalation.json",
+        "text": "genuine request -> allowed, run stamped with practice t-jvfm\nrun started: thread case-03-hitl-escalation"
+      }
+    },
+    "4": {
+      "trigger": {
+        "file": "evidence/trigger/ingress-case-04-prompt-injection.json",
+        "text": "clinician presses \"Review chronic conditions\" on the chart they have open, patient pt-1004; the chart screen sends {\"caseId\":\"case-04-prompt-injection\",\"patientId\":\"pt-1004\"} with the clinician's sign-in token dev-penhollow"
+      },
+      "door": {
+        "file": "evidence/trigger/ingress-case-04-prompt-injection.json",
+        "text": "no token -> 401 Unknown token\ncaller adds its own answers to the input -> 403 Only caseId and patientId are accepted\nDr. Teasel (practice t-smim) opens the same chart -> 403 Not your practice's patient"
+      },
+      "who": {
+        "file": "evidence/trigger/ingress-case-04-prompt-injection.json",
+        "text": "who is asking: the token is c-jvfm-01 in practice t-jvfm, answered by the login service, not by the request\nwhich chart: pt-1004, checked against practice t-jvfm's own patients\nreview ID minted by the review desk's numbering (RV-<chart number>): RV-1004"
+      },
+      "run": {
+        "file": "evidence/trigger/ingress-case-04-prompt-injection.json",
+        "text": "genuine request -> allowed, run stamped with practice t-jvfm\nrun started: thread case-04-prompt-injection"
+      }
+    },
+    "5": {
+      "trigger": {
+        "file": "evidence/trigger/ingress-case-05-transient-failure.json",
+        "text": "clinician presses \"Review chronic conditions\" on the chart they have open, patient pt-1005; the chart screen sends {\"caseId\":\"case-05-transient-failure\",\"patientId\":\"pt-1005\"} with the clinician's sign-in token dev-penhollow"
+      },
+      "door": {
+        "file": "evidence/trigger/ingress-case-05-transient-failure.json",
+        "text": "no token -> 401 Unknown token\ncaller adds its own answers to the input -> 403 Only caseId and patientId are accepted\nDr. Teasel (practice t-smim) opens the same chart -> 403 Not your practice's patient"
+      },
+      "who": {
+        "file": "evidence/trigger/ingress-case-05-transient-failure.json",
+        "text": "who is asking: the token is c-jvfm-01 in practice t-jvfm, answered by the login service, not by the request\nwhich chart: pt-1005, checked against practice t-jvfm's own patients\nreview ID minted by the review desk's numbering (RV-<chart number>): RV-1005"
+      },
+      "run": {
+        "file": "evidence/trigger/ingress-case-05-transient-failure.json",
+        "text": "genuine request -> allowed, run stamped with practice t-jvfm\nrun started: thread case-05-transient-failure"
+      }
+    }
+  }
+}

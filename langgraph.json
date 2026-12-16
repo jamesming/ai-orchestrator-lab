@@ -1,0 +1,6 @@
+{
+  "node_version": "20",
+  "dependencies": ["."],
+  "graphs": { "wrenfield": "./src/wrenfield/serve.ts:graph" },
+  "auth": { "path": "./src/wrenfield/auth.ts:auth" }
+}

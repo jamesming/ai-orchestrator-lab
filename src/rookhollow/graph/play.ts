@@ -2,7 +2,9 @@
 // The tests, the capture for the step page, and `npm run rook:graph` all use this, so they cannot disagree.
 import { Command, MemorySaver } from "@langchain/langgraph";
 import { loadCase, loadSeed } from "../lib/data.js";
-import { adminClient, asTenant, resetDatabase } from "../lib/db.js";
+import { readFileSync } from "node:fs";
+import { adminClient, adminPool, asTenant, resetDatabase } from "../lib/db.js";
+import { createQueue } from "../lib/queue.js";
 import { createGateway, verifyAudit } from "../lib/gateway.js";
 import { runtime, useRuntime, type CallRecord } from "../lib/runtime.js";
 import { mintApproval } from "../lib/tokens.js";
@@ -19,15 +21,29 @@ export type Answer =
 
 export type Visit = { node: string; before: Partial<S>; after: Partial<S>; waiting?: boolean; packet?: unknown; calls: CallRecord[] };
 
-export async function playGraph(caseId: string, answers: Answer[] = [], options: { loseReplyOnce?: string; model?: Model; logLines?: string[] } = {}) {
+export async function playGraph(caseId: string, answers: Answer[] = [], options: { loseReplyOnce?: string; model?: Model; logLines?: string[]; viaQueue?: boolean } = {}) {
   const seed = loadSeed();
   const spec = loadCase(caseId);
   await resetDatabase(seed);
   const clock = Date.parse(seed.asOf);
-  const { tenantId, environment, runId } = spec.session;
+  const { tenantId, environment } = spec.session;
+  let { runId } = spec.session;
+  let fencingToken = 1;
+  if (options.viaQueue) {
+    // Start the way a worker does: the alert becomes a queued run, a worker claims it, and the graph runs under that run's id and token.
+    const alert = JSON.parse(readFileSync(new URL(`../../../portfolio/rookhollow-ops/fixtures/untrusted/${caseId}/alert.json`, import.meta.url), "utf8"));
+    const pool = adminPool();
+    const queue = createQueue(pool);
+    await queue.ingest({ serviceId: alert.serviceId, name: alert.name }, { caseId });
+    const job = await queue.claim("worker-1", clock, 30_000);
+    await pool.end();
+    if (!job) throw new Error(`${caseId}: the alert was not queued`);
+    runId = job.run_id;
+    fencingToken = job.fencing_token;
+  }
   const gateway = createGateway({ now: () => clock });
   useRuntime({
-    gateway, model: options.model ?? (process.env.MOCK === "0" ? liveModel() : storedModel), seed, now: () => clock, session: { tenantId, environment, runId, fencingToken: 1 },
+    gateway, model: options.model ?? (process.env.MOCK === "0" ? liveModel() : storedModel), seed, now: () => clock, session: { tenantId, environment, runId, fencingToken },
     calls: [], loseReplyOnce: options.loseReplyOnce, logOverride: options.logLines, lostAlready: false,
     quarantine: async (id) => {
       const db = await adminClient();

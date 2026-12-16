@@ -8,9 +8,9 @@ const channel = "#senior-uw";
 import type { Step } from "../company";
 
 export const PATH: Step[] = [
-  { proof: "email", node: "__start__", out: "Nothing yet. The run starts with only the case's name.", frames: 60, say: "Left: the graph. Right: the code that builds it. Follow case 3, the distillery.",
-    who: "broker", what: "Dell Arbogast, a broker, emails to ask for cover for Copperhollow Distilling from January 1.",
-    why: "A distillery is a serious fire risk, so the answer matters to both sides." },
+  { proof: "email", node: "__start__", out: "Nothing yet. The run starts with only the case's name and the ID the lookup found.", frames: 60, say: "Left: the graph. Right: the code that builds it. Follow case 3, the distillery.",
+    who: "agent", what: "The run starter calls the graph with the case's name, case-03-hitl-escalation, as the thread's id, and the submission ID and received time the lookup found. The email, from Dell Arbogast asking for cover for Copperhollow Distilling from January 1, is loaded by the next step.",
+    why: "The graph begins knowing almost nothing. Its first step goes and gets the email." },
   { proof: "attachments", node: "ingest", out: "The broker's email text, the attachments' text, a submission number (SUB-2026-4103) and the time it arrived.", frames: 45, say: "Read the broker's email and attachments.",
     who: "agent", what: "Opens the email and its two attachments: the application and the claims history.",
     why: "Without the agent, someone reads and retypes all of this by hand." },
@@ -23,6 +23,9 @@ export const PATH: Step[] = [
   { proof: "records", node: "enrich", out: "The insurer's own claim list and the date of the last inspection (June 2023), kept next to the broker's version so they can be compared.", frames: 45, say: "Look up claims and inspection history.",
     who: "agent", what: "Checks the company's own records. The fire claim matches, and the last safety visit was in June 2023.",
     why: "A broker can leave things out, so the insurer checks for itself." },
+  { proof: "clauses", node: "retrieve_references", out: "Seven sections from the two reference PDFs, each with its page: the rating manual's tables and the authority grant's limits.", frames: 60, say: "Search the rating manual and the authority grant for the sections behind the numbers.",
+    who: "system", what: "Searches the insurer's own rating manual and binding authority grant for the sections behind the rates and the limits.",
+    why: "Only the manual and grant the database says are active are searched. A PDF the broker sent is never in the index." },
   { proof: "slot", node: "place_tentative_slot", out: "A held inspector slot: inspector INSP-07 on 15 December 2026.", frames: 60, say: "The last inspection is too old, so hold an inspector slot.",
     who: "agent", what: `Pencils in a visit by inspector ${slot.inspector} on ${slot.date}.`,
     why: "The buildings need a fresh look, and a pencilled visit is easy to cancel." },

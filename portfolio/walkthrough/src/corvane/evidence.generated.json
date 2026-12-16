@@ -19,6 +19,10 @@
     "file": "LEARN-LANGGRAPH.md",
     "text": "enrich: BX-220 budget 48 h, $1,840 a kit; 3 custody segments (WAREHOUSE > CARRIER > CUSTOMER); CAL-4473-2026 valid, offset 0 C"
   },
+  "clauses": {
+    "file": "fixtures/reference/carrier/CC-PW-2025.pdf",
+    "text": "§1 (page 1): Carrier shall hold cargo within 2.0-8.0 C. For each temperature event in Carrier's custody lasting longer than 240 minutes, Carrier shall pay Corvane a chargeback of $250.00. Each separate event is charged once.\n§2 (page 1): Where cargo in Carrier's custody is destroyed because of a temperature event, Carrier's liability is the product value, capped at $50,000.00 per shipment."
+  },
   "draft": {
     "file": "LEARN-LANGGRAPH.md",
     "text": "draft_analysis: attempt 1, 1 event(s), 105 min, 8.33% of budget, DESTROY"

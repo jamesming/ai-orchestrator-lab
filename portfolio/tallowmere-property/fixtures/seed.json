@@ -1,0 +1,162 @@
+{
+  "$comment": "Tallowmere Property Services seed. All parties fictitious.",
+  "owners": [
+    {
+      "id": "OWN-1",
+      "name": "Saguaro Ridge Retail Trust",
+      "nteAuto": 2500.0
+    },
+    {
+      "id": "OWN-2",
+      "name": "Desert Lantern Holdings",
+      "nteAuto": 1500.0
+    }
+  ],
+  "vendors": [
+    {
+      "id": "V-HV1",
+      "name": "Sonoran Air Mechanical",
+      "trade": "HVAC",
+      "hourly": 118.0,
+      "tripCharge": 85.0,
+      "afterHoursLaborMultiplier": 1.5,
+      "materialsMarkup": 0.15,
+      "coiValidThrough": "2027-06-30"
+    },
+    {
+      "id": "V-PL1",
+      "name": "Mesa Verde Plumbing",
+      "trade": "PLUMBING",
+      "hourly": 104.0,
+      "tripCharge": 75.0,
+      "afterHoursLaborMultiplier": 1.5,
+      "materialsMarkup": 0.15,
+      "coiValidThrough": "2027-06-30"
+    },
+    {
+      "id": "V-RF1",
+      "name": "Highline Roofing",
+      "trade": "ROOFING",
+      "hourly": 96.0,
+      "tripCharge": 120.0,
+      "afterHoursLaborMultiplier": 1.5,
+      "materialsMarkup": 0.15,
+      "coiValidThrough": "2027-06-30"
+    },
+    {
+      "id": "V-EL1",
+      "name": "Bright Arroyo Electric",
+      "trade": "ELECTRICAL",
+      "hourly": 112.0,
+      "tripCharge": 80.0,
+      "afterHoursLaborMultiplier": 1.5,
+      "materialsMarkup": 0.15,
+      "coiValidThrough": "2027-06-30"
+    }
+  ],
+  "leaseTemplate": {
+    "id": "LT-NNN-2022",
+    "clauses": {
+      "7.3": {
+        "party": "LANDLORD",
+        "scope": "roof, structure, exterior walls"
+      },
+      "8.1": {
+        "party": "LANDLORD",
+        "scope": "common-area plumbing and sewer mains to point of connection"
+      },
+      "8.2": {
+        "party": "LANDLORD",
+        "scope": "plumbing within walls and below slab"
+      },
+      "8.3": {
+        "party": "TENANT",
+        "scope": "fixtures and exposed plumbing within the Premises"
+      },
+      "9.2": {
+        "party": "LANDLORD",
+        "scope": "HVAC REPLACEMENT when the unit is beyond economical repair",
+        "workType": "REPLACEMENT"
+      },
+      "9.4": {
+        "party": "TENANT_UP_TO_CAP",
+        "scope": "HVAC REPAIR and maintenance; Landlord dispatches and bills back up to $1,000 per occurrence; excess borne by Landlord",
+        "workType": "REPAIR",
+        "cap": 1000.0
+      }
+    }
+  },
+  "sites": [
+    {
+      "id": "S-033",
+      "owner": "OWN-1",
+      "city": "Mesa, AZ",
+      "tenant": "Ocotillo Home Goods",
+      "lease": "L-033",
+      "template": "LT-NNN-2022"
+    },
+    {
+      "id": "S-077",
+      "owner": "OWN-2",
+      "city": "Las Cruces, NM",
+      "tenant": "Pinyon Pharmacy",
+      "lease": "L-077",
+      "template": "LT-NNN-2022"
+    },
+    {
+      "id": "S-118",
+      "owner": "OWN-1",
+      "city": "Tempe, AZ",
+      "tenant": "Cholla Street Tacos",
+      "lease": "L-118",
+      "template": "LT-NNN-2022"
+    },
+    {
+      "id": "S-150",
+      "owner": "OWN-1",
+      "city": "Henderson, NV",
+      "tenant": "Brightwater Nail Studio",
+      "lease": "L-150",
+      "template": "LT-NNN-2022",
+      "amendments": []
+    },
+    {
+      "id": "S-204",
+      "owner": "OWN-1",
+      "city": "Chandler, AZ",
+      "tenant": "Quartzsite Coffee Roasters",
+      "lease": "L-204",
+      "template": "LT-NNN-2022"
+    }
+  ],
+  "delegationPolicy": {
+    "id": "DP-TPS-2026",
+    "signedBy": "Tallowmere COO + each owner's asset manager",
+    "autoDispatchRequires": {
+      "landlordPortionLteOwnerNte": true,
+      "tenantChargebackLteLeaseCap": true,
+      "vendorContracted": true,
+      "vendorCoiValid": true,
+      "workTypeNot": [
+        "REPLACEMENT"
+      ],
+      "responsibilityFromLeaseDb": true,
+      "injectionSignals": 0,
+      "validatorPassed": true
+    },
+    "emergencyMakeSafe": {
+      "maxTotal": 1500.0,
+      "triggers": [
+        "ACTIVE_WATER",
+        "NO_POWER_LIFE_SAFETY",
+        "GAS_ODOR",
+        "SECURITY_BREACH"
+      ],
+      "requires": "make-safe scope only; permanent repair goes through normal routing"
+    },
+    "capitalRule": {
+      "over": 10000.0,
+      "requiresBids": 2
+    }
+  }
+}

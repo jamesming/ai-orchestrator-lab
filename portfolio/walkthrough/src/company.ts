@@ -1,5 +1,7 @@
 // What a company has to supply to get the videos and the step page.
 import { checkDev, type Dev, type DevNotes } from "./dev";
+import { checkRag, type RagNotes } from "./rag";
+import type { SearchPanelInfo } from "./SearchPanel";
 
 export type Step = {
   node: string;
@@ -74,6 +76,10 @@ export type Company = {
   path: Step[];
   /** What a developer has to build for each node. */
   dev?: DevNotes;
+  /** A live search panel to open from the page. */
+  search?: SearchPanelInfo;
+  /** Where RAG (Retrieval-Augmented Generation) fits, node by node. */
+  rag?: RagNotes;
   graph: { code: string; mermaid: string; edges: { from: string; to: string; router?: string }[]; routers: Record<string, string> };
   scripts: Record<string, { file: string; note: string; fn: string; uses: { path: string; names: string[] }[] }>;
   /** Every file the lesson writes, by path. */
@@ -127,5 +133,6 @@ export const checked = (c: Company) => {
       throw new Error(`${c.id}: step ${i + 1} has nothing to compare`);
   });
   if (c.dev) checkDev(c, c.dev);
+  if (c.rag) checkRag(c, c.rag);
   return c;
 };

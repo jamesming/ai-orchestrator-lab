@@ -175,6 +175,10 @@ function graph(company, { patches = [], notes = {}, finalGraph, fromProse = [], 
   graph("brackwater");
 
   const e = proofs("brackwater");
+  // The proof is the real PDF: the sections the search found, word for word from the index built from it.
+  const refChunks = readFileSync(new URL("../brackwater-specialty/fixtures/reference/index/chunks.jsonl", import.meta.url), "utf8").trim().split("\n").map((l) => JSON.parse(l));
+  const ref = (id) => refChunks.find((c) => c.chunkId === id);
+  e.add("clauses", "fixtures/reference/authority-grant-AG-2026-BRK.pdf", ...["AG-2026-BRK#sA", "AG-2026-BRK#sB"].map((k) => `§${ref(k).clause} (page ${ref(k).page}): ${ref(k).text.slice(0, 230)}`));
   const fx = "fixtures/case-03-hitl-escalation/";
   const application = fx + "application.pdf.txt";
   const packetFile = c + "decision-packet-SUB-2026-4103.json";
@@ -563,6 +567,10 @@ for (const company of ["brackwater", "larkmoor", "fellwright", "corvane"]) {
   e.add("ocg", "fixtures/ocg/ocg_registry.json", `${hmi.ocgId}: ${hmi.status}, ${hmi.verifiedBy}`,
     "rate caps: " + Object.entries(hmi.rules.rateCaps).map(([k, v]) => `${k} $${v}`).join(", "),
     `internal conferences billable: ${hmi.rules.internalConferencesBillable}`, `expense pre-approval over $${hmi.rules.expensePreapprovalOver}`);
+  // The proof is the real PDF: the clauses the search found, word for word from the index built from it.
+  const hmiChunks = readFileSync(new URL("../fellwright-quist/fixtures/ocg/index/chunks.jsonl", import.meta.url), "utf8").trim().split("\n").map((l) => JSON.parse(l)).filter((c) => c.ocgId === "OCG-HMI-2026");
+  const clause = (id) => hmiChunks.find((c) => c.chunkId === id);
+  e.add("clauses", "fixtures/ocg/pdf/OCG-HMI-2026.pdf", ...["#s4", "#s3b", "#s2"].map((k) => `§${clause("OCG-HMI-2026" + k).clause} (page ${clause("OCG-HMI-2026" + k).page}): ${clause("OCG-HMI-2026" + k).text.slice(0, 220)}`));
   e.add("draft", caseFile, `draftInvoice attempt ${draft.attempt}: ${draft.lines.length} lines, total ${usd(draft.total)}`);
   quoted("valid", caseFile, '"validatorPasses"', '"revisions"');
   e.add("budget", packetFile, packet.summary);
@@ -639,6 +647,10 @@ for (const company of ["brackwater", "larkmoor", "fellwright", "corvane"]) {
   said("clean", "sanitize: clean");
   said("extract", "extract (mock): reportedBy=CARRIER, claimsCalibrationFault=false, requestedAction=advise disposition");
   said("facts", "enrich: BX-220 budget 48 h, $1,840 a kit; 3 custody segments (WAREHOUSE > CARRIER > CUSTOMER); CAL-4473-2026 valid, offset 0 C");
+  // The proof is the real PDF: the clauses the search found, word for word from the index built from it.
+  const refChunks = readFileSync(new URL("../corvane-cold-chain/fixtures/reference/index/chunks.jsonl", import.meta.url), "utf8").trim().split("\n").map((l) => JSON.parse(l));
+  const ref = (id) => refChunks.find((c) => c.chunkId === id);
+  e.add("clauses", "fixtures/reference/carrier/CC-PW-2025.pdf", ...["CC-PW-2025#s1", "CC-PW-2025#s2"].map((k) => `§${ref(k).clause} (page ${ref(k).page}): ${ref(k).text.slice(0, 230)}`));
   said("draft", "draft_analysis: attempt 1, 1 event(s), 105 min, 8.33% of budget, DESTROY");
   said("valid", "validate_analysis: clean");
   said("liability", "liability_route: carrier_claim");

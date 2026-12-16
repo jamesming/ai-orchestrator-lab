@@ -28,6 +28,7 @@ for (const line of code.split("\n")) {
 const files = {};
 const add = (rel) => { files[`src/rookhollow/${rel}`] = readFileSync(SRC(rel), "utf8").trimEnd(); };
 ["graph/state.ts", "graph/graph.ts", "graph/model.ts", "graph/prompts.ts", "graph/live-model.ts", "graph/play.ts", "lib/runtime.ts", "lib/runbooks.ts", "lib/gateway.ts", "lib/tokens.ts", "lib/queue.ts", "graph/worker.ts", "graph/platform.ts", "graph/workflows.ts", "graph/triage/graph.ts", "servers/triage-tools.ts", "control/server.ts", "graph/eval.ts"].forEach(add);
+["control/ingress.ts", "trigger.ts"].forEach(add);
 readdirSync(SRC("graph/nodes/")).filter((f) => f.endsWith(".ts")).sort().forEach((f) => add(`graph/nodes/${f}`));
 
 const routers = {};
@@ -61,6 +62,14 @@ for (const [, node, fn] of code.matchAll(/\.addNode\("(\w+)", (\w+)/g)) {
   if (!new RegExp(`export (async )?function ${fn}\\(`).test(files[file])) throw new Error(`${company}: ${fn} is not in ${file}`);
   scripts[node] = { file, note: notes[fileOf[fn]] ?? "", fn, uses: importsOf(file) };
 }
+// What runs before START. These are not graph nodes; walkthrough/src/front.ts puts them in front of it.
+const FRONT = {
+  __trigger__: { file: "src/rookhollow/control/ingress.ts", fn: "signAlert", note: "What the monitor does before it sends: sign the exact bytes of the body. The monitor itself is outside the company." },
+  __door__: { file: "src/rookhollow/control/ingress.ts", fn: "handleAlert", note: "Check the signature, check the shape, then queue it. No model, and the graph is not started here." },
+  __queue__: { file: "src/rookhollow/lib/queue.ts", fn: "createQueue", note: "ingest() is the dedupe: the database refuses a second open run with the same fingerprint." },
+  __worker__: { file: "src/rookhollow/graph/worker.ts", fn: "workOnce", note: "Claim a job, run the graph under its run id, then park it, finish it or leave it." },
+};
+for (const [node, f] of Object.entries(FRONT)) scripts[node] = { ...f, uses: importsOf(f.file) };
 save("graph", { code, edges, routers, mermaid });
 save("scripts", scripts);
 save("files", files);
@@ -101,6 +110,15 @@ const proofs = () => {
   };
 };
 const e = proofs();
+/** The record of the alert arriving: what really happened when the signed alert was posted to the front door. */
+const front = (f, caseId) => {
+  const file = `evidence/trigger/ingress-${caseId}.json`;
+  f.add("trigger", file, ...f.grep(file, "monitor sends"));
+  f.add("door", file, ...f.grep(file, "forged signature ->", "genuine alert ->", "unknown service ->"));
+  f.add("queue", file, ...f.grep(file, "198 repeats", "queue holds"));
+  f.add("claim", file, ...f.grep(file, "worker-1 claimed"));
+};
+front(e, "case-03-hitl-escalation");
 const q = (key, file, ...needles) => e.add(key, file, ...e.grep(file, ...needles));
 const main = runs + "case-03-hitl-escalation.json";
 const rejected = runs + "case-03-hitl-escalation-rejected.json";
@@ -133,6 +151,7 @@ for (const [n, caseId] of Object.entries(OTHER)) {
   const f = proofs();
   const file = `${runs}${caseId}.json`;
   const alertFile = `fixtures/untrusted/${caseId}/alert.json`;
+  front(f, caseId);
   f.add("log", file, ...f.grep(file, '"finalStatus"', '"auditChainIntact"'));
   f.add("question", alertFile, ...f.grep(alertFile, '"name"', '"serviceId"'));
   f.add("sanitized", file, ...f.grep(file, "sanitize:"));

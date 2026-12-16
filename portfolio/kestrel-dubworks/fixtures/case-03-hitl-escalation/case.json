@@ -1,0 +1,310 @@
+{
+  "caseId": "case-03-hitl-escalation",
+  "description": "$63,816 dub+sub order with union talent and a stage conflict. Holds are placed (reversible), then the graph pauses at interrupt() with a decision packet. Nothing irreversible happens until a human resumes with approve.",
+  "input": {
+    "threadId": "kd-thread-0003",
+    "orderId": "ORD-2026-1203",
+    "receivedAt": "2026-12-09T15:41:19Z",
+    "clientId": "CL-0213",
+    "emailFile": "email.txt",
+    "attachments": [
+      "delivery-spec.pdf.txt"
+    ]
+  },
+  "faults": [],
+  "mockLlm": {
+    "extract": {
+      "title": "LOWLAND CHOIR",
+      "runtimeMin": 112,
+      "clientPo": null,
+      "subtitleLanguages": [
+        "es-419",
+        "fr-FR",
+        "de-DE",
+        "it-IT",
+        "pt-BR",
+        "ja-JP"
+      ],
+      "sdh": false,
+      "dubLanguages": [
+        "es-419",
+        "fr-FR"
+      ],
+      "stageHoursPerDubLang": 38,
+      "talentHoursPerDubLang": 52,
+      "qc": true,
+      "qcTracks": 8,
+      "dueDate": "2027-02-05",
+      "unionTalentRequested": true,
+      "preferredWindows": [
+        {
+          "lang": "fr-FR",
+          "start": "2027-01-11",
+          "end": "2027-01-15"
+        }
+      ]
+    },
+    "planAlternatives": {
+      "$comment": "Branch B: STAGE-B is booked Jan 11-13. The planner proposes alternatives; code picks the first one that passes the availability re-check.",
+      "options": [
+        {
+          "lang": "es-419",
+          "stage": "STAGE-C",
+          "start": "2027-01-18",
+          "end": "2027-01-22",
+          "note": "No window requested; first free stage"
+        },
+        {
+          "lang": "fr-FR",
+          "stage": "STAGE-A",
+          "start": "2027-01-11",
+          "end": "2027-01-15",
+          "note": "Same window, different stage"
+        },
+        {
+          "lang": "fr-FR",
+          "stage": "STAGE-B",
+          "start": "2027-01-14",
+          "end": "2027-01-20",
+          "note": "Original stage, shifted 3 days"
+        }
+      ]
+    },
+    "draftQuote": [
+      {
+        "attempt": 1,
+        "lines": [
+          {
+            "sku": "SUB_TRANSLATION",
+            "qty": 672,
+            "unitPrice": 9.0,
+            "lineTotal": 6048.0
+          },
+          {
+            "sku": "DUB_SCRIPT_ADAPT",
+            "qty": 224,
+            "unitPrice": 22.0,
+            "lineTotal": 4928.0
+          },
+          {
+            "sku": "DUB_STAGE_HOUR",
+            "qty": 76,
+            "unitPrice": 310.0,
+            "lineTotal": 23560.0
+          },
+          {
+            "sku": "DUB_TALENT_HOUR",
+            "qty": 104,
+            "unitPrice": 260.0,
+            "lineTotal": 27040.0
+          },
+          {
+            "sku": "QC_PASS",
+            "qty": 896,
+            "unitPrice": 2.5,
+            "lineTotal": 2240.0
+          }
+        ],
+        "statedTotal": 63816.0
+      }
+    ]
+  },
+  "expected": {
+    "rushApplied": false,
+    "capacityRoute": "alternatives",
+    "chosenAlternative": {
+      "lang": "fr-FR",
+      "stage": "STAGE-A",
+      "start": "2027-01-11",
+      "end": "2027-01-15"
+    },
+    "validatorPasses": 1,
+    "revisions": 0,
+    "riskTier": "audit",
+    "tierReasons": [
+      "CLIENT_NOT_AUTO_ELIGIBLE",
+      "QUOTE_OVER_DELEGATION",
+      "SKU_OUTSIDE_DELEGATION",
+      "PO_OVER_DELEGATION",
+      "VENDOR_NO_BPA",
+      "UNION_TALENT_REQUESTED",
+      "RESOURCE_SUBSTITUTED"
+    ],
+    "interruptFired": true,
+    "writesBeforeInterrupt": {
+      "ledger.register_order_state": 1,
+      "studio.place_tentative_hold": 2,
+      "ledger.record_decision_packet": 1,
+      "comms.post_slack_notice": 1,
+      "commitmentWrites(W2/W3)": 0
+    },
+    "quote": {
+      "total": 63816.0,
+      "cost": 40100.0,
+      "margin": 0.3716
+    },
+    "decisionPacket": {
+      "schemaVersion": "1.0",
+      "threadId": "kd-thread-0003",
+      "orderId": "ORD-2026-1203",
+      "client": {
+        "id": "CL-0213",
+        "name": "Tidewater Global Media",
+        "marginFloor": 0.32
+      },
+      "summary": "Full dub es-419/fr-FR + 6 subtitle languages, 112 min. Quote $63,816.00 at 37.16% margin (floor 32%).",
+      "quote": {
+        "total": 63816.0,
+        "cost": 40100.0,
+        "margin": 0.3716
+      },
+      "proposedPurchaseOrders": [
+        {
+          "vendorId": "V-205",
+          "amount": 10668.0,
+          "lines": "es-419 dub adapt 112 min ($1,568.00) + talent 52 h ($9,100.00)",
+          "flags": [
+            "NO_BPA",
+            "UNION_SIGNATORY"
+          ]
+        },
+        {
+          "vendorId": "V-206",
+          "amount": 10668.0,
+          "lines": "fr-FR dub adapt 112 min ($1,568.00) + talent 52 h ($9,100.00)",
+          "flags": [
+            "NO_BPA"
+          ]
+        },
+        {
+          "vendorId": "V-201",
+          "amount": 1209.6
+        },
+        {
+          "vendorId": "V-202",
+          "amount": 1209.6
+        },
+        {
+          "vendorId": "V-203",
+          "amount": 604.8
+        },
+        {
+          "vendorId": "V-204",
+          "amount": 604.8
+        }
+      ],
+      "proposedPOTotal": 24964.8,
+      "proposedBookings": [
+        {
+          "stage": "STAGE-C",
+          "lang": "es-419",
+          "hours": 38,
+          "holdId": "<runtime>",
+          "cancelFeeIfConfirmed": 3040.0,
+          "start": "2027-01-18",
+          "end": "2027-01-22"
+        },
+        {
+          "stage": "STAGE-A",
+          "lang": "fr-FR",
+          "hours": 38,
+          "start": "2027-01-11",
+          "end": "2027-01-15",
+          "holdId": "<runtime>",
+          "cancelFeeIfConfirmed": 3610.0
+        }
+      ],
+      "holdsExpireAt": "<placedAt + 48h>",
+      "riskReasons": [
+        "CLIENT_NOT_AUTO_ELIGIBLE",
+        "QUOTE_OVER_DELEGATION",
+        "SKU_OUTSIDE_DELEGATION",
+        "PO_OVER_DELEGATION",
+        "VENDOR_NO_BPA",
+        "UNION_TALENT_REQUESTED",
+        "RESOURCE_SUBSTITUTED"
+      ],
+      "securityFlags": [],
+      "validatorHistory": [
+        {
+          "pass": 1,
+          "violations": []
+        }
+      ],
+      "actionsOnApprove": [
+        "ledger.create_purchase_order x6",
+        "studio.confirm_booking x2",
+        "ledger.record_quote",
+        "comms.send_client_quote"
+      ],
+      "allowedDecisions": [
+        "approve",
+        "reject",
+        "edit"
+      ],
+      "packetHash": "<sha256 of canonical JSON of the packet EXCLUDING holdId, holdsExpireAt, createdAt and packetHash itself>"
+    },
+    "resumeScenarios": {
+      "approve": {
+        "resume": {
+          "decision": "approve",
+          "approver": "ops-lead@kestreldubworks.example"
+        },
+        "toolCalls": {
+          "ledger.create_purchase_order": 6,
+          "studio.confirm_booking": 2,
+          "ledger.record_quote": 1,
+          "comms.send_client_quote": 1
+        },
+        "finalStatus": "COMMITTED_APPROVED"
+      },
+      "reject": {
+        "resume": {
+          "decision": "reject",
+          "reason": "Client credit hold"
+        },
+        "toolCalls": {
+          "ledger.create_purchase_order": 0,
+          "studio.confirm_booking": 0,
+          "studio.release_hold": 2,
+          "comms.send_client_quote": 0
+        },
+        "finalStatus": "REJECTED"
+      },
+      "edit": {
+        "resume": {
+          "decision": "edit",
+          "approver": "ops-lead@kestreldubworks.example",
+          "patch": {
+            "lines": [
+              {
+                "sku": "DUB_TALENT_HOUR",
+                "unitPrice": 280.0
+              }
+            ]
+          }
+        },
+        "flow": "human_gate -> apply_human_edit -> validate_quote -> route_risk_tier -> build_decision_packet -> human_gate (2nd interrupt). Never re-enters draft_quote, so the LLM cannot undo a human edit.",
+        "validatorAccepts": {
+          "sku": "DUB_TALENT_HOUR",
+          "overrideId": "OVR-HUMAN-ops-lead",
+          "unitPrice": 280.0
+        },
+        "expectedRepacket": {
+          "quote": {
+            "total": 65896.0,
+            "cost": 40100.0,
+            "margin": 0.3915
+          },
+          "lineChanged": {
+            "sku": "DUB_TALENT_HOUR",
+            "qty": 104,
+            "lineTotal": 29120.0
+          },
+          "packetHashChanged": true
+        },
+        "expect": "Token minted for the first packetHash is rejected with INVALID_APPROVAL_TOKEN (PACKET_HASH_MISMATCH); a token for the new hash succeeds."
+      }
+    }
+  }
+}

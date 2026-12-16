@@ -76,7 +76,7 @@ async function record(buildGraph: () => any, scenario: Scenario): Promise<Visit[
   };
   const h: Harness = {
     get thread() { return config.configurable.thread_id; },
-    start: (caseId) => { config.configurable.thread_id = part2 || caseNo ? `${scenario.name}-${caseId}` : caseId; return drain({ caseId }); },
+    start: async (caseId) => { config.configurable.thread_id = part2 || caseNo ? `${scenario.name}-${caseId}` : caseId; const { startInput } = await lesson("lib/resolve.ts"); return drain(startInput(caseId)); },
     resume: (value) => drain(new Command({ resume: value })),
     values: async () => (await graph.getState(config)).values,
     packet: async () => (await graph.getState(config)).tasks.flatMap((t: any) => t.interrupts)[0]?.value,
@@ -209,8 +209,8 @@ SCENARIOS.wrenfield2 = async () => {
 for (const [n, caseId] of [["1", "case-01-clean-auto"], ["2", "case-02-self-correction"], ["4", "case-04-prompt-injection"], ["5", "case-05-transient-failure"]]) {
   SCENARIOS[`wrenfield-case${n}`] = async () => {
     const { signApproval } = await lesson("lib/token.ts");
-    const { loadCase } = await lesson("lib/data.ts");
-    const by = loadCase(caseId).input.clinicianId;
+    const { startInput } = await lesson("lib/resolve.ts");
+    const by = startInput(caseId).session.clinicianId; // the signed-in clinician, from the token
     const approved: Scenario = { name: "approved", run: async (h) => {
       await h.start(caseId);
       if (n === "1") return; // routine: no pause

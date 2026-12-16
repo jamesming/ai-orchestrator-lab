@@ -1,0 +1,17 @@
+{
+  "caseId": "case-02-self-correction",
+  "lines": [
+    "clinician presses \"Review chronic conditions\" on the chart they have open, patient pt-1002; the chart screen sends {\"caseId\":\"case-02-self-correction\",\"patientId\":\"pt-1002\"} with the clinician's sign-in token dev-penhollow",
+    "no token -> 401 Unknown token",
+    "unknown token -> 401 Unknown token",
+    "caller adds its own answers to the input -> 403 Only caseId and patientId are accepted",
+    "caller names a clinician and practice of its own -> 403 Only caseId and patientId are accepted",
+    "Dr. Teasel (practice t-smim) opens the same chart -> 403 Not your practice's patient",
+    "genuine request -> allowed, run stamped with practice t-jvfm",
+    "who is asking: the token is c-jvfm-01 in practice t-jvfm, answered by the login service, not by the request",
+    "which chart: pt-1002, checked against practice t-jvfm's own patients",
+    "review ID minted by the review desk's numbering (RV-<chart number>): RV-1002",
+    "run started: thread case-02-self-correction",
+    "graph paused at human_gate for a person"
+  ]
+}

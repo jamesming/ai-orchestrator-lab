@@ -55,9 +55,11 @@ Corvane already has software: a telemetry platform that records logger readings,
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 40, "rankSpacing": 55, "curve": "basis"}}}%%
 flowchart TD
+  lookup[which shipment: subject number to ledger row, before START] --> START
   START --> ingest[ingest: ops R email, telemetry R logger CSV, ledger R scans] --> sanitize[sanitize_extract: email, PDF and CSV comment lines; zod ExcursionReport]
   sanitize --> enrich[enrich: SKU stability, calibration cert, custody segments, contracts]
-  enrich --> lock[lock_logger_record W1: evidence preservation]
+  enrich --> retrieve[retrieve_references: clauses from the stability summary, contract and SOP, BM25]
+  retrieve --> lock[lock_logger_record W1: evidence preservation]
   lock --> draft[draft_analysis: LLM events, minutes, budget, disposition, liability]
   draft --> validate[validate_analysis: deterministic recompute from CSV]
   validate -- violations, revisions < 3 --> draft
@@ -147,6 +149,7 @@ The Qualified Person decides through `interrupt()`. `request_lab_assessment` kee
 |---|---|
 | `telemetry.get_readings(loggerId, from, to)` | R. Returns raw rows; comment lines are dropped by the parser and reported as `LOGGER_FILE_DIRECTIVE`. |
 | `telemetry.get_calibration(loggerId)` | R. **The only source of a calibration offset.** |
+| `cold.search_references(shipmentId, query, k)` | R. Keyword search over the policy documents, this product's stability summary and this carrier's contract (lesson step 5b). It has no SKU or contract parameter; the run calls it seven times. |
 | `telemetry.lock_logger_record(loggerId, shipmentId, key)` | W1. Evidence preservation for claims and audits. |
 
 ### `ops-mcp` (carrier and customer email, Slack, replacement scheduling)
@@ -201,3 +204,22 @@ Every `expected.events` and `expected.analysis` value is computed **from the gen
 | **M2** | Duplicate dispositions, chargebacks, claims, credits or customer notices after case 5, and after replaying every case twice | **0** |
 | **M3** | Tokens and LLM calls per run, including the exhaustion variant | **≤ 12,000 tokens, ≤ 6 calls** |
 | **M4** | p95 time to disposition or interrupt (mocked delays), 30 runs each | **≤ 2,000 ms** for cases 1–4; case 5 ≤ timeout + backoff + 1,000 ms |
+
+---
+
+## Where RAG fits (built in step 5b)
+
+**Status: built, small.** Corvane has a real retrieval node, `retrieve_references` (lesson step 5b), between `enrich` and `draft_analysis`. It is keyword search (BM25, Best Matching 25) over 23 clauses from 7 PDFs (Portable Document Format). Everything else still looks facts up by exact key and recalculates numbers in code. See [LEARN-RAG.md](../LEARN-RAG.md) for the pattern, and [rag-lab](../rag-lab/README.md) to run keyword, embedding and hybrid search on real chunks.
+
+| Question | Answer |
+|---|---|
+| **Corpus** | The five stability summaries, the carrier contract (CC-PW-2025) and SOP-QA-114 (Standard Operating Procedure for dispositions), cut into clauses by `scripts/assets/ingest_reference.py` into `fixtures/reference/index/chunks.jsonl`. Calibration certificates are not indexed (`get_calibration` covers them). |
+| **Plugs in at** | `retrieve_references`, right after `enrich`: seven fixed questions (storage, allowance, disposition, automated, sla, liability, logger), one best clause each. Also an MCP (Model Context Protocol) tool, `search_references`, on corvane-mcp. `route_disposition` then labels each reason with its clause (`state.reasonSources`). |
+| **Filter first** | The search takes a shipment ID, not a product or contract. It joins `shipments` and `contracts` in the database, so the pool is the policy documents, this product's stability summary and this carrier's contract. An email attachment is never indexed: case 3 supplies a fake stability summary and the ingest script fails if it appears. |
+| **Chunking** | By clause. The ingest script fails if any chunk ends on a bare number, so a limit is never cut from its unit. |
+| **Search** | BM25 only, zero-score clauses dropped. No embeddings, no reranker. |
+| **Check** | The ingest script checks that limits in the PDFs equal the database (stability hours, SLA minutes and amount, liability cap, claim window, delegation limits). There is no model answer, so there is no citation check. |
+| **Stays in code** | Excursion minutes and the stability budget, the freeze rule, custody-based liability, and the delegation DP-CCC-2026 limits. Retrieved clauses never change a disposition. |
+| **Known gap** |The tool-call logs in `expected-outputs/` were generated before this step and do not list `search_references`. |
+| **Not built** | Embeddings, hybrid search, reranking, and a model that quotes the clauses. |
+| **Classic failure** | A table cell separated from its unit ("48" without "hours"). Worse than no passage. |

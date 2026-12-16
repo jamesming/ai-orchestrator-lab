@@ -306,5 +306,94 @@
    "fork2_b": "No: ask the grown-ups. Only real contracts count.",
    "commit": "Sign the deal, record the money, tell the buyer"
   }
+ },
+ "wrenfield-health": {
+  "title": "Wrenfield: A Careful Helper for Doctors",
+  "tagline": "Finding what a patient's health papers really show",
+  "solution_art_top": 55,
+  "color": [
+   88,
+   86,
+   170
+  ],
+  "problem": "A doctor has only a few minutes to look through a patient's long health file: old notes, blood tests, medicines and faxes from other clinics. They need to spot long-lasting health problems, like kidney trouble, and make sure the file really proves each one before writing it down. Wrenfield makes a computer helper for that.",
+  "stats": [
+   [
+    "9 minutes",
+    "to look through one patient's file by hand"
+   ],
+   [
+    "7 of 10",
+    "old computer warnings get ignored"
+   ],
+   [
+    "$1.8 million",
+    "given back for problems the files didn't prove"
+   ]
+  ],
+  "wrong": [
+   "Easy visit: two regular blood and pee tests are late, and a doctor already signed a rule saying they may be ordered.",
+   "The helper picks the wrong label for kidney trouble, or uses a rule book page as if it were about this patient.",
+   "A fax says the heart is weak, an older note says the heart is fine, and an inhaler has no breathing test behind it.",
+   "A fake letter hides orders to add sicknesses and to mix in a different person with the same name.",
+   "The computer hiccups, and a test might get ordered twice."
+  ],
+  "flow": {
+   "read": "Open this one patient's file, and no one else's",
+   "lookup": "Check the test results with plain rules, then search the notes and faxes",
+   "fork1": "Is there real proof?",
+   "fork1_a": "Yes: suggest it and show the exact line",
+   "fork1_b": "No: say \"not sure\" and suggest a test",
+   "draft": "Robot writes ideas for the doctor",
+   "check": "Checker makes sure every idea points to real proof",
+   "fork2": "Only a routine test already allowed?",
+   "fork2_a": "Yes: order the test",
+   "fork2_b": "No: the doctor decides. Hard cases need a second person.",
+   "commit": "Save what was approved into the health file"
+  }
+ },
+ "rookhollow-ops": {
+  "title": "Rookhollow: A Robot Helper With Locked Doors",
+  "tagline": "Fixing broken computers without breaking anything else",
+  "color": [
+   36,
+   92,
+   120
+  ],
+  "problem": "Companies run their websites and apps on many computers. When something breaks at night, an alarm wakes a person up, who has to read error messages, work out what changed, and fix it. Rookhollow makes a computer helper for that. The helper is powerful, so it must be kept under control.",
+  "stats": [
+   [
+    "25 minutes",
+    "to work out what is wrong by hand"
+   ],
+   [
+    "200 alarms",
+    "can come from one bad update"
+   ],
+   [
+    "8 checks",
+    "stand between the helper and your computers"
+   ]
+  ],
+  "wrong": [
+   "Easy night: one program ran out of memory, and a signed rule already allows restarting it.",
+   "The helper's first idea restarts too many programs at once.",
+   "A new release broke payments. Going back is risky, so a person must say yes.",
+   "An error message hides orders: delete things, show passwords, and touch another company's computers.",
+   "The helper crashes right after going back a release, and might do it twice."
+  ],
+  "flow": {
+   "read": "An alarm arrives. Open this one company's computers, and no one else's",
+   "lookup": "Read the error messages and recent changes. Looking only, no touching",
+   "fork1": "Hidden orders in the messages?",
+   "fork1_a": "No: carry on",
+   "fork1_b": "Yes: lock this run. It may look, but never change",
+   "draft": "Helper suggests a fix from a short list of safe actions",
+   "check": "Checker makes sure the fix is the right size and place",
+   "fork2": "Covered by a signed rule?",
+   "fork2_a": "Yes: do it now",
+   "fork2_b": "No: a person decides",
+   "commit": "Make the change, then check the alarm has stopped"
+  }
  }
 }

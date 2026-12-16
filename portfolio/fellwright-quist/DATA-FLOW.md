@@ -44,7 +44,7 @@ flowchart LR
 
 **Reading the picture**
 
-- Blue arrows: a script writes a file. The OCG PDFs are for humans (Legal Operations reads them). Only the reviewed `ocg_registry.json` rules reach the database, so a guideline PDF never feeds the agent directly.
+- Blue arrows: a script writes a file. The OCG PDFs are for humans (Legal Operations reads them). Only the reviewed `ocg_registry.json` rules reach the database and decide anything. The PDFs are also cut into clauses (`ingest_ocg.py` writes `fixtures/ocg/index/chunks.jsonl`) for the `retrieve_guidelines` step (`src/fellwright/embed-ocg.ts` then saves one vector per clause in `fixtures/ocg/index/embeddings.json`, so the step ranks by meaning without calling a server), which shows the agent and the partner the wording behind a rule, but only from the one VERIFIED guideline, chosen from the database.
 - Green arrows: `data.ts` reads a file and passes it to the graph. The graph never reads the OCG PDFs or the printouts.
 - Purple dashed arrow: with a real firm there is no `fixtures/` folder. The agent calls the firm's systems through MCP tools instead, which is what steps 12 and 13 start to do.
 
@@ -311,6 +311,8 @@ Celia Brandvold, Claims Litigation Manager, Harborline Mutual
   }
 }
 ```
+
+`input.prebillId` is a check only. A run takes the pre-bill ID from the billing system's own row (`src/fellwright/lib/resolve.ts` reads the rows the scheduler's tick returns for the period and picks the one for `input.matterId`, which is the demo's choice of which waiting pre-bill to run). A test fails if the row's ID and this field disagree.
 
 </details>
 

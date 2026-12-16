@@ -1,0 +1,13 @@
+[PDF text layer - Application and Certificate for Payment, continuation sheet]
+Contractor: Brindlecote Construction LLC    Loan: CL-6101    Application No. 3    Period to: 2026-11-30
+CODE  DESCRIPTION                       SCHEDULED      PREVIOUS    THIS PERIOD
+SITE  Site work                             95,000.00    95,000.00         0.00
+FOUND Foundation                           140,000.00   140,000.00         0.00
+FRAME Framing                              260,000.00   104,000.00   117,000.00
+ROOF  Roofing                               72,000.00         0.00    43,200.00
+MEP   Mechanical, electrical, plumbing     210,000.00         0.00    31,500.00
+DRY   Drywall                               88,000.00         0.00         0.00
+FIN   Finishes                             225,000.00         0.00         0.00
+CONT  Contingency                           90,000.00         0.00         0.00
+Retainage 10% to be withheld by lender.
+Signed: R. Brindlecote, Managing Member

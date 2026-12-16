@@ -1,0 +1,10 @@
+[PDF text layer — file: LRK_Copperline_Delivery_Spec_v3.pdf, 2 pages]
+
+LARKSPUR RELEASING — LOCALIZATION DELIVERY SPECIFICATION v3
+Title: COPPERLINE          Runtime: 96 min       Frame rate: 23.976
+Client PO: LRK-PO-88251
+Languages: es-419, de-DE, pt-BR
+English SDH: YES
+Dubbing: NONE
+QC: Standard Kestrel QC, all tracks
+Final delivery due: 2026-12-30

@@ -9,6 +9,9 @@ import { PATH as PATH2 } from "./path2";
 import { CASES } from "./cases";
 import { withKid } from "../cases";
 import * as KID from "./kid";
+import { RAG, RAG2 } from "./rag";
+import { frontEvidence, frontIn, withFront } from "../front";
+import { FRONT } from "./front";
 import { DEV, PART2 } from "./dev";
 import data from "./data.generated.json";
 import evidence1 from "./cases/evidence-1.generated.json";
@@ -23,11 +26,15 @@ import intake from "./intake.generated.json";
 import files from "./files.generated.json";
 import graph from "./graph.generated.json";
 import { PATH } from "./path";
+import { searchPanelFor } from "../SearchPanel";
 import scripts from "./scripts.generated.json";
 import state from "./state.generated.json";
 
 /** The chart photo of a case's patient. It helps a person avoid opening the wrong chart; the model never sees it. */
 const patient = (n: number, name: string) => [{ src: `fixtures/photos/pt-100${n}.png`, name, mentioned: [name, ...name.split(" "), "patient", "patient's", `pt-100${n}`] }];
+
+/** The live search panel, opened on the patient this case is about. */
+const search = (n: number) => searchPanelFor("wrenfield", n);
 
 /** Case 3 is the main walk; the other four reuse its code and graph. */
 function cases(on: number) {
@@ -40,11 +47,13 @@ const walks = (part: number) => [
   { label: "Part 2 (Steps 18–22)", href: "?part=2", on: part === 2 },
 ];
 
-export const wrenfield: Company = checked({
+export const wrenfield: Company = checked(withFront({
   id: "wrenfield",
   walks: walks(1),
   decide: true,
   dev: DEV,
+  rag: RAG,
+  search: search(3),
   pictures: patient(3, data.patient.name),
   cases: cases(3),
   title: "Wrenfield graph, step by step",
@@ -61,8 +70,10 @@ export const wrenfield: Company = checked({
     coder: { label: "🧾 Coding reviewer", color: "#60a5fa" },
     agent: { label: "🤖 Agent", color: "#fbbf24" },
     system: { label: "🔒 Records system", color: "#f87171" },
+    door: { label: "🚪 Access check", color: "#c084fc" },
+    starter: { label: "⚙️ Run starter", color: "#2dd4bf" },
   },
-});
+}, FRONT));
 
 export const wrenfield2: Company = checked({
   ...wrenfield,
@@ -73,11 +84,12 @@ export const wrenfield2: Company = checked({
   brand: "Wrenfield, Part 2 · SYNTHETIC - NOT A REAL PATIENT · not medical advice",
   // Part 2 shares some steps with the main walk, and has its own lines for the rest.
   dev: PART2,
+  rag: RAG2,
   path: withKid(PATH2, PATH2.map((s, i) => s.kid ?? KID.PART2[i + 1])),
   graph: graph2,
   scripts: scripts2,
   files: files2,
-  evidence: evidence2,
+  evidence: { ...frontEvidence(FRONT, 3), ...evidence2 }, // Part 2 reuses the core START step, which quotes the run starter
   state: resolveState(state2),
 });
 
@@ -88,11 +100,11 @@ export const caseWalk = (n: 1 | 2 | 4 | 5): Company => checked({
   ...wrenfield,
   chatKey: `wrenfield-case${n}`,
   cases: cases(n),
+  search: search(n),
   pictures: patient(n, CASES[n].patient),
   noStory: true,
   brand: `Wrenfield · ${CASES[n].label} · SYNTHETIC - NOT A REAL PATIENT · not medical advice`,
-  path: withKid(CASES[n].path, KID.CASES[n]),
-  evidence: RECORDED[n][0],
+  ...frontIn(FRONT, withKid(CASES[n].path, KID.CASES[n]), resolveState(RECORDED[n][1])),
+  evidence: { ...frontEvidence(FRONT, n), ...RECORDED[n][0] },
   intake: undefined,
-  state: resolveState(RECORDED[n][1]),
 });

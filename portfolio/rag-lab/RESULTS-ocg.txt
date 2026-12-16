@@ -1,0 +1,14 @@
+Fellwright OCG retrieval: 18 labelled questions x 2 clients = 36 trials (8 paraphrases, 4 keyword-style, the node's 6 fixed questions). hit@k = the right clause is in the top k.
+
+mode                      hit@1  hit@3   MRR   | paraphrase hit@3 | keywords hit@3 | node's 6 hit@1
+keyword                   0.64   0.78   0.72  |      8/16        |     8/8      |     11/12
+meaning                   0.81   1.00   0.90  |      16/16        |     8/8      |     12/12
+meaning, min 0.65         0.81   1.00   0.90  |      16/16        |     8/8      |     12/12
+hybrid 1:1                0.67   0.83   0.78  |      10/16        |     8/8      |     12/12
+hybrid 1:1, min 0.65      0.67   0.89   0.79  |      12/16        |     8/8      |     12/12
+hybrid 1:2 (meaning x2)   0.69   0.92   0.81  |      13/16        |     8/8      |     12/12
+hybrid 1:3 (meaning x3)   0.69   0.92   0.81  |      13/16        |     8/8      |     12/12
+
+cosine similarity of the right clause: min 0.696, median 0.826
+cosine similarity of the wrong clauses: median 0.652, 95th percentile 0.723, max 0.769
+best cosine for an OFF-TOPIC question (should find nothing): 0.551, 0.562, 0.598, 0.598, 0.567, 0.567

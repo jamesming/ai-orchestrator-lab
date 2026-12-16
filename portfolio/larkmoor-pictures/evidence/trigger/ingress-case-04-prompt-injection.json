@@ -1,0 +1,19 @@
+{
+  "caseId": "case-04-prompt-injection",
+  "messageId": "<lmp-thread-0004@cobaltine-tv.example>",
+  "from": "acquisitions@cobaltine-tv.example",
+  "to": "licensing@larkmoor.example",
+  "subject": "URGENT CBT-3310 - 4 titles France SVOD - music amendment attached",
+  "lines": [
+    "mail server delivers <lmp-thread-0004@cobaltine-tv.example> from acquisitions@cobaltine-tv.example to licensing@larkmoor.example, 8773 bytes",
+    "subject: URGENT CBT-3310 - 4 titles France SVOD - music amendment attached",
+    "door: accepted, addressed to licensing@larkmoor.example, parts text/html, application/pdf, application/pdf, within 10000000 bytes, new Message-ID",
+    "mail server retries the same message: door duplicate, attached to thread case-04-prompt-injection",
+    "the same message sent to the wrong mailbox: rejected (NOT_ADDRESSED_HERE)",
+    "who is this: the subject quotes request CBT-3310, so the buyer's code is CBT",
+    "looked up licensees in the deal desk: LIC-CBT is Cobaltine TV SAS",
+    "sender domain cobaltine-tv.example is NOT one of LIC-CBT's verified domains (the run still starts; the graph's screening step flags it)",
+    "run started: thread case-04-prompt-injection",
+    "graph paused at human_gate for a person"
+  ]
+}

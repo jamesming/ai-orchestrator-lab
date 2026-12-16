@@ -56,6 +56,10 @@ Pick the case that stops for a person (normally `case-03-hitl-escalation`).
 
 ### The page: what I asked for
 
+**Start with what wakes the graph.** A graph never starts itself, so a walkthrough that opens at START skips half the story. Put the trigger in front of START as real steps (an email arrives, a server alert fires, a scheduler ticks, a request comes in): what happened in the world, what received it, what decided it counted, and what started the graph. Each of those steps needs a real script that was run, not prose, and its evidence is quoted from that run. Finished examples: Rookhollow (a signed webhook: [ingress.ts](../src/rookhollow/control/ingress.ts), `npm run rook:trigger`) and Larkmoor, Brackwater and Corvane (an email: [mailbox.ts](../src/lib/mailbox.ts), `npm run lark:trigger`). In `walkthrough/`, see `src/front.ts`, `src/emailFront.ts` and `sync-front.mjs`. Fellwright (a month-end billing event, `npm run fq:trigger`) and Wrenfield (a clinician's request, `npm run wren:trigger`) are done too.
+
+**No ID enters the graph without a step that retrieves it.** Every primary key the graph starts with (licensee ID, submission ID, shipment ID, pre-bill ID, practice, clinician, patient, review ID) must be found by a visible step before START, with a real script and a quote from a real run. Say where each came from: a lookup in a table (name the table), a value read from a row the system returned, or an ID the company mints (show the rule). Never read one from `case.json`: that file may only be used by a test to check the lookup got it right. The first graph node checks the ID arrived and throws if not. Finished examples: Larkmoor `src/larkmoor/lib/resolve.ts`, Brackwater, Corvane, Fellwright, Wrenfield (`lib/resolve.ts`), and the "who is this?" step in `walkthrough/src/emailFront.ts`. Rookhollow's `serviceId` comes from the signed alert and is checked against the service registry by the front door.
+
 These are requirements, not suggestions.
 
 **Layout**
@@ -138,6 +142,7 @@ Companies whose lesson shows `buildGraph` in pieces (Larkmoor, Fellwright) keep 
 4. **Create `src/<co>/`** by copying Wrenfield's five hand-written files and rewriting the content.
    Write `src/<co>/kid.ts` too: an "Explain it like I'm five" line for every step of every walk, short, in the same plain "robot and grown-up" voice. Read each line beside its step's text before you finish.
    Write `src/<co>/dev.ts` as well: the developer's task for every node, taken from that node's real code. Don't guess field or tool names; compare them with `state.ts` and the recorded run's changed fields and calls.
+   Write `src/<co>/rag.ts` too, and set `rag: RAG` on the company: where RAG (Retrieval-Augmented Generation) fits at each node. Say honestly whether the lesson's code retrieves (**built**), would retrieve (**fit**, a design only) or shouldn't (**not**). Read the real node code before you write a note, and don't claim embeddings, a vector store or a reranker the graph doesn't have. Wrenfield's and Larkmoor's are the models for "built", Fellwright's for "fit". The page checks the notes only when it loads, so open every case after you edit one.
 5. **Register it** in three more places: `src/Root.tsx`, the `pages` map in `build-page.mjs`, and a `render:<co>` script in `walkthrough/package.json`.
 6. Build:
    ```bash
@@ -243,6 +248,9 @@ To drive Chrome without extra packages: start it with `--headless=new --remote-d
 - **A scripted overflow check can lie.** React re-creates the strip on every step, so re-query `.story` after each click, and confirm with screenshots (`chrome --headless=new --screenshot=… --window-size=1366,768 'page.html#step=N'`).
 
 ---
+
+- **A developer note's `in:` is a list of real state field names, or `""`.** Free prose such as "nothing from the submission" is read as a field and throws when the page loads. The build does not catch it, so open every company after editing a `dev.ts`.
+- **Adding a node to a lesson that replays diffs** (Corvane): after inserting lines, run `node walkthrough/renumber-diffs.mjs <lesson.md> <company>` to fix the hunk start lines, then `node replay-lesson.mjs` to confirm 0 files differ. Context lines that name the new node still need editing by hand.
 
 ## 11. How to hand it over
 

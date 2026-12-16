@@ -1,0 +1,6 @@
+{
+  "node_version": "20",
+  "dependencies": ["."],
+  "graphs": { "brackwater": "./src/brackwater/serve.ts:graph" },
+  "auth": { "path": "./src/brackwater/auth.ts:auth" }
+}

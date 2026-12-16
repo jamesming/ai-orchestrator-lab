@@ -1,0 +1,14 @@
+[
+  ["worsening renal impairment", "pt-1002", "jvfm:pt-1002:note-0914#assessment", "paraphrase"],
+  ["dose change for the diabetes drug because of the kidneys", "pt-1002", "jvfm:pt-1002:note-0914#plan", "paraphrase"],
+  ["heart pumping weakly", "pt-1003", "jvfm:pt-1003:echo-1020#impression", "paraphrase"],
+  ["history of smoking", "pt-1003", "jvfm:pt-1003:note-0604#history", "paraphrase"],
+  ["depression screening result", "pt-1003", "jvfm:pt-1003:note-0604#screening", "paraphrase"],
+  ["ejection fraction 30", "pt-1003", "jvfm:pt-1003:echo-1020#impression", "exact words"],
+  ["kidney numbers low again", "pt-1005", "jvfm:pt-1005:note-1005#assessment", "exact words"],
+  ["what GFR range is stage 4", null, "guideline:ckd-stages", "question"],
+  ["how long must kidney damage last to be chronic", null, "guideline:ckd-definition", "question"],
+  ["can an inhaler alone prove COPD", null, "guideline:copd-diagnosis", "question"],
+  ["I12.9", null, "guideline:icd10-htn-ckd", "exact code"],
+  ["G4 15 to 29", null, "guideline:ckd-stages", "exact code"]
+]

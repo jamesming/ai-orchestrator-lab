@@ -1,0 +1,19 @@
+{
+  "caseId": "case-01-clean-auto",
+  "messageId": "<ccc-001@corvane-cc.example>",
+  "from": "dock-supervisor@corvane-cc.example",
+  "to": "qa-excursions@corvane-cc.example",
+  "subject": "Excursion alert SH-90101 - LG-4471 - dock door 6",
+  "lines": [
+    "mail server delivers <ccc-001@corvane-cc.example> from dock-supervisor@corvane-cc.example to qa-excursions@corvane-cc.example, 476 bytes",
+    "subject: Excursion alert SH-90101 - LG-4471 - dock door 6",
+    "door: accepted, addressed to qa-excursions@corvane-cc.example, parts text/plain, within 10000000 bytes, new Message-ID",
+    "mail server retries the same message: door duplicate, attached to thread case-01-clean-auto",
+    "the same message sent to the wrong mailbox: rejected (NOT_ADDRESSED_HERE)",
+    "which shipment: the subject quotes SH-90101; looked up the shipment ledger: SH-90101 is Halcyon Ridge Infusion Centers's, logger LG-4471",
+    "logger check: the subject quotes LG-4471, and the ledger agrees",
+    "sender domain corvane-cc.example is a carrier domain on contract or Corvane's own",
+    "run started: thread case-01-clean-auto",
+    "graph finished: RELEASED_AUTO"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "provider": "Quillfeather Title (fictitious)",
+  "loanId": "CL-6103",
+  "effective": "2026-12-08",
+  "newExceptions": [
+    {
+      "type": "MECHANICS_LIEN",
+      "claimant": "Larchmont Electric & Mechanical",
+      "amount": 41400.0,
+      "recorded": "2026-12-02"
+    }
+  ]
+}

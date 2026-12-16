@@ -1,0 +1,15 @@
+[PDF text layer extracted by comms.get_attachment_text — file: LRK_Salt_Road_Delivery_Spec_v3.pdf, 2 pages]
+
+LARKSPUR RELEASING — LOCALIZATION DELIVERY SPECIFICATION v3
+Title: THE SALT ROAD          Runtime: 104 min       Frame rate: 23.976
+Client PO: LRK-PO-88213
+
+Timed-text deliverables
+  Format: IMSC 1.1 (TTML) + SRT reference
+  Languages: es-419, fr-FR, de-DE, pt-BR
+  English SDH: YES (CEA-608 safe-title, 32 char/line)
+  Forced narratives: included within each full subtitle file
+
+Dubbing: NONE
+QC: Standard Kestrel QC, all tracks
+Final delivery due: 2026-12-21

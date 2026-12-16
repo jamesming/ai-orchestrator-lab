@@ -2,7 +2,7 @@
 // Writes src/documents.generated.json. build-page.mjs runs it first, so a renamed or new PDF is picked up.
 import { readdirSync, writeFileSync } from "node:fs";
 
-const folder = { brackwater: "brackwater-specialty", wrenfield: "wrenfield-health", larkmoor: "larkmoor-pictures", fellwright: "fellwright-quist", corvane: "corvane-cold-chain" };
+const folder = { brackwater: "brackwater-specialty", wrenfield: "wrenfield-health", larkmoor: "larkmoor-pictures", fellwright: "fellwright-quist", corvane: "corvane-cold-chain", rookhollow: "rookhollow-ops" };
 
 /** The names a file is known by. `file` is its path under fixtures/. */
 const names = {
@@ -16,6 +16,7 @@ const names = {
   },
   larkmoor: (file) => (file.startsWith("clm/pdf/") ? [file.slice(8, -4)] : []),
   fellwright: (file) => file.match(/^(?:ocg\/pdf|prebills)\/([\w-]+)\.pdf$|(BP-FQ-2026)\.pdf$/)?.slice(1).filter(Boolean),
+  rookhollow: (file) => (file.startsWith("reference/runbooks-t-alder") ? ["RB-ALF-01", "RB-ALF-02"] : file.startsWith("reference/runbooks-t-marrow") ? ["RB-MRW-01"] : []),
   corvane: (file) => {
     if (file.startsWith("expected-outputs/")) return [];
     if (file.endsWith("SOP-QA-114-DP-CCC-2026.pdf")) return ["SOP-QA-114", "DP-CCC-2026"];

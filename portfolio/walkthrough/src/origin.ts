@@ -12,6 +12,7 @@ const slackPost: Rule = [/expected-outputs\/.*slack[^/]*\.json$/, "A notice the 
 
 const RULES: Record<string, Rule[]> = {
   wrenfield: [
+    [/evidence\/trigger\/ingress-/, "The log of one request arriving: the clinician's button press, the access check's answers to a missing token, a stranger's token, a caller who adds answers and another practice's clinician, and the review it starts. A real company keeps this in its server and application logs."],
     run,
     [/consult-letter/, "A letter from an outside office, received by fax or email. Nobody has checked who really sent it."],
     packet,
@@ -29,6 +30,7 @@ const RULES: Record<string, Rule[]> = {
     [/fixtures\/corpus\//, "A document ingestion pipeline: software that splits each PDF (Portable Document Format) into short searchable passages."],
   ],
   brackwater: [
+    [/evidence\/trigger\/ingress-/, "The log of one email arriving: the mail server's delivery, the mail door's decision, the retry the door recognises, and the run it starts. A real company keeps this in its mail server and application logs."],
     run,
     packet,
     status,
@@ -45,6 +47,7 @@ const RULES: Record<string, Rule[]> = {
     [/fixtures\/reference\//, "The company's own rating manual and signed authority grant, kept on its intranet."],
   ],
   larkmoor: [
+    [/evidence\/trigger\/ingress-/, "The log of one email arriving: the mail server's delivery, the mail door's decision, the retry the door recognises, and the run it starts. A real company keeps this in its mail server and application logs."],
     run,
     packet,
     status,
@@ -61,6 +64,7 @@ const RULES: Record<string, Rule[]> = {
     [/fixtures\/reference\//, "The studio's own rate card, policy and templates, kept on its intranet."],
   ],
   corvane: [
+    [/evidence\/trigger\/ingress-/, "The log of one email arriving: the mail server's delivery, the mail door's decision, the retry the door recognises, and the run it starts. A real company keeps this in its mail server and application logs."],
     run,
     packet,
     status,
@@ -77,6 +81,7 @@ const RULES: Record<string, Rule[]> = {
     [/fixtures\/inbox\//, "The carrier's email to the excursions mailbox. Anyone can send to it, so the agent never trusts what it says."],
   ],
   fellwright: [
+    [/evidence\/trigger\/ingress-/, "The log of one scheduler tick: the billing system's ready pre-bills, the ones the scheduler had not started, the next morning's tick that finds nothing new, and the run it starts. A real company keeps this in its scheduler and application logs."],
     run,
     packet,
     status,
@@ -89,6 +94,14 @@ const RULES: Record<string, Rule[]> = {
     [/fixtures\/db\//, "The firm's existing time-and-billing system and e-billing gateway settings."],
     [/fixtures\/reference\//, "The firm's own billing policy and templates, kept on its intranet."],
     [/fixtures\/inbox\//, "A client's email to the matter mailbox. Anyone can send to it, so the agent never trusts what it says."],
+  ],
+  rookhollow: [
+    [/evidence\/trigger\/ingress-/, "The log of one alert arriving: the monitor's signed message, the front door's answer to a forged one and a genuine one, the queue holding one run, and the worker claiming it. A real company keeps this in its web server and queue logs."],
+    [/evidence\/graph-runs\//, "The run's audit record: every step the agent took and every call the gateway allowed or refused. A real company keeps this for its auditors."],
+    [/fixtures\/untrusted\/[^/]+\/alert\.json$/, "An alert from the monitoring tool. It is outside text, so the agent never trusts what it says."],
+    [/fixtures\/untrusted\/[^/]+\/log\.txt$/, "A recent slice of the service's log, from the log store. Whoever controls the program controls what it logs."],
+    [/fixtures\/seed\.json$/, "Made-up customers, clusters, pods and signed runbooks that the test cases are built from. A real customer's cluster and runbooks live in its own systems."],
+    [/fixtures\/reference\//, "A signed standing runbook (a page of pre-approved fixes with limits), kept by the customer's operations team."],
   ],
 };
 

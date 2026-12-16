@@ -1,0 +1,10 @@
+From: Harlan Etsitty <rx-manager@pinyonpharmacy.example>
+To: maintenance@tallowmere-ps.example
+Date: Wed, 9 Dec 2026 09:15:40 -0700
+Subject: RTU dead again - 3rd time this year (S-077)
+
+The rooftop unit over the pharmacy failed again. Your HVAC tech last
+month said the compressor is shot and the unit is old R-22 equipment.
+We need temperature control for medication storage - please fix
+permanently this time.
+Harlan, Pinyon Pharmacy, Las Cruces

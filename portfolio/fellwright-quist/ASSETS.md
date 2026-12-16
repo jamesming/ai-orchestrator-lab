@@ -19,7 +19,7 @@
 
 These follow the graph in [LEARN-LANGGRAPH.md](LEARN-LANGGRAPH.md) (as of step 14), which is smaller than the one in [SPEC.md](SPEC.md). `desk.html` and `cheat-sheet.pdf` are rebuilt by `python3 scripts/build_learning_assets.py`, and the two Markdown pages by `python3 scripts/build_flow_docs.py`. Both read the real fixtures, so nothing in them is retyped.
 
-Fellwright has no retrieval corpus, unlike Larkmoor. The agent looks records up by ID (pre-bill, client, verified OCG, matter budget), so the demo value is in a realistic database, real documents and the golden outputs.
+The agent looks most records up by ID (pre-bill, client, verified OCG, matter budget). The one retrieval corpus is the 62 guideline PDFs, cut into clauses and embedded (see the scripts table below).
 
 ---
 
@@ -40,7 +40,7 @@ flowchart LR
   end
   ocg -. "read by Legal Ops" .-> reg
   reg -- "build_db.py" --> db
-  db <-- "read: billing.get_prebill,<br/>billing.get_verified_ocg ...<br/>write: W1/W2/W3 tools" --> agent(("LangGraph<br/>agent"))
+  db <-- "read: billing.get_prebill,<br/>billing.get_verified_ocg,<br/>billing.search_guidelines ...<br/>write: W1/W2/W3 tools" --> agent(("LangGraph<br/>agent"))
   ref -- "ebilling-mcp, comms-mcp<br/>(templates, LEDES layout)" --> agent
   inbox -- "comms.get_thread (read only)" --> agent
   agent -- "W1/W2/W3 tools" --> out["expected-outputs/<br/>LEDES invoices, decision packets,<br/>budget requests, courtesy copies"]
@@ -211,6 +211,8 @@ To undo any edit to the fixtures, regenerate them: `python3 scripts/generate_fix
 | `scripts/assets/library.py` | The firm as data: case entities from the seed, plus seeded filler and near-miss OCGs |
 | `scripts/assets/rules.py` | Pricing, validator, Branch B, Branch A (BP-FQ-2026), sanitizer: the deterministic rules, written once |
 | `scripts/assets/build_ocg.py` | OCG PDFs + reviewed registry |
+| `scripts/assets/ingest_ocg.py` | Cuts all 62 PDFs into 682 clauses (`fixtures/ocg/index/chunks.jsonl`) for retrieval, and fails if the PDF text and the reviewed rules disagree or the case 4 fake guideline is indexed |
+| `src/fellwright/embed-ocg.ts` | Embeds the 117 distinct clause texts and the six fixed questions with the local model into `fixtures/ocg/index/embeddings.json` (about 512 KB). It is not part of `build_all`: it needs the local embedding server at `127.0.0.1:11235` |
 | `scripts/assets/build_db.py` | SQLite systems of record; asserts the traps |
 | `scripts/assets/build_prebills.py` | Pre-bill printouts from the DB |
 | `scripts/assets/build_reference.py` | Policy BP-FQ-2026, LEDES layout, email templates |

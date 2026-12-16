@@ -43,6 +43,7 @@ npm run rook case-04-prompt-injection   # the gateway alone, one case
 npm run rook:graph case-04-prompt-injection   # the whole graph, one case (no argument: all)
 MOCK=0 npm run rook:graph case-03-hitl-escalation   # the same with a real model (needs Ollama)
 npm run rook:live                  # all cases with a real model, saved to evidence/live-runs/
+npm run rook:trigger [case-id]        # start to finish: a signed alert hits the webhook, one run is queued, a worker starts the graph
 npm run rook:panel                 # the control panel at http://127.0.0.1:4700 (port from PORT)
 npm run rook:eval                  # the six measurements, saved to evidence/eval-report.json (MOCK=0: real model on the attack lines)
 python3 portfolio/rookhollow-ops/scripts/build_lesson.py   # rewrite LEARN-LANGGRAPH.md from the real source

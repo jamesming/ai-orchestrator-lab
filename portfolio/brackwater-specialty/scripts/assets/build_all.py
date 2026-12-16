@@ -11,7 +11,7 @@ import os, sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-STEPS = ["build_db", "build_reference", "build_inbox", "check", "build_outputs", "build_sitecards", "build_desk"]
+STEPS = ["build_db", "build_reference", "ingest_reference", "build_inbox", "check", "build_outputs", "build_sitecards", "build_desk"]
 
 if __name__ == "__main__":
     root = sys.argv[1] if len(sys.argv) > 1 else "."

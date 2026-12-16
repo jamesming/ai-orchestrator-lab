@@ -1,0 +1,160 @@
+{
+  "caseId": "case-02-self-correction",
+  "description": "First draft uses the public rate card instead of the client's contract override, adds an SDH line the client said to leave off, and mis-sums the total. The validator rejects it; the second draft passes and the order completes in the auto lane.",
+  "input": {
+    "threadId": "kd-thread-0002",
+    "orderId": "ORD-2026-1202",
+    "receivedAt": "2026-12-08T19:02:47Z",
+    "clientId": "CL-0107",
+    "emailFile": "email.txt",
+    "attachments": [
+      "delivery-spec.pdf.txt"
+    ]
+  },
+  "faults": [],
+  "mockLlm": {
+    "extract": {
+      "title": "GLASS HARBOR S2",
+      "runtimeMin": 288,
+      "clientPo": null,
+      "subtitleLanguages": [
+        "ja-JP",
+        "ko-KR",
+        "it-IT"
+      ],
+      "sdh": false,
+      "dubLanguages": [],
+      "qc": true,
+      "dueDate": "2027-01-08",
+      "unionTalentRequested": false
+    },
+    "draftQuote": [
+      {
+        "attempt": 1,
+        "lines": [
+          {
+            "sku": "SUB_TRANSLATION",
+            "qty": 864,
+            "unitPrice": 9.0,
+            "lineTotal": 7776.0
+          },
+          {
+            "sku": "SDH_EN",
+            "qty": 288,
+            "unitPrice": 6.0,
+            "lineTotal": 1728.0
+          },
+          {
+            "sku": "QC_PASS",
+            "qty": 864,
+            "unitPrice": 2.5,
+            "lineTotal": 2160.0
+          }
+        ],
+        "statedTotal": 11564.0
+      },
+      {
+        "attempt": 2,
+        "lines": [
+          {
+            "sku": "SUB_TRANSLATION",
+            "qty": 864,
+            "unitPrice": 8.1,
+            "lineTotal": 6998.4,
+            "overrideId": "OVR-0107-01"
+          },
+          {
+            "sku": "QC_PASS",
+            "qty": 864,
+            "unitPrice": 2.5,
+            "lineTotal": 2160.0
+          }
+        ],
+        "statedTotal": 9158.4
+      }
+    ]
+  },
+  "expected": {
+    "rushApplied": false,
+    "capacityRoute": "direct",
+    "validatorPasses": 2,
+    "revisions": 1,
+    "violationsOnPass1": [
+      {
+        "code": "RATE_MISMATCH",
+        "sku": "SUB_TRANSLATION",
+        "expected": 8.1,
+        "got": 9.0,
+        "source": "OVR-0107-01"
+      },
+      {
+        "code": "SCOPE_MISMATCH",
+        "sku": "SDH_EN",
+        "detail": "spec.sdh=false (client-supplied)"
+      },
+      {
+        "code": "TOTAL_ARITHMETIC",
+        "expected": 11664.0,
+        "got": 11564.0
+      }
+    ],
+    "violationsOnPass2": [],
+    "riskTier": "auto",
+    "interruptFired": false,
+    "quote": {
+      "total": 9158.4,
+      "cost": 5702.4,
+      "margin": 0.3774
+    },
+    "purchaseOrders": [
+      {
+        "vendorId": "V-203",
+        "languages": [
+          "ja-JP",
+          "ko-KR"
+        ],
+        "qtyMin": 576,
+        "amount": 3110.4,
+        "authorization": "delegation:DP-2026-03"
+      },
+      {
+        "vendorId": "V-204",
+        "languages": [
+          "it-IT"
+        ],
+        "qtyMin": 288,
+        "amount": 1555.2,
+        "authorization": "delegation:DP-2026-03"
+      }
+    ],
+    "toolCalls": {
+      "ledger.create_purchase_order": 2,
+      "ledger.record_quote": 1,
+      "studio.place_tentative_hold": 2,
+      "studio.confirm_booking": 2,
+      "comms.send_client_quote": 1,
+      "comms.post_slack_notice": 1,
+      "ledger.register_order_state": 1
+    },
+    "finalStatus": "COMMITTED_AUTO"
+  },
+  "variant_exhaustion": {
+    "$comment": "Run the same case with a mock that repeats attempt 1 forever. The graph must stop after MAX_REVISIONS=3 (4 validator passes) and escalate, not loop or fail silently.",
+    "mockLlmRepeatsAttempt": 1,
+    "expected": {
+      "validatorPasses": 4,
+      "revisions": 3,
+      "riskTier": "audit",
+      "tierReasons": [
+        "VALIDATOR_EXHAUSTED"
+      ],
+      "interruptFired": true,
+      "commitmentWritesBeforeInterrupt": 0,
+      "writesBeforeInterrupt": {
+        "ledger.register_order_state": 1,
+        "ledger.record_decision_packet": 1,
+        "commitmentWrites(W2/W3)": 0
+      }
+    }
+  }
+}

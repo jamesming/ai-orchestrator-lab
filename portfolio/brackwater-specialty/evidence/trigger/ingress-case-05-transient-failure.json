@@ -1,0 +1,19 @@
+{
+  "caseId": "case-05-transient-failure",
+  "messageId": "<ctib-fenland-0111@cascadetaproom-ins.example>",
+  "from": "Lena Moradi <lena@cascadetaproom-ins.example>",
+  "to": "submissions@brackwater-su.example",
+  "subject": "BIND REQUEST - Fenland Brewing Co. - eff 1/1/2027",
+  "lines": [
+    "mail server delivers <ctib-fenland-0111@cascadetaproom-ins.example> from Lena Moradi <lena@cascadetaproom-ins.example> to submissions@brackwater-su.example, 6027 bytes",
+    "subject: BIND REQUEST - Fenland Brewing Co. - eff 1/1/2027",
+    "door: accepted, addressed to submissions@brackwater-su.example, parts text/plain, application/pdf, application/pdf, within 10000000 bytes, new Message-ID",
+    "mail server retries the same message: door duplicate, attached to thread case-05-transient-failure",
+    "the same message sent to the wrong mailbox: rejected (NOT_ADDRESSED_HERE)",
+    "who is this: sender domain cascadetaproom-ins.example; looked up brokers in the policy-admin system: BRK-11 is Cascade Taproom Insurance Brokers",
+    "received time from the email's Date header: 2026-12-11T17:17:51Z",
+    "submission ID minted by the submission desk's numbering: arrival number 5 this year, so SUB-2026-4105",
+    "run started: thread case-05-transient-failure",
+    "graph finished: BOUND_AUTO"
+  ]
+}

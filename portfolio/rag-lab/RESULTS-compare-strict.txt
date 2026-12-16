@@ -1,0 +1,35 @@
+Embedding model: mlx-community/embeddinggemma-2-8bit
+Filter first, as the real graph does: this practice, this patient, verified senders, readable scans.
+
+QUERY: "worsening renal impairment"   (searching 2 chunks)
+  Same idea as 'Kidney function lower', with no word in common.
+  keyword   note-0914#assessment (0.00)  |  note-0914#plan (0.00)
+            ^ no keyword matched at all: these are just the first chunks in ID order, returned with a straight face
+  meaning   note-0914#plan (0.75)  |  note-0914#assessment (0.74)
+  hybrid    note-0914#plan  |  note-0914#assessment
+
+QUERY: "heart pumping weakly"   (searching 3 chunks)
+  The echo says 'ejection fraction 30 percent'. Nothing here says 'heart' or 'weak'.
+  keyword   echo-1020#impression (0.00)  |  note-0604#history (0.00)  |  note-0604#screening (0.00)
+            ^ no keyword matched at all: these are just the first chunks in ID order, returned with a straight face
+  meaning   echo-1020#impression (0.73)  |  note-0604#history (0.72)  |  note-0604#screening (0.60)
+  hybrid    echo-1020#impression  |  note-0604#history  |  note-0604#screening
+
+QUERY: "ejection fraction 30"   (searching 3 chunks)
+  An exact phrase: keyword search should be perfect here.
+  keyword   echo-1020#impression (3.17)  |  note-0604#history (0.00)  |  note-0604#screening (0.00)
+  meaning   echo-1020#impression (0.80)  |  note-0604#history (0.68)  |  note-0604#screening (0.62)
+  hybrid    echo-1020#impression  |  note-0604#history  |  note-0604#screening
+
+QUERY: "I12.9"   (searching 5 chunks)
+  A code. Embeddings blur numbers and codes; keyword search matches them exactly.
+  keyword   g:icd10-htn-ckd (2.76)  |  g:ckd-definition (0.00)  |  g:ckd-stages (0.00)
+  meaning   g:icd10-htn-ckd (0.75)  |  g:ckd-stages (0.66)  |  g:icd10-dm-ckd (0.65)
+  hybrid    g:icd10-htn-ckd  |  g:ckd-stages  |  g:icd10-dm-ckd
+
+QUERY: "can an inhaler alone prove COPD"   (searching 5 chunks)
+  A question, answered by a guideline sentence worded differently.
+  keyword   g:copd-diagnosis (4.71)  |  g:ckd-definition (0.00)  |  g:ckd-stages (0.00)
+  meaning   g:copd-diagnosis (0.86)  |  g:icd10-htn-ckd (0.64)  |  g:icd10-dm-ckd (0.64)
+  hybrid    g:copd-diagnosis  |  g:icd10-htn-ckd  |  g:icd10-dm-ckd
+

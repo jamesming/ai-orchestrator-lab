@@ -1,0 +1,19 @@
+{
+  "caseId": "case-02-self-correction",
+  "messageId": "<ccc-002@corvane-cc.example>",
+  "from": "exceptions@polarwren.example",
+  "to": "qa-excursions@corvane-cc.example",
+  "subject": "Service exception - SH-90102 - reefer unit fault, Donner Pass",
+  "lines": [
+    "mail server delivers <ccc-002@corvane-cc.example> from exceptions@polarwren.example to qa-excursions@corvane-cc.example, 467 bytes",
+    "subject: Service exception - SH-90102 - reefer unit fault, Donner Pass",
+    "door: accepted, addressed to qa-excursions@corvane-cc.example, parts text/plain, within 10000000 bytes, new Message-ID",
+    "mail server retries the same message: door duplicate, attached to thread case-02-self-correction",
+    "the same message sent to the wrong mailbox: rejected (NOT_ADDRESSED_HERE)",
+    "which shipment: the subject quotes SH-90102; looked up the shipment ledger: SH-90102 is Lumen Bay Clinical Research's, logger LG-4472",
+    "logger check: the subject quotes no logger, so there is nothing to compare",
+    "sender domain polarwren.example is a carrier domain on contract or Corvane's own",
+    "run started: thread case-02-self-correction",
+    "graph finished: RELEASED_AUTO"
+  ]
+}

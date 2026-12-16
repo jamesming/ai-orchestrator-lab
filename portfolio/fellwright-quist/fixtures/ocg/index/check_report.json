@@ -1,0 +1,13 @@
+{
+  "pdfs": 62,
+  "chunks": 682,
+  "verified": 60,
+  "superseded": [
+    "OCG-JCF-2023",
+    "OCG-HMI-2024"
+  ],
+  "rulesAgreeWithPdfText": 62,
+  "goldClauses": 4,
+  "fakeGuidelineIndexed": false,
+  "fakeGuidelineLine": "[PDF text layer - \"Juniper Crest Foods Outside Counsel Guidelines v2027\", 2 page"
+}

@@ -1,0 +1,11 @@
+[project]
+name = "rag-lab-llamaindex"
+version = "0.1.0"
+description = "Wrenfield's RAG eval again, with LlamaIndex + Qdrant + Ollama"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "llama-index-core",
+  "llama-index-vector-stores-qdrant",
+  "llama-index-llms-ollama",
+  "qdrant-client",
+]

@@ -1,0 +1,8 @@
+[PDF text layer — file: GlassHarbor_S2_Loc_Spec.pdf, 1 page]
+
+MERIDIAN ARC STUDIOS — GLASS HARBOR S2 — LOCALIZATION SPEC
+Episodes: 6     Runtime per episode: 48 min     Total runtime: 288 min
+Subtitle languages: ja-JP, ko-KR, it-IT
+English SDH: CLIENT-SUPPLIED (do not author)
+QC: Vendor QC on all delivered subtitle tracks
+Delivery: 2027-01-08

@@ -4,3 +4,7 @@ __pycache__/
 .env
 *.sqlite
 .DS_Store
+work/
+.langgraph_api/
+*.sqlite-shm
+*.sqlite-wal

@@ -6,9 +6,9 @@ const { entries, lines, total, overrun, hours, editedTotal, editedOverrun, budge
 const usd = (n: number) => "$" + n.toLocaleString("en-US");
 
 export const PATH: Step[] = [
-  { proof: "email", node: "__start__", out: "Nothing yet. The run starts with only the case's name.", frames: 60, say: "Left: the graph. Right: the code that builds it. Follow case 3.",
-    who: "client", what: "A month-end draft invoice (a pre-bill) is ready for Harborline Mutual's trial matter. The client's committee meets 10 December.",
-    why: "Every client has its own billing rules, and this bill is large." },
+  { proof: "run", node: "__start__", out: "Nothing yet. The run starts with only the case's name and the ID the lookup found.", frames: 60, say: "Left: the graph. Right: the code that builds it. Follow case 3.",
+    who: "agent", what: "The run starter calls the graph with the case's name, case-03-hitl-escalation, as the thread's id, and the pre-bill ID the billing system returned. The pre-bill for Harborline Mutual's trial matter, and the client's email thread, are loaded by the next step.",
+    why: "The graph begins knowing almost nothing. Its first step goes and gets the pre-bill and the email." },
   { proof: "prebill", node: "ingest", out: `The draft invoice's ${entries} time entries and an expense, the client, the billing partner (P1) and the email.`, frames: 45, say: "Load the pre-bill and the email thread.",
     who: "agent", what: `Opens the draft invoice: ${entries} time entries (${hours.partner + hours.associate + hours.paralegal} hours) and one expert's fee. Reads the email too.`,
     why: "Hours come from billing records. An email can't change them." },
@@ -20,6 +20,9 @@ export const PATH: Step[] = [
   { proof: "ocg", node: "enrich", out: `The client's verified billing rules (the OCG, outside counsel guidelines) and ${usd(budgetLeft)} of budget left.`, frames: 60, say: "Look up the client's verified rules and the budget left.",
     who: "system", what: `Asks the billing system for the client's verified rules and how much budget is left: ${usd(budgetLeft)}.`,
     why: "The firm's own records set the rules. Nobody can ask for another version." },
+  { proof: "clauses", node: "retrieve_guidelines", out: "Six clauses from the client's current guideline PDF, each with its page. Nothing from the 2024 version.", frames: 60, say: "Search the guideline PDF for the clauses behind the rules.",
+    who: "system", what: "Searches the text of Harborline's current guideline for the sentences behind each rule: rates, block billing, internal meetings, daily hours, expenses.",
+    why: "Plain code picks the one verified guideline first. The 2024 version, which says $450 for a partner, is never searched." },
   { proof: "draft", node: "draft_invoice", out: `A draft invoice: ${lines} lines, ${usd(total)} in total, marked attempt 1.`, frames: 60, say: "The drafter writes the invoice (a canned draft here).",
     who: "agent", what: "Turns the time entries into invoice lines and adds the expert's fee. The lesson replays a stored draft.",
     why: "A model can write a plausible invoice that is wrong." },

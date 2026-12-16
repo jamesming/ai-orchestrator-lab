@@ -2,6 +2,9 @@ import { checked, resolveState, type Company } from "../company";
 import { caseLinks, kidByNode, otherCase, withKid } from "../cases";
 import { LABELS, PATHS, STATES } from "./cases";
 import * as KID from "./kid";
+import { RAG } from "./rag";
+import { frontEvidence, frontIn, withFront } from "../front";
+import { FRONT } from "./front";
 import { DEV } from "./dev";
 import evidence1 from "./cases/evidence-1.generated.json";
 import evidence2 from "./cases/evidence-2.generated.json";
@@ -12,10 +15,11 @@ import intake from "./intake.generated.json";
 import files from "./files.generated.json";
 import graph from "./graph.generated.json";
 import { PATH } from "./path";
+import { searchPanelFor } from "../SearchPanel";
 import scripts from "./scripts.generated.json";
 import state from "./state.generated.json";
 
-export const larkmoor: Company = checked({
+export const larkmoor: Company = checked(withFront({
   id: "larkmoor",
   cases: caseLinks(LABELS, 3),
   title: "Larkmoor graph, step by step",
@@ -32,6 +36,8 @@ export const larkmoor: Company = checked({
     ["T-109", "Small Hours"],
   ] as const).map(([id, title]) => ({ src: `posters/${id}.png`, name: title, mentioned: [title, "films", "titles"] })),
   dev: DEV,
+  rag: RAG,
+  search: searchPanelFor("larkmoor", 3),
   path: withKid(PATH, KID.MAIN),
   graph,
   scripts,
@@ -44,8 +50,10 @@ export const larkmoor: Company = checked({
     approver: { label: "🧑‍⚖️ Approver", color: "#34d399" },
     agent: { label: "🤖 Agent", color: "#fbbf24" },
     system: { label: "🔒 Rights system", color: "#f87171" },
+    door: { label: "🚪 Mail door", color: "#c084fc" },
+    starter: { label: "⚙️ Run starter", color: "#2dd4bf" },
   },
-});
+}, FRONT));
 
 const EVIDENCE = { 1: evidence1, 2: evidence2, 4: evidence4, 5: evidence5 };
 const PICTURES = {
@@ -57,4 +65,4 @@ const PICTURES = {
 
 /** One of the other four cases. */
 export const caseWalk = (n: 1 | 2 | 4 | 5): Company =>
-  checked(otherCase(larkmoor, n, LABELS, { path: kidByNode(PATHS[n], KID.CASES.usual, KID.CASES[n]), evidence: EVIDENCE[n], state: resolveState(STATES[n]), pictures: PICTURES[n] }));
+  checked({ ...otherCase(larkmoor, n, LABELS, { ...frontIn(FRONT, kidByNode(PATHS[n], KID.CASES.usual, KID.CASES[n]), resolveState(STATES[n])), evidence: { ...frontEvidence(FRONT, n), ...EVIDENCE[n] }, pictures: PICTURES[n] }), search: searchPanelFor("larkmoor", n) });

@@ -1,6 +1,6 @@
 // "Explain it like I'm five", for Rookhollow: a robot that fixes computer problems at night, and the doors it must ask about.
 export const MAIN = [
-  "A smoke alarm rings in a pretend company's computers: people can't pay for things.",
+  "The robot wakes up and is told only the name of the problem: people can't pay for things.",
   "The robot reads the alarm and the diary, and asks the computers what is running. It may only look.",
   "The robot checks the diary for sneaky notes that try to boss it around. There are none.",
   "The robot reads the list of recent changes. The trouble started right after the newest one.",
@@ -26,7 +26,7 @@ export const MAIN = [
 /** One line per node for the other four cases; a case's own wording is under its number. */
 export const CASES = {
   usual: {
-    __start__: "A new smoke alarm rings, in a different story.",
+    __start__: "The robot wakes up in a different story, and is told only the name of the problem.",
     load_context: "The robot reads the alarm and asks the computers what is running. It may only look.",
     sanitize: "The robot checks the diary for sneaky notes.",
     investigate: "The robot reads and finds out what went wrong.",

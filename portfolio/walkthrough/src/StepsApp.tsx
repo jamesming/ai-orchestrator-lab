@@ -3,15 +3,19 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { createRoot } from "react-dom/client";
 import { Chat } from "./Chat";
 import type { Company, Intake, StepState } from "./company";
-import { CodeLines, Diagram, routerFor } from "./graph-view";
+import { CodeLines, COMMON_COLOURS, Diagram, KINDS, routerFor, type ColourBy, type Seek } from "./graph-view";
 import { Compare } from "./Compare";
 import { answerOf, HumanScreen, type Choose, type Decision } from "./HumanScreen";
 import { ScriptPanel } from "./ScriptPanel";
 import { originOf } from "./origin";
 import { serverNote, sourceOf } from "./source";
 import { DevTask } from "./DevPanel";
+import { RagTask } from "./RagPanel";
+import { SearchPanel } from "./SearchPanel";
+import ragPicture from "./what-is-rag.jpg";
 import { documentsIn } from "./documents";
 import asksModel from "./asks-model.jpg";
+import prompts from "./prompts.generated.json";
 
 type Id = "story" | "diagram" | "graph" | "script" | "compare";
 type PanelProps = { id: Id; title: ReactNode; full: Id | null; setFull: (id: Id | null) => void; stepper: ReactNode; children: ReactNode };
@@ -30,7 +34,7 @@ const Panel = ({ id, title, full, setFull, stepper, children }: PanelProps) => (
   </article>
 );
 
-type Col = "dev" | "kid" | "what" | "why" | "out" | "from" | "proof";
+type Col = "dev" | "rag" | "kid" | "what" | "why" | "out" | "from" | "proof";
 type ColProps = { id: Col; title: ReactNode; big: Col | null; setBig: (id: Col | null) => void; stepper: ReactNode; className?: string; children: ReactNode };
 
 /** One column of the strip. Like the panels, expanding only changes a class, so nothing is redrawn. */
@@ -95,10 +99,83 @@ const StateJson = ({ whole, changed }: { whole: Record<string, unknown>; changed
   );
 };
 
+/** The fields every company's state has, grouped by the question they answer. Rookhollow says plan, revisions, tier and approval. */
+const COMMON_STATE = [
+  { name: "Identity", asks: "Which case is this?", keys: ["caseId"] },
+  { name: "Safety", asks: "Did anything look hostile?", keys: ["securityFlags"] },
+  { name: "Proposal", asks: "What does the AI want to do?", keys: ["draft", "plan", "attempt", "revisions"] },
+  { name: "Check", asks: "What's wrong with it?", keys: ["violations"] },
+  { name: "Authority", asks: "How risky is it, and why?", keys: ["riskTier", "tier", "tierReasons"] },
+  { name: "Human", asks: "What did the person say?", keys: ["decision", "approval"] },
+  { name: "Bookkeeping", asks: "Where are we, what happened?", keys: ["status", "log"] },
+];
+
+/** The right-hand panel's other face: the whole state after this node. Revised fields show the old value struck out above the new one,
+ *  added list items are marked +, and it opens scrolled to the first change. */
+const StatePane = ({ seen }: { seen: StepState | undefined }) => {
+  const box = useRef<HTMLDivElement>(null);
+  const first = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const b = box.current, f = first.current;
+    if (b) b.scrollTop = f ? f.offsetTop - 8 : 0;
+  }, [seen]);
+  if (!seen?.whole) return <div className="statepane"><p className="none">{seen?.waiting ? "Nothing changes yet: the graph is paused, waiting for a person." : "No state was recorded for this step."}</p></div>;
+  const changed = seen.changed ?? {};
+  const json = (v: unknown, pad: string) => JSON.stringify(v, null, 2).replace(/\n/g, "\n" + pad);
+  const entries = Object.entries(seen.whole).filter(([, v]) => v !== undefined);
+  // Fields stay in their own order. Neighbours from the same group share a box.
+  const runs: { group: (typeof COMMON_STATE)[number] | undefined; entries: typeof entries }[] = [];
+  for (const e of entries) {
+    const group = COMMON_STATE.find((g) => g.keys.includes(e[0]));
+    const last = runs[runs.length - 1];
+    if (last && last.group === group) last.entries.push(e);
+    else runs.push({ group, entries: [e] });
+  }
+  const firstKey = entries.find(([k]) => k in changed)?.[0];
+  return (
+    <div className="statepane" ref={box}>
+      <p className="fields">State after this node. <span className="add">+ added</span> <span className="now">new value</span> <span className="was">old value</span> <span className="shared">in all six graphs</span>{!Object.keys(changed).length && " · nothing changed here"}</p>
+      <div className="stateobj">
+        <div>{"{"}</div>
+        {runs.map((run) => (
+          <div key={run.entries[0][0]} className={run.group ? "sgroup common" : undefined}>
+            {run.group && <p className="shead"><b>{run.group.name}</b> {run.group.asks}</p>}
+            {run.entries.map(([k, v]) => {
+          const c = changed[k];
+          const ref = k === firstKey ? first : undefined;
+          const name = JSON.stringify(k);
+          if (!c) return <div key={k} className="sline fieldline same">{colored(`  ${name}: ${json(v, "  ")},`)}</div>;
+          if ("added" in c && Array.isArray(v)) {
+            const n = Array.isArray(c.added) ? c.added.length : 1;
+            return (
+              <div key={k} ref={ref} className="sblock">
+                <div className="sline fieldline">{colored(`  ${name}: [`)} <span className="tag">{n} added</span></div>
+                {v.map((item, i) => <div key={i} className={`sline ${i >= v.length - n ? "add" : "same"}`}>{colored(`${i >= v.length - n ? "+ " : "  "}  ${json(item, "    ")}${i < v.length - 1 ? "," : ""}`)}</div>)}
+                <div className="sline">{"  ],"}</div>
+              </div>
+            );
+          }
+          const hadBefore = c.before !== undefined;
+          return (
+            <div key={k} ref={ref} className="sblock">
+              {hadBefore && <div className="sline fieldline was">{colored(`- ${name}: ${json(c.before, "  ")}`)}</div>}
+              <div className="sline fieldline now">{colored(`+ ${name}: ${json(v, "  ")},`)} {!hadBefore && <span className="tag">new field</span>}</div>
+            </div>
+          );
+            })}
+          </div>
+        ))}
+        <div>{"}"}</div>
+      </div>
+    </div>
+  );
+};
+
 /** The shared state, before and after this node: only what changed, or the whole object with the changes marked. */
 const StateChange = ({ seen }: { seen: StepState | undefined }) => {
-  const [view, setView] = useState<"changed" | "whole" | "json">("changed");
+  const [picked, setView] = useState<"changed" | "whole" | "json">("json");
   if (!seen) return null;
+  const view = seen.whole ? picked : "changed"; // a step with no whole state has only the changes to show
   const changed = seen.changed ?? {};
   const fields = Object.entries(changed);
   const note = seen.waiting ? "Nothing changes yet: the graph is paused, waiting for a person."
@@ -182,6 +259,7 @@ const Source = ({ company, node, seen, evidenceOrigin, intake, noStory }: { comp
   // The long story was written for one case; another case gets the short note without pointing at it.
   const story = noStory ? [] : found.story;
   const real = noStory ? found.real.map((t) => t.replace(/ The story( and the files are| is) under ⤢\./, "")) : found.real;
+  const sent = (prompts as Record<string, Record<string, { ask: string; file: string; text: string; extra: string }>>)[company]?.[node];
   return (
     <div className="source">
       {/* Painted with Krea 2 Turbo, which cannot letter, so the words are added here. */}
@@ -192,7 +270,15 @@ const Source = ({ company, node, seen, evidenceOrigin, intake, noStory }: { comp
         </figure>
       )}
       <p className="short"><b>{lead}</b> {real.length > 1 ? "What each one stands for is under ⤢." : real.join(" ")}</p>
+      {sent && !calls.length && <p className="closed dim">The prompt is under ⤢.</p>}
       <div className="more state">
+        {sent && (
+          <>
+            <p className="storyhead">The prompt, from <code>{sent.ask}</code> in <code>{sent.file}</code></p>
+            <pre className="prompt">{sent.text}</pre>
+            <p className="dim">‹ › marks where the run's own data goes. {sent.extra}</p>
+          </>
+        )}
         {perCall.map((p) => <p key={p.name}><b>{p.name}</b>, called through {serverNote(p.server)}. <span className="real">{p.real}</span></p>)}
         {!perCall.length && <p><b>{lead}</b> <span className="real">{real.join(" ")}</span></p>}
         {story.length > 0 && <><p className="storyhead">The story, step by step</p><ol className="steps">{story.slice(0, -1).map((t, i) => <li key={i}>{t}</li>)}</ol><p className="demo"><b>In this demo: </b>{story[story.length - 1].replace(/^In this demo,? ?/, "")}</p></>}
@@ -229,6 +315,7 @@ const kind = ({ file, text }: { file: string; text: string }) =>
   : file === "run-status" ? "Where the run ends"
   : file.startsWith("fixtures/") ? "Case file"
   : file.startsWith("expected-outputs/") ? "Expected result"
+  : file.startsWith("evidence/") ? "Recorded run"
   : text.includes("expect(") ? "Lesson's test"
   : "Lesson's recorded run";
 
@@ -271,8 +358,28 @@ const App = ({ company: c }: { company: Company }) => {
   const [bigCol, setBigCol] = useState<Col | null>(() => (location.hash.match(/big=(\w+)/)?.[1] as Col) ?? null); // a column of the strip filling the window
   const [picked, setPicked] = useState<{ from: number; at: number } | null>(null); // the pause the viewer answered
   const [showCode, setShowCode] = useState(false); // on a comparing step, show the diagram and code instead
+  const [showState, setShowState] = useState(() => { try { return localStorage.getItem("script-show-state") === "yes"; } catch { return false; } });
+  const [colourBy, setColourBy] = useState<ColourBy>(() => { try { return localStorage.getItem("diagram-colour") === "kind" ? "kind" : "common"; } catch { return "common"; } });
+  const pickColour = (v: ColourBy) => {
+    setColourBy(v);
+    try { localStorage.setItem("diagram-colour", v); } catch { /* not remembered */ }
+  };
+  const [seek, setSeek] = useState<Seek | null>(null);
+  const [found, setFound] = useState("");
+  const onFound = useCallback((at: number, of: number) => setFound(`${at}/${of}`), []);
+  const onRecentre = useCallback(() => setSeek(null), []);
+  useEffect(() => setSeek(null), [c, step, colourBy]);
+  const goToKind = (kind: string) => {
+    setCloseUp(true); // there is nowhere to scroll to while the whole graph is showing
+    setSeek((was) => ({ kind, n: was?.kind === kind ? was.n + 1 : 0 }));
+  };
+  const [closeUp, setCloseUp] = useState(() => { try { return localStorage.getItem("diagram-close-up") === "yes"; } catch { return false; } });
   const [chatOpen, setChatOpen] = useState(() => { if (!location.protocol.startsWith("http")) return false; try { return localStorage.getItem("chat-open") !== "no"; } catch { return true; } });
   const [zoom, setZoom] = useState<string | null>(null); // a picture filling the window
+  const [searching, setSearching] = useState(false); // the live search panel is open
+  const searchOpen = useRef(false);
+  searchOpen.current = searching;
+  const closeSearch = useCallback(() => setSearching(false), []);
   useEffect(() => setZoom(null), [step]);
   const code = useRef<HTMLDivElement>(null);
   const at = useRef(step);
@@ -310,6 +417,7 @@ const App = ({ company: c }: { company: Company }) => {
     // Presentation clickers send PageDown and PageUp.
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (searchOpen.current) { if (e.key === "Escape") setSearching(false); return; } // no page turning behind the search panel
       if (e.key !== "Escape" && (e.target as Element).closest?.("#chat")) return; // typing in the chat must not turn pages
       if ((e.key === "Enter" || e.key === " ") && (e.target as Element).closest?.(".choose")) return; // pressing a choice
       const dir = ["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key) ? 1
@@ -413,10 +521,11 @@ const App = ({ company: c }: { company: Company }) => {
     <main>
       <div className="top">
       <section>
-        <Panel id="story" title={<>In real life · <em>{c.brand}</em></>} {...panel}>
+        <Panel id="story" title={<>In real life · <em><b className="at">{node === "__start__" ? "START" : node === "__end__" ? "END" : node.replace(/^__(\w+)__$/, "$1")}</b> · {c.brand}</em></>} {...panel}>
           <div className="story">
             {s.kid && <Column id="kid" className="kid" title="Explain it like I'm five" {...col}><p>{s.kid}</p></Column>}
             {c.dev && <Column id="dev" className="dev" title="Your job as the developer" {...col}><DevTask c={c} step={step} /></Column>}
+            {c.rag && <Column id="rag" className="rag" title="Where RAG fits" {...col}><RagTask c={c} step={step} picture={() => setZoom(ragPicture)} /></Column>}
             <div className="who" style={{ color: c.who[s.who].color }}>
               {c.who[s.who].label}
               {pictures.length > 0 && (
@@ -465,8 +574,30 @@ const App = ({ company: c }: { company: Company }) => {
           </div>
         ) : (
         <div className="views">
-          <Panel id="diagram" title={comparing ? <>Diagram · <button className="swap choose" onClick={() => setShowCode(false)}>Back to side by side</button></> : "Diagram"} {...panel}>
-            <div className="body" onClick={pick}><Diagram company={c} index={step} /></div>
+          <Panel id="diagram" title={<>Diagram · <button className="swap choose" onClick={() => {
+              setCloseUp(!closeUp);
+              try { localStorage.setItem("diagram-close-up", closeUp ? "no" : "yes"); } catch { /* not remembered */ }
+            }}>{closeUp ? "Whole graph" : "Zoom in"}</button>
+            <span className="colourby">
+              {([["common", "In all six"], ["kind", "What it does"]] as const).map(([v, label]) => (
+                <button key={v} className={colourBy === v ? "on" : ""} aria-pressed={colourBy === v} onClick={(e) => { pickColour(v); e.currentTarget.blur(); }}>{label}</button>
+              ))}
+              <span className="keys">
+                {colourBy === "kind" ? KINDS.map((k) => {
+                  const has = k.nodes.split(" ").some((n) => c.graph.mermaid.includes(` ${n}["`));
+                  const on = seek?.kind === k.name;
+                  return (
+                    <button key={k.name} className={on ? "key on" : "key"} disabled={!has}
+                      title={has ? `Go to the ${k.name} nodes. Click again for the next one.` : `This graph has no ${k.name} node`}
+                      onClick={(e) => { e.currentTarget.blur(); goToKind(k.name); }}>
+                      <i style={{ background: k.fill, borderColor: k.stroke }} />{k.name}{on && found && <b>{found}</b>}
+                    </button>
+                  );
+                }) : <span><i style={{ background: COMMON_COLOURS.fill, borderColor: COMMON_COLOURS.stroke }} />in all six graphs</span>}
+              </span>
+            </span>
+            {comparing && <> <button className="swap choose" onClick={() => setShowCode(false)}>Back to side by side</button></>}</>} {...panel}>
+            <div className="body" onClick={pick}><Diagram company={c} index={step} zoom={closeUp} colourBy={colourBy} seek={seek} onFound={onFound} onRecentre={onRecentre} /></div>
             <p className="say">{s.say}</p>
           </Panel>
           <Panel id="graph" title="Graph code" {...panel}>
@@ -476,9 +607,14 @@ const App = ({ company: c }: { company: Company }) => {
         </div>
         )}
       </section>
-      <Panel id="script" title={<>{node === "__start__" ? "START" : node === "__end__" ? "END" : node}
-          <small>{script ? `${script.file}${script.note ? ` · ${script.note}` : ""}` : "no script"}</small></>} {...panel}>
-          <ScriptPanel company={c} node={node} />
+      <Panel id="script" title={<>{node === "__start__" ? "START" : node === "__end__" ? "END" : node.replace(/^__(\w+)__$/, "$1")}
+          <small>{showState ? "the state after this node" : script ? `${script.file}${script.note ? ` · ${script.note}` : ""}` : "no script"}</small>
+          {" "}<button className="swap choose" onClick={() => {
+            setShowState(!showState);
+            try { localStorage.setItem("script-show-state", showState ? "no" : "yes"); } catch { /* not remembered */ }
+          }}>{showState ? "Show script" : "Show state"}</button></>} {...panel}>
+          <ScriptPanel company={c} node={node} hidden={showState} />
+          {showState && <StatePane seen={c.state[step]} />}
       </Panel>
       </div>
       <footer>
@@ -487,6 +623,7 @@ const App = ({ company: c }: { company: Company }) => {
           <button onClick={() => go(step + 1)} disabled={step === PATH.length - 1}>Next ▶</button>
           <button onClick={() => { if (!playing && step === PATH.length - 1) go(0); setPlaying(!playing); }}>{playing ? "⏸ Pause" : "▶ Play"}</button>
           {c.walks?.map(switchTo)}
+          {c.search && <button className="trysearch" onClick={(e) => { e.currentTarget.blur(); setSearching(true); }}>🔍 Try the search</button>}
         </nav>
         {c.cases && <nav aria-label="Test case">{c.cases.map(switchTo)}</nav>}
         {start.missed && step === clamp(start.step) && <p className="missed" role="status">{start.missed}</p>}
@@ -514,11 +651,12 @@ const App = ({ company: c }: { company: Company }) => {
       </footer>
     </main>
     {zoom && (
-      <div className="zoom" onClick={() => setZoom(null)}>
-        <img src={zoom} alt={c.pictures?.find((p) => p.src === zoom)?.name} />
-        <p>{c.pictures?.find((p) => p.src === zoom)?.name} · click or press Esc to close</p>
+      <div className={zoom === ragPicture ? "zoom tall" : "zoom"} onClick={() => setZoom(null)}>
+        <img src={zoom} alt={zoom === ragPicture ? "What RAG is" : c.pictures?.find((p) => p.src === zoom)?.name} />
+        <p>{zoom === ragPicture ? "What RAG is, in one picture" : c.pictures?.find((p) => p.src === zoom)?.name} · click or press Esc to close</p>
       </div>
     )}
+    {c.search && <SearchPanel info={c.search} open={searching} close={closeSearch} />}
     <Chat company={c} step={step} go={go} open={chatOpen} setOpen={setChatOpen} />
     </>
   );

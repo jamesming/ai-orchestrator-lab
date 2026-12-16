@@ -14,11 +14,11 @@ export const DEV: DevNotes = {
     },
     ingest: {
       job: "Load the buyer's email and term sheet into the state.",
-      do: ["Load the case by its id.", "Copy the buyer's id, email and attachments into the state.", "Log who asked."],
-      read: ["loadCase(caseId) in lib/data.ts returns { caseJson, email, attachments }.", "The buyer's id is caseJson.input.licenseeId."],
-      in: "caseId", out: { licenseeId: "From the case record, not from the email text.", email: "Raw email.", attachments: "Name and text of each file." },
-      rules: ["No model here."],
-      test: "the clean case loads a buyer id and an email.",
+      do: ["Check the run arrived with a licensee ID.", "Load the case by its id.", "Copy the email and attachments into the state.", "Log who asked, by the licensee's name."],
+      read: ["state.licenseeId, found by lib/resolve.ts before the run started.", "loadCase(caseId) in lib/data.ts returns { caseJson, email, attachments }."],
+      in: "caseId licenseeId", out: { email: "Raw email.", attachments: "Name and text of each file." },
+      rules: ["No model here.", "Never read the licensee ID from case.json. A run with no licensee ID stops here."],
+      test: "the clean case loads an email, and a run started without a licensee ID throws.",
     },
     sanitize: {
       job: "Catch tricks before any large language model (LLM) reads the email.",
@@ -62,8 +62,8 @@ export const DEV: DevNotes = {
       test: "every film that isn't clear appears in the log.",
     },
     draft_deal: {
-      job: "Have the model propose the deal: dates, fee and contract citation per film.",
-      do: ["Count the attempt.", "Ask the model for the draft as structured output; on a retry include the violations.", "In the lesson, saved replies are replayed by attempt number."],
+      job: "Write the step where a model would propose the deal: dates, fee and contract citation per film. For now it replays a stored reply.",
+      do: ["Count the attempt.", "Call no model. Read the stored reply for this attempt number.", "In real life this is where you would ask a model for the draft, with the violations on a retry."],
       read: ["state.request, state.rights, state.evidence, seed.rateCard.", "Mock: loadCase(caseId).caseJson.mockLlm.draftDeal."],
       in: "caseId request rights evidence attempt violations", out: { draft: "{ lines, rateCardTotal, licenseFeeTotal }.", attempt: "Previous value plus 1." },
       rules: ["It only proposes. Code checks every number next."],

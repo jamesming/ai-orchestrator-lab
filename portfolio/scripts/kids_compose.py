@@ -2,9 +2,9 @@
   images/problem-infographic.png  = Krea art + title, story, stats, "what can go wrong"
   images/langgraph-solution.png   = Krea art header + LangGraph flowchart drawn in code
 Krea paints the pictures (no text); every word and arrow is drawn here so it is legible.
-Run with a Python that has Pillow:  ~/mflux-venv/bin/python scripts/kids_compose.py
+Run with a Python that has Pillow:  ~/mflux-venv/bin/python scripts/kids_compose.py [study ...]
 """
-import json, os
+import json, os, sys
 from PIL import Image, ImageDraw, ImageFont
 
 HEAD = "/System/Library/Fonts/Supplemental/Arial Rounded Bold.ttf"
@@ -40,10 +40,10 @@ def text_block(d, x, y, text, f, width, fill=INK, gap=8, center=False):
 
 def block_h(d, text, f, width, gap=8): return len(wrap(d, text, f, width)) * (f.size + gap)
 
-def fit_art(path, w, h):
+def fit_art(path, w, h, top=None):
     im = Image.open(path).convert("RGB"); r = max(w / im.width, h / im.height)
     im = im.resize((int(im.width * r), int(im.height * r)), Image.LANCZOS)
-    l = (im.width - w) // 2; t = (im.height - h) // 2
+    l = (im.width - w) // 2; t = (im.height - h) // 2 if top is None else top
     return im.crop((l, t, l + w, t + h))
 
 def title_band(img, d, title, sub, color):
@@ -126,7 +126,7 @@ def solution(study, c):
     s = c["flow"]; H = 3050
     img = Image.new("RGB", (W, H), CREAM); d = ImageDraw.Draw(img)
     title_band(img, d, "How LangGraph fixes it", c["title"], c["color"])
-    img.paste(fit_art(f"{study}/images/raw/solution.png", W, 620), (0, 150))
+    img.paste(fit_art(f"{study}/images/raw/solution.png", W, 620, c.get("solution_art_top")), (0, 150))
     y = 150 + 620 + 30
     text_block(d, 60, y, "LangGraph is like a board-game map for a robot helper: it has stops, forks in the road, a \"check your work\" loop, "
                "a stop sign where a grown-up must say yes, and a bookmark so it never loses its place.", font(30), W - 120, fill=INK, gap=8)
@@ -181,6 +181,10 @@ def solution(study, c):
 
 if __name__ == "__main__":
     data = json.load(open("scripts/kids_content.json"))
+    only = sys.argv[1:]  # optional: study names
     for study, c in data.items():
+        if only and study not in only: continue
+        missing = [k for k in ("problem", "solution") if not os.path.exists(f"{study}/images/raw/{k}.png")]
+        if missing: print("skipped", study, "(no raw art yet:", ", ".join(missing) + ")"); continue
         c["color"] = tuple(c["color"])
         problem(study, c); solution(study, c); print("composed", study)

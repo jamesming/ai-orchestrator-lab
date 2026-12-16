@@ -6,10 +6,10 @@ const { licensee, titles, offered, refused, granted, discountPct, counterPct } =
 const usd = (n: number) => "$" + n.toLocaleString("en-US");
 
 export const PATH: Step[] = [
-  { proof: "email", node: "__start__", out: "Nothing yet. The run starts with only the case's name.", frames: 60, say: "Left: the graph. Right: the code that builds it. Follow case 3.",
-    who: "buyer", what: `${licensee} asks to license ${titles.length} films for SVOD (subscription video on demand) in Germany, exclusively, at ${discountPct}% off.`,
-    why: "A license that clashes with an earlier promise can't simply be taken back." },
-  { proof: "ingest", node: "ingest", out: "The buyer's email, its attachment text and the buyer's ID (LIC-BWS), loaded into the shared folder.", frames: 45, say: "Load the email and its attachment.",
+  { proof: "email", node: "__start__", out: "Nothing yet. The run starts with only the case's name and the licensee ID the lookup found.", frames: 60, say: "Left: the graph. Right: the code that builds it. Follow case 3.",
+    who: "agent", what: `The run starter calls the graph with the case's name, case-03-hitl-escalation, as the thread's id, and the licensee ID the lookup found. The email from ${licensee} (${titles.length} films, SVOD, Germany, exclusive, ${discountPct}% off) is loaded by the next step.`,
+    why: "The graph begins knowing almost nothing. Its first step goes and gets the email." },
+  { proof: "ingest", node: "ingest", out: "The buyer's email and its attachment text, loaded into the shared folder. The buyer's ID (LIC-BWS) was already there: the run arrived with it.", frames: 45, say: "Load the email and its attachment.",
     who: "agent", what: "Opens the buyer's email and the term sheet that came with it.", why: "Everything after this works from these two documents." },
   { proof: "clean", node: "sanitize", out: "Nothing new. The email was clean, so only a note is added to the log.", frames: 45, say: "Check for hidden instructions. This email is clean.",
     who: "agent", what: "Screens the email for tricks before any model reads it. It finds none.", why: "A buyer's email could carry text aimed at the AI." },

@@ -45,7 +45,7 @@ flowchart LR
 
 **Reading the picture**
 
-- Blue arrows: a script writes a file. The PDFs in `reference/` are for people (the quality binder). The agent never reads a PDF; the numbers it needs sit in the database and in `case.json`.
+- Blue arrows: a script writes a file. The PDFs in `reference/` are for people (the quality binder). The numbers the agent decides with sit in the database and in `case.json`. Seven of the PDFs (stability summaries, contract, SOP) are also cut into 23 clauses (`ingest_reference.py` writes `fixtures/reference/index/chunks.jsonl`) for the `retrieve_references` step, which shows the wording behind a rule and never changes a number.
 - Green arrows: `data.ts` reads a file and passes it to the graph. The graph reads the logger CSV, the custody scans, the SKU and contract rows and the delegation policy.
 - Purple dashed arrow: with a real company there is no `fixtures/` folder. The agent calls the company's systems through MCP tools instead, which is what steps 12 and 13 start to do.
 
@@ -217,6 +217,8 @@ timestamp_utc,temp_c,logger_id
 }
 ```
 
+`input.shipmentId` is a check only. A run finds the shipment by lookup (`src/corvane/lib/resolve.ts` reads `SH-90103` from the subject of the [`inbox/`](fixtures/inbox/003-case-03-hitl-escalation.eml) message and looks it up in the shipment ledger). A test fails if the lookup and this field disagree.
+
 </details>
 
 ## 3. `db/corvane.sqlite`: the shipping and quality ledger (172.0 KB)
@@ -268,7 +270,7 @@ delegation_policy: policy_id, sop, signed_by, consumed_pct_max, max_chargeback, 
 
 [`telemetry/readings/`](fixtures/telemetry/readings/) holds 29 logger CSV files, one per shipment (five are the case files, byte for byte). [`telemetry/calibration/`](fixtures/telemetry/calibration/) holds 29 calibration records. The calibration record is the **only** place an offset can come from.
 
-[`reference/`](fixtures/reference/) is the quality binder, with the stability summaries, the carrier contract and SOP-QA-114 (the Standard Operating Procedure with delegation DP-CCC-2026). Humans read the PDFs; the agent reads the numbers that were built from them.
+[`reference/`](fixtures/reference/) is the quality binder, with the stability summaries, the carrier contract and SOP-QA-114 (the Standard Operating Procedure with delegation DP-CCC-2026). Humans read the PDFs; the agent decides with the numbers that were built from them, and `retrieve_references` shows it the clause behind each. Calibration certificates and email attachments are never indexed.
 
 ```text
 calibration

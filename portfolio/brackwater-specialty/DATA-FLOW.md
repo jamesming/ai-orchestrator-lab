@@ -94,6 +94,8 @@ Copied from [`fixtures/`](fixtures/) as they are today.
 
 ## 2. A demo case: `case-04-prompt-injection/`
 
+`case.json` also has `input.submissionId` and `input.receivedAt`. They are checks only. A run finds them by lookup: `src/brackwater/lib/resolve.ts` looks the sender's domain up in the `brokers` table, reads the received time from the email's `Date` header in [`inbox/`](fixtures/inbox/case-01-clean-auto/message.eml), and mints the submission ID from the message's place in the mailbox's arrival order. A test fails if the lookup and `case.json` disagree.
+
 `loss-run.pdf.txt` is the text layer of the PDF. Each span carries its style: `{{colour, size, render mode}}`.
 
 ```text
@@ -133,5 +135,7 @@ Money is in whole cents, so `11200000` is $112,000. The full table list is in [`
 
 - [Case 4 email](fixtures/inbox/case-04-prompt-injection/message.eml) and its [loss run](fixtures/inbox/case-04-prompt-injection/attachments/loss-run-SUB-2026-4104.pdf)
 - [Rating manual](fixtures/reference/rating-manual-RT-2026-CRAFT.pdf) and [authority grant](fixtures/reference/authority-grant-AG-2026-BRK.pdf)
+
+The two PDFs are also cut into 10 sections (`ingest_reference.py` writes `fixtures/reference/index/chunks.jsonl`) for the `retrieve_references` step, which shows the wording behind a rule. The search reads which manual and grant are active from the database, never from a document id. Broker PDFs are never indexed.
 
 See [ASSETS.md](ASSETS.md) for what every file is for.

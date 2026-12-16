@@ -220,6 +220,22 @@ Documents from unverified senders are kept for the security reviewer but marked 
 
 ---
 
+### Built versus designed
+
+| | Built in the lessons | Designed here, not built |
+|---|---|---|
+| Hard filter first (tenant, patient, verified source, readable scan) | Yes: `visibleToSession` | |
+| Keyword search | Yes: BM25 (Best Matching 25), behind `WREN_SEARCH=bm25` | |
+| Embeddings and a vector database | Yes: Qdrant with nomic-embed-text (lesson step 12b), standing in for pgvector | |
+| pgvector, hybrid search, rerank | | Yes: the table above |
+| Citation checks in code | Yes: `CITATION_NOT_RETRIEVED`, `CITATION_NOT_PATIENT_EVIDENCE` | |
+| Token budget and "notes were trimmed" in the UI | | Yes |
+| Bounded tool loop (agentic RAG) | Yes: `investigate` and `run_tool` | |
+
+To measure what embeddings add, run [rag-lab](../rag-lab/README.md): it searches this study's `chunks.jsonl` three ways and scores them. Pattern guide: [LEARN-RAG.md](../LEARN-RAG.md).
+
+---
+
 ## 6. User experience
 
 The posting asks for ownership through the interface, so the UI is part of the build.
@@ -359,7 +375,7 @@ Clinician dismisses a card with a reason → weekly triage into the categories a
 |---|---|---|
 | Orchestration | A plain TypeScript function for steps 1 to 3; LangGraph once you need interrupt and resume | The graph adds nothing you can point to |
 | Vector store | Postgres + pgvector | OpenSearch beats it on recall or latency at your size |
-| Search | BM25 only | Hybrid raises recall@8 on the gold set |
+| Search | Vector search (Qdrant) in the lesson | Hybrid raises recall@8 on the gold set |
 | Reranker | None | Recall or precision gain is worth the added latency |
 | Draft model | A mid-sized model | A larger one lowers misread evidence enough to justify cost |
 | Tool loop | Fixed queries per condition | The model-driven loop finds evidence the fixed queries miss |
@@ -378,7 +394,7 @@ The last row matters most: **if fixed queries do as well, delete the agent loop.
 | Long-term memory (store) | Rejected suggestions, shown in the next decision packet | Namespace by tenant and patient; memory informs, it never decides |
 | Supervisor and specialists | A chart agent and a guideline agent inside the tool loop | Read-only tools, one shared budget, same validator and human gate |
 
-Steps 23–25 add a local evaluation, streaming to the command line, and LangChain's `createAgent` as a swap for the tool loop.
+Steps 23–25 add a local evaluation, streaming to the command line, and LangChain's `createAgent` as a swap for the tool loop. Steps 26–32 add a deep agent (`deepagents`), a local Agent Server with sign-in and permissions, and LangSmith traces, experiments and monitoring.
 
 The diagram in section 2 shows the design before these steps. For this job one agent is enough; the supervisor is kept only if measurements show a gain (section 10).
 

@@ -56,9 +56,11 @@ Fellwright already has software: a time-and-billing system with pre-bills, and c
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 40, "rankSpacing": 55, "curve": "basis"}}}%%
 flowchart TD
+  lookup[which pre-bill: billing row prebill_id from the scheduler tick, before START] --> START
   START --> ingest[ingest: billing R pre-bill, comms R client thread] --> sanitize[sanitize_extract: zod ClientBillingSignals]
   sanitize --> enrich[enrich: verified OCG version, rates and caps, matter budget, portal config]
-  enrich --> draft[draft_invoice: LLM splits, rewrites, write-offs]
+  enrich --> retrieve[retrieve_guidelines: clauses from the verified guideline PDF, by meaning]
+  retrieve --> draft[draft_invoice: LLM splits, rewrites, write-offs]
   draft --> validate[validate_invoice: deterministic]
   validate -- violations, revisions < 3 --> draft
   validate -- clean, or cap hit --> budget{budget_route: BRANCH B}
@@ -124,7 +126,7 @@ The billing partner decides through `interrupt()`. Approve tokens are bound to t
 
 | Tool | Class |
 |---|---|
-| `billing.get_prebill(prebillId)`, `billing.get_verified_ocg(clientId)`, `billing.get_matter_budget(matterId)`, `billing.get_client(clientId)` | R |
+| `billing.get_prebill(prebillId)`, `billing.get_verified_ocg(clientId)`, `billing.get_matter_budget(matterId)`, `billing.get_client(clientId)`, `billing.search_guidelines(clientId, query, k)` (added in lesson step 5b; the run calls it six times) | R |
 | `billing.register_invoice_state(prebillId, validatedLines, totals, securityFlags, quarantine, key)` | W1 |
 | `billing.record_decision_packet(prebillId, packet, hash)` | W1 |
 | `billing.mark_invoice_final(prebillId, key, authorization)` | W2 / W3. Assigns the invoice number. |
@@ -182,7 +184,7 @@ The fixtures above are the frozen source of truth. Built from them (`./scripts/b
 - `fixtures/prebills/`: the pre-bill printouts.
 - `fixtures/reference/`: BP-FQ-2026, the LEDES 1998B layout and the email templates.
 - `fixtures/inbox/`: real `.eml` files. Case 4 has the hidden HTML and a forged OCG PDF with a 1pt white payload.
-- `expected-outputs/`: golden LEDES invoices, decision packets, budget requests, courtesy copies and tool-call logs.
+- `expected-outputs/`: golden LEDES invoices, decision packets, budget requests, courtesy copies and tool-call logs. The tool-call logs were generated before step 5b and do not list `search_guidelines`.
 
 `check.py` re-derives every case and variant from the database and compares it with `case.json`.
 
@@ -200,3 +202,21 @@ The fixtures above are the frozen source of truth. Built from them (`./scripts/b
 **Live nightly runs (real model):** case 2's exact cents depend on how the model splits E2. Assert hours conservation, the violation codes and auto routing, not the exact $1,857.50 (that's asserted only against the scripted mock).
 
 **Domain-specific assertion:** for every invoice that passes validation or reaches the portal, across all cases, variants and resume scenarios, billed + no-charge hours per source entry equal the recorded hours. The agent never creates time. Drafts that break this, such as case 2 pass 1 and variant 4c, must be caught as `HOURS_INFLATED`.
+
+---
+
+## Where RAG fits (built in steps 5b and 5c)
+
+**Status: built, with limits.** Fellwright has a real retrieval node, `retrieve_guidelines` (lesson step 5b), between `enrich` and `draft_invoice`. It searches by meaning (step 5c): embeddings from a local model, cosine similarity, with keyword search (BM25, Best Matching 25) as a fallback. Everything else still looks facts up by exact key and recalculates numbers in code, which is right for money and authority. See [LEARN-RAG.md](../LEARN-RAG.md) for the pattern, and [rag-lab](../rag-lab/README.md) to run keyword, embedding and hybrid search on real chunks.
+
+| Question | Answer |
+|---|---|
+| **Corpus** | The 62 client guideline PDFs (OCG, Outside Counsel Guidelines) in `fixtures/ocg/pdf/`, including the two SUPERSEDED ones, cut into 682 clauses by `scripts/assets/ingest_ocg.py` into `fixtures/ocg/index/chunks.jsonl`. |
+| **Plugs in at** | `retrieve_guidelines`, right after `enrich`: six fixed questions (rates, block billing, internal conferences, increments, daily hours, expenses), one best clause each. The search is also an MCP tool, `search_guidelines`, on billing-mcp. `validate_invoice` then labels each violation with the clause behind it (`state.violationSources`). |
+| **Filter first** | The search has no version or status parameter. It reads the one VERIFIED guideline for the client from the database, the same row `get_verified_ocg` uses, and ranks only that guideline's clauses. The 2024 PDFs stay in the index on purpose; the filter, not the index, decides what is current. Case 4's fake "v2027" attachment is never ingested. |
+| **Chunking** | By numbered section, and by lettered item inside section 3, keeping client ID, status, effective date, page and PDF on every chunk. The running header, page numbers and SUPERSEDED watermark are stripped. |
+| **Search** | Embeddings (local `embeddinggemma`, 768 numbers per clause, saved in `fixtures/ocg/index/embeddings.json` by `src/fellwright/embed-ocg.ts`), ranked by cosine similarity, with a floor of 0.65 so an off-topic question returns fewer clauses, not noise. The six fixed questions use saved vectors, so the graph needs no server. A free-text question with no saved vector is embedded live; if the server is down it falls back to BM25. The eval `rag-lab/eval-ocg.mjs` found meaning search beat keyword and plain hybrid on 36 trials (see LEARN-RAG.md). A reranker is not built. |
+| **Check** | The ingest script checks that the PDF text agrees with the reviewed registry rules (rates, increment, hour limit, pre-approval limit) and that known clauses come out word for word. There is no model answer, so there is no citation check. |
+| **Stays in code** | Rate caps per timekeeper class, recorded time, the budget check, and whether the agent may send alone (`route_submission`). Retrieved clauses never change a violation. |
+| **Not built** | A reranker, a vector database, hybrid search in the graph (the eval showed plain hybrid was worse), and a model that quotes the clauses (which would need a `CITATION_NOT_RETRIEVED` style check). |
+

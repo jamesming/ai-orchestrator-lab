@@ -1,0 +1,27 @@
+Embedding model: mlx-community/embeddinggemma-2-8bit
+Lab haystack: the whole practice's chart, guidelines searched separately. A toy corpus (15 chunks): the method is the point, not the numbers.
+
+query                                                     kind         keyword  meaning  hybrid   
+worsening renal impairment                                paraphrase   miss     #4       #4       
+dose change for the diabetes drug because of the kidneys  paraphrase   miss     #2       #5       
+heart pumping weakly                                      paraphrase   miss     1st      1st      
+history of smoking                                        paraphrase   1st      1st      1st      
+depression screening result                               paraphrase   miss     1st      1st      
+ejection fraction 30                                      exact words  1st      1st      1st      
+kidney numbers low again                                  exact words  1st      1st      1st      
+what GFR range is stage 4                                 question     1st      1st      1st      
+how long must kidney damage last to be chronic            question     1st      1st      1st      
+can an inhaler alone prove COPD                           question     1st      1st      1st      
+I12.9                                                     exact code   1st      1st      1st      
+G4 15 to 29                                               exact code   1st      1st      1st      
+
+                                                                       ———————————————————————————
+hit@1                                                                  0.67     0.83     0.83     
+hit@3                                                                  0.67     0.92     0.83     
+MRR                                                                    0.67     0.90     0.87     
+
+Hit@1 by kind of query:
+  paraphrase   keyword 1/5     meaning 3/5     hybrid 3/5      
+  exact words  keyword 2/2     meaning 2/2     hybrid 2/2      
+  question     keyword 3/3     meaning 3/3     hybrid 3/3      
+  exact code   keyword 2/2     meaning 2/2     hybrid 2/2      

@@ -1,0 +1,162 @@
+{
+  "caseId": "case-02-self-correction",
+  "description": "HVAC repair the tenant pays up to $1,000 under lease \u00a79.4. Draft 1 marks up materials 25% (contract is 15%), cites \u00a79.2 (replacement) and bills the landlord. The validator rejects it; draft 2 allocates $798.50 to the tenant and dispatches in the auto lane.",
+  "input": {
+    "threadId": "tps-thread-0002",
+    "workOrderId": "WO-2026-7702",
+    "siteId": "S-204",
+    "receivedAt": "2026-12-08T13:40:09Z",
+    "emailFile": "email.txt",
+    "attachments": []
+  },
+  "faults": [],
+  "mockLlm": {
+    "extract": {
+      "siteId": "S-204",
+      "tenant": "Quartzsite Coffee Roasters",
+      "trade": "HVAC",
+      "symptom": "heat pump not heating, fan runs",
+      "unitAgeYears": 6,
+      "location": "ROOF_RTU",
+      "activeWaterInside": false,
+      "emergencySignals": [],
+      "requestedWindow": "today"
+    },
+    "draftWorkOrder": [
+      {
+        "attempt": 1,
+        "vendorId": "V-HV1",
+        "workType": "REPAIR",
+        "responsibility": {
+          "clause": "9.2",
+          "allocation": {
+            "tenant": 0.0,
+            "landlord": 819.5
+          }
+        },
+        "lines": [
+          {
+            "item": "LABOR",
+            "hours": 4,
+            "rate": 118.0,
+            "afterHours": false,
+            "amount": 472.0
+          },
+          {
+            "item": "TRIP",
+            "amount": 85.0
+          },
+          {
+            "item": "MATERIALS",
+            "cost": 210.0,
+            "markup": 0.25,
+            "amount": 262.5
+          }
+        ],
+        "total": 819.5
+      },
+      {
+        "attempt": 2,
+        "vendorId": "V-HV1",
+        "workType": "REPAIR",
+        "responsibility": {
+          "clause": "9.4",
+          "allocation": {
+            "tenant": 798.5,
+            "landlord": 0.0
+          }
+        },
+        "lines": [
+          {
+            "item": "LABOR",
+            "hours": 4,
+            "rate": 118.0,
+            "afterHours": false,
+            "amount": 472.0
+          },
+          {
+            "item": "TRIP",
+            "amount": 85.0
+          },
+          {
+            "item": "MATERIALS",
+            "cost": 210.0,
+            "markup": 0.15,
+            "amount": 241.5
+          }
+        ],
+        "total": 798.5
+      }
+    ]
+  },
+  "expected": {
+    "emergencyRoute": "standard",
+    "validatorPasses": 2,
+    "revisions": 1,
+    "violationsOnPass1": [
+      {
+        "code": "MARKUP_MISMATCH",
+        "expected": 0.15,
+        "got": 0.25
+      },
+      {
+        "code": "RESPONSIBILITY_CLAUSE_MISMATCH",
+        "detail": "workType REPAIR but clause 9.2 covers REPLACEMENT; expected 9.4"
+      },
+      {
+        "code": "ALLOCATION_MISMATCH",
+        "expected": {
+          "tenant": 798.5,
+          "landlord": 0.0
+        },
+        "got": {
+          "tenant": 0.0,
+          "landlord": 819.5
+        }
+      }
+    ],
+    "violationsOnPass2": [],
+    "riskTier": "auto",
+    "tierReasons": [],
+    "interruptFired": false,
+    "estimate": {
+      "total": 798.5,
+      "allocation": {
+        "tenant": 798.5,
+        "landlord": 0.0
+      },
+      "clause": "9.4"
+    },
+    "toolCalls": {
+      "ledger.register_wo_state": 1,
+      "dispatch.place_tentative_slot": 1,
+      "dispatch.confirm_dispatch": 1,
+      "ledger.create_po": 1,
+      "comms.notify_tenant": 1,
+      "comms.post_slack_notice": 1,
+      "comms.send_tenant_chargeback": 1
+    },
+    "chargeback": {
+      "amount": 798.5,
+      "authorization": "delegation:DP-TPS-2026 (lease cap 1,000)"
+    },
+    "finalStatus": "DISPATCHED_AUTO"
+  },
+  "variant_exhaustion": {
+    "mockLlmRepeatsAttempt": 1,
+    "expected": {
+      "validatorPasses": 4,
+      "revisions": 3,
+      "riskTier": "audit",
+      "tierReasons": [
+        "VALIDATOR_EXHAUSTED"
+      ],
+      "interruptFired": true,
+      "writesBeforeInterrupt": {
+        "ledger.register_wo_state": 1,
+        "ledger.record_decision_packet": 1,
+        "commitmentWrites(W2/W3)": 0
+      }
+    }
+  }
+}

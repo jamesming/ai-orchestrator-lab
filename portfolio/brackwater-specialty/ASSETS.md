@@ -162,6 +162,7 @@ The asset scripts never write `seed.json` or `case-0X/`, and a rebuild is byte-i
 | `scripts/assets/common.py` | Loaders, PDF helpers, and the rating, validator and authority rules used as the answer key |
 | `scripts/assets/build_db.py` | SQLite system of record and `schema.sql` |
 | `scripts/assets/build_reference.py` | Rating manual, authority grant, templates |
+| `scripts/assets/ingest_reference.py` | Cuts the manual and grant into 10 sections (`fixtures/reference/index/chunks.jsonl`) for retrieval, and fails if a table value or grant limit in the PDF disagrees with the database, or a broker PDF is indexed |
 | `scripts/assets/build_inbox.py` | `.eml` messages and attachment PDFs, including the hidden text |
 | `scripts/assets/check.py` | The consistency checks |
 | `scripts/assets/build_outputs.py` | Golden outputs |

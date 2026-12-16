@@ -1,0 +1,105 @@
+{
+  "caseId": "case-01-clean-auto",
+  "description": "Existing auto-eligible client, subtitles only, no rush, all resources free. Runs end to end with no human.",
+  "input": {
+    "threadId": "kd-thread-0001",
+    "orderId": "ORD-2026-1201",
+    "receivedAt": "2026-12-07T17:14:02Z",
+    "clientId": "CL-0042",
+    "emailFile": "email.txt",
+    "attachments": [
+      "delivery-spec.pdf.txt"
+    ]
+  },
+  "faults": [],
+  "mockLlm": {
+    "extract": {
+      "title": "THE SALT ROAD",
+      "runtimeMin": 104,
+      "clientPo": "LRK-PO-88213",
+      "subtitleLanguages": [
+        "es-419",
+        "fr-FR",
+        "de-DE",
+        "pt-BR"
+      ],
+      "sdh": true,
+      "dubLanguages": [],
+      "qc": true,
+      "dueDate": "2026-12-21",
+      "unionTalentRequested": false
+    },
+    "draftQuote": [
+      {
+        "attempt": 1,
+        "lines": [
+          {
+            "sku": "SUB_TRANSLATION",
+            "qty": 416,
+            "unitPrice": 9.0,
+            "lineTotal": 3744.0
+          },
+          {
+            "sku": "SDH_EN",
+            "qty": 104,
+            "unitPrice": 6.0,
+            "lineTotal": 624.0
+          },
+          {
+            "sku": "QC_PASS",
+            "qty": 520,
+            "unitPrice": 2.5,
+            "lineTotal": 1300.0
+          }
+        ],
+        "statedTotal": 5668.0
+      }
+    ]
+  },
+  "expected": {
+    "rushApplied": false,
+    "capacityRoute": "direct",
+    "validatorPasses": 1,
+    "revisions": 0,
+    "riskTier": "auto",
+    "tierReasons": [],
+    "interruptFired": false,
+    "quote": {
+      "total": 5668.0,
+      "cost": 3234.4,
+      "margin": 0.4294
+    },
+    "purchaseOrders": [
+      {
+        "vendorId": "V-201",
+        "languages": [
+          "es-419",
+          "pt-BR"
+        ],
+        "qtyMin": 208,
+        "amount": 1123.2,
+        "authorization": "delegation:DP-2026-03"
+      },
+      {
+        "vendorId": "V-202",
+        "languages": [
+          "fr-FR",
+          "de-DE"
+        ],
+        "qtyMin": 208,
+        "amount": 1123.2,
+        "authorization": "delegation:DP-2026-03"
+      }
+    ],
+    "toolCalls": {
+      "ledger.create_purchase_order": 2,
+      "ledger.record_quote": 1,
+      "studio.place_tentative_hold": 2,
+      "studio.confirm_booking": 2,
+      "comms.send_client_quote": 1,
+      "comms.post_slack_notice": 1,
+      "ledger.register_order_state": 1
+    },
+    "finalStatus": "COMMITTED_AUTO"
+  }
+}

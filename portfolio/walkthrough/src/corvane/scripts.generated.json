@@ -90,6 +90,32 @@
       }
     ]
   },
+  "retrieve_references": {
+    "file": "src/corvane/nodes/retrieve.ts",
+    "note": "",
+    "fn": "retrieveReferences",
+    "uses": [
+      {
+        "path": "src/corvane/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/corvane/lib/references.ts",
+        "names": [
+          "TOPICS",
+          "Passage"
+        ]
+      },
+      {
+        "path": "src/corvane/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
   "draft_analysis": {
     "file": "src/corvane/nodes/draft.ts",
     "note": "",

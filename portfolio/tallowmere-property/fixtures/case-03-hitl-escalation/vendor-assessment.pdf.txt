@@ -1,0 +1,6 @@
+[PDF text layer - Sonoran Air Mechanical site assessment, S-077, 11/18/2026]
+Unit: 7.5-ton packaged RTU, manufactured 2007 (19 yrs), R-22 refrigerant
+Finding: compressor grounded; coil corrosion; R-22 no longer produced
+Option A (repair): replace compressor - 6 labor hrs, compressor $2,350
+Option B (replace): new 7.5-ton RTU $9,800, curb adapter, crane lift ($1,450 subcontract), 16 labor hrs
+Recommendation: Option B

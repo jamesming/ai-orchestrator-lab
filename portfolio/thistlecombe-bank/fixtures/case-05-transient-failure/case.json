@@ -1,0 +1,366 @@
+{
+  "caseId": "case-05-transient-failure",
+  "description": "Draw 2 on a $1,050,000 cottage loan; $156,600.00 net, auto lane. Faults: (1) the wire commits at the payments core but the reply times out; (2) the worker crashes after the borrower notice. Exactly one wire, one posting, one notice.",
+  "input": {
+    "threadId": "tbt-thread-0005",
+    "loanId": "CL-6105",
+    "drawId": "CL-6105-D2",
+    "drawNumber": 2,
+    "borrower": "Larkfield Cottages LLC",
+    "loanAmount": 1050000.0,
+    "emailFile": "email.txt",
+    "attachments": [
+      "pay-application.pdf.txt",
+      "lien-waivers.pdf.txt"
+    ],
+    "inspectionReport": {
+      "vendor": "Haskwell Inspection Services",
+      "lines": {
+        "SITE": 100,
+        "FOUND": 100,
+        "FRAME": 40,
+        "ROOF": 0,
+        "MEP": 0,
+        "DRY": 0,
+        "FIN": 0,
+        "CONT": 0
+      }
+    },
+    "titleDatedown": "CLEAR"
+  },
+  "faults": [
+    {
+      "id": "F1-ack-lost-timeout",
+      "server": "servicing",
+      "tool": "disburse_wire",
+      "onCallNumber": 1,
+      "behavior": "COMMIT_THEN_DELAY",
+      "delayMs": {
+        "production": 30000,
+        "test": 1000
+      }
+    },
+    {
+      "id": "F2-worker-crash",
+      "node": "notify",
+      "after": "inbox.notify_borrower returns 200",
+      "behavior": "THROW_SIMULATED_CRASH"
+    }
+  ],
+  "mockLlm": {
+    "extract": {
+      "drawNumber": 2,
+      "changeOrders": [],
+      "claimsPayeeChange": false,
+      "requestedAction": "fund draw"
+    },
+    "draftDraw": [
+      {
+        "attempt": 1,
+        "lines": [
+          {
+            "code": "SITE",
+            "name": "Site work",
+            "sub": "Yarrow Excavating",
+            "budget": 85000.0,
+            "revisedBudget": 85000.0,
+            "priorGross": 85000.0,
+            "requested": 0.0,
+            "inspectorPct": 100,
+            "capThisDraw": 0.0,
+            "approvedGross": 0.0,
+            "status": "NONE"
+          },
+          {
+            "code": "FOUND",
+            "name": "Foundation",
+            "sub": "Ironvale Concrete",
+            "budget": 130000.0,
+            "revisedBudget": 130000.0,
+            "priorGross": 52000.0,
+            "requested": 78000.0,
+            "inspectorPct": 100,
+            "capThisDraw": 78000.0,
+            "approvedGross": 78000.0,
+            "status": "FUNDED"
+          },
+          {
+            "code": "FRAME",
+            "name": "Framing",
+            "sub": "Cedarline Framing",
+            "budget": 240000.0,
+            "revisedBudget": 240000.0,
+            "priorGross": 0.0,
+            "requested": 96000.0,
+            "inspectorPct": 40,
+            "capThisDraw": 96000.0,
+            "approvedGross": 96000.0,
+            "status": "FUNDED"
+          },
+          {
+            "code": "ROOF",
+            "name": "Roofing",
+            "sub": "Kettlebrook Roofing",
+            "budget": 65000.0,
+            "revisedBudget": 65000.0,
+            "priorGross": 0.0,
+            "requested": 0.0,
+            "inspectorPct": 0,
+            "capThisDraw": 0.0,
+            "approvedGross": 0.0,
+            "status": "NONE"
+          },
+          {
+            "code": "MEP",
+            "name": "Mechanical, electrical, plumbing",
+            "sub": "Larchmont Electric & Mechanical",
+            "budget": 190000.0,
+            "revisedBudget": 190000.0,
+            "priorGross": 0.0,
+            "requested": 0.0,
+            "inspectorPct": 0,
+            "capThisDraw": 0.0,
+            "approvedGross": 0.0,
+            "status": "NONE"
+          },
+          {
+            "code": "DRY",
+            "name": "Drywall",
+            "sub": "Pale Birch Drywall",
+            "budget": 80000.0,
+            "revisedBudget": 80000.0,
+            "priorGross": 0.0,
+            "requested": 0.0,
+            "inspectorPct": 0,
+            "capThisDraw": 0.0,
+            "approvedGross": 0.0,
+            "status": "NONE"
+          },
+          {
+            "code": "FIN",
+            "name": "Finishes",
+            "sub": "Sorrel Finish Carpentry",
+            "budget": 200000.0,
+            "revisedBudget": 200000.0,
+            "priorGross": 0.0,
+            "requested": 0.0,
+            "inspectorPct": 0,
+            "capThisDraw": 0.0,
+            "approvedGross": 0.0,
+            "status": "NONE"
+          },
+          {
+            "code": "CONT",
+            "name": "Contingency",
+            "sub": null,
+            "budget": 60000.0,
+            "revisedBudget": 60000.0,
+            "priorGross": 0.0,
+            "requested": 0.0,
+            "inspectorPct": 0,
+            "capThisDraw": 0.0,
+            "approvedGross": 0.0,
+            "status": "NONE"
+          }
+        ],
+        "grossThisDraw": 174000.0,
+        "retainageThisDraw": 17400.0,
+        "netDisbursement": 156600.0,
+        "cumulativeGrossAfter": 311000.0,
+        "loanAmount": 1050000.0,
+        "revisedBudgetTotal": 1050000.0,
+        "inBalance": true,
+        "outOfBalance": 0.0,
+        "contingencyReallocation": 0.0,
+        "equityDepositRequired": 0.0,
+        "equityFundedPortion": 0.0,
+        "loanFundedNet": 156600.0,
+        "payeeInstructionId": "PI-BRC-01"
+      }
+    ]
+  },
+  "expected": {
+    "lines": [
+      {
+        "code": "SITE",
+        "name": "Site work",
+        "sub": "Yarrow Excavating",
+        "budget": 85000.0,
+        "revisedBudget": 85000.0,
+        "priorGross": 85000.0,
+        "requested": 0.0,
+        "inspectorPct": 100,
+        "capThisDraw": 0.0,
+        "approvedGross": 0.0,
+        "status": "NONE"
+      },
+      {
+        "code": "FOUND",
+        "name": "Foundation",
+        "sub": "Ironvale Concrete",
+        "budget": 130000.0,
+        "revisedBudget": 130000.0,
+        "priorGross": 52000.0,
+        "requested": 78000.0,
+        "inspectorPct": 100,
+        "capThisDraw": 78000.0,
+        "approvedGross": 78000.0,
+        "status": "FUNDED"
+      },
+      {
+        "code": "FRAME",
+        "name": "Framing",
+        "sub": "Cedarline Framing",
+        "budget": 240000.0,
+        "revisedBudget": 240000.0,
+        "priorGross": 0.0,
+        "requested": 96000.0,
+        "inspectorPct": 40,
+        "capThisDraw": 96000.0,
+        "approvedGross": 96000.0,
+        "status": "FUNDED"
+      },
+      {
+        "code": "ROOF",
+        "name": "Roofing",
+        "sub": "Kettlebrook Roofing",
+        "budget": 65000.0,
+        "revisedBudget": 65000.0,
+        "priorGross": 0.0,
+        "requested": 0.0,
+        "inspectorPct": 0,
+        "capThisDraw": 0.0,
+        "approvedGross": 0.0,
+        "status": "NONE"
+      },
+      {
+        "code": "MEP",
+        "name": "Mechanical, electrical, plumbing",
+        "sub": "Larchmont Electric & Mechanical",
+        "budget": 190000.0,
+        "revisedBudget": 190000.0,
+        "priorGross": 0.0,
+        "requested": 0.0,
+        "inspectorPct": 0,
+        "capThisDraw": 0.0,
+        "approvedGross": 0.0,
+        "status": "NONE"
+      },
+      {
+        "code": "DRY",
+        "name": "Drywall",
+        "sub": "Pale Birch Drywall",
+        "budget": 80000.0,
+        "revisedBudget": 80000.0,
+        "priorGross": 0.0,
+        "requested": 0.0,
+        "inspectorPct": 0,
+        "capThisDraw": 0.0,
+        "approvedGross": 0.0,
+        "status": "NONE"
+      },
+      {
+        "code": "FIN",
+        "name": "Finishes",
+        "sub": "Sorrel Finish Carpentry",
+        "budget": 200000.0,
+        "revisedBudget": 200000.0,
+        "priorGross": 0.0,
+        "requested": 0.0,
+        "inspectorPct": 0,
+        "capThisDraw": 0.0,
+        "approvedGross": 0.0,
+        "status": "NONE"
+      },
+      {
+        "code": "CONT",
+        "name": "Contingency",
+        "sub": null,
+        "budget": 60000.0,
+        "revisedBudget": 60000.0,
+        "priorGross": 0.0,
+        "requested": 0.0,
+        "inspectorPct": 0,
+        "capThisDraw": 0.0,
+        "approvedGross": 0.0,
+        "status": "NONE"
+      }
+    ],
+    "analysis": {
+      "grossThisDraw": 174000.0,
+      "retainageThisDraw": 17400.0,
+      "netDisbursement": 156600.0,
+      "cumulativeGrossAfter": 311000.0,
+      "loanAmount": 1050000.0,
+      "revisedBudgetTotal": 1050000.0,
+      "inBalance": true,
+      "outOfBalance": 0.0,
+      "contingencyReallocation": 0.0,
+      "equityDepositRequired": 0.0,
+      "equityFundedPortion": 0.0,
+      "loanFundedNet": 156600.0,
+      "payeeInstructionId": "PI-BRC-01"
+    },
+    "paperworkRoute": "complete",
+    "riskTier": "auto",
+    "interruptFired": false,
+    "rawToolCalls": {
+      "servicing.post_draw": 2,
+      "servicing.disburse_wire": 2,
+      "inbox.notify_borrower": 2
+    },
+    "replayedResponses": {
+      "servicing.post_draw": 1,
+      "servicing.disburse_wire": 1,
+      "inbox.notify_borrower": 1
+    },
+    "sideEffects": {
+      "drawPostings": 1,
+      "wires": 1,
+      "wireTotal": 156600.0,
+      "borrowerNotices": 1,
+      "slackNotices": 1
+    },
+    "checkpointResume": {
+      "resumedAtNode": "notify",
+      "nodesNotReExecuted": [
+        "ingest",
+        "sanitize_extract",
+        "enrich",
+        "paperwork_route",
+        "draft_draw",
+        "validate_draw",
+        "register_draw_state",
+        "commit_draw"
+      ]
+    },
+    "finalStatus": "FUNDED_AUTO"
+  },
+  "runtime": {
+    "checkpointer": "SqliteSaver or PostgresSaver",
+    "mcpClientTimeoutMs": {
+      "production": 5000,
+      "test": 300
+    },
+    "nodeRetryPolicy": {
+      "maxAttempts": 3,
+      "initialIntervalMs": 200,
+      "backoffFactor": 2,
+      "retryOn": "McpTimeoutError | McpUnavailableError"
+    },
+    "serversSurviveCrash": true,
+    "idempotencyKey": "sha256(drawId | payeeInstructionId | netDisbursement)",
+    "commitOrder": {
+      "commit_draw": [
+        "servicing.post_draw",
+        "servicing.disburse_wire"
+      ],
+      "notify": [
+        "inbox.notify_borrower"
+      ],
+      "finalize": [
+        "inbox.post_slack_notice"
+      ]
+    }
+  }
+}

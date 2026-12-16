@@ -26,7 +26,7 @@ The fields come from `state.ts` in the lesson. The last column is **measured**: 
 | Field | How it updates | Nodes that changed it |
 |---|---|---|
 | `caseId` | replaces | the run input |
-| `shipmentId` | replaces | `ingest` |
+| `shipmentId` | replaces | the run input (`lib/resolve.ts` looked it up in the shipment ledger from the email's subject; `ingest` checks it arrived) |
 | `lot` | replaces | `ingest` |
 | `sku` | replaces | `ingest` |
 | `units` | replaces | `ingest` |
@@ -43,6 +43,7 @@ The fields come from `state.ts` in the lesson. The last column is **measured**: 
 | `budgetHours` | replaces | `enrich` |
 | `unitValue` | replaces | `enrich` |
 | `calibration` | replaces | `enrich` |
+| `references` | replaces | `retrieve_references` |
 | `draft` | replaces | `draft_analysis` |
 | `attempt` | replaces | `draft_analysis` |
 | `analysis` | replaces | `validate_analysis` |
@@ -51,12 +52,13 @@ The fields come from `state.ts` in the lesson. The last column is **measured**: 
 | `claimPlan` | replaces | `prepare_claim` |
 | `riskTier` | replaces | `route_disposition` |
 | `tierReasons` | replaces | `route_disposition` |
+| `reasonSources` | replaces | `route_disposition` (the clause behind each reason; explanation only) |
 | `holdId` | replaces | `build_packet` |
 | `packet` | replaces | `build_packet` |
 | `decision` | replaces | human_gate (after the Qualified Person answers) |
 | `securityFlags` | appends (reducer) | sanitize (only when it finds something) |
 | `status` | replaces | `build_packet`, `commit_disposition`, `await_lab`, `reject_hold` |
-| `log` | appends (reducer) | `ingest`, `sanitize`, `extract`, `enrich`, `draft_analysis`, `validate_analysis`, `liability_route`, `prepare_claim`, `route_disposition`, `register_excursion_state`, `build_packet`, `commit_disposition`, `notify`, `finalize`, `await_lab`, `reject_hold`, `human_gate` |
+| `log` | appends (reducer) | `ingest`, `sanitize`, `extract`, `enrich`, `retrieve_references`, `draft_analysis`, `validate_analysis`, `liability_route`, `prepare_claim`, `route_disposition`, `register_excursion_state`, `build_packet`, `commit_disposition`, `notify`, `finalize`, `await_lab`, `reject_hold`, `human_gate` |
 
 Two things to notice:
 

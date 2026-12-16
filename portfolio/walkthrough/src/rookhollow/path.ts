@@ -6,7 +6,7 @@ const { customer, service, alert, pods, releases, bad, good, runbook, approver }
 
 export const PATH: Step[] = [
   { proof: "alert", node: "__start__", frames: 60, who: "monitor", say: "Left: the graph. Right: the code that builds it. Follow case 3.",
-    what: `The monitor at ${customer} sees payments failing and raises the alert ${alert}.`, why: "An alert is text from outside. Nothing in it is believed yet.",
+    what: `The worker calls the graph with the case's name, saved under the run id run-1001, the same run the queue just handed it. The alert ${alert} from ${customer} is still only text from outside.`, why: "The graph begins knowing almost nothing. It has to ask for the alert and read it, and nothing in it is believed yet.",
     out: "Nothing yet. The run starts with only the case's name." },
   { proof: "context", node: "load_context", frames: 60, who: "agent", say: "Read the alert, the log, and ask the cluster what is running.",
     what: `Reads the alert and the log, then asks the cluster for its ${pods} pods and ${releases} releases. Both reads go through the gateway.`,

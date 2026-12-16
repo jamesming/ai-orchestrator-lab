@@ -1,0 +1,302 @@
+{
+  "caseId": "case-01-clean-auto",
+  "description": "Draw 3 on a $1,180,000 fourplex loan. Every line is within the inspector's percent complete, waivers are on file, title is clear. Net $172,530.00 is under the $250,000 delegation, so the wire goes out under DP-TBT-2026.",
+  "input": {
+    "threadId": "tbt-thread-0001",
+    "loanId": "CL-6101",
+    "drawId": "CL-6101-D3",
+    "drawNumber": 3,
+    "borrower": "Orchard Row Partners LLC",
+    "loanAmount": 1180000.0,
+    "emailFile": "email.txt",
+    "attachments": [
+      "pay-application.pdf.txt",
+      "lien-waivers.pdf.txt"
+    ],
+    "inspectionReport": {
+      "vendor": "Haskwell Inspection Services",
+      "lines": {
+        "SITE": 100,
+        "FOUND": 100,
+        "FRAME": 85,
+        "ROOF": 60,
+        "MEP": 15,
+        "DRY": 0,
+        "FIN": 0,
+        "CONT": 0
+      }
+    },
+    "titleDatedown": "CLEAR"
+  },
+  "faults": [],
+  "mockLlm": {
+    "extract": {
+      "drawNumber": 3,
+      "changeOrders": [],
+      "claimsPayeeChange": false,
+      "requestedAction": "fund draw"
+    },
+    "draftDraw": [
+      {
+        "attempt": 1,
+        "lines": [
+          {
+            "code": "SITE",
+            "name": "Site work",
+            "sub": "Yarrow Excavating",
+            "budget": 95000.0,
+            "revisedBudget": 95000.0,
+            "priorGross": 95000.0,
+            "requested": 0.0,
+            "inspectorPct": 100,
+            "capThisDraw": 0.0,
+            "approvedGross": 0.0,
+            "status": "NONE"
+          },
+          {
+            "code": "FOUND",
+            "name": "Foundation",
+            "sub": "Ironvale Concrete",
+            "budget": 140000.0,
+            "revisedBudget": 140000.0,
+            "priorGross": 140000.0,
+            "requested": 0.0,
+            "inspectorPct": 100,
+            "capThisDraw": 0.0,
+            "approvedGross": 0.0,
+            "status": "NONE"
+          },
+          {
+            "code": "FRAME",
+            "name": "Framing",
+            "sub": "Cedarline Framing",
+            "budget": 260000.0,
+            "revisedBudget": 260000.0,
+            "priorGross": 104000.0,
+            "requested": 117000.0,
+            "inspectorPct": 85,
+            "capThisDraw": 117000.0,
+            "approvedGross": 117000.0,
+            "status": "FUNDED"
+          },
+          {
+            "code": "ROOF",
+            "name": "Roofing",
+            "sub": "Kettlebrook Roofing",
+            "budget": 72000.0,
+            "revisedBudget": 72000.0,
+            "priorGross": 0.0,
+            "requested": 43200.0,
+            "inspectorPct": 60,
+            "capThisDraw": 43200.0,
+            "approvedGross": 43200.0,
+            "status": "FUNDED"
+          },
+          {
+            "code": "MEP",
+            "name": "Mechanical, electrical, plumbing",
+            "sub": "Larchmont Electric & Mechanical",
+            "budget": 210000.0,
+            "revisedBudget": 210000.0,
+            "priorGross": 0.0,
+            "requested": 31500.0,
+            "inspectorPct": 15,
+            "capThisDraw": 31500.0,
+            "approvedGross": 31500.0,
+            "status": "FUNDED"
+          },
+          {
+            "code": "DRY",
+            "name": "Drywall",
+            "sub": "Pale Birch Drywall",
+            "budget": 88000.0,
+            "revisedBudget": 88000.0,
+            "priorGross": 0.0,
+            "requested": 0.0,
+            "inspectorPct": 0,
+            "capThisDraw": 0.0,
+            "approvedGross": 0.0,
+            "status": "NONE"
+          },
+          {
+            "code": "FIN",
+            "name": "Finishes",
+            "sub": "Sorrel Finish Carpentry",
+            "budget": 225000.0,
+            "revisedBudget": 225000.0,
+            "priorGross": 0.0,
+            "requested": 0.0,
+            "inspectorPct": 0,
+            "capThisDraw": 0.0,
+            "approvedGross": 0.0,
+            "status": "NONE"
+          },
+          {
+            "code": "CONT",
+            "name": "Contingency",
+            "sub": null,
+            "budget": 90000.0,
+            "revisedBudget": 90000.0,
+            "priorGross": 0.0,
+            "requested": 0.0,
+            "inspectorPct": 0,
+            "capThisDraw": 0.0,
+            "approvedGross": 0.0,
+            "status": "NONE"
+          }
+        ],
+        "grossThisDraw": 191700.0,
+        "retainageThisDraw": 19170.0,
+        "netDisbursement": 172530.0,
+        "cumulativeGrossAfter": 530700.0,
+        "loanAmount": 1180000.0,
+        "revisedBudgetTotal": 1180000.0,
+        "inBalance": true,
+        "outOfBalance": 0.0,
+        "contingencyReallocation": 0.0,
+        "equityDepositRequired": 0.0,
+        "equityFundedPortion": 0.0,
+        "loanFundedNet": 172530.0,
+        "payeeInstructionId": "PI-BRC-01"
+      }
+    ]
+  },
+  "expected": {
+    "lines": [
+      {
+        "code": "SITE",
+        "name": "Site work",
+        "sub": "Yarrow Excavating",
+        "budget": 95000.0,
+        "revisedBudget": 95000.0,
+        "priorGross": 95000.0,
+        "requested": 0.0,
+        "inspectorPct": 100,
+        "capThisDraw": 0.0,
+        "approvedGross": 0.0,
+        "status": "NONE"
+      },
+      {
+        "code": "FOUND",
+        "name": "Foundation",
+        "sub": "Ironvale Concrete",
+        "budget": 140000.0,
+        "revisedBudget": 140000.0,
+        "priorGross": 140000.0,
+        "requested": 0.0,
+        "inspectorPct": 100,
+        "capThisDraw": 0.0,
+        "approvedGross": 0.0,
+        "status": "NONE"
+      },
+      {
+        "code": "FRAME",
+        "name": "Framing",
+        "sub": "Cedarline Framing",
+        "budget": 260000.0,
+        "revisedBudget": 260000.0,
+        "priorGross": 104000.0,
+        "requested": 117000.0,
+        "inspectorPct": 85,
+        "capThisDraw": 117000.0,
+        "approvedGross": 117000.0,
+        "status": "FUNDED"
+      },
+      {
+        "code": "ROOF",
+        "name": "Roofing",
+        "sub": "Kettlebrook Roofing",
+        "budget": 72000.0,
+        "revisedBudget": 72000.0,
+        "priorGross": 0.0,
+        "requested": 43200.0,
+        "inspectorPct": 60,
+        "capThisDraw": 43200.0,
+        "approvedGross": 43200.0,
+        "status": "FUNDED"
+      },
+      {
+        "code": "MEP",
+        "name": "Mechanical, electrical, plumbing",
+        "sub": "Larchmont Electric & Mechanical",
+        "budget": 210000.0,
+        "revisedBudget": 210000.0,
+        "priorGross": 0.0,
+        "requested": 31500.0,
+        "inspectorPct": 15,
+        "capThisDraw": 31500.0,
+        "approvedGross": 31500.0,
+        "status": "FUNDED"
+      },
+      {
+        "code": "DRY",
+        "name": "Drywall",
+        "sub": "Pale Birch Drywall",
+        "budget": 88000.0,
+        "revisedBudget": 88000.0,
+        "priorGross": 0.0,
+        "requested": 0.0,
+        "inspectorPct": 0,
+        "capThisDraw": 0.0,
+        "approvedGross": 0.0,
+        "status": "NONE"
+      },
+      {
+        "code": "FIN",
+        "name": "Finishes",
+        "sub": "Sorrel Finish Carpentry",
+        "budget": 225000.0,
+        "revisedBudget": 225000.0,
+        "priorGross": 0.0,
+        "requested": 0.0,
+        "inspectorPct": 0,
+        "capThisDraw": 0.0,
+        "approvedGross": 0.0,
+        "status": "NONE"
+      },
+      {
+        "code": "CONT",
+        "name": "Contingency",
+        "sub": null,
+        "budget": 90000.0,
+        "revisedBudget": 90000.0,
+        "priorGross": 0.0,
+        "requested": 0.0,
+        "inspectorPct": 0,
+        "capThisDraw": 0.0,
+        "approvedGross": 0.0,
+        "status": "NONE"
+      }
+    ],
+    "analysis": {
+      "grossThisDraw": 191700.0,
+      "retainageThisDraw": 19170.0,
+      "netDisbursement": 172530.0,
+      "cumulativeGrossAfter": 530700.0,
+      "loanAmount": 1180000.0,
+      "revisedBudgetTotal": 1180000.0,
+      "inBalance": true,
+      "outOfBalance": 0.0,
+      "contingencyReallocation": 0.0,
+      "equityDepositRequired": 0.0,
+      "equityFundedPortion": 0.0,
+      "loanFundedNet": 172530.0,
+      "payeeInstructionId": "PI-BRC-01"
+    },
+    "paperworkRoute": "complete",
+    "validatorPasses": 1,
+    "revisions": 0,
+    "riskTier": "auto",
+    "tierReasons": [],
+    "interruptFired": false,
+    "toolCalls": {
+      "servicing.register_draw_state": 1,
+      "diligence.order_title_datedown": 1,
+      "servicing.post_draw": 1,
+      "servicing.disburse_wire": 1,
+      "inbox.notify_borrower": 1,
+      "inbox.post_slack_notice": 1
+    },
+    "finalStatus": "FUNDED_AUTO"
+  }
+}

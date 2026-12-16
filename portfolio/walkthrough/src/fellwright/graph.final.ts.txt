@@ -5,6 +5,7 @@ import { ingest } from "./nodes/ingest.js";
 import { sanitize } from "./nodes/sanitize.js";
 import { extract } from "./nodes/extract.js";
 import { enrich } from "./nodes/enrich.js";
+import { retrieveGuidelines } from "./nodes/retrieve.js";
 import { draftInvoice } from "./nodes/draft.js";
 import { validateInvoice, afterValidate } from "./nodes/validate.js";
 import { budgetRoute, afterBudget, draftBudgetRequest } from "./nodes/budget.js";
@@ -19,6 +20,7 @@ export function buildGraph(checkpointer?: BaseCheckpointSaver) {
     .addNode("sanitize", sanitize)
     .addNode("extract", extract)
     .addNode("enrich", enrich)
+    .addNode("retrieve_guidelines", retrieveGuidelines)
     .addNode("draft_invoice", draftInvoice)
     .addNode("validate_invoice", validateInvoice)
     .addNode("budget_route", budgetRoute)
@@ -35,7 +37,8 @@ export function buildGraph(checkpointer?: BaseCheckpointSaver) {
     .addEdge("ingest", "sanitize")
     .addEdge("sanitize", "extract")
     .addEdge("extract", "enrich")
-    .addEdge("enrich", "draft_invoice")
+    .addEdge("enrich", "retrieve_guidelines")
+    .addEdge("retrieve_guidelines", "draft_invoice")
     .addEdge("draft_invoice", "validate_invoice")
     .addConditionalEdges("validate_invoice", afterValidate, ["draft_invoice", "budget_route"])
     .addConditionalEdges("budget_route", afterBudget, ["draft_budget_request", "route_submission"])

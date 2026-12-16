@@ -1,0 +1,6 @@
+{
+  "node_version": "20",
+  "dependencies": ["."],
+  "graphs": { "fellwright": "./src/fellwright/serve.ts:graph" },
+  "auth": { "path": "./src/fellwright/auth.ts:auth" }
+}

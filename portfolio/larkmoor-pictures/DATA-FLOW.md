@@ -427,6 +427,8 @@ Paper: Larkmoor standard SVOD license schedule under the master agreement, no ch
 }
 ```
 
+`input.licenseeId` is a check only. A run finds the licensee by lookup (`src/larkmoor/lib/resolve.ts` reads `NHP-2611` from the subject of the [`inbox/`](fixtures/inbox/case-01-clean-auto/message.eml) message and looks `LIC-NHP` up in the `licensees` table). A test fails if the lookup and this field disagree.
+
 **`case.json` → `expected`** (first part)
 
 ```json

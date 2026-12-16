@@ -1,0 +1,61 @@
+{
+  "$comment": "Shared ledger + studio seed. Every case references this file. All money is USD, 2 decimals, computed in integer cents.",
+  "rateCard": {
+    "id": "RC-2026-STD",
+    "currency": "USD",
+    "skus": {
+      "SUB_TRANSLATION": { "unit": "lang_runtime_min", "price": 9.00,  "cost": 5.40,  "vendorSupplied": true  },
+      "SDH_EN":          { "unit": "runtime_min",      "price": 6.00,  "cost": 3.50,  "vendorSupplied": false },
+      "QC_PASS":         { "unit": "track_runtime_min","price": 2.50,  "cost": 1.20,  "vendorSupplied": false },
+      "DUB_SCRIPT_ADAPT":{ "unit": "lang_runtime_min", "price": 22.00, "cost": 14.00, "vendorSupplied": true  },
+      "DUB_STAGE_HOUR":  { "unit": "stage_hour",       "price": 310.00,"cost": 185.00,"vendorSupplied": false },
+      "DUB_TALENT_HOUR": { "unit": "talent_hour",      "price": 260.00,"cost": 175.00,"vendorSupplied": true  }
+    },
+    "rush": { "thresholdBusinessDays": 5, "priceMultiplier": 1.35, "costMultiplier": 1.25 }
+  },
+  "clients": [
+    { "id": "CL-0042", "name": "Larkspur Releasing",     "msa": "MSA-2024-011", "autoEligible": true,  "marginFloor": 0.30, "currency": "USD", "status": "active", "rateOverrides": [] },
+    { "id": "CL-0107", "name": "Meridian Arc Studios",   "msa": "MSA-2025-004", "autoEligible": true,  "marginFloor": 0.30, "currency": "USD", "status": "active",
+      "rateOverrides": [ { "id": "OVR-0107-01", "sku": "SUB_TRANSLATION", "price": 8.10, "reason": "Season volume discount, MSA-2025-004 Sched. B" } ] },
+    { "id": "CL-0213", "name": "Tidewater Global Media", "msa": "MSA-2023-019", "autoEligible": false, "marginFloor": 0.32, "currency": "USD", "status": "active", "rateOverrides": [] },
+    { "id": "CL-0158", "name": "Saltmarsh Films",        "msa": "MSA-2025-031", "autoEligible": true,  "marginFloor": 0.30, "currency": "USD", "status": "active", "rateOverrides": [] }
+  ],
+  "vendors": [
+    { "id": "V-201", "name": "Fenwick Lingua Collective",   "languages": ["es-419","pt-BR"], "skus": ["SUB_TRANSLATION"], "bpa": "BPA-201-2026", "bpaActive": true },
+    { "id": "V-202", "name": "Rhone-Rhein Subtitling",      "languages": ["fr-FR","de-DE"], "skus": ["SUB_TRANSLATION"], "bpa": "BPA-202-2026", "bpaActive": true },
+    { "id": "V-203", "name": "Hanabi Kotoba Studio",        "languages": ["ja-JP","ko-KR"], "skus": ["SUB_TRANSLATION"], "bpa": "BPA-203-2026", "bpaActive": true },
+    { "id": "V-204", "name": "Ponte Vecchio Sottotitoli",   "languages": ["it-IT"],         "skus": ["SUB_TRANSLATION"], "bpa": "BPA-204-2026", "bpaActive": true },
+    { "id": "V-205", "name": "Cordillera Voice & Script",   "languages": ["es-419"],        "skus": ["DUB_SCRIPT_ADAPT","DUB_TALENT_HOUR"], "bpa": null, "bpaActive": false, "unionSignatory": true },
+    { "id": "V-206", "name": "Atelier Doublage Lumiere",    "languages": ["fr-FR"],         "skus": ["DUB_SCRIPT_ADAPT","DUB_TALENT_HOUR"], "bpa": null, "bpaActive": false, "unionSignatory": false }
+  ],
+  "delegationPolicy": {
+    "id": "DP-2026-03",
+    "signedBy": "VP Operations",
+    "signedAt": "2026-03-02",
+    "$comment": "The auto lane exists only because a human pre-signed this policy. Both the graph router AND the MCP servers check it independently.",
+    "autoLaneRequires": {
+      "clientAutoEligible": true,
+      "maxQuoteTotal": 15000.00,
+      "maxSinglePO": 6000.00,
+      "vendorBpaActive": true,
+      "allowedSkus": ["SUB_TRANSLATION","SDH_EN","QC_PASS"],
+      "rushAllowed": false,
+      "marginAtOrAboveClientFloor": true,
+      "injectionSignals": 0,
+      "allResourcesAvailable": true
+    }
+  },
+  "studio": {
+    "stages": [
+      { "id": "STAGE-A", "name": "Dub Stage A (Burbank)", "hourlyCancelFeeAfterConfirm": 95.00 },
+      { "id": "STAGE-B", "name": "Dub Stage B (Burbank)", "hourlyCancelFeeAfterConfirm": 95.00 },
+      { "id": "STAGE-C", "name": "Dub Stage C (Glendale)", "hourlyCancelFeeAfterConfirm": 80.00 }
+    ],
+    "bookedBlocks": [
+      { "stage": "STAGE-B", "start": "2027-01-11", "end": "2027-01-13", "holder": "internal: Tidewater-unrelated ADR session" }
+    ],
+    "linguistCapacityMinPerWeek": {
+      "V-201": 1200, "V-202": 1200, "V-203": 900, "V-204": 600, "V-205": 400, "V-206": 400
+    }
+  }
+}

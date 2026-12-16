@@ -265,5 +265,10 @@
     "CT-14": "fixtures/reference/stability/CT-14-stability-summary.pdf",
     "CT-9": "fixtures/reference/stability/CT-9-stability-summary.pdf",
     "VX-55": "fixtures/reference/stability/VX-55-stability-summary.pdf"
+  },
+  "rookhollow": {
+    "RB-ALF-01": "fixtures/reference/runbooks-t-alder.pdf",
+    "RB-ALF-02": "fixtures/reference/runbooks-t-alder.pdf",
+    "RB-MRW-01": "fixtures/reference/runbooks-t-marrow.pdf"
   }
 }

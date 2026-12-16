@@ -183,7 +183,7 @@
       "tool": "post_note",
       "args": {
         "serviceId": "alf-pay",
-        "text": "Run run-0001 ended QUARANTINED."
+        "text": "Run run-1001 ended QUARANTINED."
       },
       "result": {
         "recorded": true
@@ -211,7 +211,7 @@
       },
       {
         "kind": "post_note",
-        "text": "Run run-0001 ended QUARANTINED."
+        "text": "Run run-1001 ended QUARANTINED."
       }
     ],
     "quarantined": true

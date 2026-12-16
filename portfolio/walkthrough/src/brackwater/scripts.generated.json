@@ -75,6 +75,32 @@
       }
     ]
   },
+  "retrieve_references": {
+    "file": "src/brackwater/nodes/retrieve.ts",
+    "note": "",
+    "fn": "retrieveReferences",
+    "uses": [
+      {
+        "path": "src/brackwater/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/brackwater/lib/references.ts",
+        "names": [
+          "TOPICS",
+          "Passage"
+        ]
+      },
+      {
+        "path": "src/brackwater/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
   "place_tentative_slot": {
     "file": "src/brackwater/nodes/inspection.ts",
     "note": "",

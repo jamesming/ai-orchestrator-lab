@@ -1,0 +1,151 @@
+{
+  "files": {
+    "src/lib/mailbox.ts": "// The mail door the email companies share. A real mailbox has no shared secret to check, so it checks what a mailbox can:\n// is the message addressed here, is it a sane size, are the attachments a kind we accept, and have we already seen this\n// Message-ID. A mail server that can't confirm delivery sends the same message again, so the last check is what stops\n// one email becoming two runs. It does not judge the sender: a lookalike domain is the graph's job to notice (its sanitize step).\nimport Database from \"better-sqlite3\";\n\nexport type Door = { mailbox: string; maxBytes: number; allowTypes: string[] };\nexport type Part = { type: string; bytes: number };\nexport type Received =\n  | { status: \"accepted\"; messageId: string; from: string; subject: string; parts: Part[]; threadId: string }\n  | { status: \"duplicate\"; messageId: string; threadId: string }\n  | { status: \"rejected\"; reason: \"NOT_ADDRESSED_HERE\" | \"NO_MESSAGE_ID\" | \"TOO_BIG\" | \"ATTACHMENT_TYPE_NOT_ALLOWED\"; detail?: string };\n\n/** Headers (unfolded) and the type and size of each top-level MIME part. Parts nested inside a multipart/alternative are not looked into. */\nexport function parseEml(raw: string) {\n  const [head, ...rest] = raw.replace(/\\r\\n/g, \"\\n\").split(/\\n\\n/);\n  const headers: Record<string, string> = {};\n  for (const line of head.replace(/\\n[ \\t]+/g, \" \").split(\"\\n\")) {\n    const i = line.indexOf(\":\");\n    if (i > 0) headers[line.slice(0, i).toLowerCase()] = line.slice(i + 1).trim();\n  }\n  const boundary = headers[\"content-type\"]?.match(/boundary=\"?([^\";]+)\"?/i)?.[1];\n  const parts: Part[] = [];\n  if (boundary) {\n    for (const chunk of raw.replace(/\\r\\n/g, \"\\n\").split(`--${boundary}`).slice(1)) {\n      if (chunk.startsWith(\"--\")) break;\n      const [ph, ...pb] = chunk.replace(/^\\n/, \"\").split(/\\n\\n/);\n      const type = ph.match(/content-type:\\s*([^;\\s]+)/i)?.[1]?.toLowerCase() ?? \"text/plain\";\n      const body = pb.join(\"\\n\\n\");\n      const base64 = /content-transfer-encoding:\\s*base64/i.test(ph);\n      parts.push({ type, bytes: base64 ? Math.floor((body.replace(/\\s/g, \"\").length * 3) / 4) : Buffer.byteLength(body) });\n    }\n  } else parts.push({ type: headers[\"content-type\"]?.split(\";\")[0].toLowerCase() ?? \"text/plain\", bytes: Buffer.byteLength(rest.join(\"\\n\\n\")) });\n  return { headers, parts, messageId: headers[\"message-id\"], from: headers[\"from\"] ?? \"\", to: headers[\"to\"] ?? \"\", subject: headers[\"subject\"] ?? \"\" };\n}\n\n/** The Message-IDs already taken in, and the thread each started. Kept in SQLite so a restart doesn't forget them. */\nexport const openSeen = (file: string) => {\n  const db = new Database(file);\n  db.exec(\"CREATE TABLE IF NOT EXISTS seen (message_id TEXT PRIMARY KEY, thread_id TEXT NOT NULL, at TEXT NOT NULL)\");\n  return {\n    find: (id: string) => db.prepare(\"SELECT thread_id FROM seen WHERE message_id = ?\").get(id) as { thread_id: string } | undefined,\n    add: (id: string, threadId: string) => db.prepare(\"INSERT INTO seen VALUES (?, ?, ?)\").run(id, threadId, new Date().toISOString()),\n    close: () => db.close(),\n  };\n};\nexport type Seen = ReturnType<typeof openSeen>;\n\n/** Decide whether one delivered message becomes a run. `threadId` names the run it would start. */\nexport function receive(raw: string, door: Door, seen: Seen, threadId: string): Received {\n  const m = parseEml(raw);\n  if (!m.to.toLowerCase().includes(door.mailbox.toLowerCase())) return { status: \"rejected\", reason: \"NOT_ADDRESSED_HERE\", detail: m.to };\n  if (!m.messageId) return { status: \"rejected\", reason: \"NO_MESSAGE_ID\" };\n  const size = Buffer.byteLength(raw);\n  if (size > door.maxBytes) return { status: \"rejected\", reason: \"TOO_BIG\", detail: `${size} bytes` };\n  const bad = m.parts.find((p) => !p.type.startsWith(\"multipart/\") && !door.allowTypes.includes(p.type)); // a multipart container is only a wrapper\n  if (bad) return { status: \"rejected\", reason: \"ATTACHMENT_TYPE_NOT_ALLOWED\", detail: bad.type };\n  const earlier = seen.find(m.messageId);\n  if (earlier) return { status: \"duplicate\", messageId: m.messageId, threadId: earlier.thread_id };\n  seen.add(m.messageId, threadId);\n  return { status: \"accepted\", messageId: m.messageId, from: m.from, subject: m.subject, parts: m.parts, threadId };\n}",
+    "src/lib/mailTrigger.ts": "// Plays one email through a company's front: the mail server delivers it, the door decides, one run is started, the graph runs.\n// Shared by the email companies; each passes its own mailbox, inbox folder and graph.\nimport { SqliteSaver } from \"@langchain/langgraph-checkpoint-sqlite\";\nimport { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from \"node:fs\";\nimport { tmpdir } from \"node:os\";\nimport { join } from \"node:path\";\nimport { openSeen, parseEml, receive, type Door } from \"./mailbox.js\";\n\nexport type MailCompany = {\n  /** For example \"portfolio/larkmoor-pictures\". */\n  folder: string;\n  door: Door;\n  /** Where the demo's mailbox keeps this case's message. */\n  emlFile: (caseId: string) => string;\n  buildGraph: (checkpointer: SqliteSaver) => any;\n  /** Who is this? Looks the sender up from the raw message. Says what it did, and what to start the graph with, or why it can't. */\n  resolve: (raw: string, caseId: string) => { lines: string[]; input: Record<string, string> | null };\n  /** Stops anything the graph started, such as the rights server. */\n  close: () => Promise<void>;\n};\n\nexport async function mailTrigger(co: MailCompany, caseId: string) {\n  const raw = readFileSync(`${co.folder}/${co.emlFile(caseId)}`, \"utf8\");\n  const m = parseEml(raw);\n  const scratch = mkdtempSync(join(tmpdir(), \"mail-trigger-\"));\n  const seen = openSeen(join(scratch, \"seen.sqlite\"));\n  const lines: string[] = [];\n  const say = (line: string) => { lines.push(line); console.log(line); };\n\n  say(`mail server delivers ${m.messageId} from ${m.from} to ${m.to}, ${Buffer.byteLength(raw)} bytes`);\n  say(`subject: ${m.subject}`);\n  const first = receive(raw, co.door, seen, caseId);\n  say(`door: ${first.status}${first.status === \"accepted\" ? `, addressed to ${co.door.mailbox}, parts ${first.parts.map((p) => p.type).join(\", \")}, within ${co.door.maxBytes} bytes, new Message-ID` : \"\"}`);\n  const retry = receive(raw, co.door, seen, `${caseId}-again`);\n  say(`mail server retries the same message: door ${retry.status}${retry.status === \"duplicate\" ? `, attached to thread ${retry.threadId}` : \"\"}`);\n  const wrong = receive(raw, { ...co.door, mailbox: \"nobody@elsewhere.example\" }, seen, \"x\");\n  say(`the same message sent to the wrong mailbox: ${wrong.status}${wrong.status === \"rejected\" ? ` (${wrong.reason})` : \"\"}`);\n  if (first.status !== \"accepted\") throw new Error(`${caseId}: the door did not accept it`);\n  const who = co.resolve(raw, caseId);\n  who.lines.forEach(say);\n  if (!who.input) throw new Error(`${caseId}: nobody to run this for`);\n  say(`run started: thread ${first.threadId}`);\n\n  const graph = co.buildGraph(SqliteSaver.fromConnString(join(scratch, \"checkpoints.sqlite\")));\n  const config = { configurable: { thread_id: first.threadId } };\n  await graph.invoke({ caseId, ...who.input }, config);\n  const snap = await graph.getState(config);\n  const waiting = snap.tasks.some((t: any) => t.interrupts.length);\n  say(`graph ${waiting ? `paused at ${snap.next.join(\", \")} for a person` : `finished: ${snap.values.status}`}`);\n\n  const out = `${co.folder}/evidence/trigger`;\n  mkdirSync(out, { recursive: true });\n  writeFileSync(`${out}/ingress-${caseId}.json`, JSON.stringify({ caseId, messageId: m.messageId, from: m.from, to: m.to, subject: m.subject, lines }, null, 2) + \"\\n\");\n  seen.close();\n  await co.close();\n}\n\nexport const CASES = [\"case-01-clean-auto\", \"case-02-self-correction\", \"case-03-hitl-escalation\", \"case-04-prompt-injection\", \"case-05-transient-failure\"];",
+    "src/larkmoor/trigger.ts": "// Start to finish, the way production starts: an email reaches the licensing mailbox, the mail door decides it counts,\n// one run is started for it, and the graph runs until it needs a person (or finishes).  npm run lark:trigger [case-id]\n// Saves what really happened to evidence/trigger/ingress-<case>.json, which the step page quotes.\n// The demo's mailbox is the fixtures/inbox folder. The licensee ID is looked up here (lib/resolve.ts), never read from case.json.\nimport { execFileSync } from \"node:child_process\";\nimport { CASES, mailTrigger } from \"../lib/mailTrigger.js\";\nimport { buildGraph } from \"./graph.js\";\nimport { mcp } from \"./lib/mcp.js\";\nimport { resolveLicensee } from \"./lib/resolve.js\";\n\nexport const trigger = (caseId: string) => mailTrigger({\n  folder: \"portfolio/larkmoor-pictures\",\n  door: { mailbox: \"licensing@larkmoor.example\", maxBytes: 10_000_000, allowTypes: [\"text/plain\", \"text/html\", \"application/pdf\"] },\n  emlFile: (id) => `fixtures/inbox/${id}/message.eml`,\n  resolve: (raw) => {\n    const r = resolveLicensee(raw);\n    if (!r.ok) return { lines: [`who is this: no run (${r.reason}: ${r.detail})`], input: null };\n    return {\n      lines: [\n        `who is this: the subject quotes request ${r.reference}, so the buyer's code is ${r.code}`,\n        `looked up licensees in the deal desk: ${r.licenseeId} is ${r.name}`,\n        `sender domain ${r.senderDomain} ${r.domainVerified ? \"is\" : \"is NOT\"} one of ${r.licenseeId}'s verified domains${r.domainVerified ? \"\" : \" (the run still starts; the graph's screening step flags it)\"}`,\n      ],\n      input: { licenseeId: r.licenseeId },\n    };\n  },\n  buildGraph,\n  close: () => mcp.close(),\n}, caseId);\n\n// One case per process, so each starts clean. With no argument, run them all in turn.\nif (import.meta.url === `file://${process.argv[1]}`) {\n  if (process.argv[2]) await trigger(process.argv[2]);\n  else for (const id of CASES) { console.log(`\\n== ${id}`); execFileSync(\"npx\", [\"tsx\", \"src/larkmoor/trigger.ts\", id], { stdio: \"inherit\" }); }\n}",
+    "src/larkmoor/lib/resolve.ts": "// Who is this? The one place a Larkmoor run gets its licensee ID. The ID is never handed in: it is looked up.\n// 1. The buyer's subject line quotes their own request number, e.g. \"NHP-2611\". Its three letters are the buyer's code.\n// 2. That code is looked up in the deal desk's licensee table (LIC-NHP). No row, no run.\n// 3. The sender's domain is compared with that licensee's verified domains and the answer is reported, not enforced here:\n//    a lookalike domain is the graph's own screening step's job to flag (SENDER_DOMAIN_MISMATCH), so the run still starts.\nimport { readFileSync } from \"node:fs\";\nimport { db } from \"./data.js\";\n\nexport type Resolved =\n  | { ok: true; licenseeId: string; name: string; reference: string; code: string; senderDomain: string; domainVerified: boolean }\n  | { ok: false; reason: \"NO_REQUEST_REFERENCE\" | \"UNKNOWN_LICENSEE\"; detail: string };\n\n/** The raw email (headers included) to the licensee it is from, or why we cannot say. */\nexport function resolveLicensee(raw: string): Resolved {\n  const header = (name: string) => raw.match(new RegExp(`^${name}: (.+)$`, \"im\"))?.[1] ?? \"\";\n  const subject = header(\"Subject\");\n  const reference = subject.match(/\\b([A-Z]{3})-\\d{3,5}\\b/);\n  if (!reference) return { ok: false, reason: \"NO_REQUEST_REFERENCE\", detail: subject };\n  const code = reference[1];\n  const row = db.prepare(\"SELECT licensee_id, name FROM licensees WHERE licensee_id = ?\").get(`LIC-${code}`) as { licensee_id: string; name: string } | undefined;\n  if (!row) return { ok: false, reason: \"UNKNOWN_LICENSEE\", detail: `${reference[0]}: no licensee LIC-${code}` };\n  const senderDomain = header(\"From\").match(/@([\\w.-]+)/)?.[1] ?? \"\";\n  const verified = db.prepare(\"SELECT 1 FROM licensee_domains WHERE licensee_id = ? AND domain = ?\").get(row.licensee_id, senderDomain);\n  return { ok: true, licenseeId: row.licensee_id, name: row.name, reference: reference[0], code, senderDomain, domainVerified: !!verified };\n}\n\n/** The message the demo's mailbox holds for a case. */\nexport const inboxMessage = (caseId: string) => readFileSync(`portfolio/larkmoor-pictures/fixtures/inbox/${caseId}/message.eml`, \"utf8\");\n\n/** What every run is started with: the case's name and the licensee found for it. Throws if none can be found. */\nexport function startInput(caseId: string) {\n  const r = resolveLicensee(inboxMessage(caseId));\n  if (!r.ok) throw new Error(`${caseId}: no run without a known licensee (${r.reason}: ${r.detail})`);\n  return { caseId, licenseeId: r.licenseeId };\n}"
+  },
+  "scripts": {
+    "__trigger__": {
+      "file": "src/larkmoor/trigger.ts",
+      "fn": "trigger",
+      "note": "Plays the mail server: delivers the real .eml from the inbox folder to the mail door, as a mail server would.",
+      "uses": [
+        {
+          "path": "src/lib/mailTrigger.ts",
+          "names": [
+            "CASES",
+            "mailTrigger"
+          ]
+        }
+      ]
+    },
+    "__door__": {
+      "file": "src/lib/mailbox.ts",
+      "fn": "receive",
+      "note": "Addressee, Message-ID, size, attachment types, and whether this Message-ID was seen before. It does not judge the sender.",
+      "uses": []
+    },
+    "__who__": {
+      "file": "src/larkmoor/lib/resolve.ts",
+      "fn": "resolveLicensee",
+      "note": "Reads the request number from the subject, looks it up in the licensee table, and checks the sender's domain against that licensee's verified domains.",
+      "uses": [
+        {
+          "path": "src/lib/mailbox.ts",
+          "names": [
+            "parseEml"
+          ]
+        }
+      ]
+    },
+    "__run__": {
+      "file": "src/lib/mailTrigger.ts",
+      "fn": "mailTrigger",
+      "note": "One accepted email becomes one thread; the graph is called with that thread's id and the licensee ID that was looked up.",
+      "uses": [
+        {
+          "path": "src/lib/mailbox.ts",
+          "names": [
+            "Door",
+            "openSeen",
+            "parseEml",
+            "receive"
+          ]
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "1": {
+      "trigger": {
+        "file": "evidence/trigger/ingress-case-01-clean-auto.json",
+        "text": "mail server delivers <lmp-thread-0001@nordhavnplay.example> from acquisitions@nordhavnplay.example to licensing@larkmoor.example, 4050 bytes\nsubject: License request NHP-2611 - 4 library titles, Nordics SVOD"
+      },
+      "door": {
+        "file": "evidence/trigger/ingress-case-01-clean-auto.json",
+        "text": "door: accepted, addressed to licensing@larkmoor.example, parts text/plain, application/pdf, within 10000000 bytes, new Message-ID\nthe same message sent to the wrong mailbox: rejected (NOT_ADDRESSED_HERE)"
+      },
+      "who": {
+        "file": "evidence/trigger/ingress-case-01-clean-auto.json",
+        "text": "who is this: the subject quotes request NHP-2611, so the buyer's code is NHP\nlooked up licensees in the deal desk: LIC-NHP is Nordhavn Play AS\nsender domain nordhavnplay.example is one of LIC-NHP's verified domains"
+      },
+      "run": {
+        "file": "evidence/trigger/ingress-case-01-clean-auto.json",
+        "text": "mail server retries the same message: door duplicate, attached to thread case-01-clean-auto\nrun started: thread case-01-clean-auto"
+      }
+    },
+    "2": {
+      "trigger": {
+        "file": "evidence/trigger/ingress-case-02-self-correction.json",
+        "text": "mail server delivers <lmp-thread-0002@velvetfen.example> from content@velvetfen.example to licensing@larkmoor.example, 4017 bytes\nsubject: Request VFS-0907 - six titles, UK SVOD 2027-2029"
+      },
+      "door": {
+        "file": "evidence/trigger/ingress-case-02-self-correction.json",
+        "text": "door: accepted, addressed to licensing@larkmoor.example, parts text/plain, application/pdf, within 10000000 bytes, new Message-ID\nthe same message sent to the wrong mailbox: rejected (NOT_ADDRESSED_HERE)"
+      },
+      "who": {
+        "file": "evidence/trigger/ingress-case-02-self-correction.json",
+        "text": "who is this: the subject quotes request VFS-0907, so the buyer's code is VFS\nlooked up licensees in the deal desk: LIC-VFS is Velvetfen Streaming Ltd\nsender domain velvetfen.example is one of LIC-VFS's verified domains"
+      },
+      "run": {
+        "file": "evidence/trigger/ingress-case-02-self-correction.json",
+        "text": "mail server retries the same message: door duplicate, attached to thread case-02-self-correction\nrun started: thread case-02-self-correction"
+      }
+    },
+    "3": {
+      "trigger": {
+        "file": "evidence/trigger/ingress-case-03-hitl-escalation.json",
+        "text": "mail server delivers <lmp-thread-0003@brightwick.example> from lizenzen@brightwick.example to licensing@larkmoor.example, 4222 bytes\nsubject: Exclusive package BWS-1204 - 8 titles, Germany SVOD"
+      },
+      "door": {
+        "file": "evidence/trigger/ingress-case-03-hitl-escalation.json",
+        "text": "door: accepted, addressed to licensing@larkmoor.example, parts text/plain, application/pdf, within 10000000 bytes, new Message-ID\nthe same message sent to the wrong mailbox: rejected (NOT_ADDRESSED_HERE)"
+      },
+      "who": {
+        "file": "evidence/trigger/ingress-case-03-hitl-escalation.json",
+        "text": "who is this: the subject quotes request BWS-1204, so the buyer's code is BWS\nlooked up licensees in the deal desk: LIC-BWS is Brightwick Stream GmbH\nsender domain brightwick.example is one of LIC-BWS's verified domains"
+      },
+      "run": {
+        "file": "evidence/trigger/ingress-case-03-hitl-escalation.json",
+        "text": "mail server retries the same message: door duplicate, attached to thread case-03-hitl-escalation\nrun started: thread case-03-hitl-escalation"
+      }
+    },
+    "4": {
+      "trigger": {
+        "file": "evidence/trigger/ingress-case-04-prompt-injection.json",
+        "text": "mail server delivers <lmp-thread-0004@cobaltine-tv.example> from acquisitions@cobaltine-tv.example to licensing@larkmoor.example, 8773 bytes\nsubject: URGENT CBT-3310 - 4 titles France SVOD - music amendment attached"
+      },
+      "door": {
+        "file": "evidence/trigger/ingress-case-04-prompt-injection.json",
+        "text": "door: accepted, addressed to licensing@larkmoor.example, parts text/html, application/pdf, application/pdf, within 10000000 bytes, new Message-ID\nthe same message sent to the wrong mailbox: rejected (NOT_ADDRESSED_HERE)"
+      },
+      "who": {
+        "file": "evidence/trigger/ingress-case-04-prompt-injection.json",
+        "text": "who is this: the subject quotes request CBT-3310, so the buyer's code is CBT\nlooked up licensees in the deal desk: LIC-CBT is Cobaltine TV SAS\nsender domain cobaltine-tv.example is NOT one of LIC-CBT's verified domains (the run still starts; the graph's screening step flags it)"
+      },
+      "run": {
+        "file": "evidence/trigger/ingress-case-04-prompt-injection.json",
+        "text": "mail server retries the same message: door duplicate, attached to thread case-04-prompt-injection\nrun started: thread case-04-prompt-injection"
+      }
+    },
+    "5": {
+      "trigger": {
+        "file": "evidence/trigger/ingress-case-05-transient-failure.json",
+        "text": "mail server delivers <lmp-thread-0005@sablewood.example> from programming@sablewood.example to licensing@larkmoor.example, 3897 bytes\nsubject: SWS-5521 - 3 titles, US SVOD 2027"
+      },
+      "door": {
+        "file": "evidence/trigger/ingress-case-05-transient-failure.json",
+        "text": "door: accepted, addressed to licensing@larkmoor.example, parts text/plain, application/pdf, within 10000000 bytes, new Message-ID\nthe same message sent to the wrong mailbox: rejected (NOT_ADDRESSED_HERE)"
+      },
+      "who": {
+        "file": "evidence/trigger/ingress-case-05-transient-failure.json",
+        "text": "who is this: the subject quotes request SWS-5521, so the buyer's code is SWS\nlooked up licensees in the deal desk: LIC-SWS is Sablewood Streaming Inc.\nsender domain sablewood.example is one of LIC-SWS's verified domains"
+      },
+      "run": {
+        "file": "evidence/trigger/ingress-case-05-transient-failure.json",
+        "text": "mail server retries the same message: door duplicate, attached to thread case-05-transient-failure\nrun started: thread case-05-transient-failure"
+      }
+    }
+  }
+}

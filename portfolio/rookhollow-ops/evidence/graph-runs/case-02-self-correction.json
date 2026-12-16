@@ -329,7 +329,7 @@
       "tool": "post_note",
       "args": {
         "serviceId": "alf-pay",
-        "text": "Run run-0001 ended RESOLVED."
+        "text": "Run run-1001 ended RESOLVED."
       },
       "result": {
         "recorded": true
@@ -356,7 +356,7 @@
     "notes": [
       {
         "kind": "post_note",
-        "text": "Run run-0001 ended RESOLVED."
+        "text": "Run run-1001 ended RESOLVED."
       }
     ],
     "quarantined": false

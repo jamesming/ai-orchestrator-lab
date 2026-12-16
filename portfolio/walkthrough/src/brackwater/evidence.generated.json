@@ -1,4 +1,8 @@
 {
+  "clauses": {
+    "file": "fixtures/reference/authority-grant-AG-2026-BRK.pdf",
+    "text": "§A (page 1): A. Risks that may be bound without referral (every rule must hold) Rule Limit Class brewery or cidery Premium at most $25,000.00 TIV per location at most $5,000,000.00 Any single loss, 5 years at most $50,000.00 Total incurred, 5 \n§B (page 1): B. Referral A senior underwriter may approve up to $150,000.00 premium and $10,000,000.00 TIV per location. Above that: carrier referral number required in addition to approval token. For Granite Ferry: /s/ VP Programs For Brackwa"
+  },
   "email": {
     "file": "fixtures/inbox/case-03-hitl-escalation/message.eml",
     "text": "Subject: Copperhollow Distilling - package - bind 1/1 if possible\nvisit was summer 2023. Client wants to bind 1/1 - can you make it work?"

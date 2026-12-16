@@ -1,0 +1,19 @@
+{
+  "caseId": "case-02-self-correction",
+  "messageId": "<ppis-ridgeback-0108@pacificpour.example>",
+  "from": "Marco Ishikawa <marco@pacificpour.example>",
+  "to": "submissions@brackwater-su.example",
+  "subject": "Ridgeback Cider - new business - please bind 1/1",
+  "lines": [
+    "mail server delivers <ppis-ridgeback-0108@pacificpour.example> from Marco Ishikawa <marco@pacificpour.example> to submissions@brackwater-su.example, 6230 bytes",
+    "subject: Ridgeback Cider - new business - please bind 1/1",
+    "door: accepted, addressed to submissions@brackwater-su.example, parts text/plain, application/pdf, application/pdf, within 10000000 bytes, new Message-ID",
+    "mail server retries the same message: door duplicate, attached to thread case-02-self-correction",
+    "the same message sent to the wrong mailbox: rejected (NOT_ADDRESSED_HERE)",
+    "who is this: sender domain pacificpour.example; looked up brokers in the policy-admin system: BRK-19 is Pacific Pour Insurance Services",
+    "received time from the email's Date header: 2026-12-08T21:12:44Z",
+    "submission ID minted by the submission desk's numbering: arrival number 2 this year, so SUB-2026-4102",
+    "run started: thread case-02-self-correction",
+    "graph finished: BOUND_AUTO"
+  ]
+}

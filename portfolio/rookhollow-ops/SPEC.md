@@ -124,6 +124,8 @@ This exists to prove the runtime is reusable. It may not change the queue, gatew
 
 ## 5. Triggers, scheduling and control
 
+**Built versus designed.** The webhook trigger is built: [ingress.ts](../../src/rookhollow/control/ingress.ts) checks the monitor's signature, the shape of the alert and the service, then calls `queue.ingest`. `npm run rook:trigger` runs it start to finish ([trigger.ts](../../src/rookhollow/trigger.ts)): a forged alert gets 401, a genuine one is queued, 198 repeats attach to the one run, and a worker claims it and starts the graph. The cron and event triggers and the 60-second debounce are designed, not built; the dedupe key is.
+
 | Concern | Design |
 |---|---|
 | **Dedupe** | Unique key on tenant, service and alert fingerprint while a run is open |
@@ -179,6 +181,10 @@ Each call names a **task class**, not a model.
 | **Filter** | Tenant and service, **before** ranking |
 | **Search** | Keyword plus embedding search over runbooks and episodes; keep at most 6 results |
 | **Check** | A cited runbook or episode must have been retrieved in this run, or the plan fails with `CITATION_NOT_RETRIEVED` |
+
+---
+
+**Built versus designed.** None of this retrieval is built in the graph yet: `load_context` reads the alert and the cluster through the gateway, and `investigate` uses read tools. The pattern, with a runnable keyword, embedding and hybrid comparison, is in [LEARN-RAG.md](../LEARN-RAG.md) and [rag-lab](../rag-lab/README.md).
 
 ---
 

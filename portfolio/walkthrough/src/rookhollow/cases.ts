@@ -7,7 +7,7 @@ import s5 from "./cases/state-5.generated.json";
 export const LABELS = { 1: "clean", 2: "self-correction", 3: "approval", 4: "prompt injection", 5: "lost reply" };
 
 const usual: Record<string, Words & { who: string }> = {
-  __start__: { who: "monitor", say: "A new alert, a different story.", what: "The monitor raises an alert.", why: "Each case is built to test one thing.", out: "Nothing yet. The run starts with only the case's name.", proof: "question" },
+  __start__: { who: "monitor", say: "The graph is called again, with a different case.", what: "The worker calls the graph with only the case's name.", why: "Each case is built to test one thing.", out: "Nothing yet. The run starts with only the case's name.", proof: "question" },
   load_context: { who: "agent", say: "Read the alert and the log, and ask the cluster what is running.", what: "Reads the alert and the log, and lists the service's pods and releases through the gateway.", why: "This step may only look.", out: "The alert, the log lines, the pods and the releases." },
   sanitize: { who: "agent", say: "Plain code screens the log for orders aimed at the software.", what: "Looks for log lines that read like instructions.", why: "A log line is written by whoever controls the program that wrote it.", out: "A list of security flags, empty when nothing is found." },
   investigate: { who: "agent", say: "The model reads (read tools only).", what: "The model looks things up and says what it found. In this run its replies are a stored recording; with MOCK=0 a real model answers.", why: "Looking is safe, so it may look as long as it needs.", out: "A short list of findings." },

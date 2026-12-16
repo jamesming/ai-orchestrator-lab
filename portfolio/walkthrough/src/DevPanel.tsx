@@ -30,7 +30,7 @@ export function DevTask({ c, step }: { c: Company; step: number }) {
       <p className="job">{d.job}</p>
       <p className="brief">
         {isNode && <>Writes: <code>{names.join(", ") || "only the log"}</code>. </>}
-        {file && <>File: <code>{file}</code>. </>}Open ⤢ for the steps, the data and the AI prompt.
+        {file && <>File: <code>{file}</code>. </>}Open ⤢ for the steps, the data and a prompt for your coding assistant.
       </p>
       <div className="more">
         <h4>What you do</h4>
@@ -62,7 +62,7 @@ export function DevTask({ c, step }: { c: Company; step: number }) {
             {calls.length > 0 && <p>It called: <code>{calls.join(", ")}</code></p>}
           </>
         )}
-        <h4>Prompt to give an AI model <CopyPrompt text={withFiles(c, prompt, files)} /></h4>
+        <h4>Prompt for your coding assistant <CopyPrompt text={withFiles(c, prompt, files)} /></h4>
         {files.length > 0 && <p>Copy prompt also adds the contents of {files.length === 1 ? "this file" : `these ${files.length} files`} under it: <code>{files.join(", ")}</code></p>}
         <pre>{prompt}</pre>
       </div>

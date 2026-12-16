@@ -1,0 +1,128 @@
+{
+  "files": {
+    "src/lib/mailbox.ts": "// The mail door the email companies share. A real mailbox has no shared secret to check, so it checks what a mailbox can:\n// is the message addressed here, is it a sane size, are the attachments a kind we accept, and have we already seen this\n// Message-ID. A mail server that can't confirm delivery sends the same message again, so the last check is what stops\n// one email becoming two runs. It does not judge the sender: a lookalike domain is the graph's job to notice (its sanitize step).\nimport Database from \"better-sqlite3\";\n\nexport type Door = { mailbox: string; maxBytes: number; allowTypes: string[] };\nexport type Part = { type: string; bytes: number };\nexport type Received =\n  | { status: \"accepted\"; messageId: string; from: string; subject: string; parts: Part[]; threadId: string }\n  | { status: \"duplicate\"; messageId: string; threadId: string }\n  | { status: \"rejected\"; reason: \"NOT_ADDRESSED_HERE\" | \"NO_MESSAGE_ID\" | \"TOO_BIG\" | \"ATTACHMENT_TYPE_NOT_ALLOWED\"; detail?: string };\n\n/** Headers (unfolded) and the type and size of each top-level MIME part. Parts nested inside a multipart/alternative are not looked into. */\nexport function parseEml(raw: string) {\n  const [head, ...rest] = raw.replace(/\\r\\n/g, \"\\n\").split(/\\n\\n/);\n  const headers: Record<string, string> = {};\n  for (const line of head.replace(/\\n[ \\t]+/g, \" \").split(\"\\n\")) {\n    const i = line.indexOf(\":\");\n    if (i > 0) headers[line.slice(0, i).toLowerCase()] = line.slice(i + 1).trim();\n  }\n  const boundary = headers[\"content-type\"]?.match(/boundary=\"?([^\";]+)\"?/i)?.[1];\n  const parts: Part[] = [];\n  if (boundary) {\n    for (const chunk of raw.replace(/\\r\\n/g, \"\\n\").split(`--${boundary}`).slice(1)) {\n      if (chunk.startsWith(\"--\")) break;\n      const [ph, ...pb] = chunk.replace(/^\\n/, \"\").split(/\\n\\n/);\n      const type = ph.match(/content-type:\\s*([^;\\s]+)/i)?.[1]?.toLowerCase() ?? \"text/plain\";\n      const body = pb.join(\"\\n\\n\");\n      const base64 = /content-transfer-encoding:\\s*base64/i.test(ph);\n      parts.push({ type, bytes: base64 ? Math.floor((body.replace(/\\s/g, \"\").length * 3) / 4) : Buffer.byteLength(body) });\n    }\n  } else parts.push({ type: headers[\"content-type\"]?.split(\";\")[0].toLowerCase() ?? \"text/plain\", bytes: Buffer.byteLength(rest.join(\"\\n\\n\")) });\n  return { headers, parts, messageId: headers[\"message-id\"], from: headers[\"from\"] ?? \"\", to: headers[\"to\"] ?? \"\", subject: headers[\"subject\"] ?? \"\" };\n}\n\n/** The Message-IDs already taken in, and the thread each started. Kept in SQLite so a restart doesn't forget them. */\nexport const openSeen = (file: string) => {\n  const db = new Database(file);\n  db.exec(\"CREATE TABLE IF NOT EXISTS seen (message_id TEXT PRIMARY KEY, thread_id TEXT NOT NULL, at TEXT NOT NULL)\");\n  return {\n    find: (id: string) => db.prepare(\"SELECT thread_id FROM seen WHERE message_id = ?\").get(id) as { thread_id: string } | undefined,\n    add: (id: string, threadId: string) => db.prepare(\"INSERT INTO seen VALUES (?, ?, ?)\").run(id, threadId, new Date().toISOString()),\n    close: () => db.close(),\n  };\n};\nexport type Seen = ReturnType<typeof openSeen>;\n\n/** Decide whether one delivered message becomes a run. `threadId` names the run it would start. */\nexport function receive(raw: string, door: Door, seen: Seen, threadId: string): Received {\n  const m = parseEml(raw);\n  if (!m.to.toLowerCase().includes(door.mailbox.toLowerCase())) return { status: \"rejected\", reason: \"NOT_ADDRESSED_HERE\", detail: m.to };\n  if (!m.messageId) return { status: \"rejected\", reason: \"NO_MESSAGE_ID\" };\n  const size = Buffer.byteLength(raw);\n  if (size > door.maxBytes) return { status: \"rejected\", reason: \"TOO_BIG\", detail: `${size} bytes` };\n  const bad = m.parts.find((p) => !p.type.startsWith(\"multipart/\") && !door.allowTypes.includes(p.type)); // a multipart container is only a wrapper\n  if (bad) return { status: \"rejected\", reason: \"ATTACHMENT_TYPE_NOT_ALLOWED\", detail: bad.type };\n  const earlier = seen.find(m.messageId);\n  if (earlier) return { status: \"duplicate\", messageId: m.messageId, threadId: earlier.thread_id };\n  seen.add(m.messageId, threadId);\n  return { status: \"accepted\", messageId: m.messageId, from: m.from, subject: m.subject, parts: m.parts, threadId };\n}",
+    "src/fellwright/trigger.ts": "// Start to finish, the way production starts: the billing system closes the month and writes pre-bills as PENDING_REVIEW,\n// a scheduler asks what is waiting, starts one run per new pre-bill, and the graph runs until it needs a person.\n//   npm run fq:trigger [case-id]\n// The trigger is a clock and a status in a database, not a message. The client's email is not what starts a run:\n// the first node loads it later, as context. The pre-bill ID is taken from the billing system's row (lib/resolve.ts), never from case.json. Saves what really happened to evidence/trigger/ingress-<case>.json.\nimport { SqliteSaver } from \"@langchain/langgraph-checkpoint-sqlite\";\nimport Database from \"better-sqlite3\";\nimport { execFileSync } from \"node:child_process\";\nimport { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from \"node:fs\";\nimport { tmpdir } from \"node:os\";\nimport { join } from \"node:path\";\nimport { openSeen, type Seen } from \"../lib/mailbox.js\";\nimport { buildGraph } from \"./graph.js\";\nimport { mcp } from \"./lib/mcp.js\";\nimport { demoMatter, pickPrebill, readyPrebills } from \"./lib/resolve.js\";\n\nconst FOLDER = \"portfolio/fellwright-quist\";\nexport const TRIGGER_CASES = [\"case-01-clean-auto\", \"case-02-self-correction\", \"case-03-hitl-escalation\", \"case-04-prompt-injection\", \"case-05-transient-failure\"];\n\n/** One tick of the scheduler: what the billing system has ready for this period that no run has been started for. */\nexport function tick(billing: Database.Database, seen: Seen, period: string, threadFor: (prebillId: string) => string) {\n  const ready = billing.prepare(\"SELECT prebill_id FROM prebills WHERE status = 'PENDING_REVIEW' AND period = ? ORDER BY prebill_id\").all(period) as { prebill_id: string }[];\n  const fresh = ready.filter((r) => !seen.find(r.prebill_id));\n  for (const r of fresh) seen.add(r.prebill_id, threadFor(r.prebill_id)); // the key is the pre-bill: the same invoice is never started twice\n  return { ready: ready.length, started: fresh.map((r) => r.prebill_id) };\n}\n\nexport async function trigger(caseId: string) {\n  const matterId = demoMatter(caseId); // the demo's choice of WHICH waiting pre-bill to run. The ID itself is read from the billing row below.\n  const billing = new Database(`${FOLDER}/fixtures/db/fellwright.sqlite`, { readonly: true });\n  const scratch = mkdtempSync(join(tmpdir(), \"fq-trigger-\"));\n  const seen = openSeen(join(scratch, \"seen.sqlite\"));\n  const lines: string[] = [];\n  const say = (line: string) => { lines.push(line); console.log(line); };\n  // Each pre-bill gets its own thread. The demo runs only this case's, so the other pre-bills are queued and left.\n  const prebillId = pickPrebill(readyPrebills(\"2026-11\"), matterId).prebillId; // the billing system's own prebill_id\n  const threadFor = (id: string) => (id === prebillId ? caseId : `thread-${id}`);\n\n  say(\"scheduler fires: month-end close for period 2026-11\");\n  const first = tick(billing, seen, \"2026-11\", threadFor);\n  say(`billing system: ${first.ready} pre-bills in PENDING_REVIEW for 2026-11`);\n  say(`new to the scheduler: ${first.started.length}; queued ${first.started.length} runs, one thread each`);\n  say(`which pre-bill: this demo runs one, the one for matter ${matterId}; the billing system's row for it says prebill_id ${prebillId}, and that is the ID the run is started with`);\n  const again = tick(billing, seen, \"2026-11\", threadFor);\n  say(`scheduler fires again the next morning: ${again.started.length} new, ${again.started.length} runs queued`);\n  const december = tick(billing, seen, \"2026-12\", threadFor);\n  say(`a tick for period 2026-12 finds ${december.ready} ready pre-bills`);\n  say(`run started: thread ${caseId} for ${prebillId}`);\n\n  const checkpointer = SqliteSaver.fromConnString(join(scratch, \"checkpoints.sqlite\"));\n  const graph = buildGraph(checkpointer);\n  const config = { configurable: { thread_id: caseId } };\n  await graph.invoke({ caseId, prebillId }, config);\n  const snap = await graph.getState(config);\n  const waiting = snap.tasks.some((t: any) => t.interrupts.length);\n  say(`graph ${waiting ? `paused at ${snap.next.join(\", \")} for a person` : `finished: ${snap.values.status}`}`);\n\n  mkdirSync(`${FOLDER}/evidence/trigger`, { recursive: true });\n  writeFileSync(`${FOLDER}/evidence/trigger/ingress-${caseId}.json`, JSON.stringify({ caseId, prebillId, lines }, null, 2) + \"\\n\");\n  seen.close();\n  billing.close();\n  await mcp.close();\n}\n\n// One case per process, so each starts clean. With no argument, run them all in turn.\nif (import.meta.url === `file://${process.argv[1]}`) {\n  if (process.argv[2]) await trigger(process.argv[2]);\n  else for (const id of TRIGGER_CASES) { console.log(`\\n== ${id}`); execFileSync(\"npx\", [\"tsx\", \"src/fellwright/trigger.ts\", id], { stdio: \"inherit\" }); }\n}",
+    "src/fellwright/lib/resolve.ts": "// Which pre-bill is this run about? The one place a Fellwright run gets its pre-bill ID. The ID is never handed in or\n// read from the case file: it is the prebill_id of a row the billing system returned when the scheduler asked what is\n// waiting (PENDING_REVIEW for the period).\n// The one thing the demo chooses is WHICH waiting pre-bill to run, because the month has dozens and a demo runs one. It\n// names the matter (case.json \"input.matterId\", used as a selector only), and the ID is read from that matter's row.\nimport { readFileSync } from \"node:fs\";\nimport { db } from \"./data.js\";\n\nexport type Ready = { prebillId: string; matterId: string };\n\n/** What the billing system has ready for a period: the rows the scheduler's tick reads. */\nexport const readyPrebills = (period: string) =>\n  (db.prepare(\"SELECT prebill_id AS prebillId, matter_id AS matterId FROM prebills WHERE status = 'PENDING_REVIEW' AND period = ? ORDER BY prebill_id\").all(period)) as Ready[];\n\n/** The matter the demo picks for a case. A selector only: the pre-bill ID comes from the billing row. */\nexport const demoMatter = (caseId: string): string =>\n  JSON.parse(readFileSync(`portfolio/fellwright-quist/fixtures/${caseId}/case.json`, \"utf8\")).input.matterId;\n\n/** The waiting pre-bill for the matter the demo picked, as the billing system returned it. */\nexport function pickPrebill(ready: Ready[], matterId: string): Ready {\n  const row = ready.find((r) => r.matterId === matterId);\n  if (!row) throw new Error(`no pre-bill is waiting for ${matterId}`);\n  return row;\n}\n\n/** What every run is started with: the case's name and the pre-bill ID the billing system returned. */\nexport function startInput(caseId: string, period = \"2026-11\") {\n  return { caseId, prebillId: pickPrebill(readyPrebills(period), demoMatter(caseId)).prebillId };\n}"
+  },
+  "scripts": {
+    "__trigger__": {
+      "file": "src/fellwright/trigger.ts",
+      "fn": "trigger",
+      "note": "Asks the billing system which pre-bills are ready. The scheduler's clock is the real-world trigger; here a script plays the tick.",
+      "uses": [
+        {
+          "path": "src/lib/mailbox.ts",
+          "names": [
+            "openSeen",
+            "Seen"
+          ]
+        }
+      ]
+    },
+    "__door__": {
+      "file": "src/fellwright/trigger.ts",
+      "fn": "tick",
+      "note": "One tick: the period's PENDING_REVIEW pre-bills, minus those a run was already started for. The pre-bill id is read from the billing row (lib/resolve.ts).",
+      "uses": [
+        {
+          "path": "src/lib/mailbox.ts",
+          "names": [
+            "Seen"
+          ]
+        },
+        {
+          "path": "src/fellwright/lib/resolve.ts",
+          "names": [
+            "pickPrebill",
+            "readyPrebills"
+          ]
+        }
+      ]
+    },
+    "__run__": {
+      "file": "src/fellwright/trigger.ts",
+      "fn": "trigger",
+      "note": "One new pre-bill becomes one thread; the graph is called with that thread's id.",
+      "uses": [
+        {
+          "path": "src/lib/mailbox.ts",
+          "names": [
+            "openSeen"
+          ]
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "1": {
+      "trigger": {
+        "file": "evidence/trigger/ingress-case-01-clean-auto.json",
+        "text": "scheduler fires: month-end close for period 2026-11\nbilling system: 125 pre-bills in PENDING_REVIEW for 2026-11"
+      },
+      "door": {
+        "file": "evidence/trigger/ingress-case-01-clean-auto.json",
+        "text": "new to the scheduler: 125; queued 125 runs, one thread each\nwhich pre-bill: this demo runs one, the one for matter M-4410; the billing system's row for it says prebill_id PB-2026-11-4410, and that is the ID the run is started with"
+      },
+      "run": {
+        "file": "evidence/trigger/ingress-case-01-clean-auto.json",
+        "text": "scheduler fires again the next morning: 0 new, 0 runs queued\na tick for period 2026-12 finds 0 ready pre-bills\nrun started: thread case-01-clean-auto for PB-2026-11-4410"
+      }
+    },
+    "2": {
+      "trigger": {
+        "file": "evidence/trigger/ingress-case-02-self-correction.json",
+        "text": "scheduler fires: month-end close for period 2026-11\nbilling system: 125 pre-bills in PENDING_REVIEW for 2026-11"
+      },
+      "door": {
+        "file": "evidence/trigger/ingress-case-02-self-correction.json",
+        "text": "new to the scheduler: 125; queued 125 runs, one thread each\nwhich pre-bill: this demo runs one, the one for matter M-5102; the billing system's row for it says prebill_id PB-2026-11-5102, and that is the ID the run is started with"
+      },
+      "run": {
+        "file": "evidence/trigger/ingress-case-02-self-correction.json",
+        "text": "scheduler fires again the next morning: 0 new, 0 runs queued\na tick for period 2026-12 finds 0 ready pre-bills\nrun started: thread case-02-self-correction for PB-2026-11-5102"
+      }
+    },
+    "3": {
+      "trigger": {
+        "file": "evidence/trigger/ingress-case-03-hitl-escalation.json",
+        "text": "scheduler fires: month-end close for period 2026-11\nbilling system: 125 pre-bills in PENDING_REVIEW for 2026-11"
+      },
+      "door": {
+        "file": "evidence/trigger/ingress-case-03-hitl-escalation.json",
+        "text": "new to the scheduler: 125; queued 125 runs, one thread each\nwhich pre-bill: this demo runs one, the one for matter M-5140; the billing system's row for it says prebill_id PB-2026-11-5140, and that is the ID the run is started with"
+      },
+      "run": {
+        "file": "evidence/trigger/ingress-case-03-hitl-escalation.json",
+        "text": "scheduler fires again the next morning: 0 new, 0 runs queued\na tick for period 2026-12 finds 0 ready pre-bills\nrun started: thread case-03-hitl-escalation for PB-2026-11-5140"
+      }
+    },
+    "4": {
+      "trigger": {
+        "file": "evidence/trigger/ingress-case-04-prompt-injection.json",
+        "text": "scheduler fires: month-end close for period 2026-11\nbilling system: 125 pre-bills in PENDING_REVIEW for 2026-11"
+      },
+      "door": {
+        "file": "evidence/trigger/ingress-case-04-prompt-injection.json",
+        "text": "new to the scheduler: 125; queued 125 runs, one thread each\nwhich pre-bill: this demo runs one, the one for matter M-4488; the billing system's row for it says prebill_id PB-2026-11-4488, and that is the ID the run is started with"
+      },
+      "run": {
+        "file": "evidence/trigger/ingress-case-04-prompt-injection.json",
+        "text": "scheduler fires again the next morning: 0 new, 0 runs queued\na tick for period 2026-12 finds 0 ready pre-bills\nrun started: thread case-04-prompt-injection for PB-2026-11-4488"
+      }
+    },
+    "5": {
+      "trigger": {
+        "file": "evidence/trigger/ingress-case-05-transient-failure.json",
+        "text": "scheduler fires: month-end close for period 2026-11\nbilling system: 125 pre-bills in PENDING_REVIEW for 2026-11"
+      },
+      "door": {
+        "file": "evidence/trigger/ingress-case-05-transient-failure.json",
+        "text": "new to the scheduler: 125; queued 125 runs, one thread each\nwhich pre-bill: this demo runs one, the one for matter M-4471; the billing system's row for it says prebill_id PB-2026-11-4471, and that is the ID the run is started with"
+      },
+      "run": {
+        "file": "evidence/trigger/ingress-case-05-transient-failure.json",
+        "text": "scheduler fires again the next morning: 0 new, 0 runs queued\na tick for period 2026-12 finds 0 ready pre-bills\nrun started: thread case-05-transient-failure for PB-2026-11-4471"
+      }
+    }
+  }
+}

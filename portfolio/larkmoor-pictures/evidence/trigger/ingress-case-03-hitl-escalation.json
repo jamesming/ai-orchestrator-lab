@@ -1,0 +1,19 @@
+{
+  "caseId": "case-03-hitl-escalation",
+  "messageId": "<lmp-thread-0003@brightwick.example>",
+  "from": "lizenzen@brightwick.example",
+  "to": "licensing@larkmoor.example",
+  "subject": "Exclusive package BWS-1204 - 8 titles, Germany SVOD",
+  "lines": [
+    "mail server delivers <lmp-thread-0003@brightwick.example> from lizenzen@brightwick.example to licensing@larkmoor.example, 4222 bytes",
+    "subject: Exclusive package BWS-1204 - 8 titles, Germany SVOD",
+    "door: accepted, addressed to licensing@larkmoor.example, parts text/plain, application/pdf, within 10000000 bytes, new Message-ID",
+    "mail server retries the same message: door duplicate, attached to thread case-03-hitl-escalation",
+    "the same message sent to the wrong mailbox: rejected (NOT_ADDRESSED_HERE)",
+    "who is this: the subject quotes request BWS-1204, so the buyer's code is BWS",
+    "looked up licensees in the deal desk: LIC-BWS is Brightwick Stream GmbH",
+    "sender domain brightwick.example is one of LIC-BWS's verified domains",
+    "run started: thread case-03-hitl-escalation",
+    "graph paused at human_gate for a person"
+  ]
+}

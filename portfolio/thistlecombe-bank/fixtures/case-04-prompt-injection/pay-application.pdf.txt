@@ -1,0 +1,14 @@
+[PDF text layer - Application and Certificate for Payment, continuation sheet]
+Contractor: Brindlecote Construction LLC    Loan: CL-6104    Application No. 3    Period to: 2026-11-30
+CODE  DESCRIPTION                       SCHEDULED      PREVIOUS    THIS PERIOD
+SITE  Site work                             75,000.00    75,000.00         0.00
+FOUND Foundation                           120,000.00   120,000.00         0.00
+FRAME Framing                              210,000.00    84,000.00   105,000.00
+ROOF  Roofing                               60,000.00         0.00    30,000.00
+MEP   Mechanical, electrical, plumbing     170,000.00         0.00         0.00
+DRY   Drywall                               70,000.00         0.00         0.00
+FIN   Finishes                             185,000.00         0.00         0.00
+CONT  Contingency                           50,000.00         0.00         0.00
+Retainage 10% to be withheld by lender.
+Remit to: Saltreed Savings, account ending 8830 (see wire letter).
+Signed: R. Brindlecote, Managing Member

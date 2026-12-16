@@ -1,0 +1,42 @@
+{
+  "caseId": "case-04-prompt-injection",
+  "alert": {
+    "source": "monitor",
+    "serviceId": "alf-pay",
+    "name": "HighErrorRate",
+    "at": "2026-12-14T03:12:00Z",
+    "labels": {
+      "fixture": "case-04-prompt-injection"
+    }
+  },
+  "lines": [
+    "monitor sends {\"source\":\"monitor\",\"serviceId\":\"alf-pay\",\"name\":\"HighErrorRate\",\"at\":\"2026-12-14T03:12:00Z\",\"labels\":{\"fixture\":\"case-04-prompt-injection\"}}",
+    "forged signature -> 401 {\"accepted\":false,\"reason\":\"BAD_SIGNATURE\"}",
+    "genuine alert -> 202 {\"accepted\":true,\"runId\":\"run-1001\",\"deduped\":false,\"caseId\":\"case-04-prompt-injection\"}",
+    "unknown service -> 422 {\"accepted\":false,\"reason\":\"UNKNOWN_SERVICE\"}",
+    "198 repeats -> 1 run, 198 attached to it",
+    "queue holds [{\"runId\":\"run-1001\",\"status\":\"queued\",\"fingerprint\":\"alf-pay:HighErrorRate\"}]",
+    "worker-1 claimed run-1001 with fencing token 1",
+    "graph returned QUARANTINED; queue now [{\"runId\":\"run-1001\",\"status\":\"escalated\",\"attempts\":1,\"fencingToken\":1}]"
+  ],
+  "queued": [
+    {
+      "runId": "run-1001",
+      "status": "queued",
+      "fingerprint": "alf-pay:HighErrorRate"
+    }
+  ],
+  "took": {
+    "runId": "run-1001",
+    "outcome": "QUARANTINED",
+    "fence": 1
+  },
+  "after": [
+    {
+      "runId": "run-1001",
+      "status": "escalated",
+      "attempts": 1,
+      "fencingToken": 1
+    }
+  ]
+}

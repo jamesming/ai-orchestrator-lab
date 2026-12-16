@@ -1,0 +1,12 @@
+QUESTION: reduced glomerular filtration   (patient pt-1002)
+
+ 1. retrieve "reduced glomerular filtration" → note-0914#plan (meaning 0.74), note-0914#assessment (meaning 0.70)
+ 2. grade → weak (needs a keyword hit or meaning ≥ 0.74)
+ 3. rewrite (model) → "decreased kidney function"
+ 4. retrieve "decreased kidney function" → note-0914#plan (keyword 0.38 + meaning 0.76), note-0914#assessment (keyword 0.35 + meaning 0.79)
+ 5. grade → good (needs a keyword hit or meaning ≥ 0.74)
+ 6. write_answer (model)
+ 7. check_citations → ok (3 cited, all retrieved)
+
+ANSWER: The passages indicate that the patient's kidney function has declined compared to a previous assessment in the spring. [jvfm:pt-1002:note-0914#assessment] In response to this reduced kidney function, the metformin dose was reduced to 500 mg twice daily, while lisinopril was continued. [jvfm:pt-1002:note-0914#plan] The plan is to further discuss the kidney function at the next visit. [jvfm:pt-1002:note-0914#assessment]
+CITED: note-0914#assessment, note-0914#plan, note-0914#assessment

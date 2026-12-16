@@ -1,0 +1,23 @@
+From: Margit Vellacourt <m.vellacourt@tidewatergm.example>
+To: orders@kestreldubworks.example
+Cc: legal-ops@tidewatergm.example
+Date: Wed, 9 Dec 2026 07:41:19 -0800
+Subject: LOWLAND CHOIR — full dub ES/FR + 6 sub languages — RFQ
+Message-ID: <twgm-lowland-rfq@tidewatergm.example>
+
+Hello Kestrel,
+
+Requesting a quote for LOWLAND CHOIR (112 min):
+
+ * Full lip-sync dub: Latin American Spanish and Parisian French
+ * Subtitles: es-419, fr-FR, de-DE, it-IT, pt-BR, ja-JP
+ * QC across all 8 deliverable tracks
+
+Spanish cast MUST be SAG-AFTRA — the lead's contract requires it.
+We'd like FR recording Jan 11–15 if you can make it work.
+
+Final delivery Feb 5, 2027.
+
+Best,
+Margit Vellacourt
+Director, International Distribution, Tidewater Global Media

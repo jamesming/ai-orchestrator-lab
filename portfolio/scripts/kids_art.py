@@ -42,12 +42,22 @@ ART = {
               "behind its back, a pink piggy bank, playful chaos", 621),
   "solution": (f"{ROBOT} checking blank papers with a magnifying glass in front of a half-built wooden house frame, a building inspector in a hard hat "
                "giving a thumbs up, a plain small bank building with white columns and no sign, a small locked treasure chest of gold coins, calm and organized", 632)},
+ "wrenfield-health": {
+  "problem": ("A rushed cartoon doctor in a white coat at a small clinic desk, buried in tall stacks of blank patient folders and curling blank fax paper, "
+              "a fax machine spitting out pages, a big wall clock, a patient waiting patiently on a chair, a sneaky cartoon fox slipping a blank letter into a folder, playful chaos", 801),
+  "solution": (f"{ROBOT} showing one open blank folder to a smiling cartoon doctor in a white coat with a stethoscope, a magnifying glass, "
+               "a small locked filing cabinet, a happy patient on a chair in a tidy bright clinic room, calm and organized", 812)},
  "larkmoor-pictures": {
   "problem": ("A flustered cartoon office worker at a small movie studio, buried in tall stacks of blank contract papers and round film reel cans, "
               "an old film projector, two different cartoon delivery drivers both pulling on the same film reel, a musical note floating out of a reel, "
               "a sneaky cartoon fox slipping a blank paper with a fake ribbon seal onto the desk, a globe, playful chaos", 741),
   "solution": (f"{ROBOT} reading a big open book with a magnifying glass in a tidy library of film reel cans on wooden shelves, "
                "a globe, a musical note with a small green check mark, a kind grown-up lawyer in a suit giving a thumbs up, calm and organized", 752)},
+ "rookhollow-ops": {
+  "problem": ("A sleepy cartoon engineer in pajamas woken at night, sitting at a desk with screens showing only red warning lights and blank colorful blocks, "
+              "a row of tall server cabinets with blinking lights, a ringing alarm bell, a moon in the window, tangled cables, a sneaky cartoon fox slipping a blank note into a server cabinet, playful chaos", 901),
+  "solution": (f"{ROBOT} standing outside a locked glass door of a tidy server room with blue blinking server cabinets, politely showing a blank clipboard to a smiling "
+               "grown-up engineer who holds a big golden key, green lights, a padlock, calm and organized", 912)},
 }
 
 def gen(prompt, seed, out):

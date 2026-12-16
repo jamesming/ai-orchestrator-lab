@@ -110,7 +110,7 @@ const Handle = ({ above, below, onSizes }: { above: Part; below: Part; onSizes: 
   );
 };
 
-export const ScriptPanel = ({ company, node }: { company: Company; node: string }) => {
+export const ScriptPanel = ({ company, node, hidden }: { company: Company; node: string; hidden?: boolean }) => {
   const script = company.scripts[node];
   const [tree, setTree] = useState(true);
   const [uses, setUses] = useState(true);
@@ -154,7 +154,7 @@ export const ScriptPanel = ({ company, node }: { company: Company; node: string 
   };
 
   return (
-    <div className="sections">
+    <div className="sections" style={hidden ? { display: "none" } : undefined}>
       <Section id="where" title="Where it lives" style={sized("where")} {...bigProps("where")} open={tree} onToggle={() => setTree(!tree)}>
         <Tree company={company} current={script?.file} shown={picked} used={new Set(list.map((u) => u.path))} onPick={(p) => setPicked(p === script?.file ? undefined : p)} />
       </Section>

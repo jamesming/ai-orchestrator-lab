@@ -1,0 +1,20 @@
+From: Priya Halvorsen <p.halvorsen@larkspur-releasing.example>
+To: orders@kestreldubworks.example
+Date: Mon, 7 Dec 2026 09:14:02 -0800
+Subject: Subs order - THE SALT ROAD (feature) - LRK-PO-88213
+Message-ID: <lrk-88213@larkspur-releasing.example>
+
+Hi Kestrel team,
+
+Locked picture for THE SALT ROAD is on Aspera now (104:00 runtime, 23.976).
+Please quote and proceed per our MSA:
+
+  - Subtitles: Latin American Spanish, French (France), German, Brazilian Portuguese
+  - English SDH
+  - Standard QC on all tracks
+
+Delivery spec attached (same as last title). Need final files by Mon Dec 21.
+
+Thanks,
+Priya
+Post Supervisor, Larkspur Releasing

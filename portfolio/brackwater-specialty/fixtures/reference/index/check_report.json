@@ -1,0 +1,8 @@
+{
+  "documents": 2,
+  "chunks": 10,
+  "tableValuesChecked": 31,
+  "versionsExcluded": 0,
+  "note": "one version of each document, so the version filter excludes nothing today",
+  "brokerPdfsIndexed": false
+}

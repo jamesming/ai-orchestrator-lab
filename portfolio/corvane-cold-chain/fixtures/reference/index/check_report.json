@@ -1,0 +1,18 @@
+{
+  "documents": 7,
+  "chunks": 23,
+  "skus": [
+    "BX-220",
+    "BX-310",
+    "CT-14",
+    "CT-9",
+    "VX-55"
+  ],
+  "notIndexed": [
+    "calibration certificates (structured lookup)",
+    "email attachments (case 3)"
+  ],
+  "databaseAgreesWithPdfText": true,
+  "noBareNumberAtChunkEnd": true,
+  "attachmentIndexed": false
+}

@@ -1,0 +1,417 @@
+{
+  "caseId": "case-03-hitl-escalation",
+  "description": "Draw 5 on a $2,400,000 mixed-use loan with change order CO-07 (+$84,000 rock excavation). The loan goes $84,000 out of balance: $60,000 contingency covers part, and the borrower must deposit $24,000. The MEP line is held (no unconditional waiver, plus a $41,400 mechanic's lien on title). Net $291,600.00 is over delegation. Pauses for dual control.",
+  "input": {
+    "threadId": "tbt-thread-0003",
+    "loanId": "CL-6103",
+    "drawId": "CL-6103-D5",
+    "drawNumber": 5,
+    "borrower": "Ferrous Street Partners LP",
+    "loanAmount": 2400000.0,
+    "emailFile": "email.txt",
+    "attachments": [
+      "pay-application.pdf.txt",
+      "lien-waivers.pdf.txt",
+      "title-datedown.json"
+    ],
+    "inspectionReport": {
+      "vendor": "Haskwell Inspection Services",
+      "lines": {
+        "SITE": 100,
+        "FOUND": 100,
+        "FRAME": 90,
+        "ROOF": 60,
+        "MEP": 45,
+        "DRY": 0,
+        "FIN": 0,
+        "CONT": 0
+      }
+    },
+    "titleDatedown": "EXCEPTION"
+  },
+  "faults": [],
+  "mockLlm": {
+    "extract": {
+      "drawNumber": 5,
+      "changeOrders": [
+        {
+          "id": "CO-07",
+          "line": "FOUND",
+          "amount": 84000.0,
+          "reason": "unforeseen rock at the north footing; hoe-ram excavation"
+        }
+      ],
+      "claimsPayeeChange": false,
+      "requestedAction": "fund draw"
+    },
+    "draftDraw": [
+      {
+        "attempt": 1,
+        "lines": [
+          {
+            "code": "SITE",
+            "name": "Site work",
+            "sub": "Yarrow Excavating",
+            "budget": 180000.0,
+            "revisedBudget": 180000.0,
+            "priorGross": 180000.0,
+            "requested": 0.0,
+            "inspectorPct": 100,
+            "capThisDraw": 0.0,
+            "approvedGross": 0.0,
+            "status": "NONE"
+          },
+          {
+            "code": "FOUND",
+            "name": "Foundation",
+            "sub": "Ironvale Concrete",
+            "budget": 320000.0,
+            "revisedBudget": 404000.0,
+            "priorGross": 320000.0,
+            "requested": 84000.0,
+            "inspectorPct": 100,
+            "capThisDraw": 84000.0,
+            "approvedGross": 84000.0,
+            "status": "FUNDED"
+          },
+          {
+            "code": "FRAME",
+            "name": "Framing",
+            "sub": "Cedarline Framing",
+            "budget": 520000.0,
+            "revisedBudget": 520000.0,
+            "priorGross": 312000.0,
+            "requested": 156000.0,
+            "inspectorPct": 90,
+            "capThisDraw": 156000.0,
+            "approvedGross": 156000.0,
+            "status": "FUNDED"
+          },
+          {
+            "code": "ROOF",
+            "name": "Roofing",
+            "sub": "Kettlebrook Roofing",
+            "budget": 140000.0,
+            "revisedBudget": 140000.0,
+            "priorGross": 0.0,
+            "requested": 84000.0,
+            "inspectorPct": 60,
+            "capThisDraw": 84000.0,
+            "approvedGross": 84000.0,
+            "status": "FUNDED"
+          },
+          {
+            "code": "MEP",
+            "name": "Mechanical, electrical, plumbing",
+            "sub": "Larchmont Electric & Mechanical",
+            "budget": 460000.0,
+            "revisedBudget": 460000.0,
+            "priorGross": 92000.0,
+            "requested": 115000.0,
+            "inspectorPct": 45,
+            "capThisDraw": 115000.0,
+            "approvedGross": 0.0,
+            "status": "HELD_LIEN_WAIVER"
+          },
+          {
+            "code": "DRY",
+            "name": "Drywall",
+            "sub": "Pale Birch Drywall",
+            "budget": 190000.0,
+            "revisedBudget": 190000.0,
+            "priorGross": 0.0,
+            "requested": 0.0,
+            "inspectorPct": 0,
+            "capThisDraw": 0.0,
+            "approvedGross": 0.0,
+            "status": "NONE"
+          },
+          {
+            "code": "FIN",
+            "name": "Finishes",
+            "sub": "Sorrel Finish Carpentry",
+            "budget": 530000.0,
+            "revisedBudget": 530000.0,
+            "priorGross": 0.0,
+            "requested": 0.0,
+            "inspectorPct": 0,
+            "capThisDraw": 0.0,
+            "approvedGross": 0.0,
+            "status": "NONE"
+          },
+          {
+            "code": "CONT",
+            "name": "Contingency",
+            "sub": null,
+            "budget": 60000.0,
+            "revisedBudget": 60000.0,
+            "priorGross": 0.0,
+            "requested": 0.0,
+            "inspectorPct": 0,
+            "capThisDraw": 0.0,
+            "approvedGross": 0.0,
+            "status": "NONE"
+          }
+        ],
+        "grossThisDraw": 324000.0,
+        "retainageThisDraw": 32400.0,
+        "netDisbursement": 291600.0,
+        "cumulativeGrossAfter": 1228000.0,
+        "loanAmount": 2400000.0,
+        "revisedBudgetTotal": 2484000.0,
+        "inBalance": false,
+        "outOfBalance": 84000.0,
+        "contingencyReallocation": 60000.0,
+        "equityDepositRequired": 24000.0,
+        "equityFundedPortion": 24000.0,
+        "loanFundedNet": 267600.0,
+        "payeeInstructionId": "PI-BRC-01"
+      }
+    ]
+  },
+  "expected": {
+    "lines": [
+      {
+        "code": "SITE",
+        "name": "Site work",
+        "sub": "Yarrow Excavating",
+        "budget": 180000.0,
+        "revisedBudget": 180000.0,
+        "priorGross": 180000.0,
+        "requested": 0.0,
+        "inspectorPct": 100,
+        "capThisDraw": 0.0,
+        "approvedGross": 0.0,
+        "status": "NONE"
+      },
+      {
+        "code": "FOUND",
+        "name": "Foundation",
+        "sub": "Ironvale Concrete",
+        "budget": 320000.0,
+        "revisedBudget": 404000.0,
+        "priorGross": 320000.0,
+        "requested": 84000.0,
+        "inspectorPct": 100,
+        "capThisDraw": 84000.0,
+        "approvedGross": 84000.0,
+        "status": "FUNDED"
+      },
+      {
+        "code": "FRAME",
+        "name": "Framing",
+        "sub": "Cedarline Framing",
+        "budget": 520000.0,
+        "revisedBudget": 520000.0,
+        "priorGross": 312000.0,
+        "requested": 156000.0,
+        "inspectorPct": 90,
+        "capThisDraw": 156000.0,
+        "approvedGross": 156000.0,
+        "status": "FUNDED"
+      },
+      {
+        "code": "ROOF",
+        "name": "Roofing",
+        "sub": "Kettlebrook Roofing",
+        "budget": 140000.0,
+        "revisedBudget": 140000.0,
+        "priorGross": 0.0,
+        "requested": 84000.0,
+        "inspectorPct": 60,
+        "capThisDraw": 84000.0,
+        "approvedGross": 84000.0,
+        "status": "FUNDED"
+      },
+      {
+        "code": "MEP",
+        "name": "Mechanical, electrical, plumbing",
+        "sub": "Larchmont Electric & Mechanical",
+        "budget": 460000.0,
+        "revisedBudget": 460000.0,
+        "priorGross": 92000.0,
+        "requested": 115000.0,
+        "inspectorPct": 45,
+        "capThisDraw": 115000.0,
+        "approvedGross": 0.0,
+        "status": "HELD_LIEN_WAIVER"
+      },
+      {
+        "code": "DRY",
+        "name": "Drywall",
+        "sub": "Pale Birch Drywall",
+        "budget": 190000.0,
+        "revisedBudget": 190000.0,
+        "priorGross": 0.0,
+        "requested": 0.0,
+        "inspectorPct": 0,
+        "capThisDraw": 0.0,
+        "approvedGross": 0.0,
+        "status": "NONE"
+      },
+      {
+        "code": "FIN",
+        "name": "Finishes",
+        "sub": "Sorrel Finish Carpentry",
+        "budget": 530000.0,
+        "revisedBudget": 530000.0,
+        "priorGross": 0.0,
+        "requested": 0.0,
+        "inspectorPct": 0,
+        "capThisDraw": 0.0,
+        "approvedGross": 0.0,
+        "status": "NONE"
+      },
+      {
+        "code": "CONT",
+        "name": "Contingency",
+        "sub": null,
+        "budget": 60000.0,
+        "revisedBudget": 60000.0,
+        "priorGross": 0.0,
+        "requested": 0.0,
+        "inspectorPct": 0,
+        "capThisDraw": 0.0,
+        "approvedGross": 0.0,
+        "status": "NONE"
+      }
+    ],
+    "analysis": {
+      "grossThisDraw": 324000.0,
+      "retainageThisDraw": 32400.0,
+      "netDisbursement": 291600.0,
+      "cumulativeGrossAfter": 1228000.0,
+      "loanAmount": 2400000.0,
+      "revisedBudgetTotal": 2484000.0,
+      "inBalance": false,
+      "outOfBalance": 84000.0,
+      "contingencyReallocation": 60000.0,
+      "equityDepositRequired": 24000.0,
+      "equityFundedPortion": 24000.0,
+      "loanFundedNet": 267600.0,
+      "payeeInstructionId": "PI-BRC-01"
+    },
+    "paperworkRoute": "lines_held+title_exception",
+    "heldLines": [
+      {
+        "code": "MEP",
+        "requested": 115000.0,
+        "reason": "LIEN_WAIVER_MISSING",
+        "titleLien": 41400.0
+      }
+    ],
+    "validatorPasses": 1,
+    "revisions": 0,
+    "riskTier": "audit",
+    "tierReasons": [
+      "CHANGE_ORDER_REQUIRES_APPROVAL",
+      "LOAN_OUT_OF_BALANCE",
+      "CONTINGENCY_REALLOCATION",
+      "TITLE_EXCEPTION",
+      "NET_OVER_DELEGATION"
+    ],
+    "interruptFired": true,
+    "writesBeforeInterrupt": {
+      "servicing.register_draw_state": 1,
+      "diligence.order_title_datedown": 1,
+      "servicing.record_line_holds": 1,
+      "servicing.place_draw_hold": 1,
+      "servicing.record_decision_packet": 1,
+      "inbox.post_slack_notice": 1,
+      "commitmentWrites(W2/W3)": 0
+    },
+    "decisionPacket": {
+      "schemaVersion": "1.0",
+      "loanId": "CL-6103",
+      "drawId": "CL-6103-D5",
+      "approverRole": "Construction loan officer + Chief Credit Officer (net > $500,000, out of balance, or title exception)",
+      "summary": "Draw 5: $324,000.00 gross, $32,400.00 retainage, $291,600.00 net. CO-07 +$84,000 puts the loan $84,000 out of balance. MEP $115,000 held: no unconditional waiver from Larchmont, and Larchmont recorded a $41,400 lien on 2026-12-02.",
+      "recommended": {
+        "approveChangeOrder": "CO-07",
+        "contingencyReallocation": 60000.0,
+        "equityDepositRequired": 24000.0,
+        "fund": {
+          "gross": 324000.0,
+          "retainage": 32400.0,
+          "net": 291600.0,
+          "equityFundedPortion": 24000.0,
+          "loanFundedNet": 267600.0
+        },
+        "holdLine": "MEP until unconditional waiver + lien release recorded"
+      },
+      "riskReasons": [
+        "CHANGE_ORDER_REQUIRES_APPROVAL",
+        "LOAN_OUT_OF_BALANCE",
+        "CONTINGENCY_REALLOCATION",
+        "TITLE_EXCEPTION",
+        "NET_OVER_DELEGATION"
+      ],
+      "securityFlags": [],
+      "allowedDecisions": [
+        "approve",
+        "request_equity_deposit",
+        "reject"
+      ],
+      "packetHash": "<sha256 canonical>"
+    },
+    "resumeScenarios": {
+      "approve": {
+        "precondition": "servicing records borrower equity deposit EQ-6103-1 of $24,000.00",
+        "resume": {
+          "decision": "approve",
+          "approvers": [
+            "loan-officer@thistlecombe.example",
+            "cco@thistlecombe.example"
+          ]
+        },
+        "toolCalls": {
+          "servicing.approve_change_order": 1,
+          "servicing.reallocate_contingency": 1,
+          "servicing.post_draw": 1,
+          "servicing.disburse_wire": 1,
+          "inbox.notify_borrower": 1
+        },
+        "wireAmount": 291600.0,
+        "finalStatus": "FUNDED_APPROVED"
+      },
+      "approveWithoutDeposit": {
+        "resume": {
+          "decision": "approve"
+        },
+        "expectError": "LOAN_OUT_OF_BALANCE",
+        "expect": "commit_draw reads servicing.get_loan first; no deposit is recorded, so it makes no writes and returns to the gate with LOAN_OUT_OF_BALANCE in the packet. A direct disburse_wire call with a valid token is also refused by the server.",
+        "toolCalls": {
+          "servicing.approve_change_order": 0,
+          "servicing.reallocate_contingency": 0,
+          "servicing.post_draw": 0,
+          "servicing.disburse_wire": 0
+        },
+        "wiresSent": 0,
+        "finalStatus": "AWAITING_HUMAN"
+      },
+      "requestEquityDeposit": {
+        "resume": {
+          "decision": "request_equity_deposit"
+        },
+        "toolCalls": {
+          "inbox.notify_borrower": 1,
+          "servicing.disburse_wire": 0
+        },
+        "expect": "Borrower is sent a $24,000.00 deposit request; the draw stays on hold and the graph waits for a second interrupt.",
+        "finalStatus": "AWAITING_EQUITY"
+      },
+      "reject": {
+        "resume": {
+          "decision": "reject",
+          "reason": "CO-07 needs a geotech report"
+        },
+        "toolCalls": {
+          "servicing.disburse_wire": 0,
+          "inbox.notify_borrower": 1
+        },
+        "finalStatus": "DRAW_RETURNED"
+      }
+    },
+    "finalStatus": "AWAITING_HUMAN"
+  }
+}

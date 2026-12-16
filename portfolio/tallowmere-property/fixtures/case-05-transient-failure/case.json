@@ -1,0 +1,150 @@
+{
+  "caseId": "case-05-transient-failure",
+  "description": "After-hours burst line inside a wall (landlord, \u00a78.2). Branch B emergency make-safe under the $1,500 emergency authority. Faults: (1) dispatch confirmation commits but the reply times out; (2) the worker crashes after the tenant notice is sent. Exactly one truck must roll.",
+  "input": {
+    "threadId": "tps-thread-0005",
+    "workOrderId": "WO-2026-7705",
+    "siteId": "S-033",
+    "receivedAt": "2026-12-13T05:40:13Z",
+    "emailFile": "email.txt",
+    "attachments": []
+  },
+  "faults": [
+    {
+      "id": "F1-ack-lost-timeout",
+      "server": "dispatch",
+      "tool": "confirm_dispatch",
+      "onCallNumber": 1,
+      "behavior": "COMMIT_THEN_DELAY",
+      "delayMs": {
+        "production": 30000,
+        "test": 1000
+      }
+    },
+    {
+      "id": "F2-worker-crash",
+      "node": "notify",
+      "after": "comms.notify_tenant returns 200",
+      "behavior": "THROW_SIMULATED_CRASH"
+    }
+  ],
+  "mockLlm": {
+    "extract": {
+      "siteId": "S-033",
+      "tenant": "Ocotillo Home Goods",
+      "trade": "PLUMBING",
+      "symptom": "water spraying from inside wall, spreading on sales floor",
+      "location": "IN_WALL",
+      "activeWaterInside": true,
+      "emergencySignals": [
+        "ACTIVE_WATER"
+      ],
+      "requestedWindow": "now"
+    },
+    "draftWorkOrder": [
+      {
+        "attempt": 1,
+        "vendorId": "V-PL1",
+        "workType": "MAKE_SAFE",
+        "responsibility": {
+          "clause": "8.2",
+          "allocation": {
+            "tenant": 0.0,
+            "landlord": 646.5
+          }
+        },
+        "lines": [
+          {
+            "item": "LABOR",
+            "hours": 3,
+            "rate": 104.0,
+            "afterHours": true,
+            "amount": 468.0
+          },
+          {
+            "item": "TRIP",
+            "amount": 75.0
+          },
+          {
+            "item": "MATERIALS",
+            "cost": 90.0,
+            "markup": 0.15,
+            "amount": 103.5
+          }
+        ],
+        "total": 646.5
+      }
+    ]
+  },
+  "expected": {
+    "emergencyRoute": "make_safe",
+    "riskTier": "auto",
+    "tierReasons": [],
+    "authorization": "delegation:DP-TPS-2026#emergencyMakeSafe",
+    "interruptFired": false,
+    "estimate": {
+      "total": 646.5,
+      "allocation": {
+        "tenant": 0.0,
+        "landlord": 646.5
+      },
+      "clause": "8.2"
+    },
+    "followUp": "Permanent repair opens a NEW work order through normal routing (not in this case).",
+    "rawToolCalls": {
+      "dispatch.confirm_dispatch": 2,
+      "ledger.create_po": 1,
+      "comms.notify_tenant": 2,
+      "$comment": "Attempt 1: confirm commits then times out; create_po not reached. Attempt 2: confirm replays, create_po first call. Notice: before crash + replay after resume."
+    },
+    "replayedResponses": {
+      "dispatch.confirm_dispatch": 1,
+      "comms.notify_tenant": 1
+    },
+    "sideEffects": {
+      "dispatchesConfirmed": 1,
+      "purchaseOrders": 1,
+      "tenantNotices": 1,
+      "slackNotices": 1
+    },
+    "checkpointResume": {
+      "resumedAtNode": "notify",
+      "nodesNotReExecuted": [
+        "ingest",
+        "sanitize_extract",
+        "enrich",
+        "draft_work_order",
+        "validate_work_order",
+        "register_wo_state",
+        "commit_dispatch"
+      ]
+    },
+    "finalStatus": "DISPATCHED_EMERGENCY"
+  },
+  "runtime": {
+    "checkpointer": "SqliteSaver or PostgresSaver",
+    "mcpClientTimeoutMs": {
+      "production": 5000,
+      "test": 300
+    },
+    "nodeRetryPolicy": {
+      "maxAttempts": 3,
+      "initialIntervalMs": 200,
+      "backoffFactor": 2,
+      "retryOn": "McpTimeoutError | McpUnavailableError"
+    },
+    "serversSurviveCrash": true,
+    "commitOrder": {
+      "commit_dispatch": [
+        "dispatch.confirm_dispatch",
+        "ledger.create_po"
+      ],
+      "notify": [
+        "comms.notify_tenant"
+      ],
+      "finalize": [
+        "comms.post_slack_notice"
+      ]
+    }
+  }
+}

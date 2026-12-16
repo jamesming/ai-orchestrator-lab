@@ -14,10 +14,10 @@ export const DEV: DevNotes = {
     },
     load_context: {
       job: "Open one patient's chart for one signed-in clinician.",
-      do: ["Read the session: practice, patient, clinician.", "Look the patient up by practice id and patient id.", "Load any outside document that arrived."],
-      read: ["loadCase(caseId).input, findPatient(session) and readCaseFile() in lib/data.ts (the only file that knows where data lives)."],
-      in: "caseId", out: { reviewId: "From the request.", session: "{ tenantId, patientId, clinicianId }.", patient: "Problems, medicines, lab results, claims.", inbound: "The outside document, or null." },
-      rules: ["The session comes from sign-in, never from a model.", "Never look a patient up by name or birth date."],
+      do: ["Check the run arrived with a session and a review id.", "Look the patient up by practice id and patient id.", "Load any outside document that arrived."],
+      read: ["state.session and state.reviewId, stamped by the server (lib/resolve.ts) before the run started.", "findPatient(session) and readCaseFile() in lib/data.ts (the only file that knows where data lives)."],
+      in: "caseId session reviewId", out: { patient: "Problems, medicines, lab results, claims.", inbound: "The outside document, or null." },
+      rules: ["The session comes from sign-in, never from a model or from case.json.", "Never look a patient up by name or birth date."],
       test: "another practice's patient id throws.",
     },
     sanitize: {

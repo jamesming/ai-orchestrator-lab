@@ -1,0 +1,57 @@
+LlamaIndex + Qdrant, meaning search only.
+Lab haystack: the whole practice's chart, guidelines searched separately.
+
+query                                                     kind         nomic    gemma    
+worsening renal impairment                                paraphrase   1st      #4       
+dose change for the diabetes drug because of the kidneys  paraphrase   1st      #2       
+heart pumping weakly                                      paraphrase   1st      1st      
+history of smoking                                        paraphrase   1st      1st      
+depression screening result                               paraphrase   1st      1st      
+ejection fraction 30                                      exact words  1st      1st      
+kidney numbers low again                                  exact words  1st      1st      
+what GFR range is stage 4                                 question     1st      1st      
+how long must kidney damage last to be chronic            question     1st      1st      
+can an inhaler alone prove COPD                           question     1st      1st      
+I12.9                                                     exact code   1st      1st      
+G4 15 to 29                                               exact code   1st      1st      
+
+                                                                       ——————————————————
+hit@1                                                                  1.00     0.83     
+hit@3                                                                  1.00     0.92     
+MRR                                                                    1.00     0.90     
+
+Hit@1 by kind of query:
+  paraphrase   nomic 5/5       gemma 3/5       
+  exact words  nomic 2/2       gemma 2/2       
+  question     nomic 3/3       gemma 3/3       
+  exact code   nomic 2/2       gemma 2/2       
+
+=================== --strict
+
+LlamaIndex + Qdrant, meaning search only.
+Strict: one patient at a time, as in the graph.
+
+query                                                     kind         nomic    gemma    
+worsening renal impairment                                paraphrase   1st      #2       
+dose change for the diabetes drug because of the kidneys  paraphrase   1st      1st      
+heart pumping weakly                                      paraphrase   1st      1st      
+history of smoking                                        paraphrase   1st      1st      
+depression screening result                               paraphrase   1st      1st      
+ejection fraction 30                                      exact words  1st      1st      
+kidney numbers low again                                  exact words  1st      1st      
+what GFR range is stage 4                                 question     1st      1st      
+how long must kidney damage last to be chronic            question     1st      1st      
+can an inhaler alone prove COPD                           question     1st      1st      
+I12.9                                                     exact code   1st      1st      
+G4 15 to 29                                               exact code   1st      1st      
+
+                                                                       ——————————————————
+hit@1                                                                  1.00     0.92     
+hit@3                                                                  1.00     1.00     
+MRR                                                                    1.00     0.96     
+
+Hit@1 by kind of query:
+  paraphrase   nomic 5/5       gemma 4/5       
+  exact words  nomic 2/2       gemma 2/2       
+  question     nomic 3/3       gemma 3/3       
+  exact code   nomic 2/2       gemma 2/2       

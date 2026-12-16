@@ -83,6 +83,32 @@
       }
     ]
   },
+  "retrieve_guidelines": {
+    "file": "src/fellwright/nodes/retrieve.ts",
+    "note": "",
+    "fn": "retrieveGuidelines",
+    "uses": [
+      {
+        "path": "src/fellwright/lib/mcp.ts",
+        "names": [
+          "callTool"
+        ]
+      },
+      {
+        "path": "src/fellwright/lib/guidelines.ts",
+        "names": [
+          "TOPICS",
+          "Passage"
+        ]
+      },
+      {
+        "path": "src/fellwright/state.ts",
+        "names": [
+          "S"
+        ]
+      }
+    ]
+  },
   "draft_invoice": {
     "file": "src/fellwright/nodes/draft.ts",
     "note": "",

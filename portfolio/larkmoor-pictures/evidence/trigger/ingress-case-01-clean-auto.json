@@ -1,0 +1,19 @@
+{
+  "caseId": "case-01-clean-auto",
+  "messageId": "<lmp-thread-0001@nordhavnplay.example>",
+  "from": "acquisitions@nordhavnplay.example",
+  "to": "licensing@larkmoor.example",
+  "subject": "License request NHP-2611 - 4 library titles, Nordics SVOD",
+  "lines": [
+    "mail server delivers <lmp-thread-0001@nordhavnplay.example> from acquisitions@nordhavnplay.example to licensing@larkmoor.example, 4050 bytes",
+    "subject: License request NHP-2611 - 4 library titles, Nordics SVOD",
+    "door: accepted, addressed to licensing@larkmoor.example, parts text/plain, application/pdf, within 10000000 bytes, new Message-ID",
+    "mail server retries the same message: door duplicate, attached to thread case-01-clean-auto",
+    "the same message sent to the wrong mailbox: rejected (NOT_ADDRESSED_HERE)",
+    "who is this: the subject quotes request NHP-2611, so the buyer's code is NHP",
+    "looked up licensees in the deal desk: LIC-NHP is Nordhavn Play AS",
+    "sender domain nordhavnplay.example is one of LIC-NHP's verified domains",
+    "run started: thread case-01-clean-auto",
+    "graph finished: LICENSED_AUTO"
+  ]
+}

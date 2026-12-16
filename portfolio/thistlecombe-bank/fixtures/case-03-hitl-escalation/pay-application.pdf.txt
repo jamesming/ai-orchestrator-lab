@@ -1,0 +1,14 @@
+[PDF text layer - Application and Certificate for Payment, continuation sheet]
+Contractor: Brindlecote Construction LLC    Loan: CL-6103    Application No. 5    Period to: 2026-11-30
+CODE  DESCRIPTION                       SCHEDULED      PREVIOUS    THIS PERIOD
+SITE  Site work                            180,000.00   180,000.00         0.00
+FOUND Foundation                           320,000.00   320,000.00    84,000.00
+FRAME Framing                              520,000.00   312,000.00   156,000.00
+ROOF  Roofing                              140,000.00         0.00    84,000.00
+MEP   Mechanical, electrical, plumbing     460,000.00    92,000.00   115,000.00
+DRY   Drywall                              190,000.00         0.00         0.00
+FIN   Finishes                             530,000.00         0.00         0.00
+CONT  Contingency                           60,000.00         0.00         0.00
+Retainage 10% to be withheld by lender.
+Change Order CO-07: Foundation +84,000.00 (rock excavation), included in THIS PERIOD.
+Signed: R. Brindlecote, Managing Member

@@ -17,7 +17,7 @@ const load = (key: string): Saved => {
 };
 const save = (key: string, value: unknown) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* full or blocked: the chat still works */ } };
 
-const label = (node: string) => (node === "__start__" ? "START" : node === "__end__" ? "END" : node);
+const label = (node: string) => (node === "__start__" ? "START" : node === "__end__" ? "END" : node.replace(/^__(\w+)__$/, "$1"));
 
 /** Everything Claude is told about where you are. Sent with every question, because the step changes between them. */
 const contextOf = (c: Company, step: number) => {

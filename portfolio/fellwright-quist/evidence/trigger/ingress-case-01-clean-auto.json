@@ -1,0 +1,14 @@
+{
+  "caseId": "case-01-clean-auto",
+  "prebillId": "PB-2026-11-4410",
+  "lines": [
+    "scheduler fires: month-end close for period 2026-11",
+    "billing system: 125 pre-bills in PENDING_REVIEW for 2026-11",
+    "new to the scheduler: 125; queued 125 runs, one thread each",
+    "which pre-bill: this demo runs one, the one for matter M-4410; the billing system's row for it says prebill_id PB-2026-11-4410, and that is the ID the run is started with",
+    "scheduler fires again the next morning: 0 new, 0 runs queued",
+    "a tick for period 2026-12 finds 0 ready pre-bills",
+    "run started: thread case-01-clean-auto for PB-2026-11-4410",
+    "graph finished: SUBMITTED_AUTO"
+  ]
+}

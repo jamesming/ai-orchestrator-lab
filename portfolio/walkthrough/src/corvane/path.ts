@@ -6,9 +6,9 @@ const { minutes, lowest, productValue, claim, credit, unrecovered } = data;
 const usd = (n: number) => "$" + n.toLocaleString("en-US");
 
 export const PATH: Step[] = [
-  { proof: "email", node: "__start__", out: "Nothing yet. The run starts with only the case's name.", frames: 60, say: "Left: the graph. Right: the code that builds it. Follow case 3.",
-    who: "carrier", what: "A carrier writes: the cooler on truck PW-5604 was set to −2 °C, not +5 °C, for two hours. What should happen to the lot?",
-    why: "Medicines that freeze may be ruined, so someone must decide." },
+  { proof: "email", node: "__start__", out: "Nothing yet. The run starts with only the case's name and the ID the lookup found.", frames: 60, say: "Left: the graph. Right: the code that builds it. Follow case 3.",
+    who: "agent", what: "The run starter calls the graph with the case's name, case-03-hitl-escalation, as the thread's id, and the shipment ID the lookup found. The email, from a carrier about truck PW-5604's cooler being set to −2 °C, not +5 °C, for two hours, is loaded by the next step.",
+    why: "The graph begins knowing almost nothing. Its first step goes and gets the email." },
   { proof: "shipment", node: "ingest", out: "The shipment (60 kits, lot LOT-BX-220-2603), its temperature log (144 readings), the email and one attachment.", frames: 45, say: "Load the shipment, the logger file and the email.",
     who: "agent", what: "Opens the shipment record and the logger's temperature file, and reads the carrier's email and attachment.",
     why: "The temperatures come from the logger. An email can't change them." },
@@ -21,6 +21,9 @@ export const PATH: Step[] = [
   { proof: "facts", node: "enrich", out: "The shipment's custody (warehouse, carrier, customer), the product's 48-hour stability budget and its price, and a valid calibration certificate with offset 0 °C.", frames: 75, say: "Look up who held the cargo, the product's limits and the logger's certificate.",
     who: "system", what: "Asks the ledger who held the cargo, how long the product may be warm, and if the logger's certificate is valid.",
     why: "Corvane's own records set the facts and limits." },
+  { proof: "clauses", node: "retrieve_references", out: "Six clauses from the reference PDFs, each with its page: this product's stability summary, the carrier contract and the SOP.", frames: 60, say: "Search this shipment's own documents for the clauses behind the numbers.",
+    who: "system", what: "Searches the stability summary for BX-220, the carrier's contract and the delegation SOP for the sentences behind the limits: the freeze rule, the 48-hour allowance, the chargeback, the liability cap.",
+    why: "The shipment's own record picks the documents. The attachment in the email is never searched." },
   { proof: "draft", node: "draft_analysis", out: `A draft analysis: one event, ${minutes} minutes outside range, 8.33% of the budget, disposition DESTROY.`, frames: 60, say: "The drafter proposes the numbers (a canned draft here).",
     who: "agent", what: "Proposes the minutes out of range, who held the cargo, the money and what to do. The lesson replays a stored draft.",
     why: "A model can write a plausible analysis that is wrong." },

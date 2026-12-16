@@ -165,7 +165,7 @@
       "tool": "post_note",
       "args": {
         "serviceId": "alf-pay",
-        "text": "Run run-0001 ended REJECTED."
+        "text": "Run run-1001 ended REJECTED."
       },
       "result": {
         "recorded": true
@@ -189,7 +189,7 @@
     "notes": [
       {
         "kind": "post_note",
-        "text": "Run run-0001 ended REJECTED."
+        "text": "Run run-1001 ended REJECTED."
       }
     ],
     "quarantined": false

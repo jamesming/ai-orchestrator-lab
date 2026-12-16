@@ -19,6 +19,10 @@
     "file": "fixtures/ocg/ocg_registry.json",
     "text": "OCG-HMI-2026: VERIFIED, Legal Ops 2026-01-20\nrate caps: P1 $475, A1 $325, PL1 $150\ninternal conferences billable: false\nexpense pre-approval over $1000"
   },
+  "clauses": {
+    "file": "fixtures/ocg/pdf/OCG-HMI-2026.pdf",
+    "text": "§4 (page 1): Internal conferences between firm personnel are not billable. Record them as no-charge entries. Clerical tasks, file opening, conflict checks and invoice preparation are never billable.\n§3(b) (page 1): (b) Block billing is prohibited. For these guidelines, an entry is block billed if its narrative contains 2+ activity clauses separated by ';'.\n§2 (page 1): Hourly rates may not exceed the following caps, whatever the timekeeper's standard rate: Timekeeper class Maximum rate Partner $475.00 per hour Associate $325.00 per hour Paralegal $150.00 per hour"
+  },
   "draft": {
     "file": "fixtures/case-03-hitl-escalation/case.json",
     "text": "draftInvoice attempt 1: 18 lines, total $52,500.00"
