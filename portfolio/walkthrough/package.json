@@ -15,7 +15,10 @@
     "build:panel": "node build-panel.mjs",
     "capture:rook": "ROOK_DB=rookhollow_walk npx tsx capture/rookhollow.ts && node sync-rookhollow.mjs",
     "chat": "node chat-server.mjs",
-    "typecheck": "tsc -p ."
+    "typecheck": "tsc -p .",
+    "build:review": "node build-review.mjs",
+    "capture:review": "cd ../.. && npx tsx portfolio/walkthrough/capture/review.ts",
+    "capture:breakit": "cd ../.. && npx tsx portfolio/walkthrough/capture/breakit.ts"
   },
   "dependencies": {
     "@remotion/cli": "4.0.549",

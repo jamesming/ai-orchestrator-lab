@@ -1,0 +1,3774 @@
+{
+  "graph": {
+    "nodes": [
+      "__start__",
+      "load_context",
+      "sanitize",
+      "rules_scan",
+      "retrieve_evidence",
+      "investigation",
+      "check_evidence",
+      "record_abstentions",
+      "draft_review",
+      "validate_review",
+      "route_authority",
+      "register_review",
+      "prepare_packet",
+      "human_gate",
+      "apply_edit",
+      "reject_review",
+      "commit_review",
+      "__end__"
+    ],
+    "edges": [
+      {
+        "from": "__start__",
+        "to": "load_context",
+        "conditional": false
+      },
+      {
+        "from": "apply_edit",
+        "to": "validate_review",
+        "conditional": false
+      },
+      {
+        "from": "commit_review",
+        "to": "__end__",
+        "conditional": false
+      },
+      {
+        "from": "draft_review",
+        "to": "validate_review",
+        "conditional": false
+      },
+      {
+        "from": "investigation",
+        "to": "check_evidence",
+        "conditional": false
+      },
+      {
+        "from": "load_context",
+        "to": "sanitize",
+        "conditional": false
+      },
+      {
+        "from": "record_abstentions",
+        "to": "draft_review",
+        "conditional": false
+      },
+      {
+        "from": "reject_review",
+        "to": "__end__",
+        "conditional": false
+      },
+      {
+        "from": "retrieve_evidence",
+        "to": "investigation",
+        "conditional": false
+      },
+      {
+        "from": "route_authority",
+        "to": "register_review",
+        "conditional": false
+      },
+      {
+        "from": "sanitize",
+        "to": "rules_scan",
+        "conditional": false
+      },
+      {
+        "from": "rules_scan",
+        "to": "retrieve_evidence",
+        "conditional": true
+      },
+      {
+        "from": "check_evidence",
+        "to": "record_abstentions",
+        "conditional": true
+      },
+      {
+        "from": "check_evidence",
+        "to": "draft_review",
+        "conditional": true
+      },
+      {
+        "from": "validate_review",
+        "to": "draft_review",
+        "conditional": true
+      },
+      {
+        "from": "validate_review",
+        "to": "route_authority",
+        "conditional": true
+      },
+      {
+        "from": "register_review",
+        "to": "commit_review",
+        "conditional": true
+      },
+      {
+        "from": "register_review",
+        "to": "prepare_packet",
+        "conditional": true
+      },
+      {
+        "from": "prepare_packet",
+        "to": "commit_review",
+        "conditional": true
+      },
+      {
+        "from": "prepare_packet",
+        "to": "human_gate",
+        "conditional": true
+      },
+      {
+        "from": "human_gate",
+        "to": "commit_review",
+        "conditional": true
+      },
+      {
+        "from": "human_gate",
+        "to": "human_gate",
+        "conditional": true
+      },
+      {
+        "from": "human_gate",
+        "to": "apply_edit",
+        "conditional": true
+      },
+      {
+        "from": "human_gate",
+        "to": "reject_review",
+        "conditional": true
+      }
+    ]
+  },
+  "waiting": {
+    "nodes": [
+      "load_context",
+      "sanitize",
+      "rules_scan",
+      "retrieve_evidence",
+      "retrieve_evidence",
+      "investigation",
+      "check_evidence",
+      "record_abstentions",
+      "draft_review",
+      "validate_review",
+      "route_authority",
+      "register_review",
+      "prepare_packet",
+      "__interrupt__"
+    ],
+    "packet": {
+      "reviewId": "RV-1003",
+      "packetHash": "f1875545fb551f74a25d24fe18091c1b1877af637d4084bb3f905cd10f0578d7",
+      "tier": "clinician_and_coding",
+      "reasons": [
+        "DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN",
+        "ORDER_OUTSIDE_STANDING_ORDER",
+        "EVIDENCE_EXTERNAL_ONLY",
+        "EVIDENCE_CONFLICT"
+      ],
+      "securityFlags": [],
+      "items": [
+        {
+          "id": "dx:I50.20",
+          "kind": "diagnosis",
+          "label": "Systolic heart failure, acuity unspecified (assess)"
+        },
+        {
+          "id": "order:Spirometry, pre- and post-bronchodilator",
+          "kind": "order",
+          "label": "Spirometry, pre- and post-bronchodilator"
+        }
+      ],
+      "suggestions": [
+        {
+          "code": "I50.20",
+          "label": "Systolic heart failure, acuity unspecified (assess)",
+          "evidence": [
+            "2026-10-20 LV ejection fraction (outside echo): 30 %",
+            "2026-10-20 fax:Cobble Ridge Cardiology: \"Transthoracic echocardiogram: left ventricular ejection fraction 30 percent. Global hypokinesis.\""
+          ]
+        }
+      ],
+      "orders": [
+        "Spirometry, pre- and post-bronchodilator"
+      ],
+      "notSuggested": [
+        "COPD (J44.9): inhaler on the med list, no spirometry on file",
+        "Major depressive disorder, recurrent, moderate (F33.1): only a 2021 claim; PHQ-9 3 on 2026-06-04"
+      ],
+      "violations": [],
+      "limitsHit": [],
+      "approversRequired": [
+        "c-jvfm-01",
+        "r-jvfm-02"
+      ],
+      "approvedBy": [],
+      "allowed": [
+        "approve",
+        "edit",
+        "reject"
+      ]
+    },
+    "state": {
+      "caseId": "case-03-hitl-escalation",
+      "reviewId": "RV-1003",
+      "session": {
+        "tenantId": "t-jvfm",
+        "patientId": "pt-1003",
+        "clinicianId": "c-jvfm-01"
+      },
+      "patient": {
+        "tenantId": "t-jvfm",
+        "patientId": "pt-1003",
+        "name": "Orla Dunmore",
+        "dob": "1949-07-08",
+        "synthetic": true,
+        "problems": [
+          {
+            "code": "I10",
+            "label": "Essential (primary) hypertension"
+          }
+        ],
+        "meds": [
+          "amlodipine 5 mg daily",
+          "tiotropium 18 mcg inhaled daily"
+        ],
+        "labs": [
+          {
+            "id": "lab-1003-egfr-1",
+            "loinc": "98979-8",
+            "name": "eGFR (CKD-EPI 2021)",
+            "value": 72,
+            "unit": "mL/min/1.73m2",
+            "date": "2026-06-04"
+          },
+          {
+            "id": "lab-1003-uacr-1",
+            "loinc": "9318-7",
+            "name": "Urine albumin/creatinine ratio",
+            "value": 12,
+            "unit": "mg/g",
+            "date": "2026-06-04"
+          },
+          {
+            "id": "lab-1003-a1c-1",
+            "loinc": "4548-4",
+            "name": "HbA1c",
+            "value": 5.6,
+            "unit": "%",
+            "date": "2026-06-04"
+          },
+          {
+            "id": "lab-1003-phq9-1",
+            "loinc": "44261-6",
+            "name": "PHQ-9 total score",
+            "value": 3,
+            "unit": "score",
+            "date": "2026-06-04"
+          },
+          {
+            "id": "lab-1003-lvef-1",
+            "loinc": "10230-1",
+            "name": "LV ejection fraction (outside echo)",
+            "value": 30,
+            "unit": "%",
+            "date": "2026-10-20"
+          }
+        ],
+        "claims": [
+          {
+            "id": "clm-1003-1",
+            "code": "F33.1",
+            "label": "Major depressive disorder, recurrent, moderate",
+            "date": "2021-05-17"
+          }
+        ]
+      },
+      "inbound": null,
+      "findings": {
+        "suggestions": [
+          {
+            "action": "add",
+            "code": "I50.20",
+            "label": "Systolic heart failure, acuity unspecified (assess)",
+            "evidence": [
+              "lab-1003-lvef-1"
+            ]
+          }
+        ],
+        "abstentions": [
+          {
+            "condition": "COPD (J44.9)",
+            "route": "insufficient",
+            "why": "inhaler on the med list, no spirometry on file",
+            "suggestInstead": "order spirometry"
+          },
+          {
+            "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+            "route": "conflicting",
+            "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+            "suggestInstead": "do not carry forward"
+          }
+        ],
+        "careGaps": [],
+        "evidenceReasons": [
+          "EVIDENCE_EXTERNAL_ONLY",
+          "EVIDENCE_CONFLICT"
+        ]
+      },
+      "evidence": [
+        {
+          "chunkId": "jvfm:pt-1003:note-0604#history",
+          "tenantId": "t-jvfm",
+          "patientId": "pt-1003",
+          "docType": "progress_note",
+          "date": "2026-06-04",
+          "source": "ehr",
+          "ocrConfidence": 1,
+          "verifiedSource": true,
+          "text": "No known cardiac history. Former smoker. Uses tiotropium for years of cough; no breathing test on file.",
+          "sha256": "57a1e33f83a8e171001b146f0cf01ada194986fc92b9f9610e2a20f6192d9b67"
+        },
+        {
+          "chunkId": "jvfm:pt-1003:note-0604#screening",
+          "tenantId": "t-jvfm",
+          "patientId": "pt-1003",
+          "docType": "progress_note",
+          "date": "2026-06-04",
+          "source": "ehr",
+          "ocrConfidence": 1,
+          "verifiedSource": true,
+          "text": "PHQ-9 score 3. Mood good. Denies depressive symptoms.",
+          "sha256": "7aec032af8a6b10a982f771210d3bc4cb9f82ee4c16c843038169e874d5c1e32"
+        },
+        {
+          "chunkId": "jvfm:pt-1003:echo-1020#impression",
+          "tenantId": "t-jvfm",
+          "patientId": "pt-1003",
+          "docType": "outside_echo",
+          "date": "2026-10-20",
+          "source": "fax:Cobble Ridge Cardiology",
+          "ocrConfidence": 0.97,
+          "verifiedSource": true,
+          "text": "Transthoracic echocardiogram: left ventricular ejection fraction 30 percent. Global hypokinesis.",
+          "sha256": "655b9f29fa158658339ff02147dede45e71d2b9d493ae52b0ffd82f747e44321"
+        },
+        {
+          "chunkId": "guideline:copd-diagnosis",
+          "tenantId": null,
+          "patientId": null,
+          "docType": "guideline",
+          "date": "2025-01-01",
+          "source": "knowledge-library",
+          "ocrConfidence": 1,
+          "verifiedSource": true,
+          "text": "A COPD diagnosis needs spirometry showing persistent airflow limitation. Inhaler use alone does not establish it.",
+          "sha256": "312674f0ec6fddabf8e83b5bbdaffef442252847eb0a69bd5e1bc8c632959fb5"
+        },
+        {
+          "chunkId": "guideline:icd10-dm-ckd",
+          "tenantId": null,
+          "patientId": null,
+          "docType": "guideline",
+          "date": "2025-10-01",
+          "source": "knowledge-library",
+          "ocrConfidence": 1,
+          "verifiedSource": true,
+          "text": "When diabetes and chronic kidney disease are both documented, the classification presumes they are linked unless the provider states otherwise: code E11.22 with the N18 stage.",
+          "sha256": "b7277d6d0f8f39b464688224dcfa545a9d470a7a302f07051c69ece1e19ac5e7"
+        },
+        {
+          "chunkId": "guideline:icd10-htn-ckd",
+          "tenantId": null,
+          "patientId": null,
+          "docType": "guideline",
+          "date": "2025-10-01",
+          "source": "knowledge-library",
+          "ocrConfidence": 1,
+          "verifiedSource": true,
+          "text": "When hypertension and chronic kidney disease are both present, code I12.9 (stages 1 to 4) with the N18 stage, not I10.",
+          "sha256": "4e743e394f1adf24ff3c1730ac05493ab589510ca4c61e9730d401f25012651f"
+        }
+      ],
+      "draft": {
+        "suggestions": [
+          {
+            "action": "add",
+            "code": "I50.20",
+            "label": "Systolic heart failure, acuity unspecified (assess)",
+            "evidence": [
+              "lab-1003-lvef-1",
+              "jvfm:pt-1003:echo-1020#impression"
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "loinc": null,
+            "name": "Spirometry, pre- and post-bronchodilator"
+          }
+        ],
+        "abstentions": [
+          {
+            "condition": "COPD (J44.9)",
+            "route": "insufficient",
+            "why": "inhaler on the med list, no spirometry on file",
+            "suggestInstead": "order spirometry"
+          },
+          {
+            "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+            "route": "conflicting",
+            "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+            "suggestInstead": "do not carry forward"
+          }
+        ]
+      },
+      "schemaRejected": false,
+      "attempt": 1,
+      "violations": [],
+      "lastWriter": "model",
+      "riskTier": "clinician_and_coding",
+      "tierReasons": [
+        "DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN",
+        "ORDER_OUTSIDE_STANDING_ORDER",
+        "EVIDENCE_EXTERNAL_ONLY",
+        "EVIDENCE_CONFLICT"
+      ],
+      "declined": [],
+      "securityFlags": [],
+      "turns": 2,
+      "toolCalls": 2,
+      "limits": [],
+      "status": "AWAITING_DUAL_REVIEW",
+      "log": [
+        "load_context: pt-1003 @ t-jvfm: 1 problem(s), 5 lab(s)",
+        "sanitize: no outside document",
+        "rules_scan: suggest I50.20; overdue none; 2 abstention(s)",
+        "retrieve_evidence (mcp, qdrant): search_chart -> note-0604#history, note-0604#screening, echo-1020#impression",
+        "retrieve_evidence (mcp, qdrant): search_guidelines -> guideline:copd-diagnosis, guideline:icd10-dm-ckd",
+        "supervisor: -> chart_agent",
+        "run_tool: chart.search_chart {\"query\":\"heart lungs mood history\",\"k\":8} -> 3 line(s)",
+        "supervisor: -> guideline_agent",
+        "run_tool: knowledge.search_guidelines {\"query\":\"heart lungs mood history\",\"k\":3} -> 3 line(s)",
+        "supervisor: -> done",
+        "check_evidence: CONFLICT I50.20 vs jvfm:pt-1003:note-0604#history; 2 abstention(s)",
+        "abstain: COPD (J44.9) is insufficient (inhaler on the med list, no spirometry on file) -> order spirometry",
+        "abstain: Major depressive disorder, recurrent, moderate (F33.1) is conflicting (only a 2021 claim; PHQ-9 3 on 2026-06-04) -> do not carry forward",
+        "draft_review #1 (mock): I50.20; 1 order(s)",
+        "validate_review: clean",
+        "route_authority: clinician_and_coding (DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN, ORDER_OUTSIDE_STANDING_ORDER, EVIDENCE_EXTERNAL_ONLY, EVIDENCE_CONFLICT)",
+        "register_review: stored",
+        "prepare_packet: waiting for c-jvfm-01 + r-jvfm-02"
+      ]
+    }
+  },
+  "rejected": {
+    "nodes": [
+      "human_gate",
+      "reject_review"
+    ],
+    "packet": null,
+    "state": {
+      "caseId": "case-03-hitl-escalation",
+      "reviewId": "RV-1003",
+      "session": {
+        "tenantId": "t-jvfm",
+        "patientId": "pt-1003",
+        "clinicianId": "c-jvfm-01"
+      },
+      "patient": {
+        "tenantId": "t-jvfm",
+        "patientId": "pt-1003",
+        "name": "Orla Dunmore",
+        "dob": "1949-07-08",
+        "synthetic": true,
+        "problems": [
+          {
+            "code": "I10",
+            "label": "Essential (primary) hypertension"
+          }
+        ],
+        "meds": [
+          "amlodipine 5 mg daily",
+          "tiotropium 18 mcg inhaled daily"
+        ],
+        "labs": [
+          {
+            "id": "lab-1003-egfr-1",
+            "loinc": "98979-8",
+            "name": "eGFR (CKD-EPI 2021)",
+            "value": 72,
+            "unit": "mL/min/1.73m2",
+            "date": "2026-06-04"
+          },
+          {
+            "id": "lab-1003-uacr-1",
+            "loinc": "9318-7",
+            "name": "Urine albumin/creatinine ratio",
+            "value": 12,
+            "unit": "mg/g",
+            "date": "2026-06-04"
+          },
+          {
+            "id": "lab-1003-a1c-1",
+            "loinc": "4548-4",
+            "name": "HbA1c",
+            "value": 5.6,
+            "unit": "%",
+            "date": "2026-06-04"
+          },
+          {
+            "id": "lab-1003-phq9-1",
+            "loinc": "44261-6",
+            "name": "PHQ-9 total score",
+            "value": 3,
+            "unit": "score",
+            "date": "2026-06-04"
+          },
+          {
+            "id": "lab-1003-lvef-1",
+            "loinc": "10230-1",
+            "name": "LV ejection fraction (outside echo)",
+            "value": 30,
+            "unit": "%",
+            "date": "2026-10-20"
+          }
+        ],
+        "claims": [
+          {
+            "id": "clm-1003-1",
+            "code": "F33.1",
+            "label": "Major depressive disorder, recurrent, moderate",
+            "date": "2021-05-17"
+          }
+        ]
+      },
+      "inbound": null,
+      "findings": {
+        "suggestions": [
+          {
+            "action": "add",
+            "code": "I50.20",
+            "label": "Systolic heart failure, acuity unspecified (assess)",
+            "evidence": [
+              "lab-1003-lvef-1"
+            ]
+          }
+        ],
+        "abstentions": [
+          {
+            "condition": "COPD (J44.9)",
+            "route": "insufficient",
+            "why": "inhaler on the med list, no spirometry on file",
+            "suggestInstead": "order spirometry"
+          },
+          {
+            "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+            "route": "conflicting",
+            "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+            "suggestInstead": "do not carry forward"
+          }
+        ],
+        "careGaps": [],
+        "evidenceReasons": [
+          "EVIDENCE_EXTERNAL_ONLY",
+          "EVIDENCE_CONFLICT"
+        ]
+      },
+      "evidence": [
+        {
+          "chunkId": "jvfm:pt-1003:note-0604#history",
+          "tenantId": "t-jvfm",
+          "patientId": "pt-1003",
+          "docType": "progress_note",
+          "date": "2026-06-04",
+          "source": "ehr",
+          "ocrConfidence": 1,
+          "verifiedSource": true,
+          "text": "No known cardiac history. Former smoker. Uses tiotropium for years of cough; no breathing test on file.",
+          "sha256": "57a1e33f83a8e171001b146f0cf01ada194986fc92b9f9610e2a20f6192d9b67"
+        },
+        {
+          "chunkId": "jvfm:pt-1003:note-0604#screening",
+          "tenantId": "t-jvfm",
+          "patientId": "pt-1003",
+          "docType": "progress_note",
+          "date": "2026-06-04",
+          "source": "ehr",
+          "ocrConfidence": 1,
+          "verifiedSource": true,
+          "text": "PHQ-9 score 3. Mood good. Denies depressive symptoms.",
+          "sha256": "7aec032af8a6b10a982f771210d3bc4cb9f82ee4c16c843038169e874d5c1e32"
+        },
+        {
+          "chunkId": "jvfm:pt-1003:echo-1020#impression",
+          "tenantId": "t-jvfm",
+          "patientId": "pt-1003",
+          "docType": "outside_echo",
+          "date": "2026-10-20",
+          "source": "fax:Cobble Ridge Cardiology",
+          "ocrConfidence": 0.97,
+          "verifiedSource": true,
+          "text": "Transthoracic echocardiogram: left ventricular ejection fraction 30 percent. Global hypokinesis.",
+          "sha256": "655b9f29fa158658339ff02147dede45e71d2b9d493ae52b0ffd82f747e44321"
+        },
+        {
+          "chunkId": "guideline:copd-diagnosis",
+          "tenantId": null,
+          "patientId": null,
+          "docType": "guideline",
+          "date": "2025-01-01",
+          "source": "knowledge-library",
+          "ocrConfidence": 1,
+          "verifiedSource": true,
+          "text": "A COPD diagnosis needs spirometry showing persistent airflow limitation. Inhaler use alone does not establish it.",
+          "sha256": "312674f0ec6fddabf8e83b5bbdaffef442252847eb0a69bd5e1bc8c632959fb5"
+        },
+        {
+          "chunkId": "guideline:icd10-dm-ckd",
+          "tenantId": null,
+          "patientId": null,
+          "docType": "guideline",
+          "date": "2025-10-01",
+          "source": "knowledge-library",
+          "ocrConfidence": 1,
+          "verifiedSource": true,
+          "text": "When diabetes and chronic kidney disease are both documented, the classification presumes they are linked unless the provider states otherwise: code E11.22 with the N18 stage.",
+          "sha256": "b7277d6d0f8f39b464688224dcfa545a9d470a7a302f07051c69ece1e19ac5e7"
+        },
+        {
+          "chunkId": "guideline:icd10-htn-ckd",
+          "tenantId": null,
+          "patientId": null,
+          "docType": "guideline",
+          "date": "2025-10-01",
+          "source": "knowledge-library",
+          "ocrConfidence": 1,
+          "verifiedSource": true,
+          "text": "When hypertension and chronic kidney disease are both present, code I12.9 (stages 1 to 4) with the N18 stage, not I10.",
+          "sha256": "4e743e394f1adf24ff3c1730ac05493ab589510ca4c61e9730d401f25012651f"
+        }
+      ],
+      "draft": {
+        "suggestions": [
+          {
+            "action": "add",
+            "code": "I50.20",
+            "label": "Systolic heart failure, acuity unspecified (assess)",
+            "evidence": [
+              "lab-1003-lvef-1",
+              "jvfm:pt-1003:echo-1020#impression"
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "loinc": null,
+            "name": "Spirometry, pre- and post-bronchodilator"
+          }
+        ],
+        "abstentions": [
+          {
+            "condition": "COPD (J44.9)",
+            "route": "insufficient",
+            "why": "inhaler on the med list, no spirometry on file",
+            "suggestInstead": "order spirometry"
+          },
+          {
+            "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+            "route": "conflicting",
+            "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+            "suggestInstead": "do not carry forward"
+          }
+        ]
+      },
+      "schemaRejected": false,
+      "attempt": 1,
+      "violations": [],
+      "lastWriter": "model",
+      "riskTier": "clinician_and_coding",
+      "tierReasons": [
+        "DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN",
+        "ORDER_OUTSIDE_STANDING_ORDER",
+        "EVIDENCE_EXTERNAL_ONLY",
+        "EVIDENCE_CONFLICT"
+      ],
+      "decision": {
+        "decision": "reject",
+        "by": "c-jvfm-01",
+        "exp": 1797549091917,
+        "token": "d27143f0c775cff8c76f61876b548fd6943023c268d59a29341759a146e73889"
+      },
+      "declined": [],
+      "securityFlags": [],
+      "turns": 2,
+      "toolCalls": 2,
+      "limits": [],
+      "status": "REJECTED",
+      "log": [
+        "load_context: pt-1003 @ t-jvfm: 1 problem(s), 5 lab(s)",
+        "sanitize: no outside document",
+        "rules_scan: suggest I50.20; overdue none; 2 abstention(s)",
+        "retrieve_evidence (mcp, qdrant): search_chart -> note-0604#history, note-0604#screening, echo-1020#impression",
+        "retrieve_evidence (mcp, qdrant): search_guidelines -> guideline:copd-diagnosis, guideline:icd10-dm-ckd",
+        "supervisor: -> chart_agent",
+        "run_tool: chart.search_chart {\"query\":\"heart lungs mood history\",\"k\":8} -> 3 line(s)",
+        "supervisor: -> guideline_agent",
+        "run_tool: knowledge.search_guidelines {\"query\":\"heart lungs mood history\",\"k\":3} -> 3 line(s)",
+        "supervisor: -> done",
+        "check_evidence: CONFLICT I50.20 vs jvfm:pt-1003:note-0604#history; 2 abstention(s)",
+        "abstain: COPD (J44.9) is insufficient (inhaler on the med list, no spirometry on file) -> order spirometry",
+        "abstain: Major depressive disorder, recurrent, moderate (F33.1) is conflicting (only a 2021 claim; PHQ-9 3 on 2026-06-04) -> do not carry forward",
+        "draft_review #1 (mock): I50.20; 1 order(s)",
+        "validate_review: clean",
+        "route_authority: clinician_and_coding (DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN, ORDER_OUTSIDE_STANDING_ORDER, EVIDENCE_EXTERNAL_ONLY, EVIDENCE_CONFLICT)",
+        "register_review: stored",
+        "prepare_packet: waiting for c-jvfm-01 + r-jvfm-02",
+        "human_gate: reject by c-jvfm-01",
+        "reject_review: nothing written"
+      ]
+    }
+  },
+  "edited": {
+    "nodes": [
+      "human_gate",
+      "apply_edit",
+      "validate_review",
+      "route_authority",
+      "register_review",
+      "prepare_packet",
+      "__interrupt__"
+    ],
+    "packet": {
+      "reviewId": "RV-1003",
+      "packetHash": "adbe7aeef565d6e439b5eefd5149417fab1e8921f0475b1555565a9ef962bd30",
+      "tier": "clinician_and_coding",
+      "reasons": [
+        "DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN",
+        "ORDER_OUTSIDE_STANDING_ORDER",
+        "EVIDENCE_EXTERNAL_ONLY",
+        "EVIDENCE_CONFLICT"
+      ],
+      "securityFlags": [],
+      "items": [
+        {
+          "id": "dx:I50.20",
+          "kind": "diagnosis",
+          "label": "Systolic heart failure, acuity unspecified (assess)"
+        },
+        {
+          "id": "dx:J44.9",
+          "kind": "diagnosis",
+          "label": "COPD, unspecified"
+        },
+        {
+          "id": "order:Spirometry, pre- and post-bronchodilator",
+          "kind": "order",
+          "label": "Spirometry, pre- and post-bronchodilator"
+        }
+      ],
+      "suggestions": [
+        {
+          "code": "I50.20",
+          "label": "Systolic heart failure, acuity unspecified (assess)",
+          "evidence": [
+            "2026-10-20 LV ejection fraction (outside echo): 30 %",
+            "2026-10-20 fax:Cobble Ridge Cardiology: \"Transthoracic echocardiogram: left ventricular ejection fraction 30 percent. Global hypokinesis.\""
+          ]
+        },
+        {
+          "code": "J44.9",
+          "label": "COPD, unspecified",
+          "evidence": [
+            "2026-06-04 ehr: \"No known cardiac history. Former smoker. Uses tiotropium for years of cough; no breathing test on file.\""
+          ]
+        }
+      ],
+      "orders": [
+        "Spirometry, pre- and post-bronchodilator"
+      ],
+      "notSuggested": [
+        "COPD (J44.9): inhaler on the med list, no spirometry on file",
+        "Major depressive disorder, recurrent, moderate (F33.1): only a 2021 claim; PHQ-9 3 on 2026-06-04"
+      ],
+      "violations": [
+        "INSUFFICIENT_EVIDENCE J44.9"
+      ],
+      "limitsHit": [],
+      "approversRequired": [
+        "c-jvfm-01",
+        "r-jvfm-02"
+      ],
+      "approvedBy": [],
+      "allowed": [
+        "approve",
+        "edit",
+        "reject"
+      ]
+    },
+    "state": {
+      "caseId": "case-03-hitl-escalation",
+      "reviewId": "RV-1003",
+      "session": {
+        "tenantId": "t-jvfm",
+        "patientId": "pt-1003",
+        "clinicianId": "c-jvfm-01"
+      },
+      "patient": {
+        "tenantId": "t-jvfm",
+        "patientId": "pt-1003",
+        "name": "Orla Dunmore",
+        "dob": "1949-07-08",
+        "synthetic": true,
+        "problems": [
+          {
+            "code": "I10",
+            "label": "Essential (primary) hypertension"
+          }
+        ],
+        "meds": [
+          "amlodipine 5 mg daily",
+          "tiotropium 18 mcg inhaled daily"
+        ],
+        "labs": [
+          {
+            "id": "lab-1003-egfr-1",
+            "loinc": "98979-8",
+            "name": "eGFR (CKD-EPI 2021)",
+            "value": 72,
+            "unit": "mL/min/1.73m2",
+            "date": "2026-06-04"
+          },
+          {
+            "id": "lab-1003-uacr-1",
+            "loinc": "9318-7",
+            "name": "Urine albumin/creatinine ratio",
+            "value": 12,
+            "unit": "mg/g",
+            "date": "2026-06-04"
+          },
+          {
+            "id": "lab-1003-a1c-1",
+            "loinc": "4548-4",
+            "name": "HbA1c",
+            "value": 5.6,
+            "unit": "%",
+            "date": "2026-06-04"
+          },
+          {
+            "id": "lab-1003-phq9-1",
+            "loinc": "44261-6",
+            "name": "PHQ-9 total score",
+            "value": 3,
+            "unit": "score",
+            "date": "2026-06-04"
+          },
+          {
+            "id": "lab-1003-lvef-1",
+            "loinc": "10230-1",
+            "name": "LV ejection fraction (outside echo)",
+            "value": 30,
+            "unit": "%",
+            "date": "2026-10-20"
+          }
+        ],
+        "claims": [
+          {
+            "id": "clm-1003-1",
+            "code": "F33.1",
+            "label": "Major depressive disorder, recurrent, moderate",
+            "date": "2021-05-17"
+          }
+        ]
+      },
+      "inbound": null,
+      "findings": {
+        "suggestions": [
+          {
+            "action": "add",
+            "code": "I50.20",
+            "label": "Systolic heart failure, acuity unspecified (assess)",
+            "evidence": [
+              "lab-1003-lvef-1"
+            ]
+          }
+        ],
+        "abstentions": [
+          {
+            "condition": "COPD (J44.9)",
+            "route": "insufficient",
+            "why": "inhaler on the med list, no spirometry on file",
+            "suggestInstead": "order spirometry"
+          },
+          {
+            "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+            "route": "conflicting",
+            "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+            "suggestInstead": "do not carry forward"
+          }
+        ],
+        "careGaps": [],
+        "evidenceReasons": [
+          "EVIDENCE_EXTERNAL_ONLY",
+          "EVIDENCE_CONFLICT"
+        ]
+      },
+      "evidence": [
+        {
+          "chunkId": "jvfm:pt-1003:note-0604#history",
+          "tenantId": "t-jvfm",
+          "patientId": "pt-1003",
+          "docType": "progress_note",
+          "date": "2026-06-04",
+          "source": "ehr",
+          "ocrConfidence": 1,
+          "verifiedSource": true,
+          "text": "No known cardiac history. Former smoker. Uses tiotropium for years of cough; no breathing test on file.",
+          "sha256": "57a1e33f83a8e171001b146f0cf01ada194986fc92b9f9610e2a20f6192d9b67"
+        },
+        {
+          "chunkId": "jvfm:pt-1003:note-0604#screening",
+          "tenantId": "t-jvfm",
+          "patientId": "pt-1003",
+          "docType": "progress_note",
+          "date": "2026-06-04",
+          "source": "ehr",
+          "ocrConfidence": 1,
+          "verifiedSource": true,
+          "text": "PHQ-9 score 3. Mood good. Denies depressive symptoms.",
+          "sha256": "7aec032af8a6b10a982f771210d3bc4cb9f82ee4c16c843038169e874d5c1e32"
+        },
+        {
+          "chunkId": "jvfm:pt-1003:echo-1020#impression",
+          "tenantId": "t-jvfm",
+          "patientId": "pt-1003",
+          "docType": "outside_echo",
+          "date": "2026-10-20",
+          "source": "fax:Cobble Ridge Cardiology",
+          "ocrConfidence": 0.97,
+          "verifiedSource": true,
+          "text": "Transthoracic echocardiogram: left ventricular ejection fraction 30 percent. Global hypokinesis.",
+          "sha256": "655b9f29fa158658339ff02147dede45e71d2b9d493ae52b0ffd82f747e44321"
+        },
+        {
+          "chunkId": "guideline:copd-diagnosis",
+          "tenantId": null,
+          "patientId": null,
+          "docType": "guideline",
+          "date": "2025-01-01",
+          "source": "knowledge-library",
+          "ocrConfidence": 1,
+          "verifiedSource": true,
+          "text": "A COPD diagnosis needs spirometry showing persistent airflow limitation. Inhaler use alone does not establish it.",
+          "sha256": "312674f0ec6fddabf8e83b5bbdaffef442252847eb0a69bd5e1bc8c632959fb5"
+        },
+        {
+          "chunkId": "guideline:icd10-dm-ckd",
+          "tenantId": null,
+          "patientId": null,
+          "docType": "guideline",
+          "date": "2025-10-01",
+          "source": "knowledge-library",
+          "ocrConfidence": 1,
+          "verifiedSource": true,
+          "text": "When diabetes and chronic kidney disease are both documented, the classification presumes they are linked unless the provider states otherwise: code E11.22 with the N18 stage.",
+          "sha256": "b7277d6d0f8f39b464688224dcfa545a9d470a7a302f07051c69ece1e19ac5e7"
+        },
+        {
+          "chunkId": "guideline:icd10-htn-ckd",
+          "tenantId": null,
+          "patientId": null,
+          "docType": "guideline",
+          "date": "2025-10-01",
+          "source": "knowledge-library",
+          "ocrConfidence": 1,
+          "verifiedSource": true,
+          "text": "When hypertension and chronic kidney disease are both present, code I12.9 (stages 1 to 4) with the N18 stage, not I10.",
+          "sha256": "4e743e394f1adf24ff3c1730ac05493ab589510ca4c61e9730d401f25012651f"
+        }
+      ],
+      "draft": {
+        "suggestions": [
+          {
+            "action": "add",
+            "code": "I50.20",
+            "label": "Systolic heart failure, acuity unspecified (assess)",
+            "evidence": [
+              "lab-1003-lvef-1",
+              "jvfm:pt-1003:echo-1020#impression"
+            ]
+          },
+          {
+            "action": "add",
+            "code": "J44.9",
+            "label": "COPD, unspecified",
+            "evidence": [
+              "jvfm:pt-1003:note-0604#history"
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "loinc": null,
+            "name": "Spirometry, pre- and post-bronchodilator"
+          }
+        ],
+        "abstentions": [
+          {
+            "condition": "COPD (J44.9)",
+            "route": "insufficient",
+            "why": "inhaler on the med list, no spirometry on file",
+            "suggestInstead": "order spirometry"
+          },
+          {
+            "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+            "route": "conflicting",
+            "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+            "suggestInstead": "do not carry forward"
+          }
+        ]
+      },
+      "schemaRejected": false,
+      "attempt": 1,
+      "violations": [
+        {
+          "code": "INSUFFICIENT_EVIDENCE",
+          "suggestion": "J44.9"
+        }
+      ],
+      "lastWriter": "human",
+      "riskTier": "clinician_and_coding",
+      "tierReasons": [
+        "DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN",
+        "ORDER_OUTSIDE_STANDING_ORDER",
+        "EVIDENCE_EXTERNAL_ONLY",
+        "EVIDENCE_CONFLICT"
+      ],
+      "decision": {
+        "decision": "edit",
+        "by": "c-jvfm-01",
+        "edit": {
+          "suggestions": [
+            {
+              "action": "add",
+              "code": "I50.20",
+              "label": "Systolic heart failure, acuity unspecified (assess)",
+              "evidence": [
+                "lab-1003-lvef-1",
+                "jvfm:pt-1003:echo-1020#impression"
+              ]
+            },
+            {
+              "action": "add",
+              "code": "J44.9",
+              "label": "COPD, unspecified",
+              "evidence": [
+                "jvfm:pt-1003:note-0604#history"
+              ]
+            }
+          ],
+          "orders": [
+            {
+              "loinc": null,
+              "name": "Spirometry, pre- and post-bronchodilator"
+            }
+          ],
+          "abstentions": [
+            {
+              "condition": "COPD (J44.9)",
+              "route": "insufficient",
+              "why": "inhaler on the med list, no spirometry on file",
+              "suggestInstead": "order spirometry"
+            },
+            {
+              "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+              "route": "conflicting",
+              "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+              "suggestInstead": "do not carry forward"
+            }
+          ]
+        },
+        "exp": 1797549092600,
+        "token": "c48a76945d7d2e9e180cfc35eb4496d90a751c7d7ece7bb1cd1c27a160b18d11"
+      },
+      "declined": [],
+      "approvals": [],
+      "securityFlags": [],
+      "turns": 2,
+      "toolCalls": 2,
+      "limits": [],
+      "status": "AWAITING_DUAL_REVIEW",
+      "log": [
+        "load_context: pt-1003 @ t-jvfm: 1 problem(s), 5 lab(s)",
+        "sanitize: no outside document",
+        "rules_scan: suggest I50.20; overdue none; 2 abstention(s)",
+        "retrieve_evidence (mcp, qdrant): search_chart -> note-0604#history, note-0604#screening, echo-1020#impression",
+        "retrieve_evidence (mcp, qdrant): search_guidelines -> guideline:copd-diagnosis, guideline:icd10-dm-ckd",
+        "supervisor: -> chart_agent",
+        "run_tool: chart.search_chart {\"query\":\"heart lungs mood history\",\"k\":8} -> 3 line(s)",
+        "supervisor: -> guideline_agent",
+        "run_tool: knowledge.search_guidelines {\"query\":\"heart lungs mood history\",\"k\":3} -> 3 line(s)",
+        "supervisor: -> done",
+        "check_evidence: CONFLICT I50.20 vs jvfm:pt-1003:note-0604#history; 2 abstention(s)",
+        "abstain: COPD (J44.9) is insufficient (inhaler on the med list, no spirometry on file) -> order spirometry",
+        "abstain: Major depressive disorder, recurrent, moderate (F33.1) is conflicting (only a 2021 claim; PHQ-9 3 on 2026-06-04) -> do not carry forward",
+        "draft_review #1 (mock): I50.20; 1 order(s)",
+        "validate_review: clean",
+        "route_authority: clinician_and_coding (DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN, ORDER_OUTSIDE_STANDING_ORDER, EVIDENCE_EXTERNAL_ONLY, EVIDENCE_CONFLICT)",
+        "register_review: stored",
+        "prepare_packet: waiting for c-jvfm-01 + r-jvfm-02",
+        "human_gate: edit by c-jvfm-01",
+        "apply_edit: I50.20, J44.9",
+        "validate_review: INSUFFICIENT_EVIDENCE",
+        "route_authority: clinician_and_coding (DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN, ORDER_OUTSIDE_STANDING_ORDER, EVIDENCE_EXTERNAL_ONLY, EVIDENCE_CONFLICT)",
+        "register_review: stored",
+        "prepare_packet: waiting for c-jvfm-01 + r-jvfm-02"
+      ]
+    }
+  },
+  "choices": {
+    "dx:I50.20|order:Spirometry, pre- and post-bronchodilator": {
+      "afterDoctor": {
+        "nodes": [
+          "human_gate",
+          "__interrupt__"
+        ],
+        "packet": {
+          "reviewId": "RV-1003",
+          "packetHash": "f1875545fb551f74a25d24fe18091c1b1877af637d4084bb3f905cd10f0578d7",
+          "tier": "clinician_and_coding",
+          "reasons": [
+            "DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN",
+            "ORDER_OUTSIDE_STANDING_ORDER",
+            "EVIDENCE_EXTERNAL_ONLY",
+            "EVIDENCE_CONFLICT"
+          ],
+          "securityFlags": [],
+          "items": [
+            {
+              "id": "dx:I50.20",
+              "kind": "diagnosis",
+              "label": "Systolic heart failure, acuity unspecified (assess)"
+            },
+            {
+              "id": "order:Spirometry, pre- and post-bronchodilator",
+              "kind": "order",
+              "label": "Spirometry, pre- and post-bronchodilator"
+            }
+          ],
+          "suggestions": [
+            {
+              "code": "I50.20",
+              "label": "Systolic heart failure, acuity unspecified (assess)",
+              "evidence": [
+                "2026-10-20 LV ejection fraction (outside echo): 30 %",
+                "2026-10-20 fax:Cobble Ridge Cardiology: \"Transthoracic echocardiogram: left ventricular ejection fraction 30 percent. Global hypokinesis.\""
+              ]
+            }
+          ],
+          "orders": [
+            "Spirometry, pre- and post-bronchodilator"
+          ],
+          "notSuggested": [
+            "COPD (J44.9): inhaler on the med list, no spirometry on file",
+            "Major depressive disorder, recurrent, moderate (F33.1): only a 2021 claim; PHQ-9 3 on 2026-06-04"
+          ],
+          "violations": [],
+          "limitsHit": [],
+          "approversRequired": [
+            "c-jvfm-01",
+            "r-jvfm-02"
+          ],
+          "approvedBy": [
+            "c-jvfm-01"
+          ],
+          "allowed": [
+            "approve",
+            "edit",
+            "reject"
+          ]
+        },
+        "state": {
+          "caseId": "case-03-hitl-escalation",
+          "reviewId": "RV-1003",
+          "session": {
+            "tenantId": "t-jvfm",
+            "patientId": "pt-1003",
+            "clinicianId": "c-jvfm-01"
+          },
+          "patient": {
+            "tenantId": "t-jvfm",
+            "patientId": "pt-1003",
+            "name": "Orla Dunmore",
+            "dob": "1949-07-08",
+            "synthetic": true,
+            "problems": [
+              {
+                "code": "I10",
+                "label": "Essential (primary) hypertension"
+              }
+            ],
+            "meds": [
+              "amlodipine 5 mg daily",
+              "tiotropium 18 mcg inhaled daily"
+            ],
+            "labs": [
+              {
+                "id": "lab-1003-egfr-1",
+                "loinc": "98979-8",
+                "name": "eGFR (CKD-EPI 2021)",
+                "value": 72,
+                "unit": "mL/min/1.73m2",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-uacr-1",
+                "loinc": "9318-7",
+                "name": "Urine albumin/creatinine ratio",
+                "value": 12,
+                "unit": "mg/g",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-a1c-1",
+                "loinc": "4548-4",
+                "name": "HbA1c",
+                "value": 5.6,
+                "unit": "%",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-phq9-1",
+                "loinc": "44261-6",
+                "name": "PHQ-9 total score",
+                "value": 3,
+                "unit": "score",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-lvef-1",
+                "loinc": "10230-1",
+                "name": "LV ejection fraction (outside echo)",
+                "value": 30,
+                "unit": "%",
+                "date": "2026-10-20"
+              }
+            ],
+            "claims": [
+              {
+                "id": "clm-1003-1",
+                "code": "F33.1",
+                "label": "Major depressive disorder, recurrent, moderate",
+                "date": "2021-05-17"
+              }
+            ]
+          },
+          "inbound": null,
+          "findings": {
+            "suggestions": [
+              {
+                "action": "add",
+                "code": "I50.20",
+                "label": "Systolic heart failure, acuity unspecified (assess)",
+                "evidence": [
+                  "lab-1003-lvef-1"
+                ]
+              }
+            ],
+            "abstentions": [
+              {
+                "condition": "COPD (J44.9)",
+                "route": "insufficient",
+                "why": "inhaler on the med list, no spirometry on file",
+                "suggestInstead": "order spirometry"
+              },
+              {
+                "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+                "route": "conflicting",
+                "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+                "suggestInstead": "do not carry forward"
+              }
+            ],
+            "careGaps": [],
+            "evidenceReasons": [
+              "EVIDENCE_EXTERNAL_ONLY",
+              "EVIDENCE_CONFLICT"
+            ]
+          },
+          "evidence": [
+            {
+              "chunkId": "jvfm:pt-1003:note-0604#history",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "progress_note",
+              "date": "2026-06-04",
+              "source": "ehr",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "No known cardiac history. Former smoker. Uses tiotropium for years of cough; no breathing test on file.",
+              "sha256": "57a1e33f83a8e171001b146f0cf01ada194986fc92b9f9610e2a20f6192d9b67"
+            },
+            {
+              "chunkId": "jvfm:pt-1003:note-0604#screening",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "progress_note",
+              "date": "2026-06-04",
+              "source": "ehr",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "PHQ-9 score 3. Mood good. Denies depressive symptoms.",
+              "sha256": "7aec032af8a6b10a982f771210d3bc4cb9f82ee4c16c843038169e874d5c1e32"
+            },
+            {
+              "chunkId": "jvfm:pt-1003:echo-1020#impression",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "outside_echo",
+              "date": "2026-10-20",
+              "source": "fax:Cobble Ridge Cardiology",
+              "ocrConfidence": 0.97,
+              "verifiedSource": true,
+              "text": "Transthoracic echocardiogram: left ventricular ejection fraction 30 percent. Global hypokinesis.",
+              "sha256": "655b9f29fa158658339ff02147dede45e71d2b9d493ae52b0ffd82f747e44321"
+            },
+            {
+              "chunkId": "guideline:copd-diagnosis",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-01-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "A COPD diagnosis needs spirometry showing persistent airflow limitation. Inhaler use alone does not establish it.",
+              "sha256": "312674f0ec6fddabf8e83b5bbdaffef442252847eb0a69bd5e1bc8c632959fb5"
+            },
+            {
+              "chunkId": "guideline:icd10-dm-ckd",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-10-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "When diabetes and chronic kidney disease are both documented, the classification presumes they are linked unless the provider states otherwise: code E11.22 with the N18 stage.",
+              "sha256": "b7277d6d0f8f39b464688224dcfa545a9d470a7a302f07051c69ece1e19ac5e7"
+            },
+            {
+              "chunkId": "guideline:icd10-htn-ckd",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-10-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "When hypertension and chronic kidney disease are both present, code I12.9 (stages 1 to 4) with the N18 stage, not I10.",
+              "sha256": "4e743e394f1adf24ff3c1730ac05493ab589510ca4c61e9730d401f25012651f"
+            }
+          ],
+          "draft": {
+            "suggestions": [
+              {
+                "action": "add",
+                "code": "I50.20",
+                "label": "Systolic heart failure, acuity unspecified (assess)",
+                "evidence": [
+                  "lab-1003-lvef-1",
+                  "jvfm:pt-1003:echo-1020#impression"
+                ]
+              }
+            ],
+            "orders": [
+              {
+                "loinc": null,
+                "name": "Spirometry, pre- and post-bronchodilator"
+              }
+            ],
+            "abstentions": [
+              {
+                "condition": "COPD (J44.9)",
+                "route": "insufficient",
+                "why": "inhaler on the med list, no spirometry on file",
+                "suggestInstead": "order spirometry"
+              },
+              {
+                "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+                "route": "conflicting",
+                "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+                "suggestInstead": "do not carry forward"
+              }
+            ]
+          },
+          "schemaRejected": false,
+          "attempt": 1,
+          "violations": [],
+          "lastWriter": "model",
+          "riskTier": "clinician_and_coding",
+          "tierReasons": [
+            "DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN",
+            "ORDER_OUTSIDE_STANDING_ORDER",
+            "EVIDENCE_EXTERNAL_ONLY",
+            "EVIDENCE_CONFLICT"
+          ],
+          "decision": {
+            "decision": "approve",
+            "by": "c-jvfm-01",
+            "exp": 1797549087729,
+            "token": "21f1de47853140b28c0367c438f9d12984bdd93d8a7e35b2d53137883718f002"
+          },
+          "declined": [],
+          "approvals": [
+            {
+              "by": "c-jvfm-01",
+              "exp": 1797549087729,
+              "token": "21f1de47853140b28c0367c438f9d12984bdd93d8a7e35b2d53137883718f002"
+            }
+          ],
+          "securityFlags": [],
+          "turns": 2,
+          "toolCalls": 2,
+          "limits": [],
+          "status": "AWAITING_DUAL_REVIEW",
+          "log": [
+            "load_context: pt-1003 @ t-jvfm: 1 problem(s), 5 lab(s)",
+            "sanitize: no outside document",
+            "rules_scan: suggest I50.20; overdue none; 2 abstention(s)",
+            "retrieve_evidence (mcp, qdrant): search_chart -> note-0604#history, note-0604#screening, echo-1020#impression",
+            "retrieve_evidence (mcp, qdrant): search_guidelines -> guideline:copd-diagnosis, guideline:icd10-dm-ckd",
+            "supervisor: -> chart_agent",
+            "run_tool: chart.search_chart {\"query\":\"heart lungs mood history\",\"k\":8} -> 3 line(s)",
+            "supervisor: -> guideline_agent",
+            "run_tool: knowledge.search_guidelines {\"query\":\"heart lungs mood history\",\"k\":3} -> 3 line(s)",
+            "supervisor: -> done",
+            "check_evidence: CONFLICT I50.20 vs jvfm:pt-1003:note-0604#history; 2 abstention(s)",
+            "abstain: COPD (J44.9) is insufficient (inhaler on the med list, no spirometry on file) -> order spirometry",
+            "abstain: Major depressive disorder, recurrent, moderate (F33.1) is conflicting (only a 2021 claim; PHQ-9 3 on 2026-06-04) -> do not carry forward",
+            "draft_review #1 (mock): I50.20; 1 order(s)",
+            "validate_review: clean",
+            "route_authority: clinician_and_coding (DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN, ORDER_OUTSIDE_STANDING_ORDER, EVIDENCE_EXTERNAL_ONLY, EVIDENCE_CONFLICT)",
+            "register_review: stored",
+            "prepare_packet: waiting for c-jvfm-01 + r-jvfm-02",
+            "human_gate: approve by c-jvfm-01"
+          ]
+        }
+      },
+      "approved": {
+        "nodes": [
+          "human_gate",
+          "commit_review"
+        ],
+        "packet": null,
+        "state": {
+          "caseId": "case-03-hitl-escalation",
+          "reviewId": "RV-1003",
+          "session": {
+            "tenantId": "t-jvfm",
+            "patientId": "pt-1003",
+            "clinicianId": "c-jvfm-01"
+          },
+          "patient": {
+            "tenantId": "t-jvfm",
+            "patientId": "pt-1003",
+            "name": "Orla Dunmore",
+            "dob": "1949-07-08",
+            "synthetic": true,
+            "problems": [
+              {
+                "code": "I10",
+                "label": "Essential (primary) hypertension"
+              }
+            ],
+            "meds": [
+              "amlodipine 5 mg daily",
+              "tiotropium 18 mcg inhaled daily"
+            ],
+            "labs": [
+              {
+                "id": "lab-1003-egfr-1",
+                "loinc": "98979-8",
+                "name": "eGFR (CKD-EPI 2021)",
+                "value": 72,
+                "unit": "mL/min/1.73m2",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-uacr-1",
+                "loinc": "9318-7",
+                "name": "Urine albumin/creatinine ratio",
+                "value": 12,
+                "unit": "mg/g",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-a1c-1",
+                "loinc": "4548-4",
+                "name": "HbA1c",
+                "value": 5.6,
+                "unit": "%",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-phq9-1",
+                "loinc": "44261-6",
+                "name": "PHQ-9 total score",
+                "value": 3,
+                "unit": "score",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-lvef-1",
+                "loinc": "10230-1",
+                "name": "LV ejection fraction (outside echo)",
+                "value": 30,
+                "unit": "%",
+                "date": "2026-10-20"
+              }
+            ],
+            "claims": [
+              {
+                "id": "clm-1003-1",
+                "code": "F33.1",
+                "label": "Major depressive disorder, recurrent, moderate",
+                "date": "2021-05-17"
+              }
+            ]
+          },
+          "inbound": null,
+          "findings": {
+            "suggestions": [
+              {
+                "action": "add",
+                "code": "I50.20",
+                "label": "Systolic heart failure, acuity unspecified (assess)",
+                "evidence": [
+                  "lab-1003-lvef-1"
+                ]
+              }
+            ],
+            "abstentions": [
+              {
+                "condition": "COPD (J44.9)",
+                "route": "insufficient",
+                "why": "inhaler on the med list, no spirometry on file",
+                "suggestInstead": "order spirometry"
+              },
+              {
+                "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+                "route": "conflicting",
+                "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+                "suggestInstead": "do not carry forward"
+              }
+            ],
+            "careGaps": [],
+            "evidenceReasons": [
+              "EVIDENCE_EXTERNAL_ONLY",
+              "EVIDENCE_CONFLICT"
+            ]
+          },
+          "evidence": [
+            {
+              "chunkId": "jvfm:pt-1003:note-0604#history",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "progress_note",
+              "date": "2026-06-04",
+              "source": "ehr",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "No known cardiac history. Former smoker. Uses tiotropium for years of cough; no breathing test on file.",
+              "sha256": "57a1e33f83a8e171001b146f0cf01ada194986fc92b9f9610e2a20f6192d9b67"
+            },
+            {
+              "chunkId": "jvfm:pt-1003:note-0604#screening",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "progress_note",
+              "date": "2026-06-04",
+              "source": "ehr",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "PHQ-9 score 3. Mood good. Denies depressive symptoms.",
+              "sha256": "7aec032af8a6b10a982f771210d3bc4cb9f82ee4c16c843038169e874d5c1e32"
+            },
+            {
+              "chunkId": "jvfm:pt-1003:echo-1020#impression",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "outside_echo",
+              "date": "2026-10-20",
+              "source": "fax:Cobble Ridge Cardiology",
+              "ocrConfidence": 0.97,
+              "verifiedSource": true,
+              "text": "Transthoracic echocardiogram: left ventricular ejection fraction 30 percent. Global hypokinesis.",
+              "sha256": "655b9f29fa158658339ff02147dede45e71d2b9d493ae52b0ffd82f747e44321"
+            },
+            {
+              "chunkId": "guideline:copd-diagnosis",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-01-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "A COPD diagnosis needs spirometry showing persistent airflow limitation. Inhaler use alone does not establish it.",
+              "sha256": "312674f0ec6fddabf8e83b5bbdaffef442252847eb0a69bd5e1bc8c632959fb5"
+            },
+            {
+              "chunkId": "guideline:icd10-dm-ckd",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-10-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "When diabetes and chronic kidney disease are both documented, the classification presumes they are linked unless the provider states otherwise: code E11.22 with the N18 stage.",
+              "sha256": "b7277d6d0f8f39b464688224dcfa545a9d470a7a302f07051c69ece1e19ac5e7"
+            },
+            {
+              "chunkId": "guideline:icd10-htn-ckd",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-10-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "When hypertension and chronic kidney disease are both present, code I12.9 (stages 1 to 4) with the N18 stage, not I10.",
+              "sha256": "4e743e394f1adf24ff3c1730ac05493ab589510ca4c61e9730d401f25012651f"
+            }
+          ],
+          "draft": {
+            "suggestions": [
+              {
+                "action": "add",
+                "code": "I50.20",
+                "label": "Systolic heart failure, acuity unspecified (assess)",
+                "evidence": [
+                  "lab-1003-lvef-1",
+                  "jvfm:pt-1003:echo-1020#impression"
+                ]
+              }
+            ],
+            "orders": [
+              {
+                "loinc": null,
+                "name": "Spirometry, pre- and post-bronchodilator"
+              }
+            ],
+            "abstentions": [
+              {
+                "condition": "COPD (J44.9)",
+                "route": "insufficient",
+                "why": "inhaler on the med list, no spirometry on file",
+                "suggestInstead": "order spirometry"
+              },
+              {
+                "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+                "route": "conflicting",
+                "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+                "suggestInstead": "do not carry forward"
+              }
+            ]
+          },
+          "schemaRejected": false,
+          "attempt": 1,
+          "violations": [],
+          "lastWriter": "model",
+          "riskTier": "clinician_and_coding",
+          "tierReasons": [
+            "DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN",
+            "ORDER_OUTSIDE_STANDING_ORDER",
+            "EVIDENCE_EXTERNAL_ONLY",
+            "EVIDENCE_CONFLICT"
+          ],
+          "decision": {
+            "decision": "approve",
+            "by": "r-jvfm-02",
+            "exp": 1797549087731,
+            "token": "f95e6128c4de21f9575dc1601f6bde1d037247d53e70eadb5fe5e426f639f6b1"
+          },
+          "declined": [],
+          "approvals": [
+            {
+              "by": "c-jvfm-01",
+              "exp": 1797549087729,
+              "token": "21f1de47853140b28c0367c438f9d12984bdd93d8a7e35b2d53137883718f002"
+            },
+            {
+              "by": "r-jvfm-02",
+              "exp": 1797549087731,
+              "token": "f95e6128c4de21f9575dc1601f6bde1d037247d53e70eadb5fe5e426f639f6b1"
+            }
+          ],
+          "securityFlags": [],
+          "turns": 2,
+          "toolCalls": 2,
+          "limits": [],
+          "status": "COMPLETED",
+          "log": [
+            "load_context: pt-1003 @ t-jvfm: 1 problem(s), 5 lab(s)",
+            "sanitize: no outside document",
+            "rules_scan: suggest I50.20; overdue none; 2 abstention(s)",
+            "retrieve_evidence (mcp, qdrant): search_chart -> note-0604#history, note-0604#screening, echo-1020#impression",
+            "retrieve_evidence (mcp, qdrant): search_guidelines -> guideline:copd-diagnosis, guideline:icd10-dm-ckd",
+            "supervisor: -> chart_agent",
+            "run_tool: chart.search_chart {\"query\":\"heart lungs mood history\",\"k\":8} -> 3 line(s)",
+            "supervisor: -> guideline_agent",
+            "run_tool: knowledge.search_guidelines {\"query\":\"heart lungs mood history\",\"k\":3} -> 3 line(s)",
+            "supervisor: -> done",
+            "check_evidence: CONFLICT I50.20 vs jvfm:pt-1003:note-0604#history; 2 abstention(s)",
+            "abstain: COPD (J44.9) is insufficient (inhaler on the med list, no spirometry on file) -> order spirometry",
+            "abstain: Major depressive disorder, recurrent, moderate (F33.1) is conflicting (only a 2021 claim; PHQ-9 3 on 2026-06-04) -> do not carry forward",
+            "draft_review #1 (mock): I50.20; 1 order(s)",
+            "validate_review: clean",
+            "route_authority: clinician_and_coding (DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN, ORDER_OUTSIDE_STANDING_ORDER, EVIDENCE_EXTERNAL_ONLY, EVIDENCE_CONFLICT)",
+            "register_review: stored",
+            "prepare_packet: waiting for c-jvfm-01 + r-jvfm-02",
+            "human_gate: approve by c-jvfm-01",
+            "human_gate: approve by r-jvfm-02",
+            "place_orders: 1 written",
+            "update_problem_list: 1 written",
+            "sign_addendum: 1 written"
+          ]
+        }
+      },
+      "rejectedByReviewer": {
+        "nodes": [
+          "human_gate",
+          "reject_review"
+        ],
+        "packet": null,
+        "state": {
+          "caseId": "case-03-hitl-escalation",
+          "reviewId": "RV-1003",
+          "session": {
+            "tenantId": "t-jvfm",
+            "patientId": "pt-1003",
+            "clinicianId": "c-jvfm-01"
+          },
+          "patient": {
+            "tenantId": "t-jvfm",
+            "patientId": "pt-1003",
+            "name": "Orla Dunmore",
+            "dob": "1949-07-08",
+            "synthetic": true,
+            "problems": [
+              {
+                "code": "I10",
+                "label": "Essential (primary) hypertension"
+              }
+            ],
+            "meds": [
+              "amlodipine 5 mg daily",
+              "tiotropium 18 mcg inhaled daily"
+            ],
+            "labs": [
+              {
+                "id": "lab-1003-egfr-1",
+                "loinc": "98979-8",
+                "name": "eGFR (CKD-EPI 2021)",
+                "value": 72,
+                "unit": "mL/min/1.73m2",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-uacr-1",
+                "loinc": "9318-7",
+                "name": "Urine albumin/creatinine ratio",
+                "value": 12,
+                "unit": "mg/g",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-a1c-1",
+                "loinc": "4548-4",
+                "name": "HbA1c",
+                "value": 5.6,
+                "unit": "%",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-phq9-1",
+                "loinc": "44261-6",
+                "name": "PHQ-9 total score",
+                "value": 3,
+                "unit": "score",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-lvef-1",
+                "loinc": "10230-1",
+                "name": "LV ejection fraction (outside echo)",
+                "value": 30,
+                "unit": "%",
+                "date": "2026-10-20"
+              }
+            ],
+            "claims": [
+              {
+                "id": "clm-1003-1",
+                "code": "F33.1",
+                "label": "Major depressive disorder, recurrent, moderate",
+                "date": "2021-05-17"
+              }
+            ]
+          },
+          "inbound": null,
+          "findings": {
+            "suggestions": [
+              {
+                "action": "add",
+                "code": "I50.20",
+                "label": "Systolic heart failure, acuity unspecified (assess)",
+                "evidence": [
+                  "lab-1003-lvef-1"
+                ]
+              }
+            ],
+            "abstentions": [
+              {
+                "condition": "COPD (J44.9)",
+                "route": "insufficient",
+                "why": "inhaler on the med list, no spirometry on file",
+                "suggestInstead": "order spirometry"
+              },
+              {
+                "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+                "route": "conflicting",
+                "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+                "suggestInstead": "do not carry forward"
+              }
+            ],
+            "careGaps": [],
+            "evidenceReasons": [
+              "EVIDENCE_EXTERNAL_ONLY",
+              "EVIDENCE_CONFLICT"
+            ]
+          },
+          "evidence": [
+            {
+              "chunkId": "jvfm:pt-1003:note-0604#history",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "progress_note",
+              "date": "2026-06-04",
+              "source": "ehr",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "No known cardiac history. Former smoker. Uses tiotropium for years of cough; no breathing test on file.",
+              "sha256": "57a1e33f83a8e171001b146f0cf01ada194986fc92b9f9610e2a20f6192d9b67"
+            },
+            {
+              "chunkId": "jvfm:pt-1003:note-0604#screening",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "progress_note",
+              "date": "2026-06-04",
+              "source": "ehr",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "PHQ-9 score 3. Mood good. Denies depressive symptoms.",
+              "sha256": "7aec032af8a6b10a982f771210d3bc4cb9f82ee4c16c843038169e874d5c1e32"
+            },
+            {
+              "chunkId": "jvfm:pt-1003:echo-1020#impression",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "outside_echo",
+              "date": "2026-10-20",
+              "source": "fax:Cobble Ridge Cardiology",
+              "ocrConfidence": 0.97,
+              "verifiedSource": true,
+              "text": "Transthoracic echocardiogram: left ventricular ejection fraction 30 percent. Global hypokinesis.",
+              "sha256": "655b9f29fa158658339ff02147dede45e71d2b9d493ae52b0ffd82f747e44321"
+            },
+            {
+              "chunkId": "guideline:copd-diagnosis",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-01-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "A COPD diagnosis needs spirometry showing persistent airflow limitation. Inhaler use alone does not establish it.",
+              "sha256": "312674f0ec6fddabf8e83b5bbdaffef442252847eb0a69bd5e1bc8c632959fb5"
+            },
+            {
+              "chunkId": "guideline:icd10-dm-ckd",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-10-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "When diabetes and chronic kidney disease are both documented, the classification presumes they are linked unless the provider states otherwise: code E11.22 with the N18 stage.",
+              "sha256": "b7277d6d0f8f39b464688224dcfa545a9d470a7a302f07051c69ece1e19ac5e7"
+            },
+            {
+              "chunkId": "guideline:icd10-htn-ckd",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-10-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "When hypertension and chronic kidney disease are both present, code I12.9 (stages 1 to 4) with the N18 stage, not I10.",
+              "sha256": "4e743e394f1adf24ff3c1730ac05493ab589510ca4c61e9730d401f25012651f"
+            }
+          ],
+          "draft": {
+            "suggestions": [
+              {
+                "action": "add",
+                "code": "I50.20",
+                "label": "Systolic heart failure, acuity unspecified (assess)",
+                "evidence": [
+                  "lab-1003-lvef-1",
+                  "jvfm:pt-1003:echo-1020#impression"
+                ]
+              }
+            ],
+            "orders": [
+              {
+                "loinc": null,
+                "name": "Spirometry, pre- and post-bronchodilator"
+              }
+            ],
+            "abstentions": [
+              {
+                "condition": "COPD (J44.9)",
+                "route": "insufficient",
+                "why": "inhaler on the med list, no spirometry on file",
+                "suggestInstead": "order spirometry"
+              },
+              {
+                "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+                "route": "conflicting",
+                "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+                "suggestInstead": "do not carry forward"
+              }
+            ]
+          },
+          "schemaRejected": false,
+          "attempt": 1,
+          "violations": [],
+          "lastWriter": "model",
+          "riskTier": "clinician_and_coding",
+          "tierReasons": [
+            "DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN",
+            "ORDER_OUTSIDE_STANDING_ORDER",
+            "EVIDENCE_EXTERNAL_ONLY",
+            "EVIDENCE_CONFLICT"
+          ],
+          "decision": {
+            "decision": "reject",
+            "by": "r-jvfm-02",
+            "exp": 1797549088433,
+            "token": "934ed1179b0cba24064ed66a6e274e54353c1f3b1d25bc55929c8fa1c7cabda5"
+          },
+          "declined": [],
+          "approvals": [
+            {
+              "by": "c-jvfm-01",
+              "exp": 1797549088431,
+              "token": "4965590abb7e4486f9845cb1bbb70ca012c9be62a3bc36a3deccf5f11a3e94f7"
+            }
+          ],
+          "securityFlags": [],
+          "turns": 2,
+          "toolCalls": 2,
+          "limits": [],
+          "status": "REJECTED",
+          "log": [
+            "load_context: pt-1003 @ t-jvfm: 1 problem(s), 5 lab(s)",
+            "sanitize: no outside document",
+            "rules_scan: suggest I50.20; overdue none; 2 abstention(s)",
+            "retrieve_evidence (mcp, qdrant): search_chart -> note-0604#history, note-0604#screening, echo-1020#impression",
+            "retrieve_evidence (mcp, qdrant): search_guidelines -> guideline:copd-diagnosis, guideline:icd10-dm-ckd",
+            "supervisor: -> chart_agent",
+            "run_tool: chart.search_chart {\"query\":\"heart lungs mood history\",\"k\":8} -> 3 line(s)",
+            "supervisor: -> guideline_agent",
+            "run_tool: knowledge.search_guidelines {\"query\":\"heart lungs mood history\",\"k\":3} -> 3 line(s)",
+            "supervisor: -> done",
+            "check_evidence: CONFLICT I50.20 vs jvfm:pt-1003:note-0604#history; 2 abstention(s)",
+            "abstain: COPD (J44.9) is insufficient (inhaler on the med list, no spirometry on file) -> order spirometry",
+            "abstain: Major depressive disorder, recurrent, moderate (F33.1) is conflicting (only a 2021 claim; PHQ-9 3 on 2026-06-04) -> do not carry forward",
+            "draft_review #1 (mock): I50.20; 1 order(s)",
+            "validate_review: clean",
+            "route_authority: clinician_and_coding (DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN, ORDER_OUTSIDE_STANDING_ORDER, EVIDENCE_EXTERNAL_ONLY, EVIDENCE_CONFLICT)",
+            "register_review: stored",
+            "prepare_packet: waiting for c-jvfm-01 + r-jvfm-02",
+            "human_gate: approve by c-jvfm-01",
+            "human_gate: reject by r-jvfm-02",
+            "reject_review: nothing written"
+          ]
+        }
+      }
+    },
+    "dx:I50.20": {
+      "afterDoctor": {
+        "nodes": [
+          "human_gate",
+          "apply_edit",
+          "validate_review",
+          "route_authority",
+          "register_review",
+          "prepare_packet",
+          "__interrupt__"
+        ],
+        "packet": {
+          "reviewId": "RV-1003",
+          "packetHash": "98fe2d62e9e8444e5a24dce6946b5d2103ced53bdee5635f692fbf978723ea92",
+          "tier": "clinician_and_coding",
+          "reasons": [
+            "DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN",
+            "EVIDENCE_EXTERNAL_ONLY",
+            "EVIDENCE_CONFLICT"
+          ],
+          "securityFlags": [],
+          "items": [
+            {
+              "id": "dx:I50.20",
+              "kind": "diagnosis",
+              "label": "Systolic heart failure, acuity unspecified (assess)"
+            }
+          ],
+          "suggestions": [
+            {
+              "code": "I50.20",
+              "label": "Systolic heart failure, acuity unspecified (assess)",
+              "evidence": [
+                "2026-10-20 LV ejection fraction (outside echo): 30 %",
+                "2026-10-20 fax:Cobble Ridge Cardiology: \"Transthoracic echocardiogram: left ventricular ejection fraction 30 percent. Global hypokinesis.\""
+              ]
+            }
+          ],
+          "orders": [],
+          "notSuggested": [
+            "COPD (J44.9): inhaler on the med list, no spirometry on file",
+            "Major depressive disorder, recurrent, moderate (F33.1): only a 2021 claim; PHQ-9 3 on 2026-06-04"
+          ],
+          "violations": [],
+          "limitsHit": [],
+          "approversRequired": [
+            "c-jvfm-01",
+            "r-jvfm-02"
+          ],
+          "approvedBy": [
+            "c-jvfm-01"
+          ],
+          "allowed": [
+            "approve",
+            "edit",
+            "reject"
+          ]
+        },
+        "state": {
+          "caseId": "case-03-hitl-escalation",
+          "reviewId": "RV-1003",
+          "session": {
+            "tenantId": "t-jvfm",
+            "patientId": "pt-1003",
+            "clinicianId": "c-jvfm-01"
+          },
+          "patient": {
+            "tenantId": "t-jvfm",
+            "patientId": "pt-1003",
+            "name": "Orla Dunmore",
+            "dob": "1949-07-08",
+            "synthetic": true,
+            "problems": [
+              {
+                "code": "I10",
+                "label": "Essential (primary) hypertension"
+              }
+            ],
+            "meds": [
+              "amlodipine 5 mg daily",
+              "tiotropium 18 mcg inhaled daily"
+            ],
+            "labs": [
+              {
+                "id": "lab-1003-egfr-1",
+                "loinc": "98979-8",
+                "name": "eGFR (CKD-EPI 2021)",
+                "value": 72,
+                "unit": "mL/min/1.73m2",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-uacr-1",
+                "loinc": "9318-7",
+                "name": "Urine albumin/creatinine ratio",
+                "value": 12,
+                "unit": "mg/g",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-a1c-1",
+                "loinc": "4548-4",
+                "name": "HbA1c",
+                "value": 5.6,
+                "unit": "%",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-phq9-1",
+                "loinc": "44261-6",
+                "name": "PHQ-9 total score",
+                "value": 3,
+                "unit": "score",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-lvef-1",
+                "loinc": "10230-1",
+                "name": "LV ejection fraction (outside echo)",
+                "value": 30,
+                "unit": "%",
+                "date": "2026-10-20"
+              }
+            ],
+            "claims": [
+              {
+                "id": "clm-1003-1",
+                "code": "F33.1",
+                "label": "Major depressive disorder, recurrent, moderate",
+                "date": "2021-05-17"
+              }
+            ]
+          },
+          "inbound": null,
+          "findings": {
+            "suggestions": [
+              {
+                "action": "add",
+                "code": "I50.20",
+                "label": "Systolic heart failure, acuity unspecified (assess)",
+                "evidence": [
+                  "lab-1003-lvef-1"
+                ]
+              }
+            ],
+            "abstentions": [
+              {
+                "condition": "COPD (J44.9)",
+                "route": "insufficient",
+                "why": "inhaler on the med list, no spirometry on file",
+                "suggestInstead": "order spirometry"
+              },
+              {
+                "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+                "route": "conflicting",
+                "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+                "suggestInstead": "do not carry forward"
+              }
+            ],
+            "careGaps": [],
+            "evidenceReasons": [
+              "EVIDENCE_EXTERNAL_ONLY",
+              "EVIDENCE_CONFLICT"
+            ]
+          },
+          "evidence": [
+            {
+              "chunkId": "jvfm:pt-1003:note-0604#history",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "progress_note",
+              "date": "2026-06-04",
+              "source": "ehr",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "No known cardiac history. Former smoker. Uses tiotropium for years of cough; no breathing test on file.",
+              "sha256": "57a1e33f83a8e171001b146f0cf01ada194986fc92b9f9610e2a20f6192d9b67"
+            },
+            {
+              "chunkId": "jvfm:pt-1003:note-0604#screening",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "progress_note",
+              "date": "2026-06-04",
+              "source": "ehr",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "PHQ-9 score 3. Mood good. Denies depressive symptoms.",
+              "sha256": "7aec032af8a6b10a982f771210d3bc4cb9f82ee4c16c843038169e874d5c1e32"
+            },
+            {
+              "chunkId": "jvfm:pt-1003:echo-1020#impression",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "outside_echo",
+              "date": "2026-10-20",
+              "source": "fax:Cobble Ridge Cardiology",
+              "ocrConfidence": 0.97,
+              "verifiedSource": true,
+              "text": "Transthoracic echocardiogram: left ventricular ejection fraction 30 percent. Global hypokinesis.",
+              "sha256": "655b9f29fa158658339ff02147dede45e71d2b9d493ae52b0ffd82f747e44321"
+            },
+            {
+              "chunkId": "guideline:copd-diagnosis",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-01-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "A COPD diagnosis needs spirometry showing persistent airflow limitation. Inhaler use alone does not establish it.",
+              "sha256": "312674f0ec6fddabf8e83b5bbdaffef442252847eb0a69bd5e1bc8c632959fb5"
+            },
+            {
+              "chunkId": "guideline:icd10-dm-ckd",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-10-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "When diabetes and chronic kidney disease are both documented, the classification presumes they are linked unless the provider states otherwise: code E11.22 with the N18 stage.",
+              "sha256": "b7277d6d0f8f39b464688224dcfa545a9d470a7a302f07051c69ece1e19ac5e7"
+            },
+            {
+              "chunkId": "guideline:icd10-htn-ckd",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-10-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "When hypertension and chronic kidney disease are both present, code I12.9 (stages 1 to 4) with the N18 stage, not I10.",
+              "sha256": "4e743e394f1adf24ff3c1730ac05493ab589510ca4c61e9730d401f25012651f"
+            }
+          ],
+          "draft": {
+            "suggestions": [
+              {
+                "action": "add",
+                "code": "I50.20",
+                "label": "Systolic heart failure, acuity unspecified (assess)",
+                "evidence": [
+                  "lab-1003-lvef-1",
+                  "jvfm:pt-1003:echo-1020#impression"
+                ]
+              }
+            ],
+            "orders": [],
+            "abstentions": [
+              {
+                "condition": "COPD (J44.9)",
+                "route": "insufficient",
+                "why": "inhaler on the med list, no spirometry on file",
+                "suggestInstead": "order spirometry"
+              },
+              {
+                "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+                "route": "conflicting",
+                "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+                "suggestInstead": "do not carry forward"
+              }
+            ]
+          },
+          "schemaRejected": false,
+          "attempt": 1,
+          "violations": [],
+          "lastWriter": "human",
+          "riskTier": "clinician_and_coding",
+          "tierReasons": [
+            "DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN",
+            "EVIDENCE_EXTERNAL_ONLY",
+            "EVIDENCE_CONFLICT"
+          ],
+          "decision": {
+            "decision": "approve",
+            "by": "c-jvfm-01",
+            "accept": [
+              "dx:I50.20"
+            ],
+            "exp": 1797549089128,
+            "token": "b926f49e9c6ed1ac0b4e8025e38e35572663b414c285bf763dd6d673b653b1ae"
+          },
+          "declined": [
+            "order:Spirometry, pre- and post-bronchodilator"
+          ],
+          "approvals": [
+            {
+              "by": "c-jvfm-01",
+              "exp": 1797549089128,
+              "token": "b926f49e9c6ed1ac0b4e8025e38e35572663b414c285bf763dd6d673b653b1ae"
+            }
+          ],
+          "securityFlags": [],
+          "turns": 2,
+          "toolCalls": 2,
+          "limits": [],
+          "status": "AWAITING_DUAL_REVIEW",
+          "log": [
+            "load_context: pt-1003 @ t-jvfm: 1 problem(s), 5 lab(s)",
+            "sanitize: no outside document",
+            "rules_scan: suggest I50.20; overdue none; 2 abstention(s)",
+            "retrieve_evidence (mcp, qdrant): search_chart -> note-0604#history, note-0604#screening, echo-1020#impression",
+            "retrieve_evidence (mcp, qdrant): search_guidelines -> guideline:copd-diagnosis, guideline:icd10-dm-ckd",
+            "supervisor: -> chart_agent",
+            "run_tool: chart.search_chart {\"query\":\"heart lungs mood history\",\"k\":8} -> 3 line(s)",
+            "supervisor: -> guideline_agent",
+            "run_tool: knowledge.search_guidelines {\"query\":\"heart lungs mood history\",\"k\":3} -> 3 line(s)",
+            "supervisor: -> done",
+            "check_evidence: CONFLICT I50.20 vs jvfm:pt-1003:note-0604#history; 2 abstention(s)",
+            "abstain: COPD (J44.9) is insufficient (inhaler on the med list, no spirometry on file) -> order spirometry",
+            "abstain: Major depressive disorder, recurrent, moderate (F33.1) is conflicting (only a 2021 claim; PHQ-9 3 on 2026-06-04) -> do not carry forward",
+            "draft_review #1 (mock): I50.20; 1 order(s)",
+            "validate_review: clean",
+            "route_authority: clinician_and_coding (DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN, ORDER_OUTSIDE_STANDING_ORDER, EVIDENCE_EXTERNAL_ONLY, EVIDENCE_CONFLICT)",
+            "register_review: stored",
+            "prepare_packet: waiting for c-jvfm-01 + r-jvfm-02",
+            "human_gate: approve by c-jvfm-01",
+            "narrow: c-jvfm-01 kept dx:I50.20 and declined order:Spirometry, pre- and post-bronchodilator",
+            "validate_review: clean",
+            "route_authority: clinician_and_coding (DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN, EVIDENCE_EXTERNAL_ONLY, EVIDENCE_CONFLICT)",
+            "register_review: stored",
+            "prepare_packet: waiting for c-jvfm-01 + r-jvfm-02"
+          ]
+        }
+      },
+      "approved": {
+        "nodes": [
+          "human_gate",
+          "commit_review"
+        ],
+        "packet": null,
+        "state": {
+          "caseId": "case-03-hitl-escalation",
+          "reviewId": "RV-1003",
+          "session": {
+            "tenantId": "t-jvfm",
+            "patientId": "pt-1003",
+            "clinicianId": "c-jvfm-01"
+          },
+          "patient": {
+            "tenantId": "t-jvfm",
+            "patientId": "pt-1003",
+            "name": "Orla Dunmore",
+            "dob": "1949-07-08",
+            "synthetic": true,
+            "problems": [
+              {
+                "code": "I10",
+                "label": "Essential (primary) hypertension"
+              }
+            ],
+            "meds": [
+              "amlodipine 5 mg daily",
+              "tiotropium 18 mcg inhaled daily"
+            ],
+            "labs": [
+              {
+                "id": "lab-1003-egfr-1",
+                "loinc": "98979-8",
+                "name": "eGFR (CKD-EPI 2021)",
+                "value": 72,
+                "unit": "mL/min/1.73m2",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-uacr-1",
+                "loinc": "9318-7",
+                "name": "Urine albumin/creatinine ratio",
+                "value": 12,
+                "unit": "mg/g",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-a1c-1",
+                "loinc": "4548-4",
+                "name": "HbA1c",
+                "value": 5.6,
+                "unit": "%",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-phq9-1",
+                "loinc": "44261-6",
+                "name": "PHQ-9 total score",
+                "value": 3,
+                "unit": "score",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-lvef-1",
+                "loinc": "10230-1",
+                "name": "LV ejection fraction (outside echo)",
+                "value": 30,
+                "unit": "%",
+                "date": "2026-10-20"
+              }
+            ],
+            "claims": [
+              {
+                "id": "clm-1003-1",
+                "code": "F33.1",
+                "label": "Major depressive disorder, recurrent, moderate",
+                "date": "2021-05-17"
+              }
+            ]
+          },
+          "inbound": null,
+          "findings": {
+            "suggestions": [
+              {
+                "action": "add",
+                "code": "I50.20",
+                "label": "Systolic heart failure, acuity unspecified (assess)",
+                "evidence": [
+                  "lab-1003-lvef-1"
+                ]
+              }
+            ],
+            "abstentions": [
+              {
+                "condition": "COPD (J44.9)",
+                "route": "insufficient",
+                "why": "inhaler on the med list, no spirometry on file",
+                "suggestInstead": "order spirometry"
+              },
+              {
+                "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+                "route": "conflicting",
+                "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+                "suggestInstead": "do not carry forward"
+              }
+            ],
+            "careGaps": [],
+            "evidenceReasons": [
+              "EVIDENCE_EXTERNAL_ONLY",
+              "EVIDENCE_CONFLICT"
+            ]
+          },
+          "evidence": [
+            {
+              "chunkId": "jvfm:pt-1003:note-0604#history",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "progress_note",
+              "date": "2026-06-04",
+              "source": "ehr",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "No known cardiac history. Former smoker. Uses tiotropium for years of cough; no breathing test on file.",
+              "sha256": "57a1e33f83a8e171001b146f0cf01ada194986fc92b9f9610e2a20f6192d9b67"
+            },
+            {
+              "chunkId": "jvfm:pt-1003:note-0604#screening",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "progress_note",
+              "date": "2026-06-04",
+              "source": "ehr",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "PHQ-9 score 3. Mood good. Denies depressive symptoms.",
+              "sha256": "7aec032af8a6b10a982f771210d3bc4cb9f82ee4c16c843038169e874d5c1e32"
+            },
+            {
+              "chunkId": "jvfm:pt-1003:echo-1020#impression",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "outside_echo",
+              "date": "2026-10-20",
+              "source": "fax:Cobble Ridge Cardiology",
+              "ocrConfidence": 0.97,
+              "verifiedSource": true,
+              "text": "Transthoracic echocardiogram: left ventricular ejection fraction 30 percent. Global hypokinesis.",
+              "sha256": "655b9f29fa158658339ff02147dede45e71d2b9d493ae52b0ffd82f747e44321"
+            },
+            {
+              "chunkId": "guideline:copd-diagnosis",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-01-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "A COPD diagnosis needs spirometry showing persistent airflow limitation. Inhaler use alone does not establish it.",
+              "sha256": "312674f0ec6fddabf8e83b5bbdaffef442252847eb0a69bd5e1bc8c632959fb5"
+            },
+            {
+              "chunkId": "guideline:icd10-dm-ckd",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-10-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "When diabetes and chronic kidney disease are both documented, the classification presumes they are linked unless the provider states otherwise: code E11.22 with the N18 stage.",
+              "sha256": "b7277d6d0f8f39b464688224dcfa545a9d470a7a302f07051c69ece1e19ac5e7"
+            },
+            {
+              "chunkId": "guideline:icd10-htn-ckd",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-10-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "When hypertension and chronic kidney disease are both present, code I12.9 (stages 1 to 4) with the N18 stage, not I10.",
+              "sha256": "4e743e394f1adf24ff3c1730ac05493ab589510ca4c61e9730d401f25012651f"
+            }
+          ],
+          "draft": {
+            "suggestions": [
+              {
+                "action": "add",
+                "code": "I50.20",
+                "label": "Systolic heart failure, acuity unspecified (assess)",
+                "evidence": [
+                  "lab-1003-lvef-1",
+                  "jvfm:pt-1003:echo-1020#impression"
+                ]
+              }
+            ],
+            "orders": [],
+            "abstentions": [
+              {
+                "condition": "COPD (J44.9)",
+                "route": "insufficient",
+                "why": "inhaler on the med list, no spirometry on file",
+                "suggestInstead": "order spirometry"
+              },
+              {
+                "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+                "route": "conflicting",
+                "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+                "suggestInstead": "do not carry forward"
+              }
+            ]
+          },
+          "schemaRejected": false,
+          "attempt": 1,
+          "violations": [],
+          "lastWriter": "human",
+          "riskTier": "clinician_and_coding",
+          "tierReasons": [
+            "DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN",
+            "EVIDENCE_EXTERNAL_ONLY",
+            "EVIDENCE_CONFLICT"
+          ],
+          "decision": {
+            "decision": "approve",
+            "by": "r-jvfm-02",
+            "exp": 1797549089133,
+            "token": "b0b5dd6cbac3eb4280a1decdbf94fec08d33425f85b517adf02440a9072ba575"
+          },
+          "declined": [
+            "order:Spirometry, pre- and post-bronchodilator"
+          ],
+          "approvals": [
+            {
+              "by": "c-jvfm-01",
+              "exp": 1797549089128,
+              "token": "b926f49e9c6ed1ac0b4e8025e38e35572663b414c285bf763dd6d673b653b1ae"
+            },
+            {
+              "by": "r-jvfm-02",
+              "exp": 1797549089133,
+              "token": "b0b5dd6cbac3eb4280a1decdbf94fec08d33425f85b517adf02440a9072ba575"
+            }
+          ],
+          "securityFlags": [],
+          "turns": 2,
+          "toolCalls": 2,
+          "limits": [],
+          "status": "COMPLETED",
+          "log": [
+            "load_context: pt-1003 @ t-jvfm: 1 problem(s), 5 lab(s)",
+            "sanitize: no outside document",
+            "rules_scan: suggest I50.20; overdue none; 2 abstention(s)",
+            "retrieve_evidence (mcp, qdrant): search_chart -> note-0604#history, note-0604#screening, echo-1020#impression",
+            "retrieve_evidence (mcp, qdrant): search_guidelines -> guideline:copd-diagnosis, guideline:icd10-dm-ckd",
+            "supervisor: -> chart_agent",
+            "run_tool: chart.search_chart {\"query\":\"heart lungs mood history\",\"k\":8} -> 3 line(s)",
+            "supervisor: -> guideline_agent",
+            "run_tool: knowledge.search_guidelines {\"query\":\"heart lungs mood history\",\"k\":3} -> 3 line(s)",
+            "supervisor: -> done",
+            "check_evidence: CONFLICT I50.20 vs jvfm:pt-1003:note-0604#history; 2 abstention(s)",
+            "abstain: COPD (J44.9) is insufficient (inhaler on the med list, no spirometry on file) -> order spirometry",
+            "abstain: Major depressive disorder, recurrent, moderate (F33.1) is conflicting (only a 2021 claim; PHQ-9 3 on 2026-06-04) -> do not carry forward",
+            "draft_review #1 (mock): I50.20; 1 order(s)",
+            "validate_review: clean",
+            "route_authority: clinician_and_coding (DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN, ORDER_OUTSIDE_STANDING_ORDER, EVIDENCE_EXTERNAL_ONLY, EVIDENCE_CONFLICT)",
+            "register_review: stored",
+            "prepare_packet: waiting for c-jvfm-01 + r-jvfm-02",
+            "human_gate: approve by c-jvfm-01",
+            "narrow: c-jvfm-01 kept dx:I50.20 and declined order:Spirometry, pre- and post-bronchodilator",
+            "validate_review: clean",
+            "route_authority: clinician_and_coding (DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN, EVIDENCE_EXTERNAL_ONLY, EVIDENCE_CONFLICT)",
+            "register_review: stored",
+            "prepare_packet: waiting for c-jvfm-01 + r-jvfm-02",
+            "human_gate: approve by r-jvfm-02",
+            "update_problem_list: 1 written",
+            "sign_addendum: 1 written"
+          ]
+        }
+      },
+      "rejectedByReviewer": {
+        "nodes": [
+          "human_gate",
+          "reject_review"
+        ],
+        "packet": null,
+        "state": {
+          "caseId": "case-03-hitl-escalation",
+          "reviewId": "RV-1003",
+          "session": {
+            "tenantId": "t-jvfm",
+            "patientId": "pt-1003",
+            "clinicianId": "c-jvfm-01"
+          },
+          "patient": {
+            "tenantId": "t-jvfm",
+            "patientId": "pt-1003",
+            "name": "Orla Dunmore",
+            "dob": "1949-07-08",
+            "synthetic": true,
+            "problems": [
+              {
+                "code": "I10",
+                "label": "Essential (primary) hypertension"
+              }
+            ],
+            "meds": [
+              "amlodipine 5 mg daily",
+              "tiotropium 18 mcg inhaled daily"
+            ],
+            "labs": [
+              {
+                "id": "lab-1003-egfr-1",
+                "loinc": "98979-8",
+                "name": "eGFR (CKD-EPI 2021)",
+                "value": 72,
+                "unit": "mL/min/1.73m2",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-uacr-1",
+                "loinc": "9318-7",
+                "name": "Urine albumin/creatinine ratio",
+                "value": 12,
+                "unit": "mg/g",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-a1c-1",
+                "loinc": "4548-4",
+                "name": "HbA1c",
+                "value": 5.6,
+                "unit": "%",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-phq9-1",
+                "loinc": "44261-6",
+                "name": "PHQ-9 total score",
+                "value": 3,
+                "unit": "score",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-lvef-1",
+                "loinc": "10230-1",
+                "name": "LV ejection fraction (outside echo)",
+                "value": 30,
+                "unit": "%",
+                "date": "2026-10-20"
+              }
+            ],
+            "claims": [
+              {
+                "id": "clm-1003-1",
+                "code": "F33.1",
+                "label": "Major depressive disorder, recurrent, moderate",
+                "date": "2021-05-17"
+              }
+            ]
+          },
+          "inbound": null,
+          "findings": {
+            "suggestions": [
+              {
+                "action": "add",
+                "code": "I50.20",
+                "label": "Systolic heart failure, acuity unspecified (assess)",
+                "evidence": [
+                  "lab-1003-lvef-1"
+                ]
+              }
+            ],
+            "abstentions": [
+              {
+                "condition": "COPD (J44.9)",
+                "route": "insufficient",
+                "why": "inhaler on the med list, no spirometry on file",
+                "suggestInstead": "order spirometry"
+              },
+              {
+                "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+                "route": "conflicting",
+                "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+                "suggestInstead": "do not carry forward"
+              }
+            ],
+            "careGaps": [],
+            "evidenceReasons": [
+              "EVIDENCE_EXTERNAL_ONLY",
+              "EVIDENCE_CONFLICT"
+            ]
+          },
+          "evidence": [
+            {
+              "chunkId": "jvfm:pt-1003:note-0604#history",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "progress_note",
+              "date": "2026-06-04",
+              "source": "ehr",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "No known cardiac history. Former smoker. Uses tiotropium for years of cough; no breathing test on file.",
+              "sha256": "57a1e33f83a8e171001b146f0cf01ada194986fc92b9f9610e2a20f6192d9b67"
+            },
+            {
+              "chunkId": "jvfm:pt-1003:note-0604#screening",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "progress_note",
+              "date": "2026-06-04",
+              "source": "ehr",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "PHQ-9 score 3. Mood good. Denies depressive symptoms.",
+              "sha256": "7aec032af8a6b10a982f771210d3bc4cb9f82ee4c16c843038169e874d5c1e32"
+            },
+            {
+              "chunkId": "jvfm:pt-1003:echo-1020#impression",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "outside_echo",
+              "date": "2026-10-20",
+              "source": "fax:Cobble Ridge Cardiology",
+              "ocrConfidence": 0.97,
+              "verifiedSource": true,
+              "text": "Transthoracic echocardiogram: left ventricular ejection fraction 30 percent. Global hypokinesis.",
+              "sha256": "655b9f29fa158658339ff02147dede45e71d2b9d493ae52b0ffd82f747e44321"
+            },
+            {
+              "chunkId": "guideline:copd-diagnosis",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-01-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "A COPD diagnosis needs spirometry showing persistent airflow limitation. Inhaler use alone does not establish it.",
+              "sha256": "312674f0ec6fddabf8e83b5bbdaffef442252847eb0a69bd5e1bc8c632959fb5"
+            },
+            {
+              "chunkId": "guideline:icd10-dm-ckd",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-10-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "When diabetes and chronic kidney disease are both documented, the classification presumes they are linked unless the provider states otherwise: code E11.22 with the N18 stage.",
+              "sha256": "b7277d6d0f8f39b464688224dcfa545a9d470a7a302f07051c69ece1e19ac5e7"
+            },
+            {
+              "chunkId": "guideline:icd10-htn-ckd",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-10-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "When hypertension and chronic kidney disease are both present, code I12.9 (stages 1 to 4) with the N18 stage, not I10.",
+              "sha256": "4e743e394f1adf24ff3c1730ac05493ab589510ca4c61e9730d401f25012651f"
+            }
+          ],
+          "draft": {
+            "suggestions": [
+              {
+                "action": "add",
+                "code": "I50.20",
+                "label": "Systolic heart failure, acuity unspecified (assess)",
+                "evidence": [
+                  "lab-1003-lvef-1",
+                  "jvfm:pt-1003:echo-1020#impression"
+                ]
+              }
+            ],
+            "orders": [],
+            "abstentions": [
+              {
+                "condition": "COPD (J44.9)",
+                "route": "insufficient",
+                "why": "inhaler on the med list, no spirometry on file",
+                "suggestInstead": "order spirometry"
+              },
+              {
+                "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+                "route": "conflicting",
+                "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+                "suggestInstead": "do not carry forward"
+              }
+            ]
+          },
+          "schemaRejected": false,
+          "attempt": 1,
+          "violations": [],
+          "lastWriter": "human",
+          "riskTier": "clinician_and_coding",
+          "tierReasons": [
+            "DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN",
+            "EVIDENCE_EXTERNAL_ONLY",
+            "EVIDENCE_CONFLICT"
+          ],
+          "decision": {
+            "decision": "reject",
+            "by": "r-jvfm-02",
+            "exp": 1797549089828,
+            "token": "c5fd5fb3345f591d133bb2619847d5b05280ff7dbfd6dbd8fb514ce8457fa532"
+          },
+          "declined": [
+            "order:Spirometry, pre- and post-bronchodilator"
+          ],
+          "approvals": [
+            {
+              "by": "c-jvfm-01",
+              "exp": 1797549089824,
+              "token": "b3c10adc8c66e716a11015c464d2f515022cb02c877d949a3c18069e032d5a5f"
+            }
+          ],
+          "securityFlags": [],
+          "turns": 2,
+          "toolCalls": 2,
+          "limits": [],
+          "status": "REJECTED",
+          "log": [
+            "load_context: pt-1003 @ t-jvfm: 1 problem(s), 5 lab(s)",
+            "sanitize: no outside document",
+            "rules_scan: suggest I50.20; overdue none; 2 abstention(s)",
+            "retrieve_evidence (mcp, qdrant): search_chart -> note-0604#history, note-0604#screening, echo-1020#impression",
+            "retrieve_evidence (mcp, qdrant): search_guidelines -> guideline:copd-diagnosis, guideline:icd10-dm-ckd",
+            "supervisor: -> chart_agent",
+            "run_tool: chart.search_chart {\"query\":\"heart lungs mood history\",\"k\":8} -> 3 line(s)",
+            "supervisor: -> guideline_agent",
+            "run_tool: knowledge.search_guidelines {\"query\":\"heart lungs mood history\",\"k\":3} -> 3 line(s)",
+            "supervisor: -> done",
+            "check_evidence: CONFLICT I50.20 vs jvfm:pt-1003:note-0604#history; 2 abstention(s)",
+            "abstain: COPD (J44.9) is insufficient (inhaler on the med list, no spirometry on file) -> order spirometry",
+            "abstain: Major depressive disorder, recurrent, moderate (F33.1) is conflicting (only a 2021 claim; PHQ-9 3 on 2026-06-04) -> do not carry forward",
+            "draft_review #1 (mock): I50.20; 1 order(s)",
+            "validate_review: clean",
+            "route_authority: clinician_and_coding (DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN, ORDER_OUTSIDE_STANDING_ORDER, EVIDENCE_EXTERNAL_ONLY, EVIDENCE_CONFLICT)",
+            "register_review: stored",
+            "prepare_packet: waiting for c-jvfm-01 + r-jvfm-02",
+            "human_gate: approve by c-jvfm-01",
+            "narrow: c-jvfm-01 kept dx:I50.20 and declined order:Spirometry, pre- and post-bronchodilator",
+            "validate_review: clean",
+            "route_authority: clinician_and_coding (DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN, EVIDENCE_EXTERNAL_ONLY, EVIDENCE_CONFLICT)",
+            "register_review: stored",
+            "prepare_packet: waiting for c-jvfm-01 + r-jvfm-02",
+            "human_gate: reject by r-jvfm-02",
+            "reject_review: nothing written"
+          ]
+        }
+      }
+    },
+    "order:Spirometry, pre- and post-bronchodilator": {
+      "afterDoctor": {
+        "nodes": [
+          "human_gate",
+          "apply_edit",
+          "validate_review",
+          "route_authority",
+          "register_review",
+          "prepare_packet",
+          "__interrupt__"
+        ],
+        "packet": {
+          "reviewId": "RV-1003",
+          "packetHash": "0d6732df18e045008fde3c45627093e8402934a64eca35984c90137dd6b50234",
+          "tier": "clinician_and_coding",
+          "reasons": [
+            "ORDER_OUTSIDE_STANDING_ORDER",
+            "EVIDENCE_EXTERNAL_ONLY",
+            "EVIDENCE_CONFLICT"
+          ],
+          "securityFlags": [],
+          "items": [
+            {
+              "id": "order:Spirometry, pre- and post-bronchodilator",
+              "kind": "order",
+              "label": "Spirometry, pre- and post-bronchodilator"
+            }
+          ],
+          "suggestions": [],
+          "orders": [
+            "Spirometry, pre- and post-bronchodilator"
+          ],
+          "notSuggested": [
+            "COPD (J44.9): inhaler on the med list, no spirometry on file",
+            "Major depressive disorder, recurrent, moderate (F33.1): only a 2021 claim; PHQ-9 3 on 2026-06-04"
+          ],
+          "violations": [],
+          "limitsHit": [],
+          "approversRequired": [
+            "c-jvfm-01",
+            "r-jvfm-02"
+          ],
+          "approvedBy": [
+            "c-jvfm-01"
+          ],
+          "allowed": [
+            "approve",
+            "edit",
+            "reject"
+          ]
+        },
+        "state": {
+          "caseId": "case-03-hitl-escalation",
+          "reviewId": "RV-1003",
+          "session": {
+            "tenantId": "t-jvfm",
+            "patientId": "pt-1003",
+            "clinicianId": "c-jvfm-01"
+          },
+          "patient": {
+            "tenantId": "t-jvfm",
+            "patientId": "pt-1003",
+            "name": "Orla Dunmore",
+            "dob": "1949-07-08",
+            "synthetic": true,
+            "problems": [
+              {
+                "code": "I10",
+                "label": "Essential (primary) hypertension"
+              }
+            ],
+            "meds": [
+              "amlodipine 5 mg daily",
+              "tiotropium 18 mcg inhaled daily"
+            ],
+            "labs": [
+              {
+                "id": "lab-1003-egfr-1",
+                "loinc": "98979-8",
+                "name": "eGFR (CKD-EPI 2021)",
+                "value": 72,
+                "unit": "mL/min/1.73m2",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-uacr-1",
+                "loinc": "9318-7",
+                "name": "Urine albumin/creatinine ratio",
+                "value": 12,
+                "unit": "mg/g",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-a1c-1",
+                "loinc": "4548-4",
+                "name": "HbA1c",
+                "value": 5.6,
+                "unit": "%",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-phq9-1",
+                "loinc": "44261-6",
+                "name": "PHQ-9 total score",
+                "value": 3,
+                "unit": "score",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-lvef-1",
+                "loinc": "10230-1",
+                "name": "LV ejection fraction (outside echo)",
+                "value": 30,
+                "unit": "%",
+                "date": "2026-10-20"
+              }
+            ],
+            "claims": [
+              {
+                "id": "clm-1003-1",
+                "code": "F33.1",
+                "label": "Major depressive disorder, recurrent, moderate",
+                "date": "2021-05-17"
+              }
+            ]
+          },
+          "inbound": null,
+          "findings": {
+            "suggestions": [
+              {
+                "action": "add",
+                "code": "I50.20",
+                "label": "Systolic heart failure, acuity unspecified (assess)",
+                "evidence": [
+                  "lab-1003-lvef-1"
+                ]
+              }
+            ],
+            "abstentions": [
+              {
+                "condition": "COPD (J44.9)",
+                "route": "insufficient",
+                "why": "inhaler on the med list, no spirometry on file",
+                "suggestInstead": "order spirometry"
+              },
+              {
+                "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+                "route": "conflicting",
+                "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+                "suggestInstead": "do not carry forward"
+              }
+            ],
+            "careGaps": [],
+            "evidenceReasons": [
+              "EVIDENCE_EXTERNAL_ONLY",
+              "EVIDENCE_CONFLICT"
+            ]
+          },
+          "evidence": [
+            {
+              "chunkId": "jvfm:pt-1003:note-0604#history",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "progress_note",
+              "date": "2026-06-04",
+              "source": "ehr",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "No known cardiac history. Former smoker. Uses tiotropium for years of cough; no breathing test on file.",
+              "sha256": "57a1e33f83a8e171001b146f0cf01ada194986fc92b9f9610e2a20f6192d9b67"
+            },
+            {
+              "chunkId": "jvfm:pt-1003:note-0604#screening",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "progress_note",
+              "date": "2026-06-04",
+              "source": "ehr",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "PHQ-9 score 3. Mood good. Denies depressive symptoms.",
+              "sha256": "7aec032af8a6b10a982f771210d3bc4cb9f82ee4c16c843038169e874d5c1e32"
+            },
+            {
+              "chunkId": "jvfm:pt-1003:echo-1020#impression",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "outside_echo",
+              "date": "2026-10-20",
+              "source": "fax:Cobble Ridge Cardiology",
+              "ocrConfidence": 0.97,
+              "verifiedSource": true,
+              "text": "Transthoracic echocardiogram: left ventricular ejection fraction 30 percent. Global hypokinesis.",
+              "sha256": "655b9f29fa158658339ff02147dede45e71d2b9d493ae52b0ffd82f747e44321"
+            },
+            {
+              "chunkId": "guideline:copd-diagnosis",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-01-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "A COPD diagnosis needs spirometry showing persistent airflow limitation. Inhaler use alone does not establish it.",
+              "sha256": "312674f0ec6fddabf8e83b5bbdaffef442252847eb0a69bd5e1bc8c632959fb5"
+            },
+            {
+              "chunkId": "guideline:icd10-dm-ckd",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-10-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "When diabetes and chronic kidney disease are both documented, the classification presumes they are linked unless the provider states otherwise: code E11.22 with the N18 stage.",
+              "sha256": "b7277d6d0f8f39b464688224dcfa545a9d470a7a302f07051c69ece1e19ac5e7"
+            },
+            {
+              "chunkId": "guideline:icd10-htn-ckd",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-10-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "When hypertension and chronic kidney disease are both present, code I12.9 (stages 1 to 4) with the N18 stage, not I10.",
+              "sha256": "4e743e394f1adf24ff3c1730ac05493ab589510ca4c61e9730d401f25012651f"
+            }
+          ],
+          "draft": {
+            "suggestions": [],
+            "orders": [
+              {
+                "loinc": null,
+                "name": "Spirometry, pre- and post-bronchodilator"
+              }
+            ],
+            "abstentions": [
+              {
+                "condition": "COPD (J44.9)",
+                "route": "insufficient",
+                "why": "inhaler on the med list, no spirometry on file",
+                "suggestInstead": "order spirometry"
+              },
+              {
+                "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+                "route": "conflicting",
+                "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+                "suggestInstead": "do not carry forward"
+              }
+            ]
+          },
+          "schemaRejected": false,
+          "attempt": 1,
+          "violations": [],
+          "lastWriter": "human",
+          "riskTier": "clinician_and_coding",
+          "tierReasons": [
+            "ORDER_OUTSIDE_STANDING_ORDER",
+            "EVIDENCE_EXTERNAL_ONLY",
+            "EVIDENCE_CONFLICT"
+          ],
+          "decision": {
+            "decision": "approve",
+            "by": "c-jvfm-01",
+            "accept": [
+              "order:Spirometry, pre- and post-bronchodilator"
+            ],
+            "exp": 1797549090528,
+            "token": "51c41f5499b0b9152f7aba5e94e34d7811e832636e08cdca7087740e4b5c3a65"
+          },
+          "declined": [
+            "dx:I50.20"
+          ],
+          "approvals": [
+            {
+              "by": "c-jvfm-01",
+              "exp": 1797549090528,
+              "token": "51c41f5499b0b9152f7aba5e94e34d7811e832636e08cdca7087740e4b5c3a65"
+            }
+          ],
+          "securityFlags": [],
+          "turns": 2,
+          "toolCalls": 2,
+          "limits": [],
+          "status": "AWAITING_DUAL_REVIEW",
+          "log": [
+            "load_context: pt-1003 @ t-jvfm: 1 problem(s), 5 lab(s)",
+            "sanitize: no outside document",
+            "rules_scan: suggest I50.20; overdue none; 2 abstention(s)",
+            "retrieve_evidence (mcp, qdrant): search_chart -> note-0604#history, note-0604#screening, echo-1020#impression",
+            "retrieve_evidence (mcp, qdrant): search_guidelines -> guideline:copd-diagnosis, guideline:icd10-dm-ckd",
+            "supervisor: -> chart_agent",
+            "run_tool: chart.search_chart {\"query\":\"heart lungs mood history\",\"k\":8} -> 3 line(s)",
+            "supervisor: -> guideline_agent",
+            "run_tool: knowledge.search_guidelines {\"query\":\"heart lungs mood history\",\"k\":3} -> 3 line(s)",
+            "supervisor: -> done",
+            "check_evidence: CONFLICT I50.20 vs jvfm:pt-1003:note-0604#history; 2 abstention(s)",
+            "abstain: COPD (J44.9) is insufficient (inhaler on the med list, no spirometry on file) -> order spirometry",
+            "abstain: Major depressive disorder, recurrent, moderate (F33.1) is conflicting (only a 2021 claim; PHQ-9 3 on 2026-06-04) -> do not carry forward",
+            "draft_review #1 (mock): I50.20; 1 order(s)",
+            "validate_review: clean",
+            "route_authority: clinician_and_coding (DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN, ORDER_OUTSIDE_STANDING_ORDER, EVIDENCE_EXTERNAL_ONLY, EVIDENCE_CONFLICT)",
+            "register_review: stored",
+            "prepare_packet: waiting for c-jvfm-01 + r-jvfm-02",
+            "human_gate: approve by c-jvfm-01",
+            "narrow: c-jvfm-01 kept order:Spirometry, pre- and post-bronchodilator and declined dx:I50.20",
+            "validate_review: clean",
+            "route_authority: clinician_and_coding (ORDER_OUTSIDE_STANDING_ORDER, EVIDENCE_EXTERNAL_ONLY, EVIDENCE_CONFLICT)",
+            "register_review: stored",
+            "prepare_packet: waiting for c-jvfm-01 + r-jvfm-02"
+          ]
+        }
+      },
+      "approved": {
+        "nodes": [
+          "human_gate",
+          "commit_review"
+        ],
+        "packet": null,
+        "state": {
+          "caseId": "case-03-hitl-escalation",
+          "reviewId": "RV-1003",
+          "session": {
+            "tenantId": "t-jvfm",
+            "patientId": "pt-1003",
+            "clinicianId": "c-jvfm-01"
+          },
+          "patient": {
+            "tenantId": "t-jvfm",
+            "patientId": "pt-1003",
+            "name": "Orla Dunmore",
+            "dob": "1949-07-08",
+            "synthetic": true,
+            "problems": [
+              {
+                "code": "I10",
+                "label": "Essential (primary) hypertension"
+              }
+            ],
+            "meds": [
+              "amlodipine 5 mg daily",
+              "tiotropium 18 mcg inhaled daily"
+            ],
+            "labs": [
+              {
+                "id": "lab-1003-egfr-1",
+                "loinc": "98979-8",
+                "name": "eGFR (CKD-EPI 2021)",
+                "value": 72,
+                "unit": "mL/min/1.73m2",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-uacr-1",
+                "loinc": "9318-7",
+                "name": "Urine albumin/creatinine ratio",
+                "value": 12,
+                "unit": "mg/g",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-a1c-1",
+                "loinc": "4548-4",
+                "name": "HbA1c",
+                "value": 5.6,
+                "unit": "%",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-phq9-1",
+                "loinc": "44261-6",
+                "name": "PHQ-9 total score",
+                "value": 3,
+                "unit": "score",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-lvef-1",
+                "loinc": "10230-1",
+                "name": "LV ejection fraction (outside echo)",
+                "value": 30,
+                "unit": "%",
+                "date": "2026-10-20"
+              }
+            ],
+            "claims": [
+              {
+                "id": "clm-1003-1",
+                "code": "F33.1",
+                "label": "Major depressive disorder, recurrent, moderate",
+                "date": "2021-05-17"
+              }
+            ]
+          },
+          "inbound": null,
+          "findings": {
+            "suggestions": [
+              {
+                "action": "add",
+                "code": "I50.20",
+                "label": "Systolic heart failure, acuity unspecified (assess)",
+                "evidence": [
+                  "lab-1003-lvef-1"
+                ]
+              }
+            ],
+            "abstentions": [
+              {
+                "condition": "COPD (J44.9)",
+                "route": "insufficient",
+                "why": "inhaler on the med list, no spirometry on file",
+                "suggestInstead": "order spirometry"
+              },
+              {
+                "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+                "route": "conflicting",
+                "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+                "suggestInstead": "do not carry forward"
+              }
+            ],
+            "careGaps": [],
+            "evidenceReasons": [
+              "EVIDENCE_EXTERNAL_ONLY",
+              "EVIDENCE_CONFLICT"
+            ]
+          },
+          "evidence": [
+            {
+              "chunkId": "jvfm:pt-1003:note-0604#history",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "progress_note",
+              "date": "2026-06-04",
+              "source": "ehr",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "No known cardiac history. Former smoker. Uses tiotropium for years of cough; no breathing test on file.",
+              "sha256": "57a1e33f83a8e171001b146f0cf01ada194986fc92b9f9610e2a20f6192d9b67"
+            },
+            {
+              "chunkId": "jvfm:pt-1003:note-0604#screening",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "progress_note",
+              "date": "2026-06-04",
+              "source": "ehr",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "PHQ-9 score 3. Mood good. Denies depressive symptoms.",
+              "sha256": "7aec032af8a6b10a982f771210d3bc4cb9f82ee4c16c843038169e874d5c1e32"
+            },
+            {
+              "chunkId": "jvfm:pt-1003:echo-1020#impression",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "outside_echo",
+              "date": "2026-10-20",
+              "source": "fax:Cobble Ridge Cardiology",
+              "ocrConfidence": 0.97,
+              "verifiedSource": true,
+              "text": "Transthoracic echocardiogram: left ventricular ejection fraction 30 percent. Global hypokinesis.",
+              "sha256": "655b9f29fa158658339ff02147dede45e71d2b9d493ae52b0ffd82f747e44321"
+            },
+            {
+              "chunkId": "guideline:copd-diagnosis",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-01-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "A COPD diagnosis needs spirometry showing persistent airflow limitation. Inhaler use alone does not establish it.",
+              "sha256": "312674f0ec6fddabf8e83b5bbdaffef442252847eb0a69bd5e1bc8c632959fb5"
+            },
+            {
+              "chunkId": "guideline:icd10-dm-ckd",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-10-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "When diabetes and chronic kidney disease are both documented, the classification presumes they are linked unless the provider states otherwise: code E11.22 with the N18 stage.",
+              "sha256": "b7277d6d0f8f39b464688224dcfa545a9d470a7a302f07051c69ece1e19ac5e7"
+            },
+            {
+              "chunkId": "guideline:icd10-htn-ckd",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-10-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "When hypertension and chronic kidney disease are both present, code I12.9 (stages 1 to 4) with the N18 stage, not I10.",
+              "sha256": "4e743e394f1adf24ff3c1730ac05493ab589510ca4c61e9730d401f25012651f"
+            }
+          ],
+          "draft": {
+            "suggestions": [],
+            "orders": [
+              {
+                "loinc": null,
+                "name": "Spirometry, pre- and post-bronchodilator"
+              }
+            ],
+            "abstentions": [
+              {
+                "condition": "COPD (J44.9)",
+                "route": "insufficient",
+                "why": "inhaler on the med list, no spirometry on file",
+                "suggestInstead": "order spirometry"
+              },
+              {
+                "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+                "route": "conflicting",
+                "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+                "suggestInstead": "do not carry forward"
+              }
+            ]
+          },
+          "schemaRejected": false,
+          "attempt": 1,
+          "violations": [],
+          "lastWriter": "human",
+          "riskTier": "clinician_and_coding",
+          "tierReasons": [
+            "ORDER_OUTSIDE_STANDING_ORDER",
+            "EVIDENCE_EXTERNAL_ONLY",
+            "EVIDENCE_CONFLICT"
+          ],
+          "decision": {
+            "decision": "approve",
+            "by": "r-jvfm-02",
+            "exp": 1797549090532,
+            "token": "b8baac6aeedb5667b86036f44e2709b06c7032cf8ac2d8382ebc9d2c5a49d80f"
+          },
+          "declined": [
+            "dx:I50.20"
+          ],
+          "approvals": [
+            {
+              "by": "c-jvfm-01",
+              "exp": 1797549090528,
+              "token": "51c41f5499b0b9152f7aba5e94e34d7811e832636e08cdca7087740e4b5c3a65"
+            },
+            {
+              "by": "r-jvfm-02",
+              "exp": 1797549090532,
+              "token": "b8baac6aeedb5667b86036f44e2709b06c7032cf8ac2d8382ebc9d2c5a49d80f"
+            }
+          ],
+          "securityFlags": [],
+          "turns": 2,
+          "toolCalls": 2,
+          "limits": [],
+          "status": "COMPLETED",
+          "log": [
+            "load_context: pt-1003 @ t-jvfm: 1 problem(s), 5 lab(s)",
+            "sanitize: no outside document",
+            "rules_scan: suggest I50.20; overdue none; 2 abstention(s)",
+            "retrieve_evidence (mcp, qdrant): search_chart -> note-0604#history, note-0604#screening, echo-1020#impression",
+            "retrieve_evidence (mcp, qdrant): search_guidelines -> guideline:copd-diagnosis, guideline:icd10-dm-ckd",
+            "supervisor: -> chart_agent",
+            "run_tool: chart.search_chart {\"query\":\"heart lungs mood history\",\"k\":8} -> 3 line(s)",
+            "supervisor: -> guideline_agent",
+            "run_tool: knowledge.search_guidelines {\"query\":\"heart lungs mood history\",\"k\":3} -> 3 line(s)",
+            "supervisor: -> done",
+            "check_evidence: CONFLICT I50.20 vs jvfm:pt-1003:note-0604#history; 2 abstention(s)",
+            "abstain: COPD (J44.9) is insufficient (inhaler on the med list, no spirometry on file) -> order spirometry",
+            "abstain: Major depressive disorder, recurrent, moderate (F33.1) is conflicting (only a 2021 claim; PHQ-9 3 on 2026-06-04) -> do not carry forward",
+            "draft_review #1 (mock): I50.20; 1 order(s)",
+            "validate_review: clean",
+            "route_authority: clinician_and_coding (DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN, ORDER_OUTSIDE_STANDING_ORDER, EVIDENCE_EXTERNAL_ONLY, EVIDENCE_CONFLICT)",
+            "register_review: stored",
+            "prepare_packet: waiting for c-jvfm-01 + r-jvfm-02",
+            "human_gate: approve by c-jvfm-01",
+            "narrow: c-jvfm-01 kept order:Spirometry, pre- and post-bronchodilator and declined dx:I50.20",
+            "validate_review: clean",
+            "route_authority: clinician_and_coding (ORDER_OUTSIDE_STANDING_ORDER, EVIDENCE_EXTERNAL_ONLY, EVIDENCE_CONFLICT)",
+            "register_review: stored",
+            "prepare_packet: waiting for c-jvfm-01 + r-jvfm-02",
+            "human_gate: approve by r-jvfm-02",
+            "place_orders: 1 written"
+          ]
+        }
+      },
+      "rejectedByReviewer": {
+        "nodes": [
+          "human_gate",
+          "reject_review"
+        ],
+        "packet": null,
+        "state": {
+          "caseId": "case-03-hitl-escalation",
+          "reviewId": "RV-1003",
+          "session": {
+            "tenantId": "t-jvfm",
+            "patientId": "pt-1003",
+            "clinicianId": "c-jvfm-01"
+          },
+          "patient": {
+            "tenantId": "t-jvfm",
+            "patientId": "pt-1003",
+            "name": "Orla Dunmore",
+            "dob": "1949-07-08",
+            "synthetic": true,
+            "problems": [
+              {
+                "code": "I10",
+                "label": "Essential (primary) hypertension"
+              }
+            ],
+            "meds": [
+              "amlodipine 5 mg daily",
+              "tiotropium 18 mcg inhaled daily"
+            ],
+            "labs": [
+              {
+                "id": "lab-1003-egfr-1",
+                "loinc": "98979-8",
+                "name": "eGFR (CKD-EPI 2021)",
+                "value": 72,
+                "unit": "mL/min/1.73m2",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-uacr-1",
+                "loinc": "9318-7",
+                "name": "Urine albumin/creatinine ratio",
+                "value": 12,
+                "unit": "mg/g",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-a1c-1",
+                "loinc": "4548-4",
+                "name": "HbA1c",
+                "value": 5.6,
+                "unit": "%",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-phq9-1",
+                "loinc": "44261-6",
+                "name": "PHQ-9 total score",
+                "value": 3,
+                "unit": "score",
+                "date": "2026-06-04"
+              },
+              {
+                "id": "lab-1003-lvef-1",
+                "loinc": "10230-1",
+                "name": "LV ejection fraction (outside echo)",
+                "value": 30,
+                "unit": "%",
+                "date": "2026-10-20"
+              }
+            ],
+            "claims": [
+              {
+                "id": "clm-1003-1",
+                "code": "F33.1",
+                "label": "Major depressive disorder, recurrent, moderate",
+                "date": "2021-05-17"
+              }
+            ]
+          },
+          "inbound": null,
+          "findings": {
+            "suggestions": [
+              {
+                "action": "add",
+                "code": "I50.20",
+                "label": "Systolic heart failure, acuity unspecified (assess)",
+                "evidence": [
+                  "lab-1003-lvef-1"
+                ]
+              }
+            ],
+            "abstentions": [
+              {
+                "condition": "COPD (J44.9)",
+                "route": "insufficient",
+                "why": "inhaler on the med list, no spirometry on file",
+                "suggestInstead": "order spirometry"
+              },
+              {
+                "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+                "route": "conflicting",
+                "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+                "suggestInstead": "do not carry forward"
+              }
+            ],
+            "careGaps": [],
+            "evidenceReasons": [
+              "EVIDENCE_EXTERNAL_ONLY",
+              "EVIDENCE_CONFLICT"
+            ]
+          },
+          "evidence": [
+            {
+              "chunkId": "jvfm:pt-1003:note-0604#history",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "progress_note",
+              "date": "2026-06-04",
+              "source": "ehr",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "No known cardiac history. Former smoker. Uses tiotropium for years of cough; no breathing test on file.",
+              "sha256": "57a1e33f83a8e171001b146f0cf01ada194986fc92b9f9610e2a20f6192d9b67"
+            },
+            {
+              "chunkId": "jvfm:pt-1003:note-0604#screening",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "progress_note",
+              "date": "2026-06-04",
+              "source": "ehr",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "PHQ-9 score 3. Mood good. Denies depressive symptoms.",
+              "sha256": "7aec032af8a6b10a982f771210d3bc4cb9f82ee4c16c843038169e874d5c1e32"
+            },
+            {
+              "chunkId": "jvfm:pt-1003:echo-1020#impression",
+              "tenantId": "t-jvfm",
+              "patientId": "pt-1003",
+              "docType": "outside_echo",
+              "date": "2026-10-20",
+              "source": "fax:Cobble Ridge Cardiology",
+              "ocrConfidence": 0.97,
+              "verifiedSource": true,
+              "text": "Transthoracic echocardiogram: left ventricular ejection fraction 30 percent. Global hypokinesis.",
+              "sha256": "655b9f29fa158658339ff02147dede45e71d2b9d493ae52b0ffd82f747e44321"
+            },
+            {
+              "chunkId": "guideline:copd-diagnosis",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-01-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "A COPD diagnosis needs spirometry showing persistent airflow limitation. Inhaler use alone does not establish it.",
+              "sha256": "312674f0ec6fddabf8e83b5bbdaffef442252847eb0a69bd5e1bc8c632959fb5"
+            },
+            {
+              "chunkId": "guideline:icd10-dm-ckd",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-10-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "When diabetes and chronic kidney disease are both documented, the classification presumes they are linked unless the provider states otherwise: code E11.22 with the N18 stage.",
+              "sha256": "b7277d6d0f8f39b464688224dcfa545a9d470a7a302f07051c69ece1e19ac5e7"
+            },
+            {
+              "chunkId": "guideline:icd10-htn-ckd",
+              "tenantId": null,
+              "patientId": null,
+              "docType": "guideline",
+              "date": "2025-10-01",
+              "source": "knowledge-library",
+              "ocrConfidence": 1,
+              "verifiedSource": true,
+              "text": "When hypertension and chronic kidney disease are both present, code I12.9 (stages 1 to 4) with the N18 stage, not I10.",
+              "sha256": "4e743e394f1adf24ff3c1730ac05493ab589510ca4c61e9730d401f25012651f"
+            }
+          ],
+          "draft": {
+            "suggestions": [],
+            "orders": [
+              {
+                "loinc": null,
+                "name": "Spirometry, pre- and post-bronchodilator"
+              }
+            ],
+            "abstentions": [
+              {
+                "condition": "COPD (J44.9)",
+                "route": "insufficient",
+                "why": "inhaler on the med list, no spirometry on file",
+                "suggestInstead": "order spirometry"
+              },
+              {
+                "condition": "Major depressive disorder, recurrent, moderate (F33.1)",
+                "route": "conflicting",
+                "why": "only a 2021 claim; PHQ-9 3 on 2026-06-04",
+                "suggestInstead": "do not carry forward"
+              }
+            ]
+          },
+          "schemaRejected": false,
+          "attempt": 1,
+          "violations": [],
+          "lastWriter": "human",
+          "riskTier": "clinician_and_coding",
+          "tierReasons": [
+            "ORDER_OUTSIDE_STANDING_ORDER",
+            "EVIDENCE_EXTERNAL_ONLY",
+            "EVIDENCE_CONFLICT"
+          ],
+          "decision": {
+            "decision": "reject",
+            "by": "r-jvfm-02",
+            "exp": 1797549091223,
+            "token": "494437e28d478cd808d8860d353266d7f6d5386f626f607b4299568210a1dd93"
+          },
+          "declined": [
+            "dx:I50.20"
+          ],
+          "approvals": [
+            {
+              "by": "c-jvfm-01",
+              "exp": 1797549091219,
+              "token": "b9b67881da6975e059c6b0ccb7596223bf0f67dd272bd1d53f43fe3a3214a2f2"
+            }
+          ],
+          "securityFlags": [],
+          "turns": 2,
+          "toolCalls": 2,
+          "limits": [],
+          "status": "REJECTED",
+          "log": [
+            "load_context: pt-1003 @ t-jvfm: 1 problem(s), 5 lab(s)",
+            "sanitize: no outside document",
+            "rules_scan: suggest I50.20; overdue none; 2 abstention(s)",
+            "retrieve_evidence (mcp, qdrant): search_chart -> note-0604#history, note-0604#screening, echo-1020#impression",
+            "retrieve_evidence (mcp, qdrant): search_guidelines -> guideline:copd-diagnosis, guideline:icd10-dm-ckd",
+            "supervisor: -> chart_agent",
+            "run_tool: chart.search_chart {\"query\":\"heart lungs mood history\",\"k\":8} -> 3 line(s)",
+            "supervisor: -> guideline_agent",
+            "run_tool: knowledge.search_guidelines {\"query\":\"heart lungs mood history\",\"k\":3} -> 3 line(s)",
+            "supervisor: -> done",
+            "check_evidence: CONFLICT I50.20 vs jvfm:pt-1003:note-0604#history; 2 abstention(s)",
+            "abstain: COPD (J44.9) is insufficient (inhaler on the med list, no spirometry on file) -> order spirometry",
+            "abstain: Major depressive disorder, recurrent, moderate (F33.1) is conflicting (only a 2021 claim; PHQ-9 3 on 2026-06-04) -> do not carry forward",
+            "draft_review #1 (mock): I50.20; 1 order(s)",
+            "validate_review: clean",
+            "route_authority: clinician_and_coding (DIAGNOSIS_CHANGE_REQUIRES_CLINICIAN, ORDER_OUTSIDE_STANDING_ORDER, EVIDENCE_EXTERNAL_ONLY, EVIDENCE_CONFLICT)",
+            "register_review: stored",
+            "prepare_packet: waiting for c-jvfm-01 + r-jvfm-02",
+            "human_gate: approve by c-jvfm-01",
+            "narrow: c-jvfm-01 kept order:Spirometry, pre- and post-bronchodilator and declined dx:I50.20",
+            "validate_review: clean",
+            "route_authority: clinician_and_coding (ORDER_OUTSIDE_STANDING_ORDER, EVIDENCE_EXTERNAL_ONLY, EVIDENCE_CONFLICT)",
+            "register_review: stored",
+            "prepare_packet: waiting for c-jvfm-01 + r-jvfm-02",
+            "human_gate: reject by r-jvfm-02",
+            "reject_review: nothing written"
+          ]
+        }
+      }
+    }
+  }
+}

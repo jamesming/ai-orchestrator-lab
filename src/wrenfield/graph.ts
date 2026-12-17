@@ -14,7 +14,7 @@ import { afterValidate, validateReview } from "./nodes/validate.js";
 import { afterAuthority, routeAuthority } from "./nodes/authority.js";
 import { registerReview } from "./nodes/register.js";
 import { commitReview } from "./nodes/commit.js";
-import { afterGate, applyEdit, humanGate, preparePacket, rejectReview } from "./nodes/gate.js";
+import { afterGate, afterPrepare, applyEdit, humanGate, preparePacket, rejectReview } from "./nodes/gate.js";
 
 export function buildGraph(checkpointer?: BaseCheckpointSaver, store?: BaseStore) {
   return new StateGraph(State)
@@ -47,7 +47,7 @@ export function buildGraph(checkpointer?: BaseCheckpointSaver, store?: BaseStore
     .addConditionalEdges("validate_review", afterValidate, ["draft_review", "route_authority"])
     .addEdge("route_authority", "register_review")
     .addConditionalEdges("register_review", afterAuthority, ["commit_review", "prepare_packet"])
-    .addEdge("prepare_packet", "human_gate")
+    .addConditionalEdges("prepare_packet", afterPrepare, ["commit_review", "human_gate"])
     .addConditionalEdges("human_gate", afterGate, ["commit_review", "human_gate", "apply_edit", "reject_review"])
     .addEdge("apply_edit", "validate_review")
     .addEdge("reject_review", END)

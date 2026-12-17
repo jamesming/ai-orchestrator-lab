@@ -37,7 +37,8 @@ export const State = Annotation.Root({
   lastWriter: Annotation<"model" | "human">,                        // step 10
   riskTier: Annotation<Tier>,                                       // step 9
   tierReasons: Annotation<string[]>,                                // step 9
-  decision: Annotation<{ decision: string; by: string; edit?: Draft; exp?: number; token?: string; reason?: string }>, // step 10, 21
+  decision: Annotation<{ decision: string; by: string; accept?: string[]; edit?: Draft; exp?: number; token?: string; reason?: string }>, // step 10, 21
+  declined: appendList<string>(),                                   // per-item approval: items a person took out
   approvals: Annotation<Approval[]>,                                // step 10
   securityFlags: appendList<string>(),                              // step 11
   turns: Annotation<number>,                                        // step 13
