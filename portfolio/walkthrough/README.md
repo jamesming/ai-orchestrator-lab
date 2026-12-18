@@ -60,6 +60,16 @@ Code: `src/front.ts` adds the steps, a chain of dashed boxes into START in the d
 - Every step of every walk has an "Explain it like I'm five" line. The main Wrenfield walk's are in `src/wrenfield/path.ts`; all the others are in `src/<company>/kid.ts`. The build of a page stops with an error if a walk that has them is missing one, or has the wrong number.
 - Every step also has a "Your job as the developer" panel: what to build, where the data comes from, which state to update and how, the graph wiring, rules, a test, and a prompt to copy into an AI model. It is written once per node in `src/<company>/dev.ts` (a node's code is the same in every case). Field types, append or replace, the signature, wiring and files to paste are read from the lesson's code by `src/dev.ts`; a node with no entry, or a field that isn't in `state.ts`, stops the page.
 
+## "How it decides" (the purple column)
+
+On every step, a column between "Where it comes from" and "What comes out" says what the node reads and what it decided (code, an AI model, or a person). A node that decides nothing is titled "Before and after". **See full state** opens the whole state before and after the node, side by side, with the conditions in the middle.
+
+The words are in `src/decides.ts`, keyed by company and node, so every case picks them up. Every node needs an entry (`by: "none"` if it decides nothing), or its steps get no column; START, END and the trigger steps get one automatically. "Before" is rebuilt from the recorded run (the state after, with that node's changes undone), and a condition lights up only if the recorded state shows it fired; the page never re-runs a rule. After changing a node's code, change its entry.
+
+The middle of that view also says **Where the data comes from**: SQL (Structured Query Language) database, keyword search, vector search, file, AI model, person or long-term memory, in the order the node uses them. The entries are in `src/comesFrom.ts`. What each call asked and got back is read from the recorded run, so list a tool in the source's `tools` and don't write examples by hand.
+
+On nodes where code decides, the conditions are a replay: ▶ Play, ◀ ▶, a slider and ticks. It shows the **real source code**, sliced from `src/` by `code.mjs` into `src/code.generated.json` every build. `codeMap.mjs` says which functions to show per node and, per rule in `decides.ts` (same order), which line lights up. The build throws if a function or line can't be found, so a refactor can't leave it stale. The English question stays above the code as "In plain words". The ✓ and ✗ come from what the run wrote, not from running the code.
+
 ## "Where RAG fits" (the teal band)
 
 Under "Your job as the developer", every step has a band that says where RAG (Retrieval-Augmented Generation) is at that node. **Built here** means the lesson really does it, **Would fit here** means it's a design and not code, **Not RAG** means code and records decide on purpose. Open it with ⤢ for the pipeline (the stages this node is, highlighted), what to watch, a line to say in an interview, and a button that opens the RAG infographic.

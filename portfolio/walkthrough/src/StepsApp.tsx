@@ -9,6 +9,7 @@ import { answerOf, HumanScreen, type Choose, type Decision } from "./HumanScreen
 import { ScriptPanel } from "./ScriptPanel";
 import { originOf } from "./origin";
 import { serverNote, sourceOf } from "./source";
+import { DecideBody, decideFor, decideTitle } from "./DecidePanel";
 import { DevTask } from "./DevPanel";
 import { RagTask } from "./RagPanel";
 import { SearchPanel } from "./SearchPanel";
@@ -34,7 +35,7 @@ const Panel = ({ id, title, full, setFull, stepper, children }: PanelProps) => (
   </article>
 );
 
-type Col = "dev" | "rag" | "kid" | "what" | "why" | "out" | "from" | "proof";
+type Col = "dev" | "rag" | "kid" | "what" | "why" | "out" | "from" | "decide" | "proof";
 type ColProps = { id: Col; title: ReactNode; big: Col | null; setBig: (id: Col | null) => void; stepper: ReactNode; className?: string; children: ReactNode };
 
 /** One column of the strip. Like the panels, expanding only changes a class, so nothing is redrawn. */
@@ -544,6 +545,11 @@ const App = ({ company: c }: { company: Company }) => {
             <Column id="from" title="Where it comes from" {...col}>
               <Source company={c.id} node={s.node} seen={c.state[step]} evidenceOrigin={origin} intake={c.intake} noStory={c.noStory} />
             </Column>
+            {(decideFor(c, step) || bigCol === "decide") && (
+              <Column id="decide" className="decide" title={decideTitle(c, step)} {...col}>
+                <DecideBody c={c} step={step} full={bigCol === "decide"} openFull={() => setBigCol("decide")} />
+              </Column>
+            )}
             <Column id="out" title="What comes out" {...col}>
               {s.out && <p>{s.out}</p>}
               <StateChange seen={c.state[step]} />
@@ -623,6 +629,7 @@ const App = ({ company: c }: { company: Company }) => {
           <button onClick={() => go(step + 1)} disabled={step === PATH.length - 1}>Next ▶</button>
           <button onClick={() => { if (!playing && step === PATH.length - 1) go(0); setPlaying(!playing); }}>{playing ? "⏸ Pause" : "▶ Play"}</button>
           {c.walks?.map(switchTo)}
+          {c.id.startsWith("wrenfield") && <a className="evallink" href="eval.html">📊 Eval</a>}
           {c.search && <button className="trysearch" onClick={(e) => { e.currentTarget.blur(); setSearching(true); }}>🔍 Try the search</button>}
         </nav>
         {c.cases && <nav aria-label="Test case">{c.cases.map(switchTo)}</nav>}

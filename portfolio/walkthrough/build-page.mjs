@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { writeDocuments } from "./documents.mjs";
 import { writePrompts } from "./prompts.mjs";
+import { writeCode } from "./code.mjs";
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 const pages = {
@@ -18,6 +19,7 @@ const pages = {
 // `node build-page.mjs wrenfield` builds just one page.
 writeDocuments();
 writePrompts();
+writeCode();
 for (const [company, [folder, title]] of Object.entries(pages).filter(([name]) => !process.argv[2] || name === process.argv[2])) {
   const js = buildSync({
     entryPoints: [here(`src/${company}/steps.tsx`)], bundle: true, minify: true, format: "iife", jsx: "automatic",

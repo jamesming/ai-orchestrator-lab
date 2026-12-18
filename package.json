@@ -17,6 +17,7 @@
     "wren:history": "tsx src/wrenfield/history.ts",
     "wren:visit": "tsx src/wrenfield/visits.ts",
     "wren:eval": "tsx src/wrenfield/eval.ts",
+    "wren:eval:page": "node portfolio/wrenfield-health/scripts/build-eval-page.mjs",
     "wren:stream": "tsx src/wrenfield/stream.ts",
     "wren:limits": "tsx src/wrenfield/limits.ts",
     "wren:context": "tsx src/wrenfield/context.ts",
